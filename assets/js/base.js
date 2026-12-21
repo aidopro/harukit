@@ -131,6 +131,10 @@
   };
   window.HARUKIT_PROMPTS = PROMPTS;
 
+  var REFERRAL_URL = "https://pickle.com/i/NQ3TF485";
+  var REFERRAL_CODE = "NQ3TF485";
+  window.HARUKIT_PICKLE_REFERRAL = { url: REFERRAL_URL, code: REFERRAL_CODE };
+
   var dialog = null;
   function ensureDialog() {
     if (dialog) return dialog;
@@ -148,6 +152,11 @@
         '<div class="pk-dialog__actions">' +
           '<button type="button" class="btn btn--ink" id="pk-copy-btn">프롬프트 복사</button>' +
           '<button type="button" class="btn" data-pk-close>닫기</button>' +
+        '</div>' +
+        '<div class="pk-dialog__invite">' +
+          '<span>피클이 아직 없다면? <a href="' + REFERRAL_URL + '" target="_blank" rel="noopener noreferrer">도프로 님 초대 링크로 가입하기 →</a></span>' +
+          '<span class="pk-invite__code" id="pk-invite-code-dlg">' + REFERRAL_CODE + '</span>' +
+          '<button type="button" class="pk-invite__copy" data-copy="#pk-invite-code-dlg">초대 코드 복사</button>' +
         '</div>' +
       '</div>';
     document.body.appendChild(dialog);
