@@ -1,6 +1,6 @@
 # 하루킷 harukit — 하루의 잔머리를 도구로 만듭니다
 
-돈·일정·일상·게임까지 24가지 도구(LIVE 도구 14종 + LIVE 웹게임 4종: 오목·장기·체스·레이싱 + 가이드 랜딩 6종)와 아이디어 Lab을 갖춘 무료 정적 웹사이트입니다.
+돈·일정·일상·게임까지 24가지 도구(LIVE 도구 18종 + LIVE 웹게임 4종: 오목·장기·체스·레이싱 + 피클 전용 안내 2종)와 아이디어 Lab을 갖춘 무료 정적 웹사이트입니다.
 프레임워크도, 외부 CDN·스크립트도 없이 순수 HTML/CSS/JS로 동작하며, 입력값은 서버로 보내지 않고 브라우저의 `localStorage`에만 저장됩니다.
 
 - 운영 도메인: https://harukit.kr
@@ -33,11 +33,15 @@
     ├── morning-outfit-board/ LIVE 도구 — 오늘 뭐 입지·출발 브리핑 (단일 index.html)
     ├── travel-radar/         LIVE 도구 — 여행 특가·일정 감시 보드 (단일 index.html)
     ├── where-to-go/          LIVE 도구 — 오늘은 어디갈까? 지역 축제·문화 (단일 index.html)
+    ├── ssalmeok-today/       LIVE 도구 — 혜택·일정 체크리스트 (단일 index.html)
+    ├── tour-board/           LIVE 도구 — 투어 일정·안내 보드 (단일 index.html)
+    ├── auto-parcel-board/    LIVE 도구 — 자동 택배 추적·문의 보드 (단일 index.html)
+    ├── meetup-hub/           LIVE 도구 — 모임 중간지점·약속 올인원 (단일 index.html)
     ├── omok/                 LIVE 웹게임 — 오목 대전 (단일 index.html)
     ├── janggi/               LIVE 웹게임 — 장기 대전 (단일 index.html)
     ├── chess/                LIVE 웹게임 — 체스 대전 (단일 index.html)
     ├── racing/               LIVE 웹게임 — 네온 선셋 드리프트 레이싱 (단일 index.html)
-    └── <6개 slug>/index.html 가이드 랜딩
+    └── <2개 slug: pickle-arena, war-hero>/index.html 가이드 랜딩
 ```
 
 ## 배포

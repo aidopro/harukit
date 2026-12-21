@@ -1,200 +1,1192 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>모임 중간지점·약속 올인원 — 하루킷 harukit</title>
-<meta name="description" content="출발역과 가능한 날만 넣으면 겹치는 날짜, 중간 만남역, 모임 안내문까지 만들어 주는 모임·약속 올인원 도우미.">
+<meta name="description" content="참석자 출발역으로 무게중심을 계산해 가장 공평한 중간역 Top 3와 평균 이동거리를 찾고, 날짜·메뉴 투표와 약속 초대 문구까지 한 번에. LIVE 약속 카드.">
 <link rel="canonical" href="https://harukit.kr/tools/meetup-hub/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="harukit 하루킷">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="모임 중간지점·약속 올인원 — 하루킷 harukit">
-<meta property="og:description" content="출발역과 가능한 날만 넣으면 겹치는 날짜, 중간 만남역, 모임 안내문까지 만들어 주는 모임·약속 올인원 도우미.">
+<meta property="og:description" content="출발역만 넣으면 겹치는 날짜, 중간역, 초대 문구까지 한 장에 정리해요.">
 <meta property="og:url" content="https://harukit.kr/tools/meetup-hub/">
-<meta property="og:image" content="https://harukit.kr/assets/img/og-cover.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="모임 중간지점·약속 올인원 — 하루킷 harukit">
-<meta name="twitter:description" content="출발역과 가능한 날만 넣으면 겹치는 날짜, 중간 만남역, 모임 안내문까지 만들어 주는 모임·약속 올인원 도우미.">
-<meta name="twitter:image" content="https://harukit.kr/assets/img/og-cover.png">
-<meta name="theme-color" content="#f2efe8">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<script>(function(){try{var t=localStorage.getItem('harukit:theme');if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
-<link rel="stylesheet" href="/assets/css/base.css">
-<link rel="stylesheet" href="/assets/css/landing.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "모임 중간지점·약속 올인원", "url": "https://harukit.kr/tools/meetup-hub/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ko-KR", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "출발역과 가능한 날만 넣으면 겹치는 날짜, 중간 만남역, 모임 안내문까지 만들어 주는 모임·약속 올인원 도우미.", "publisher": {"@type": "Organization", "name": "harukit 하루킷", "url": "https://harukit.kr/"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "중간역은 정확한가요?", "acceptedAnswer": {"@type": "Answer", "text": "출발역을 기준으로 계산한 이동 부담을 바탕으로 한 후보입니다. 실제 소요 시간은 환승과 시간대에 따라 달라질 수 있어요."}}, {"@type": "Question", "name": "날짜는 어떻게 정하나요?", "acceptedAnswer": {"@type": "Answer", "text": "참석자별 가능한 날을 모두 겹쳐 보여 줍니다. 일부만 가능한 날도 함께 표시해 결정을 도와줘요."}}, {"@type": "Question", "name": "안내문은 자동으로 전송되나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 안내문 초안을 만들어 복사해 주기만 합니다. 단체방에 보내는 건 직접 하세요."}}, {"@type": "Question", "name": "웹에서도 쓸 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "웹 버전은 준비 중입니다. 지금은 피클 미니앱에서 ‘피클 비서로 자동 채우기’로 사용할 수 있어요."}}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "하루킷", "item": "https://harukit.kr/"}, {"@type": "ListItem", "position": 2, "name": "도구", "item": "https://harukit.kr/#tools"}, {"@type": "ListItem", "position": 3, "name": "모임 중간지점·약속 올인원", "item": "https://harukit.kr/tools/meetup-hub/"}]}</script>
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#fff6f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a1014" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23d6336c'/%3E%3Cpath d='M32 52s16-13.6 16-26a16 16 0 0 0-32 0c0 12.4 16 26 16 26z' fill='none' stroke='%23fff5f7' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='26' r='6' fill='%23fff5f7'/%3E%3C/svg%3E">
+<script>(function(){var t=null;try{t=localStorage.getItem('harukit:theme');}catch(e){}if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);})();</script>
+<style>
+:root{
+  --bg:#fff6f3; --bg-2:#fdece8; --surface:#ffffff; --surface-2:#fffaf8; --surface-3:#fcebe7;
+  --ink:#2e1620; --ink-2:#6b4553; --ink-3:#a58390;
+  --line:#f2d9d3; --line-2:#e4bfb8;
+  --brand:#d6336c; --brand-2:#e8507f; --brand-deep:#9f1239; --brand-soft:#fde3e9;
+  --gold:#b98a33; --gold-soft:#f8edd5;
+  --ok:#2f8f6b; --ok-soft:#e0f3ea;
+  --danger:#c8483f; --danger-soft:#fbe5e2;
+  --shadow:0 12px 32px rgba(150,50,80,.11);
+  --shadow-sm:0 4px 12px rgba(150,50,80,.08);
+  --mono:"SFMono-Regular",ui-monospace,Menlo,Consolas,"Liberation Mono",monospace;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Batang",serif;
+  --sans:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+[data-theme="dark"]{
+  --bg:#1a1014; --bg-2:#21141a; --surface:#25171d; --surface-2:#2b1b22; --surface-3:#35222b;
+  --ink:#f8e9ec; --ink-2:#cfb0b9; --ink-3:#957580;
+  --line:#41272f; --line-2:#573440;
+  --brand:#ff6b93; --brand-2:#ff8eac; --brand-deep:#ffb3c6; --brand-soft:#3d1d2a;
+  --gold:#d9b25a; --gold-soft:#332a16;
+  --ok:#4cc38a; --ok-soft:#173326;
+  --danger:#ff8378; --danger-soft:#3a1f1c;
+  --shadow:0 14px 34px rgba(0,0,0,.4);
+  --shadow-sm:0 4px 12px rgba(0,0,0,.3);
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg);font-size:15px;line-height:1.55;min-height:100vh;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(800px 420px at 92% -6%,color-mix(in srgb,var(--brand) 12%,transparent),transparent 70%),radial-gradient(600px 360px at -8% 30%,color-mix(in srgb,var(--brand) 7%,transparent),transparent 70%);background-attachment:fixed;}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+ul{list-style:none;margin:0;padding:0}
+h1,h2,h3,p{margin:0}
+.skipl{position:absolute;left:16px;top:-60px;background:var(--brand);color:#fff;padding:8px 14px;border-radius:10px;z-index:100;font-weight:700;text-decoration:none}
+.skipl:focus{top:12px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);border-bottom:1.5px solid var(--line)}
+.nav__in{max-width:1220px;margin:0 auto;padding:11px 20px;display:flex;align-items:center;gap:10px;min-height:56px}
+.nav__back{display:inline-flex;align-items:center;gap:4px;font-weight:800;font-size:14.5px;text-decoration:none;padding:7px 10px 7px 8px;border-radius:11px;border:1.5px solid var(--line);background:var(--surface);white-space:nowrap;transition:.15s}
+.nav__back:hover{border-color:var(--brand);color:var(--brand)}
+.nav__sep{color:var(--ink-3)}
+.nav__cur{font-weight:800;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.live{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:.1em;color:#fff;background:var(--brand);padding:3px 8px;border-radius:999px;flex:none}
+.live i{width:6px;height:6px;border-radius:50%;background:#fff;animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.nav__right{margin-left:auto;display:flex;align-items:center;gap:8px;flex:none}
+.saved{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.saved::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ok)}
+.saved.flash{color:var(--brand)}
+.iconbtn{width:38px;height:38px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);display:grid;place-items:center;color:var(--ink-2);transition:.15s}
+.iconbtn:hover{border-color:var(--brand);color:var(--brand)}
+.iconbtn svg{width:18px;height:18px}
+[data-theme="dark"] .i-moon{display:none}
+[data-theme="light"] .i-sun{display:none}
+
+.wrap{max-width:1220px;margin:0 auto;padding:22px 20px 40px}
+
+/* magazine cover hero */
+.cover{position:relative;border-radius:26px;overflow:hidden;border:1.5px solid var(--line);background:linear-gradient(115deg,var(--surface) 0%,#ffeef1 46%,#ffd9e0 100%);box-shadow:var(--shadow);padding:30px 34px;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+[data-theme="dark"] .cover{background:linear-gradient(115deg,var(--surface) 0%,#301a21 48%,#44202e 100%)}
+.cover::before{content:"";position:absolute;inset:10px;border:1px solid color-mix(in srgb,var(--brand) 26%,transparent);border-radius:18px;pointer-events:none}
+.cover__main{flex:1;min-width:260px;position:relative;z-index:1}
+.cover__kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;font-weight:800;color:var(--brand);display:flex;align-items:center;gap:8px}
+.cover__kicker i{width:22px;height:1.5px;background:var(--brand);display:inline-block}
+.cover h1{font-family:var(--serif);font-size:clamp(30px,4vw,48px);line-height:1.14;font-weight:800;letter-spacing:-.02em;margin-top:10px;color:var(--ink);word-break:keep-all}
+.cover h1 em{font-style:italic;color:var(--brand);position:relative;white-space:nowrap}
+.cover h1 em::after{content:"";position:absolute;left:-2px;right:-2px;bottom:2px;height:9px;background:color-mix(in srgb,var(--brand) 20%,transparent);border-radius:4px;z-index:-1}
+.cover__sub{margin-top:12px;font-size:13.5px;color:var(--ink-2);font-weight:600;max-width:520px;line-height:1.6}
+.cover__meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:16px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--brand-deep);background:color-mix(in srgb,var(--brand) 10%,var(--surface));border:1.5px solid color-mix(in srgb,var(--brand) 26%,transparent);border-radius:999px;padding:4px 11px}
+[data-theme="dark"] .chip{color:var(--brand-2)}
+.cover__art{position:relative;z-index:1;flex:none;width:210px;height:180px;display:flex;align-items:center;justify-content:center}
+.cover__disc{width:168px;height:168px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#f0668f,#d6336c 55%,#9f1239);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff7f9;box-shadow:0 16px 34px rgba(190,45,95,.34);transform:rotate(-6deg);border:6px solid rgba(255,255,255,.55);text-align:center}
+[data-theme="dark"] .cover__disc{border-color:rgba(255,255,255,.14)}
+.cover__disc small{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;font-weight:800;opacity:.85}
+.cover__disc b{font-family:var(--serif);font-size:42px;line-height:1;font-weight:800;letter-spacing:-.02em}
+.cover__disc span{font-size:11px;font-weight:800;margin-top:3px;letter-spacing:.02em}
+.cover__tag{position:absolute;right:-2px;top:8px;font-family:var(--mono);font-size:9px;font-weight:800;letter-spacing:.12em;color:var(--brand-deep);background:var(--surface);border:1.5px solid var(--line-2);border-radius:7px;padding:3px 7px;transform:rotate(5deg)}
+.cover__tag2{position:absolute;left:-4px;bottom:10px;font-family:var(--mono);font-size:9px;font-weight:800;letter-spacing:.1em;color:var(--ink-2);background:var(--surface);border:1.5px solid var(--line-2);border-radius:7px;padding:3px 7px;transform:rotate(-4deg)}
+
+/* toolbar */
+.toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 2px 18px}
+.toolbar__note{font-size:12.5px;color:var(--ink-2);display:inline-flex;align-items:center;gap:6px}
+.toolbar__note svg{width:15px;height:15px;color:var(--ok);flex:none}
+.toolbar__actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1.5px solid var(--line-2);background:var(--surface);color:var(--ink);border-radius:12px;padding:9px 14px;font-weight:800;font-size:13.5px;transition:.15s;white-space:nowrap}
+.btn:hover{border-color:var(--brand);color:var(--brand);transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn--primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn--primary:hover{background:#bd2a5d;border-color:#bd2a5d;color:#fff}
+[data-theme="dark"] .btn--primary{color:#1a1014}
+[data-theme="dark"] .btn--primary:hover{background:#ff8eac;border-color:#ff8eac}
+.btn--pickle{background:linear-gradient(120deg,#4b8b3b,#6cb24a);border-color:transparent;color:#fff}
+.btn--pickle:hover{filter:brightness(1.06);color:#fff;border-color:transparent}
+.btn--wide{width:100%;padding:13px 16px;font-size:15px;border-radius:14px}
+.btn--sm{padding:6px 10px;font-size:12.5px;border-radius:9px}
+
+/* layout */
+.layout{display:grid;grid-template-columns:minmax(300px,370px) minmax(0,1fr);gap:20px;align-items:start}
+.col-left{display:flex;flex-direction:column;gap:20px;position:sticky;top:76px}
+.col-right{display:flex;flex-direction:column;gap:20px;min-width:0}
+.card{background:var(--surface);border:1.5px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:20px}
+.card__head{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.card__head h2{font-size:17px;font-weight:900;letter-spacing:-.01em}
+.no{font-family:var(--serif);font-style:italic;font-size:21px;font-weight:800;color:var(--brand);line-height:1;letter-spacing:-.02em}
+.head-note{font-size:12px;color:var(--ink-3);font-weight:600;margin-left:auto}
+
+/* form */
+.field{margin-bottom:12px}
+.field__lab{display:block;font-size:12px;font-weight:800;color:var(--ink-2);margin-bottom:6px;letter-spacing:.02em}
+.field__lab span{color:var(--ink-3);font-weight:600}
+.input,.select{width:100%;border:1.5px solid var(--line);background:var(--surface-2);border-radius:12px;padding:11px 12px;font-size:14.5px;font-weight:600;outline:none;transition:.15s;color:var(--ink);min-height:46px}
+.input::placeholder{color:var(--ink-3);font-weight:500}
+.input:focus,.select:focus{border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 18%,transparent);background:var(--surface)}
+.input.err{border-color:var(--danger);box-shadow:0 0 0 3px color-mix(in srgb,var(--danger) 16%,transparent)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row2--name{grid-template-columns:.85fr 1.15fr}
+.form-hint{font-size:12px;color:var(--ink-3);margin-top:8px;line-height:1.45}
+.add-row{display:flex;gap:8px}
+.add-row .input{flex:1;min-width:0}
+.add-row .btn{flex:none}
+
+/* attendee search */
+.search-wrap{position:relative;flex:1;min-width:0}
+.suggest{position:absolute;left:0;right:0;top:calc(100% + 4px);background:var(--surface);border:1.5px solid var(--line-2);border-radius:14px;box-shadow:0 16px 38px rgba(90,20,45,.2);z-index:30;max-height:250px;overflow:auto;padding:5px;pointer-events:none}
+.suggest[hidden]{display:none}
+.suggest button{display:flex;width:100%;align-items:center;gap:8px;border:none;background:transparent;border-radius:10px;padding:8px 9px;text-align:left;font-size:13px;font-weight:700;color:var(--ink);pointer-events:auto}
+.suggest button:hover,.suggest button.active{background:var(--brand-soft)}
+.suggest button b{font-weight:900}
+.suggest button small{color:var(--ink-3);font-weight:600;font-size:11px;margin-left:auto;text-align:right;flex:none;max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.suggest .sg-none{font-size:12px;color:var(--ink-3);padding:8px 9px;pointer-events:none}
+.st-pin{flex:none;width:20px;height:20px;border-radius:6px;background:color-mix(in srgb,var(--brand) 14%,var(--surface));color:var(--brand);display:grid;place-items:center}
+.st-pin svg{width:12px;height:12px}
+
+/* attendee list */
+.att-list{display:flex;flex-direction:column;gap:7px;margin-top:14px}
+.att{display:flex;align-items:center;gap:9px;background:var(--surface-2);border:1.5px solid var(--line);border-radius:13px;padding:8px 9px}
+.att__av{flex:none;width:32px;height:32px;border-radius:50%;background:linear-gradient(140deg,#f0668f,#c22552);color:#fff;display:grid;place-items:center;font-weight:900;font-size:13px}
+.att__body{flex:1;min-width:0}
+.att__name{font-size:14px;font-weight:900;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.att__st{font-size:11.5px;color:var(--ink-2);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.att__st b{color:var(--brand-deep)}
+[data-theme="dark"] .att__st b{color:var(--brand-2)}
+.att__x{flex:none;width:28px;height:28px;border-radius:8px;border:1.5px solid transparent;background:transparent;color:var(--ink-3);font-size:16px;line-height:1;display:grid;place-items:center}
+.att__x:hover{color:var(--danger);background:var(--danger-soft)}
+.att-empty{font-size:12.5px;color:var(--ink-3);text-align:center;padding:14px 6px 4px;line-height:1.5}
+
+/* midpoint */
+.mid-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.mid-top h2{font-size:19px;font-weight:900;letter-spacing:-.01em}
+.mid-note{font-size:11.5px;color:var(--ink-3);margin-left:auto;font-weight:600}
+.mid-empty{text-align:center;padding:28px 12px 22px;color:var(--ink-2)}
+.mid-empty svg{width:66px;height:66px;color:var(--brand);opacity:.75;margin-bottom:8px}
+.mid-empty h3{font-size:15.5px;font-weight:900;color:var(--ink)}
+.mid-empty p{font-size:12.5px;color:var(--ink-3);margin-top:4px}
+.centroid{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--surface-2);border:1.5px dashed var(--line-2);border-radius:13px;padding:9px 12px;font-size:12.5px;font-weight:700;color:var(--ink-2);margin-bottom:14px}
+.centroid b{color:var(--brand-deep);font-family:var(--mono);font-size:12px}
+[data-theme="dark"] .centroid b{color:var(--brand-2)}
+.centroid svg{width:15px;height:15px;color:var(--brand);flex:none}
+.recs{display:flex;flex-direction:column;gap:10px}
+.rec{position:relative;border:1.5px solid var(--line);background:var(--surface-2);border-radius:18px;padding:15px 16px;transition:.18s}
+.rec:hover{box-shadow:var(--shadow-sm);border-color:var(--line-2)}
+.rec--1{background:linear-gradient(125deg,#e0406f 0%,#d6336c 45%,#b3204f 100%);border-color:transparent;color:#fff;box-shadow:0 14px 30px rgba(190,45,95,.28)}
+.rec--1 .rec__lines,.rec--1 .rec__sub{color:#ffd9e3}
+.rec__top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rec__rank{font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:.12em;padding:3px 8px;border-radius:7px;background:var(--brand-soft);color:var(--brand-deep)}
+.rec--1 .rec__rank{background:rgba(255,255,255,.2);color:#fff}
+.rec__region{margin-left:auto;font-size:11px;font-weight:800;color:var(--ink-3)}
+.rec--1 .rec__region{color:#ffd9e3}
+.rec__name{font-family:var(--serif);font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.2;margin-top:8px}
+.rec--1 .rec__name{font-size:31px;color:#fff}
+.rec__lines{font-size:12px;font-weight:700;color:var(--ink-2);margin-top:2px}
+.rec__stats{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.rec__avg{display:inline-flex;align-items:baseline;gap:5px;font-size:12px;font-weight:800;background:var(--surface);border:1.5px solid var(--line);border-radius:11px;padding:5px 10px;color:var(--ink)}
+.rec--1 .rec__avg{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.3);color:#fff}
+.rec__avg b{font-family:var(--serif);font-size:19px;line-height:1;font-weight:800}
+.rec__pick{margin-left:auto;border:1.5px solid var(--line-2);background:var(--surface);border-radius:10px;padding:6px 11px;font-size:12px;font-weight:800;color:var(--ink-2);transition:.15s;white-space:nowrap}
+.rec__pick:hover{border-color:var(--brand);color:var(--brand)}
+.rec--1 .rec__pick{background:#fff;border-color:#fff;color:var(--brand-deep)}
+.rec.is-picked{outline:2.5px solid var(--brand);outline-offset:2px}
+.rec--1.is-picked{outline-color:#fff}
+.rec__pick[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.rec--1 .rec__pick[aria-pressed="true"]{background:#2e1620;border-color:#2e1620;color:#fff}
+.rec__per{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
+.rec__per span{font-size:11px;font-weight:700;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--ink-2);white-space:nowrap}
+.rec--1 .rec__per span{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.24);color:#fff2f5}
+.rec--1 .rec__per span b{font-family:var(--mono);font-weight:800}
+
+/* votes */
+.vote-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.vote-col h3{font-size:14px;font-weight:900;display:flex;align-items:center;gap:6px;margin-bottom:9px}
+.vote-col h3 small{font-weight:700;color:var(--ink-3);font-size:11.5px;margin-left:auto}
+.v-ico{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand);flex:none}
+.v-ico svg{width:14px;height:14px}
+.opts{display:flex;flex-direction:column;gap:7px;margin-bottom:10px}
+.opt{background:var(--surface-2);border:1.5px solid var(--line);border-radius:13px;padding:9px 10px 10px}
+.opt.is-top{border-color:color-mix(in srgb,var(--brand) 45%,var(--line));background:color-mix(in srgb,var(--brand) 5%,var(--surface-2))}
+.opt__row{display:flex;align-items:center;gap:8px}
+.opt__plus{flex:none;border:1.5px solid var(--brand);background:var(--brand);color:#fff;border-radius:9px;font-size:12px;font-weight:900;padding:4px 9px;line-height:1.3}
+[data-theme="dark"] .opt__plus{color:#1a1014}
+.opt__plus:hover{filter:brightness(1.07)}
+.opt__text{flex:1;min-width:0;font-size:13.5px;font-weight:800;word-break:break-word;line-height:1.35}
+.opt__crown{flex:none;font-size:10px;font-weight:900;color:var(--brand-deep);background:var(--brand-soft);border-radius:6px;padding:2px 6px}
+[data-theme="dark"] .opt__crown{color:var(--brand-2)}
+.opt__cnt{flex:none;font-size:11.5px;font-weight:800;color:var(--ink-2);white-space:nowrap}
+.opt__cnt b{font-family:var(--serif);font-size:18px;font-weight:800;color:var(--brand);margin-right:1px}
+.opt__x{flex:none;border:none;background:transparent;color:var(--ink-3);width:22px;height:22px;border-radius:6px;font-size:15px;line-height:1}
+.opt__x:hover{color:var(--danger);background:var(--danger-soft)}
+.opt__bar{height:6px;border-radius:999px;background:var(--surface-3);margin-top:7px;overflow:hidden}
+.opt__bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#e8507f,#f58aa8);transition:width .35s}
+.opt-empty{font-size:12px;color:var(--ink-3);text-align:center;padding:10px 4px;border:1.5px dashed var(--line);border-radius:11px}
+.v-total{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);margin-top:2px}
+
+/* invite */
+.invite-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.invite-head h2{font-size:19px;font-weight:900;letter-spacing:-.01em}
+.invite-head .spacer{flex:1}
+.invite-desc{font-size:12.5px;color:var(--ink-2);margin-bottom:10px;line-height:1.55}
+.invite-text{width:100%;height:210px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface-2);padding:13px;font-family:var(--mono);font-size:12px;line-height:1.65;resize:vertical;outline:none;color:var(--ink);white-space:pre;overflow:auto}
+.invite-text:focus{border-color:var(--brand)}
+.invite-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px;align-items:center}
+.invite-count{font-family:var(--mono);font-size:11px;color:var(--ink-3);margin-left:auto}
+
+/* ad + footer */
+.ad-slot{height:110px;margin:26px 0 4px;display:flex;align-items:center;justify-content:center;gap:10px;border:1.5px dashed var(--line-2);border-radius:16px;background:repeating-linear-gradient(-45deg,transparent 0 10px,color-mix(in srgb,var(--ink) 4%,transparent) 10px 11px),var(--surface-2);color:var(--ink-3);font-family:var(--mono);font-size:11px;letter-spacing:.08em;overflow:hidden}
+.ad-slot .ad-tag{font-weight:800;font-size:9.5px;border:1px solid currentColor;border-radius:4px;padding:2px 6px;letter-spacing:.12em;flex:none}
+.foot{padding:14px 4px 0;text-align:center;color:var(--ink-3);font-size:12px;line-height:1.8}
+.foot a{color:var(--brand);font-weight:800;text-decoration:none}
+.foot a:hover{text-decoration:underline}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:var(--surface);padding:10px 16px;border-radius:12px;font-size:13px;font-weight:700;z-index:80;transition:.25s;box-shadow:0 10px 30px rgba(0,0,0,.25);display:flex;align-items:center;gap:10px;max-width:calc(100vw - 32px)}
+[data-theme="dark"] .toast{background:#f8e9ec;color:#1a1014}
+.toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast button{background:transparent;border:none;color:var(--brand);font-weight:900;padding:0 2px;text-decoration:underline;font-size:13px}
+[data-theme="dark"] .toast button{color:#c22552}
+
+/* dialog */
+dialog.pk{border:none;border-radius:22px;padding:0;width:min(560px,calc(100vw - 28px));background:var(--surface);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35);overflow:hidden}
+dialog.pk::backdrop{background:rgba(40,10,22,.55);backdrop-filter:blur(3px)}
+.pk__head{display:flex;gap:12px;align-items:flex-start;padding:20px 20px 14px;background:linear-gradient(120deg,color-mix(in srgb,#4b8b3b 12%,var(--surface)),var(--surface))}
+.pk__head h3{font-size:17px;font-weight:900;letter-spacing:-.01em}
+.pk__head p{font-size:12.5px;color:var(--ink-2);margin-top:5px;line-height:1.55}
+.pk__x{margin-left:auto;flex:none;width:32px;height:32px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);font-size:18px;line-height:1;color:var(--ink-2)}
+.pk__x:hover{border-color:var(--brand);color:var(--brand)}
+.pk__body{padding:0 20px 20px}
+.pk__body textarea{width:100%;height:200px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface-2);padding:12px;font-family:var(--mono);font-size:12px;line-height:1.6;resize:vertical;outline:none;color:var(--ink)}
+.pk__actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.pk__link{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;text-decoration:none;background:linear-gradient(120deg,#eef7e8,#f7fbf3);border:1.5px solid #cfe4c0;border-radius:14px;padding:12px 14px;font-size:13px;color:#2d4a22}
+[data-theme="dark"] .pk__link{background:#22301c;border-color:#3c5034;color:#d0e6c2}
+.pk__link b{display:block;font-size:13.5px}
+.pk__link span:last-child{font-size:18px}
+
+@media (max-width:980px){
+  .layout{grid-template-columns:1fr}
+  .col-left{position:static}
+}
+@media (max-width:720px){
+  .wrap{padding:14px 14px 34px}
+  .nav__in{padding:9px 14px}
+  .nav__cur{max-width:120px}
+  .cover{padding:22px 18px;border-radius:22px;gap:14px}
+  .cover__art{display:none}
+  .cover h1{font-size:30px}
+  .card{padding:16px 14px;border-radius:18px}
+  .toolbar__actions{width:100%}
+  .toolbar__actions .btn{flex:1 1 auto}
+  .vote-grid{grid-template-columns:1fr}
+  .row2--name{grid-template-columns:1fr}
+  .rec__name{font-size:23px}
+  .rec--1 .rec__name{font-size:27px}
+  .rec__pick{margin-left:0}
+  .invite-head h2,.mid-top h2{font-size:17px}
+  .pk__head{padding:16px 16px 12px}
+  .pk__body{padding:0 16px 16px}
+}
+@media (max-width:420px){
+  .nav__cur{max-width:88px}
+  .saved{display:none}
+  .cover h1{font-size:26px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
 </head>
 <body>
-<header class="masthead">
-  <div class="wrap masthead__in">
-    <a class="brand" href="/" aria-label="하루킷 홈"><b>harukit</b><span class="brand-dot"></span><span class="brand-kr">하루킷</span></a>
-    <nav class="nav-links" aria-label="주요 메뉴">
-      <a href="/#tools" aria-current="page">도구 24</a>
-      <a href="/#games">게임·대전</a>
-      <a href="/ideas/">아이디어 Lab</a>
-      <a href="/#trust">왜 무료인가</a>
-      <a href="/#pickle">피클 비서</a>
-      <a href="/about.html">소개</a>
-    </nav>
-    <div class="masthead__right">
-      <button class="icon-btn" type="button" data-theme-toggle aria-label="다크 모드로 보기">
+<a class="skipl" href="#main">본문으로 건너뛰기</a>
+
+<header class="nav">
+  <div class="nav__in">
+    <a class="nav__back" href="../../">← 하루킷</a>
+    <span class="nav__sep" aria-hidden="true">/</span>
+    <span class="nav__cur">모임 중간지점·약속 올인원</span>
+    <span class="live"><i></i>LIVE</span>
+    <div class="nav__right">
+      <span class="saved" id="savedState" aria-live="polite">자동 저장됨</span>
+      <button class="iconbtn" type="button" data-theme-toggle aria-label="다크 모드로 보기" title="테마 전환">
         <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a1 1 0 0 0-1.2-1.2A9.5 9.5 0 1 0 21.7 15.7a1 1 0 0 0-1.2-1.2Z"/></svg>
         <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
       </button>
-      <a class="btn btn--ink btn--sm" href="https://pickle.com/i/NQ3TF485" target="_blank" rel="noopener noreferrer">피클 시작하기 <span aria-hidden="true">↗</span></a>
     </div>
   </div>
-  <nav class="subnav" aria-label="간편 메뉴">
-    <a href="/#tools">도구 24</a>
-    <a href="/#games">게임·대전</a>
-    <a href="/ideas/">아이디어 Lab</a>
-    <a href="/#trust">왜 무료인가</a>
-    <a href="/#pickle">피클 비서</a>
-    <a href="/about.html">소개</a>
-    <a href="/contact.html">문의</a>
-  </nav>
 </header>
-<main>
-  <div class="wrap">
-    <nav class="crumb" aria-label="위치"> <a href="/">하루킷</a> <span>/</span> <a href="/#tools">도구 24</a> <span>/</span> <b>모임 중간지점·약속 올인원</b></nav>
 
-    <section class="lp-hero" style="--t-bg:#ffd6e5;--t-ink:#5c1036;--t-sub:#8d456a;--t-accent:#d81b76;--t-shadow:#d81b76;--t-chip:#5c1036;--t-chip-ink:#ffe4ef">
-      <div class="lp-hero__in">
-        <div class="lp-hero__copy">
-          <div class="lp-badges">
-            <span class="lp-badge">10 · 일정·이동</span>
-            <span class="lp-status">GUIDE · 웹 버전 준비 중</span>
-            <span class="lp-credit" data-credit="제작 · @dopro"><b>제작</b> @dopro</span>
-          </div>
-          <h1>모임 중간지점·약속 올인원</h1>
-          <p class="lp-tag">출발역과 가능한 날만 넣으면 겹치는 날짜, 중간 만남역, 모임 안내문까지 한 번에.</p>
-          <div class="lp-hero__btns">
-            <button class="lp-btn lp-btn--solid" type="button" data-pickle="meetup-hub">✦ 피클 비서로 자동 채우기</button><a class="lp-btn" href="https://pickle.com/i/NQ3TF485" target="_blank" rel="noopener noreferrer">피클 미니앱에서 먼저 쓰기</a>
-          </div>
-        </div>
-        <div class="lp-art" aria-hidden="true">
-          <span class="lp-art__no">10</span>
-          <div class="lp-art__tile"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 57s18-15 18-30a18 18 0 1 0-36 0c0 15 18 30 18 30z"/><circle cx="32" cy="27" r="7"/><path d="M9 11l7 5M55 11l-7 5"/></svg></div>
-          <span class="lp-art__chip lp-art__chip--a">중간역 · 왕십리</span>
-          <span class="lp-art__chip lp-art__chip--b">12/24 겹침</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="lp-intro">
-      <span class="lp-side-t">Why this tool</span>
-      <p>모임 잡을 때 제일 오래 걸리는 건 ‘어느 날, 어디서’를 정하는 일이죠. 모임 허브는 <b>참석자들의 출발역과 가능한 날</b>만 넣으면, 겹치는 날짜와 중간 만남역, 그리고 단체방에 붙일 안내문까지 한 번에 만들어 주는 약속 도우미예요.</p>
-    </section>
-
-    <section aria-label="주요 기능">
-      <div class="lp-features"><div class="lp-feature"><span class="no">01</span><h3>겹치는 날짜 찾기</h3><p>참석자마다 가능한 날을 넣으면 모두가 겹치는 날짜를 먼저 보여 줘요.</p></div><div class="lp-feature"><span class="no">02</span><h3>중간지점 역 계산</h3><p>출발역을 기준으로 각자 이동이 고르게 되는 중간역 후보를 찾아 줍니다.</p></div><div class="lp-feature"><span class="no">03</span><h3>모임 안내문 초안</h3><p>날짜·장소·교통편을 넣어 단체방에 바로 붙일 수 있는 안내문을 만들어 줘요.</p></div></div>
-    </section>
-
-    <section class="lp-how">
-      <div>
-        <span class="lp-side-t">How to use</span>
-        <h2 class="lp-h2">이렇게 씁니다</h2>
-        <div class="lp-steps"><div class="lp-step"><span class="n">01</span><div><h3>참석자·출발역 입력</h3><p>모임 이름과 참석자, 각자의 출발역과 가능한 날을 넣어요.</p></div></div><div class="lp-step"><span class="n">02</span><div><h3>겹치는 날 확인</h3><p>가장 많은 사람이 가능한 날짜를 고릅니다.</p></div></div><div class="lp-step"><span class="n">03</span><div><h3>중간역 정하기</h3><p>중간 만남역 후보 중 이동이 편한 곳을 골라 장소를 정하세요.</p></div></div><div class="lp-step"><span class="n">04</span><div><h3>안내문 복사·발송</h3><p>자동으로 만들어진 모임 안내문을 복사해 단체방에 보냅니다. 보내기 전 내용을 확인하세요.</p></div></div></div>
-      </div>
-      <aside class="lp-aside">
-        <div class="lp-box">
-          <h3>이런 분께 좋아요</h3>
-          <ul><li>연말 모임·동창회를 준비하는 총무</li><li>팀 회식 날짜를 잡는 분</li><li>각자 멀리 사는 친구들과 약속 잡을 때</li><li>단체방 공지를 매번 새로 쓰는 분</li></ul>
-        </div>
-        <div class="lp-box lp-box--tone" style="--t-bg:#ffd6e5;--t-ink:#5c1036;--t-sub:#8d456a;--t-accent:#d81b76;--t-shadow:#d81b76;--t-chip:#5c1036;--t-chip-ink:#ffe4ef"><h3>피클 비서로 자동 채우기</h3><p>‘피클 비서로 자동 채우기’를 누르고 나온 문구를 복사해 피클(김비서) 채팅에 붙여넣으면, 비서가 연결된 메일·캘린더를 읽고 이 도구를 대신 채워 줍니다.</p><button class="lp-btn lp-btn--solid" type="button" data-pickle="meetup-hub">✦ 프롬프트 복사하기</button></div>
-      </aside>
-    </section>
-
-    <div class="lp-ad-row">
-      <!-- Google AdSense 슬롯: 출시 시 .ad-slot 박스를 <ins class="adsbygoogle"> 코드로 교체 (높이 110px 고정) -->
-      <div class="ad-slot ad-slot--leader" data-ad-slot="guide-meetup-hub" role="complementary" aria-label="광고">
-        <span class="ad-tag">AD</span> Advertisement · Google AdSense 반응형 (728×90 / 320×100)
+<main id="main" class="wrap">
+  <section class="cover" aria-labelledby="heroTitle">
+    <div class="cover__main">
+      <div class="cover__kicker"><i></i>MEETUP ISSUE · 약속 카드</div>
+      <h1 id="heroTitle">우리 약속,<br><em>중간</em>에서 만나.</h1>
+      <p class="cover__sub">출발역만 넣으면 모두에게 공평한 중간역 Top 3를 찾아 주고, 날짜·메뉴 투표와 초대 문구까지 한 번에 정리해 드려요.</p>
+      <div class="cover__meta">
+        <span class="chip" id="chipAtt">참석자 0명</span>
+        <span class="chip" id="chipVotes">후보 0개</span>
+        <span class="chip" id="chipTop">중간역 계산 전</span>
       </div>
     </div>
-
-    <section class="lp-faq" aria-label="자주 묻는 질문">
-      <span class="lp-side-t">FAQ</span>
-      <h2 class="lp-h2">자주 묻는 질문</h2>
-      <div class="lp-faq__grid">
-        <p class="section-note">더 궁금한 점은 <a href="/contact.html" style="border-bottom:2px solid var(--accent);font-weight:700">문의 페이지</a>로 알려 주세요.</p>
-        <div><details open><summary>중간역은 정확한가요?</summary><p>출발역을 기준으로 계산한 이동 부담을 바탕으로 한 후보입니다. 실제 소요 시간은 환승과 시간대에 따라 달라질 수 있어요.</p></details><details><summary>날짜는 어떻게 정하나요?</summary><p>참석자별 가능한 날을 모두 겹쳐 보여 줍니다. 일부만 가능한 날도 함께 표시해 결정을 도와줘요.</p></details><details><summary>안내문은 자동으로 전송되나요?</summary><p>아니요. 안내문 초안을 만들어 복사해 주기만 합니다. 단체방에 보내는 건 직접 하세요.</p></details><details><summary>웹에서도 쓸 수 있나요?</summary><p>웹 버전은 준비 중입니다. 지금은 피클 미니앱에서 ‘피클 비서로 자동 채우기’로 사용할 수 있어요.</p></details></div>
+    <div class="cover__art" aria-hidden="true">
+      <span class="cover__tag">ISSUE No.01</span>
+      <div class="cover__disc">
+        <small>HARUKIT · MEETUP</small>
+        <b id="coverDiscNo">01</b>
+        <span>중간지점 · 약속</span>
       </div>
-    </section>
+      <span class="cover__tag2">MIDPOINT PICK</span>
+    </div>
+  </section>
 
-    <section class="lp-related" aria-label="함께 쓰면 좋은 도구">
-      <span class="lp-side-t">Related tools</span>
-      <h2 class="lp-h2">함께 쓰면 좋은 도구</h2>
-      <div class="lp-rel-grid"><a class="lp-rel" href="/tools/morning-outfit-board/" style="--r-bg:#cde3ff;--r-ink:#0b2b6b;--r-sub:#40598f;--r-shadow:#1e5bff;--r-border:#0b2b6b"><span class="no">06 · 일상</span><h3>출발 브리핑</h3><p>날씨·일정 보고 옷차림, 챙길 것, 출발 시각까지.</p><span class="go">도구 보기 →</span></a><a class="lp-rel" href="/tools/travel-split/" style="--r-bg:#d3f1e7;--r-ink:#0b3b32;--r-sub:#44706a;--r-shadow:#0e8f78;--r-border:#0b3b32"><span class="no">13 · 돈</span><h3>여행 경비 정산</h3><p>여러 명 여행 경비를 최소 이체 횟수로 정산.</p><span class="go">도구 보기 →</span></a><a class="lp-rel" href="/tools/lunch-roulette/" style="--r-bg:#ffdfcf;--r-ink:#4a1706;--r-sub:#86503b;--r-shadow:#e5481f;--r-border:#4a1706"><span class="no">08 · 일상</span><h3>점심 룰렛</h3><p>위치·날씨·입맛 반영 후보에서 오늘의 한 끼 뽑기.</p><span class="go">도구 보기 →</span></a></div>
-    </section>
-
-    <section class="lp-lab" aria-label="아이디어 Lab">
-      <div>
-        <span class="lp-side-t">Idea Lab — 같이 만드는 하루킷</span>
-        <h2 class="lp-h2">이런 도구의 아이디어, 누구나 낼 수 있어요.</h2>
-        <p>티켓도 코딩도 필요 없어요. 채택된 아이디어는 도구로 만들고 카드·상세 페이지에 <b>‘아이디어 제공: @피클이름’</b>을 영구 표기합니다. 수익화 포인트 리워드는 운영 정책에 따라 적립되는 커뮤니티 리워드로, <b>현재 준비 중</b>입니다.</p>
-      </div>
-      <a class="lp-btn" href="/ideas/">아이디어 Lab 가기 <span aria-hidden="true">→</span></a>
-    </section>
-
-    <section class="lp-cta">
-      <div>
-        <h2>이 도구는 <em>피클 미니앱</em>에서 지금 쓸 수 있어요.</h2>
-        <p>웹 버전은 순차 공개 중입니다. 지금은 ‘피클 비서로 자동 채우기’로 프롬프트를 복사해 피클 채팅에 붙여넣으면 바로 사용할 수 있어요.</p>
-      </div>
-      <button class="lp-btn" type="button" data-pickle="meetup-hub">✦ 피클 비서로 채우기</button>
-    </section>
+  <div class="toolbar">
+    <p class="toolbar__note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      입력한 내용은 이 브라우저(localStorage)에만 저장돼요.
+    </p>
+    <div class="toolbar__actions">
+      <button class="btn" type="button" id="loadSampleBtn">샘플 불러오기</button>
+      <button class="btn" type="button" id="clearAllBtn">비우기</button>
+      <button class="btn btn--pickle" type="button" id="pickleBtn">✦ 피클 비서로 채우기</button>
+    </div>
   </div>
+
+  <div class="layout">
+    <aside class="col-left">
+      <section class="card" aria-labelledby="infoTitle">
+        <div class="card__head"><span class="no">01</span><h2 id="infoTitle">모임 정보</h2></div>
+        <div class="field">
+          <label class="field__lab" for="mtTitle">모임 이름</label>
+          <input class="input" id="mtTitle" type="text" maxlength="30" placeholder="예: 연말 송년회" autocomplete="off">
+        </div>
+        <div class="field">
+          <label class="field__lab" for="mtWhen">정한 일시 <span>(선택 — 비우면 1위 날짜 후보 사용)</span></label>
+          <input class="input" id="mtWhen" type="text" maxlength="40" placeholder="예: 12/26 (금) 저녁 7시" autocomplete="off">
+        </div>
+        <div class="field">
+          <label class="field__lab" for="mtPlace">장소 메모 <span>(선택)</span></label>
+          <input class="input" id="mtPlace" type="text" maxlength="40" placeholder="예: 2차는 근처 노래방" autocomplete="off">
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="attTitle">
+        <div class="card__head"><span class="no">02</span><h2 id="attTitle">참석자 · 출발역</h2><span class="head-note" id="attCount">0명</span></div>
+        <form id="attForm" novalidate autocomplete="off">
+          <div class="row2 row2--name">
+            <div class="field">
+              <label class="field__lab" for="attName">이름</label>
+              <input class="input" id="attName" type="text" maxlength="12" placeholder="예: 민수">
+            </div>
+            <div class="field">
+              <label class="field__lab" for="attStation">출발역</label>
+              <div class="search-wrap">
+                <input class="input" id="attStation" type="text" maxlength="20" placeholder="역 이름 검색" role="combobox" aria-expanded="false" aria-controls="attSuggest" aria-autocomplete="list">
+                <div class="suggest" id="attSuggest" role="listbox" hidden></div>
+              </div>
+            </div>
+          </div>
+          <button class="btn btn--primary btn--wide" type="submit" id="addAttBtn">+ 참석자 추가</button>
+          <p class="form-hint">서울·수도권·전국 주요역 좌표가 내장돼 있어요. 역 이름 두 글자만 쳐도 추천이 떠요.</p>
+        </form>
+        <ul class="att-list" id="attList" aria-live="polite"></ul>
+        <p class="att-empty" id="attEmpty" hidden>아직 참석자가 없어요. 두 명 이상 넣으면 중간역을 계산해 드려요.</p>
+      </section>
+    </aside>
+
+    <div class="col-right">
+      <section class="card" aria-labelledby="midTitle">
+        <div class="mid-top">
+          <span class="no">03</span>
+          <h2 id="midTitle">중간지점 추천</h2>
+          <span class="mid-note">무게중심 계산 · 직선거리 기준 추정</span>
+        </div>
+        <div class="mid-empty" id="midEmpty">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 56s19-16.2 19-31A19 19 0 0 0 13 25c0 14.8 19 31 19 31z"/><circle cx="32" cy="25" r="6.5"/><path d="M7 52h12M45 52h12"/></svg>
+          <h3>참석자를 2명 이상 넣어 주세요</h3>
+          <p>출발역들의 무게중심을 계산해 가장 공평한 중간역 Top 3를 찾아 드려요.</p>
+        </div>
+        <div id="midResult" hidden>
+          <div class="centroid">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg>
+            <span>참석자 <span id="centroidCount">0</span>명의 무게중심은 <b id="centroidName">—</b> 부근 · 평균 이동거리 <b id="centroidAvg">—</b></span>
+          </div>
+          <div class="recs" id="recList"></div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="voteTitle">
+        <div class="card__head"><span class="no">04</span><h2 id="voteTitle">날짜 · 메뉴 투표</h2><span class="head-note">+1을 누르면 한 표씩 쌓여요</span></div>
+        <div class="vote-grid">
+          <div class="vote-col">
+            <h3><span class="v-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>날짜 후보 <small id="dateTotal">총 0표</small></h3>
+            <ul class="opts" id="dateOpts"></ul>
+            <form class="add-row" id="dateForm" novalidate autocomplete="off">
+              <input class="input" id="dateOptInput" type="text" maxlength="30" placeholder="예: 12/27 (토) 점심" aria-label="날짜 후보 추가">
+              <button class="btn btn--sm" type="submit" id="addDateOpt">+ 추가</button>
+            </form>
+          </div>
+          <div class="vote-col">
+            <h3><span class="v-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h16M6 10a6 6 0 0 1 12 0M8 10v8M16 10v8M5 20h14"/></svg></span>메뉴 후보 <small id="menuTotal">총 0표</small></h3>
+            <ul class="opts" id="menuOpts"></ul>
+            <form class="add-row" id="menuForm" novalidate autocomplete="off">
+              <input class="input" id="menuOptInput" type="text" maxlength="24" placeholder="예: 이자카야 / 고기구이" aria-label="메뉴 후보 추가">
+              <button class="btn btn--sm" type="submit" id="addMenuOpt">+ 추가</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="inviteTitle">
+        <div class="invite-head">
+          <span class="no">05</span>
+          <h2 id="inviteTitle">약속 초대 문구</h2>
+          <span class="spacer"></span>
+          <button class="btn btn--primary btn--sm" type="button" id="copyInviteBtn">초대 문구 복사</button>
+        </div>
+        <p class="invite-desc">모임 이름·일시·중간역·투표 현황을 한 통의 문자로 만들어 드려요. 장소를 바꾸려면 위 추천 카드에서 ‘약속 장소로 선택’을 눌러 주세요.</p>
+        <textarea class="invite-text" id="inviteText" readonly aria-label="초대 문구 미리보기"></textarea>
+        <div class="invite-actions">
+          <button class="btn" type="button" id="copyInviteBtn2">초대 문구 복사</button>
+          <span class="invite-count" id="inviteCount"></span>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="ad-slot" data-ad-slot="live-meetup-hub" role="complementary" aria-label="광고">
+    <span class="ad-tag">AD</span>
+    <span>광고 슬롯 · 110px</span>
+  </section>
+
+  <footer class="foot">
+    <p>입력한 내용은 서버로 전송되지 않고 이 브라우저에만 저장됩니다.</p>
+    <p><a href="../../">← 하루킷 도구 모음으로 돌아가기</a></p>
+  </footer>
 </main>
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <a class="brand" href="/"><b>harukit</b><span class="brand-dot"></span><span class="brand-kr">하루킷</span></a>
-        <p>하루의 잔머리를 도구로 만듭니다. 돈·일정·일상·게임까지 24가지 도구를 가입 없이 브라우저에서 바로. 아이디어를 나누고 함께 키우는 커뮤니티 공간.</p>
-      </div>
-      <div class="footer-col">
-        <h4>Tools</h4>
-        <ul>
-          <li><a href="/tools/subscription-radar/">숨은 구독료 레이더</a></li>
-          <li><a href="/tools/life-receipt/">내 인생 영수증</a></li>
-          <li><a href="/tools/contract-shield/">독소조항 판독기</a></li>
-          <li><a href="/tools/travel-split/">여행 경비 정산기</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>More Tools</h4>
-        <ul>
-          <li><a href="/tools/pickle-arena/">피클 비서 아레나</a></li>
-          <li><a href="/tools/war-hero/">전쟁히어로</a></li>
-          <li><a href="/tools/pickle-language-school/">피클 전화어학당</a></li>
-          <li><a href="/tools/tour-board/">투어 일정·안내 보드</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>harukit</h4>
-        <ul>
-          <li><a href="/ideas/">아이디어 Lab</a></li>
-          <li><a href="/#games">게임·대전 아레나</a></li>
-          <li><a href="/about.html">소개</a></li>
-          <li><a href="/contact.html">문의</a></li>
-          <li><a href="/privacy.html">개인정보처리방침</a></li>
-          <li><a href="/terms.html">이용약관</a></li>
-          <li><a href="https://pickle.com/i/NQ3TF485" target="_blank" rel="noopener noreferrer">피클 무료 가입 ↗</a></li>
-        </ul>
-      </div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<dialog class="pk" id="pickleDialog" aria-labelledby="pkTitle">
+  <div class="pk__head">
+    <div>
+      <h3 id="pkTitle">모임 중간지점·약속 올인원을 피클 비서로 채우기</h3>
+      <p>아래 문구를 복사해 피클(김비서) 채팅에 붙여넣으면, 비서가 대화·메일에서 모임 정보를 찾아 참석자·날짜·메뉴 후보로 정리해 줘요. 복사한 내용은 내가 확인한 뒤에 보내요.</p>
     </div>
+    <button class="pk__x" type="button" id="pkCloseBtn" aria-label="닫기">×</button>
   </div>
-  <div class="footer-giant" aria-hidden="true">harukit<span>.</span></div>
-  <div class="wrap">
-    <div class="footer-legal">
-      <span>© 2026 harukit. All rights reserved.</span>
-      <span>Made for the everyday.</span>
-      <span class="sep">harukit.kr</span>
+  <div class="pk__body">
+    <textarea id="pkText" readonly aria-label="피클 비서 프롬프트"></textarea>
+    <div class="pk__actions">
+      <button class="btn btn--primary" type="button" id="pkCopyBtn">프롬프트 복사</button>
+      <button class="btn" type="button" id="pkCloseBtn2">닫기</button>
     </div>
+    <a class="pk__link" href="https://pickle.com/i/NQ3TF485" target="_blank" rel="noopener noreferrer">
+      <span><b>피클이 처음이에요?</b> 가입 링크로 시작하기</span>
+      <span aria-hidden="true">↗</span>
+    </a>
   </div>
-</footer>
-<script src="/assets/js/base.js"></script>
+</dialog>
+
+<script>
+(function () {
+  "use strict";
+
+  var KEY = "harukit:meetup-hub:v1";
+  /* 주요역 좌표: [이름, 위도, 경도, 노선, 지역] */
+  var RAW_ST = [
+    ["강남",37.4979,127.0276,"2호선·신분당선","서울"],["역삼",37.5006,127.0364,"2호선","서울"],["선릉",37.5045,127.0490,"2호선·수인분당","서울"],["삼성",37.5088,127.0631,"2호선","서울"],["종합운동장",37.5110,127.0737,"2호선·9호선","서울"],["잠실",37.5133,127.1001,"2호선·8호선","서울"],["잠실나루",37.5204,127.1033,"2호선","서울"],["건대입구",37.5407,127.0697,"2호선·7호선","서울"],["성수",37.5446,127.0559,"2호선","서울"],["왕십리",37.5613,127.0378,"2·5호선·경의중앙·수인분당","서울"],["신당",37.5658,127.0180,"2·6호선","서울"],["동대문역사문화공원",37.5652,127.0084,"2·4·5호선","서울"],["을지로입구",37.5660,126.9822,"2호선","서울"],["시청",37.5658,126.9772,"1·2호선","서울"],["서울역",37.5547,126.9707,"1·4호선·공항철도·경의중앙","서울"],["용산",37.5298,126.9648,"1호선·경의중앙·신분당","서울"],["노량진",37.5142,126.9420,"1·9호선","서울"],["영등포",37.5156,126.9075,"1호선","서울"],["신도림",37.5087,126.8913,"1·2호선","서울"],["구로디지털단지",37.4853,126.9015,"2호선","서울"],["신림",37.4842,126.9297,"2호선·신림","서울"],["사당",37.4765,126.9816,"2·4호선","서울"],["교대",37.4934,127.0141,"2·3호선","서울"],["서울대입구",37.4812,126.9527,"2호선","서울"],["잠원",37.5127,127.0112,"3호선","서울"],["고속터미널",37.5048,127.0049,"3·7·9호선","서울"],["양재",37.4844,127.0343,"3호선·신분당","서울"],["압구정",37.5271,127.0286,"3호선","서울"],["옥수",37.5407,127.0177,"3호선·경의중앙","서울"],["약수",37.5544,127.0106,"3·6호선","서울"],["충무로",37.5612,126.9941,"3·4호선","서울"],["동대문",37.5714,127.0098,"1·4호선","서울"],["종로3가",37.5714,126.9918,"1·3·5호선","서울"],["종로5가",37.5709,127.0017,"1호선","서울"],["광화문",37.5716,126.9767,"5호선","서울"],["여의도",37.5216,126.9243,"5·9호선","서울"],["영등포구청",37.5256,126.8960,"2·5호선","서울"],["합정",37.5496,126.9139,"2·6호선","서울"],["홍대입구",37.5572,126.9237,"2호선·공항철도·경의중앙","서울"],["신촌",37.5551,126.9369,"2호선","서울"],["이대",37.5568,126.9462,"2호선","서울"],["공덕",37.5443,126.9515,"5·6호선·공항철도·경의중앙","서울"],["마포",37.5396,126.9458,"5호선","서울"],["디지털미디어시티",37.5766,126.9009,"6호선·공항철도·경의중앙","서울"],["월드컵경기장",37.5697,126.8992,"6호선","서울"],["화곡",37.5417,126.8404,"5호선","서울"],["김포공항",37.5624,126.8013,"5·9호선·공항철도·김포골드","서울"],["목동",37.5261,126.8754,"5호선","서울"],["까치산",37.5318,126.8465,"2·5호선","서울"],["노원",37.6556,127.0613,"4·7호선","서울"],["창동",37.6532,127.0478,"1·4호선","서울"],["수유",37.6377,127.0256,"4호선","서울"],["미아사거리",37.6131,127.0302,"4호선","서울"],["성신여대입구",37.5927,127.0165,"4호선·우이신설","서울"],["혜화",37.5822,127.0019,"4호선","서울"],["한성대입구",37.5885,127.0060,"4호선","서울"],["회기",37.5895,127.0579,"1호선·경의중앙·경춘","서울"],["청량리",37.5802,127.0469,"1호선·경의중앙·수인분당·경춘","서울"],["제기동",37.5782,127.0377,"1호선","서울"],["신설동",37.5758,127.0250,"1·2호선·우이신설","서울"],["답십리",37.5666,127.0528,"5호선","서울"],["군자",37.5574,127.0794,"5·7호선","서울"],["아차산",37.5517,127.0897,"5호선","서울"],["천호",37.5386,127.1233,"5·8호선","서울"],["강동",37.5359,127.1326,"5호선","서울"],["명일",37.5510,127.1440,"5호선","서울"],["고덕",37.5542,127.1552,"5호선","서울"],["암사",37.5501,127.1275,"8호선","서울"],["가산디지털단지",37.4814,126.8827,"1·7호선","서울"],["대림",37.4929,126.8954,"2·7호선","서울"],["보라매",37.4998,126.9240,"7호선·신림","서울"],["상도",37.5031,126.9475,"7호선","서울"],["숭실대입구",37.4962,126.9536,"7호선","서울"],["남성",37.4843,126.9710,"7호선","서울"],["총신대입구",37.4868,126.9818,"4·7호선","서울"],["어린이대공원",37.5482,127.0746,"7호선","서울"],["뚝섬유원지",37.5311,127.0668,"7호선","서울"],["청담",37.5191,127.0532,"7호선","서울"],["강남구청",37.5171,127.0412,"7호선·수인분당","서울"],["논현",37.5111,127.0212,"7호선","서울"],["반포",37.5082,126.9956,"7호선","서울"],["이촌",37.5226,126.9735,"4호선·경의중앙","서울"],["삼각지",37.5350,126.9733,"4·6호선","서울"],["숙대입구",37.5447,126.9721,"4호선","서울"],["회현",37.5586,126.9782,"4호선","서울"],["한강진",37.5395,127.0016,"6호선","서울"],["이태원",37.5345,126.9946,"6호선","서울"],["녹사평",37.5345,126.9869,"6호선","서울"],["상수",37.5478,126.9227,"6호선","서울"],["망원",37.5560,126.9101,"6호선","서울"],["마곡나루",37.5673,126.8273,"9호선·공항철도","서울"],["가양",37.5614,126.8544,"9호선","서울"],["당산",37.5347,126.9028,"2·9호선","서울"],["국회의사당",37.5278,126.9175,"9호선","서울"],["샛강",37.5174,126.9292,"9호선·신림","서울"],["신논현",37.5046,127.0247,"9호선·신분당","서울"],["언주",37.5071,127.0339,"9호선","서울"],["선정릉",37.5103,127.0491,"9호선·수인분당","서울"],["삼성중앙",37.5133,127.0530,"9호선","서울"],["봉은사",37.5142,127.0603,"9호선","서울"],["올림픽공원",37.5163,127.1307,"5·9호선","서울"],["둔촌오륜",37.5197,127.1383,"9호선","서울"],["중앙보훈병원",37.5290,127.1545,"9호선","서울"],["수서",37.4874,127.1011,"3호선·수인분당·SRT","서울"],
+    ["판교",37.3948,127.1112,"신분당선","경기"],["정자",37.3673,127.1089,"신분당·수인분당","경기"],["서현",37.3853,127.1236,"신분당선","경기"],["수내",37.3784,127.1140,"신분당선","경기"],["광교중앙",37.2888,127.0520,"신분당선","경기"],["수원",37.2658,127.0005,"1호선·수인분당","경기"],["영통",37.2515,127.0715,"수인분당","경기"],["기흥",37.2756,127.1159,"수인분당","경기"],["동탄",37.2005,127.0957,"SRT","경기"],["일산",37.6764,126.7699,"경의중앙","경기"],["대화",37.6762,126.7474,"3호선","경기"],["정발산",37.6586,126.7745,"3호선","경기"],["백석",37.6427,126.7883,"3호선","경기"],["부천",37.4858,126.7833,"1호선","경기"],["송내",37.4876,126.7538,"1호선","경기"],["평택",36.9905,127.0866,"1호선","경기"],["남양주",37.6417,127.1405,"경의중앙","경기"],["구리",37.6033,127.1431,"8호선","경기"],["미사",37.5608,127.1931,"5호선","경기"],["하남시청",37.5419,127.2068,"5호선","경기"],
+    ["부평",37.4896,126.7243,"1호선·인천1","인천"],["인천",37.4764,126.6168,"1호선·수인분당","인천"],["계양",37.5712,126.7362,"인천1·공항철도","인천"],["부천시청",37.5046,126.7633,"7호선","인천"],["송도",37.3850,126.6560,"인천1","인천"],["인천공항1터미널",37.4477,126.4528,"공항철도","인천"],
+    ["춘천",37.8846,127.7167,"경춘선","강원"],["가평",37.8145,127.5107,"경춘선","강원"],["원주",37.3423,127.9228,"KTX·경강선","강원"],["강릉",37.7645,128.8975,"KTX","강원"],
+    ["천안",36.8108,127.1463,"1호선·KTX","충남"],["아산",36.7923,127.1043,"KTX","충남"],["제천",37.1330,128.2030,"KTX","충북"],["충주",36.9710,127.9020,"충북선","충북"],
+    ["대전",36.3326,127.4341,"KTX·1호선","대전"],["서대전",36.3224,127.4034,"KTX·1호선","대전"],["유성온천",36.3537,127.3417,"1호선","대전"],
+    ["익산",35.9445,126.9565,"KTX·1호선","전북"],["전주",35.8236,127.1494,"KTX·전라선","전북"],["전주한옥마을",35.8155,127.1559,"전주도시철도","전북"],
+    ["광주송정",35.1375,126.7915,"KTX·1호선","광주"],["광주",35.1651,126.9097,"1호선","광주"],["상무",35.1531,126.8474,"1호선","광주"],
+    ["목포",34.7925,126.3872,"KTX","전남"],["순천",34.9537,127.5189,"전라선","전남"],["여수엑스포",34.7520,127.7476,"전라선","전남"],["여천",34.7711,127.6635,"전라선","전남"],
+    ["동대구",35.8797,128.6286,"KTX·1호선","대구"],["서문시장",35.8690,128.5780,"3호선","대구"],["반월당",35.8656,128.5933,"1·2호선","대구"],
+    ["포항",36.0275,129.3623,"KTX","경북"],["경주",35.7980,129.1385,"KTX","경북"],["안동",36.5780,128.6740,"KTX","경북"],
+    ["부산",35.1151,129.0423,"KTX·1호선","부산"],["서면",35.1578,129.0593,"1·2호선","부산"],["해운대",35.1639,129.1604,"2호선","부산"],["센텀",35.1727,129.1288,"2호선","부산"],["부산역",35.1151,129.0423,"KTX·1호선","부산"],
+    ["울산",35.5372,129.3186,"KTX","울산"],["창원중앙",35.2470,128.6350,"경전선","경남"],["마산",35.2040,128.5710,"경전선","경남"],["진주",35.1536,128.1141,"KTX","경남"]
+  ];
+  var ST = RAW_ST.map(function (a) {
+    return { n: a[0], lat: a[1], lng: a[2], lines: a[3], region: a[4] };
+  });
+
+  var WEEK = ["일", "월", "화", "수", "목", "금", "토"];
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function todayMid() { var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function uid() { return "m" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function stLabel(s) { return /역$/.test(s.n) ? s.n : s.n + "역"; }
+  function findStation(q) {
+    var t = String(q || "").trim().replace(/\s+/g, "").replace(/역$/, "");
+    if (!t) return null;
+    for (var i = 0; i < ST.length; i++) {
+      if (ST[i].n === t || ST[i].n === t + "역") return ST[i];
+    }
+    return null;
+  }
+  function stationByName(label) {
+    for (var i = 0; i < ST.length; i++) if (stLabel(ST[i]) === label) return ST[i];
+    return null;
+  }
+  function hav(a, b) {
+    var R = 6371, rad = Math.PI / 180;
+    var dLat = (b.lat - a.lat) * rad, dLng = (b.lng - a.lng) * rad;
+    var s = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    return 2 * R * Math.asin(Math.min(1, Math.sqrt(s)));
+  }
+  function km1(x) { return (Math.round(x * 10) / 10).toFixed(1); }
+  function estMin(km) { return Math.max(5, Math.round(km * 2.6)); }
+
+  var state = {
+    title: "", when: "", place: "",
+    attendees: [],
+    dates: [], menus: [],
+    venue: ""
+  };
+  var pendingStation = null;
+  var sugIndex = -1;
+
+  function sampleState() {
+    return {
+      title: "연말 송년회",
+      when: "",
+      place: "2차는 근처 노래방",
+      attendees: [
+        { id: uid(), name: "나", station: "강남역" },
+        { id: uid(), name: "민수", station: "홍대입구역" },
+        { id: uid(), name: "지은", station: "판교역" },
+        { id: uid(), name: "도현", station: "일산역" }
+      ],
+      dates: [
+        { id: uid(), text: "12/26 (금) 저녁 7시", votes: 3 },
+        { id: uid(), text: "12/27 (토) 점심 12시", votes: 1 },
+        { id: uid(), text: "12/29 (월) 저녁 7시", votes: 0 }
+      ],
+      menus: [
+        { id: uid(), text: "이자카야", votes: 2 },
+        { id: uid(), text: "고기구이", votes: 2 },
+        { id: uid(), text: "파스타", votes: 1 }
+      ],
+      venue: ""
+    };
+  }
+
+  function load() {
+    var raw = null;
+    try { raw = localStorage.getItem(KEY); } catch (e) {}
+    if (raw == null) {
+      var s = sampleState();
+      state.title = s.title; state.when = s.when; state.place = s.place;
+      state.attendees = s.attendees; state.dates = s.dates; state.menus = s.menus; state.venue = s.venue;
+      save(true);
+      return;
+    }
+    try {
+      var p = JSON.parse(raw);
+      if (p && typeof p === "object") {
+        state.title = String(p.title || "").slice(0, 30);
+        state.when = String(p.when || "").slice(0, 40);
+        state.place = String(p.place || "").slice(0, 40);
+        state.venue = typeof p.venue === "string" ? p.venue : "";
+        state.attendees = (Array.isArray(p.attendees) ? p.attendees : []).filter(function (a) { return a && a.name && a.station; }).map(function (a) {
+          return { id: a.id || uid(), name: String(a.name).slice(0, 12), station: String(a.station).slice(0, 20) };
+        });
+        state.dates = (Array.isArray(p.dates) ? p.dates : []).filter(function (o) { return o && o.text; }).map(function (o) {
+          return { id: o.id || uid(), text: String(o.text).slice(0, 30), votes: Math.max(0, parseInt(o.votes, 10) || 0) };
+        });
+        state.menus = (Array.isArray(p.menus) ? p.menus : []).filter(function (o) { return o && o.text; }).map(function (o) {
+          return { id: o.id || uid(), text: String(o.text).slice(0, 24), votes: Math.max(0, parseInt(o.votes, 10) || 0) };
+        });
+      }
+    } catch (e) {}
+  }
+
+  var savedTimer = null;
+  function save(silent) {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+    var el = $("#savedState");
+    if (!el) return;
+    if (!silent) {
+      el.textContent = "저장됨 " + pad2(new Date().getHours()) + ":" + pad2(new Date().getMinutes());
+      el.classList.add("flash");
+      clearTimeout(savedTimer);
+      savedTimer = setTimeout(function () { el.textContent = "자동 저장됨"; el.classList.remove("flash"); }, 1600);
+    }
+  }
+
+  var toastTimer = null;
+  function toast(msg, actionLabel, actionFn) {
+    var el = $("#toast");
+    el.innerHTML = "";
+    var span = document.createElement("span");
+    span.textContent = msg;
+    el.appendChild(span);
+    if (actionLabel && actionFn) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = actionLabel;
+      b.addEventListener("click", function () { actionFn(); el.classList.remove("show"); });
+      el.appendChild(b);
+    }
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove("show"); }, actionLabel ? 5200 : 2400);
+  }
+
+  /* ---------- midpoint math ---------- */
+  function validAttendees() {
+    return state.attendees.map(function (a) { return { name: a.name, st: stationByName(a.station), label: a.station }; }).filter(function (a) { return !!a.st; });
+  }
+  function computeMidpoint() {
+    var atts = validAttendees();
+    if (atts.length < 2) return null;
+    var lat = 0, lng = 0;
+    atts.forEach(function (a) { lat += a.st.lat; lng += a.st.lng; });
+    var centroid = { lat: lat / atts.length, lng: lng / atts.length };
+    var scored = ST.map(function (s) {
+      var dists = atts.map(function (a) { return hav(a.st, s); });
+      var sum = dists.reduce(function (x, y) { return x + y; }, 0);
+      return { s: s, dists: dists, sum: sum, avg: sum / atts.length };
+    }).sort(function (a, b) { return a.sum - b.sum; });
+    var picks = [];
+    for (var i = 0; i < scored.length && picks.length < 3; i++) {
+      var c = scored[i];
+      var far = picks.some(function (p) { return hav(p.s, c.s) < 1.2; });
+      if (!far) picks.push(c);
+    }
+    // nearest station to centroid (for the label)
+    var nearest = null, nd = Infinity;
+    ST.forEach(function (s) { var d = hav(centroid, s); if (d < nd) { nd = d; nearest = s; } });
+    return { atts: atts, centroid: centroid, centroidNear: nearest, centroidDist: nd, picks: picks };
+  }
+
+  function recHTML(r, idx, atts) {
+    var s = r.s;
+    var picked = state.venue === stLabel(s);
+    var per = atts.map(function (a, i) {
+      return '<span>' + esc(a.name) + " · " + esc(stLabel(a.st)) + " <b>" + km1(r.dists[i]) + "km</b></span>";
+    }).join("");
+    return (
+      '<article class="rec' + (idx === 0 ? " rec--1" : "") + (picked ? " is-picked" : "") + '" data-station="' + esc(stLabel(s)) + '">' +
+        '<div class="rec__top">' +
+          '<span class="rec__rank">BEST ' + (idx + 1) + "</span>" +
+          '<span class="rec__region">' + esc(s.region) + "</span>" +
+        "</div>" +
+        '<div class="rec__name">' + esc(stLabel(s)) + "</div>" +
+        '<div class="rec__lines">' + esc(s.lines) + "</div>" +
+        '<div class="rec__stats">' +
+          '<span class="rec__avg">평균 이동 <b>' + km1(r.avg) + '</b> km</span>' +
+          '<span class="rec__avg">약 <b>' + estMin(r.avg) + '</b> 분</span>' +
+          '<button type="button" class="rec__pick" data-act="pick" aria-pressed="' + (picked ? "true" : "false") + '">' + (picked ? "약속 장소 ✓" : "약속 장소로 선택") + "</button>" +
+        "</div>" +
+        '<div class="rec__per">' + per + "</div>" +
+      "</article>"
+    );
+  }
+
+  function renderMidpoint() {
+    var m = computeMidpoint();
+    var empty = $("#midEmpty"), res = $("#midResult");
+    if (!m) {
+      empty.hidden = false; res.hidden = true;
+      $("#chipTop").textContent = "중간역 계산 전";
+      return;
+    }
+    empty.hidden = true; res.hidden = false;
+    $("#centroidCount").textContent = m.atts.length;
+    $("#centroidName").textContent = stLabel(m.centroidNear);
+    var avg = m.picks[0].avg;
+    $("#centroidAvg").textContent = km1(avg) + " km";
+    $("#chipTop").textContent = "중간역 1위 " + stLabel(m.picks[0].s);
+    $("#recList").innerHTML = m.picks.map(function (r, i) { return recHTML(r, i, m.atts); }).join("");
+  }
+
+  /* ---------- attendees ---------- */
+  function renderAttendees() {
+    var list = $("#attList");
+    $("#attCount").textContent = state.attendees.length + "명";
+    $("#chipAtt").textContent = "참석자 " + state.attendees.length + "명";
+    if (!state.attendees.length) {
+      list.innerHTML = "";
+      $("#attEmpty").hidden = false;
+      return;
+    }
+    $("#attEmpty").hidden = true;
+    list.innerHTML = state.attendees.map(function (a) {
+      var st = stationByName(a.station);
+      var initial = a.name.trim().slice(0, 1) || "?";
+      return (
+        '<li class="att" data-id="' + esc(a.id) + '">' +
+          '<span class="att__av" aria-hidden="true">' + esc(initial) + "</span>" +
+          '<div class="att__body">' +
+            '<div class="att__name">' + esc(a.name) + "</div>" +
+            '<div class="att__st"><b>' + esc(a.station) + "</b>" + (st ? " · " + esc(st.lines) + " · " + esc(st.region) : "") + "</div>" +
+          "</div>" +
+          '<button type="button" class="att__x" data-act="del-att" aria-label="' + esc(a.name) + ' 삭제">×</button>' +
+        "</li>"
+      );
+    }).join("");
+  }
+
+  function showSuggest(q) {
+    var box = $("#attSuggest");
+    var query = String(q || "").trim().replace(/\s+/g, "").replace(/역$/, "");
+    sugIndex = -1;
+    if (!query) { box.hidden = true; $("#attStation").setAttribute("aria-expanded", "false"); return; }
+    var hits = ST.filter(function (s) { return s.n.indexOf(query) >= 0 || stLabel(s).indexOf(query) >= 0; });
+    // exact prefix first
+    hits.sort(function (a, b) {
+      var ap = a.n.indexOf(query) === 0 ? 0 : 1, bp = b.n.indexOf(query) === 0 ? 0 : 1;
+      if (ap !== bp) return ap - bp;
+      return a.n.length - b.n.length;
+    });
+    hits = hits.slice(0, 8);
+    if (!hits.length) {
+      box.innerHTML = '<div class="sg-none">‘' + esc(q) + "’ 역을 찾지 못했어요. 다른 이름으로 검색해 보세요.</div>";
+    } else {
+      box.innerHTML = hits.map(function (s, i) {
+        return '<button type="button" role="option" data-idx="' + i + '" data-station="' + esc(s.n) + '">' +
+          '<span class="st-pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.2"/></svg></span>' +
+          '<b>' + esc(stLabel(s)) + "</b><small>" + esc(s.region) + " · " + esc(s.lines) + "</small></button>";
+      }).join("");
+    }
+    box.hidden = false;
+    $("#attStation").setAttribute("aria-expanded", "true");
+  }
+  function moveSug(dir) {
+    var box = $("#attSuggest");
+    var btns = $$("button[data-station]", box);
+    if (!btns.length) return;
+    sugIndex = (sugIndex + dir + btns.length) % btns.length;
+    btns.forEach(function (b, i) { b.classList.toggle("active", i === sugIndex); });
+    btns[sugIndex].scrollIntoView({ block: "nearest" });
+  }
+  function chooseStation(name) {
+    pendingStation = findStation(name);
+    $("#attStation").value = pendingStation ? stLabel(pendingStation) : name;
+    $("#attStation").classList.remove("err");
+    $("#attSuggest").hidden = true;
+    $("#attStation").setAttribute("aria-expanded", "false");
+    sugIndex = -1;
+  }
+
+  function addAttendee(e) {
+    if (e) e.preventDefault();
+    var nameEl = $("#attName"), stEl = $("#attStation");
+    var name = nameEl.value.trim();
+    var stText = stEl.value.trim();
+    nameEl.classList.remove("err"); stEl.classList.remove("err");
+    if (!name) { nameEl.classList.add("err"); toast("참석자 이름을 적어 주세요"); nameEl.focus(); return; }
+    var st = null;
+    if (pendingStation && (stLabel(pendingStation) === stText || pendingStation.n === stText.replace(/역$/, ""))) st = pendingStation;
+    if (!st) st = findStation(stText);
+    if (!st) {
+      stEl.classList.add("err");
+      toast("출발역을 추천 목록에서 골라 주세요");
+      stEl.focus();
+      showSuggest(stText);
+      return;
+    }
+    if (state.attendees.length >= 12) { toast("참석자는 최대 12명까지 넣을 수 있어요"); return; }
+    state.attendees.push({ id: uid(), name: name.slice(0, 12), station: stLabel(st) });
+    nameEl.value = ""; stEl.value = ""; pendingStation = null;
+    $("#attSuggest").hidden = true;
+    save(); renderAll();
+    nameEl.focus();
+    toast("‘" + name + " · " + stLabel(st) + "’ 참석자를 추가했어요");
+  }
+
+  function deleteAttendee(id) {
+    var idx = state.attendees.findIndex(function (a) { return a.id === id; });
+    if (idx < 0) return;
+    var removed = state.attendees[idx];
+    state.attendees.splice(idx, 1);
+    save(); renderAll();
+    toast("‘" + removed.name + "’ 참석자를 삭제했어요", "되돌리기", function () {
+      state.attendees.splice(Math.min(idx, state.attendees.length), 0, removed);
+      save(); renderAll();
+      toast("되돌렸어요");
+    });
+  }
+
+  /* ---------- votes ---------- */
+  function optListHTML(list, kind) {
+    if (!list.length) return '<li class="opt-empty">아직 후보가 없어요. 아래에서 추가해 보세요.</li>';
+    var max = Math.max.apply(null, list.map(function (o) { return o.votes; }));
+    var top = max > 0 ? list.filter(function (o) { return o.votes === max; }) : [];
+    return list.map(function (o) {
+      var pct = max > 0 ? Math.round(o.votes / max * 100) : 0;
+      var isTop = max > 0 && o.votes === max;
+      return (
+        '<li class="opt' + (isTop ? " is-top" : "") + '" data-id="' + esc(o.id) + '" data-kind="' + kind + '">' +
+          '<div class="opt__row">' +
+            '<button type="button" class="opt__plus" data-act="plus" aria-label="' + esc(o.text) + '에 1표">+1</button>' +
+            '<span class="opt__text">' + esc(o.text) + "</span>" +
+            (isTop && top.length === 1 ? '<span class="opt__crown">1위</span>' : "") +
+            '<span class="opt__cnt"><b>' + o.votes + "</b>표</span>" +
+            '<button type="button" class="opt__x" data-act="del-opt" aria-label="' + esc(o.text) + ' 후보 삭제">×</button>' +
+          "</div>" +
+          '<div class="opt__bar" aria-hidden="true"><i style="width:' + pct + '%"></i></div>' +
+        "</li>"
+      );
+    }).join("");
+  }
+  function renderVotes() {
+    $("#dateOpts").innerHTML = optListHTML(state.dates, "dates");
+    $("#menuOpts").innerHTML = optListHTML(state.menus, "menus");
+    var dt = state.dates.reduce(function (s, o) { return s + o.votes; }, 0);
+    var mt = state.menus.reduce(function (s, o) { return s + o.votes; }, 0);
+    $("#dateTotal").textContent = "총 " + dt + "표";
+    $("#menuTotal").textContent = "총 " + mt + "표";
+    $("#chipVotes").textContent = "후보 " + (state.dates.length + state.menus.length) + "개";
+  }
+  function addOption(kind, text) {
+    var t = String(text || "").trim();
+    if (!t) { toast(kind === "dates" ? "날짜 후보를 적어 주세요" : "메뉴 후보를 적어 주세요"); return false; }
+    var arr = state[kind];
+    if (arr.length >= 8) { toast("후보는 최대 8개까지 넣을 수 있어요"); return false; }
+    arr.push({ id: uid(), text: t.slice(0, kind === "dates" ? 30 : 24), votes: 0 });
+    save(); renderAll();
+    return true;
+  }
+  function voteOpt(kind, id, delta) {
+    var o = state[kind].filter(function (x) { return x.id === id; })[0];
+    if (!o) return;
+    o.votes = Math.max(0, o.votes + delta);
+    save(); renderVotes(); renderInvite();
+  }
+  function delOpt(kind, id) {
+    var idx = state[kind].findIndex(function (x) { return x.id === id; });
+    if (idx < 0) return;
+    var removed = state[kind][idx];
+    state[kind].splice(idx, 1);
+    save(); renderAll();
+    toast("‘" + removed.text + "’ 후보를 삭제했어요", "되돌리기", function () {
+      state[kind].splice(Math.min(idx, state[kind].length), 0, removed);
+      save(); renderAll();
+      toast("되돌렸어요");
+    });
+  }
+
+  /* ---------- invite text ---------- */
+  function topOption(list) {
+    if (!list.length) return null;
+    var best = null;
+    list.forEach(function (o) { if (!best || o.votes > best.votes) best = o; });
+    return best;
+  }
+  function pickedRec() {
+    var m = computeMidpoint();
+    if (!m) return null;
+    if (state.venue) {
+      for (var i = 0; i < m.picks.length; i++) if (stLabel(m.picks[i].s) === state.venue) return m.picks[i];
+    }
+    return m.picks[0];
+  }
+  function buildInvite() {
+    var title = (state.title || "").trim() || "우리 모임";
+    var lines = [];
+    lines.push("[모임 초대] " + title);
+    lines.push("");
+
+    var when = (state.when || "").trim();
+    if (!when) {
+      var td = topOption(state.dates);
+      when = td && td.votes > 0 ? td.text + " (" + td.votes + "표 1위)" : (td ? td.text + " (투표 전)" : "미정 — 아래 날짜 후보에 투표해 줘");
+    }
+    lines.push("· 일시: " + when);
+
+    var rec = pickedRec();
+    if (rec) {
+      lines.push("· 장소: " + stLabel(rec.s) + " (" + rec.s.lines + ") — 중간지점 추천 1위 · 평균 이동 " + km1(rec.avg) + "km");
+    } else {
+      lines.push("· 장소: 중간역을 정하는 중이에요");
+    }
+    if ((state.place || "").trim()) lines.push("· 장소 메모: " + state.place.trim());
+
+    if (state.attendees.length) {
+      var names = state.attendees.map(function (a) { return a.name + "(" + a.station + ")"; }).join(", ");
+      lines.push("· 참석: " + state.attendees.length + "명 — " + names);
+    } else {
+      lines.push("· 참석: 아직 없음");
+    }
+
+    if (state.dates.length) {
+      var dSorted = state.dates.slice().sort(function (a, b) { return b.votes - a.votes; });
+      lines.push("· 날짜 후보: " + dSorted.map(function (o) { return o.text + " " + o.votes + "표"; }).join(" / "));
+    }
+    if (state.menus.length) {
+      var mSorted = state.menus.slice().sort(function (a, b) { return b.votes - a.votes; });
+      lines.push("· 메뉴 후보: " + mSorted.map(function (o) { return o.text + " " + o.votes + "표"; }).join(" / "));
+    }
+    lines.push("");
+    if (state.dates.length || state.menus.length) {
+      var td2 = topOption(state.dates), tm2 = topOption(state.menus);
+      var voted = (td2 && td2.votes > 0) || (tm2 && tm2.votes > 0);
+      if (voted) lines.push("위 후보에서 가능한 날짜와 먹고 싶은 메뉴에 한 표씩 부탁해!");
+      else lines.push("가능한 날짜와 먹고 싶은 메뉴에 한 표씩 투표해 줘!");
+    } else {
+      lines.push("가능한 날짜와 장소 알려 주면 맞춰서 다시 공지할게!");
+    }
+    return lines.join("\n");
+  }
+  function renderInvite() {
+    var text = buildInvite();
+    $("#inviteText").value = text;
+    $("#inviteCount").textContent = text.length + "자 · " + text.split("\n").length + "줄";
+  }
+
+  /* ---------- render all ---------- */
+  function renderHero() {
+    var m = computeMidpoint();
+    $("#coverDiscNo").textContent = m ? ("0" + Math.min(9, state.attendees.length)) : "01";
+  }
+  function renderAll() {
+    renderAttendees();
+    renderMidpoint();
+    renderVotes();
+    renderInvite();
+    renderHero();
+  }
+
+  function pickVenue(stationLabel) {
+    state.venue = state.venue === stationLabel ? "" : stationLabel;
+    save(); renderAll();
+    if (state.venue) toast("약속 장소를 ‘" + state.venue + "’으로 골랐어요");
+    else toast("약속 장소 선택을 해제했어요");
+  }
+
+  function copyToClipboard(text, cb) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { cb(true); }, function () { cb(fallbackCopy(text)); });
+    } else cb(fallbackCopy(text));
+  }
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0"; ta.style.top = "-1000px";
+      document.body.appendChild(ta); ta.select();
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+  function copyInvite() {
+    var text = buildInvite();
+    copyToClipboard(text, function (ok) {
+      toast(ok ? "초대 문구를 복사했어요 (" + text.length + "자) — 단체 채팅에 붙여넣어 보세요" : "복사가 막혔어요. 미리보기에서 직접 복사해 주세요");
+    });
+  }
+
+  function loadSample() {
+    if ((state.attendees.length || state.dates.length || state.menus.length) && !window.confirm("샘플로 바꿀까요? 지금 입력한 내용은 사라져요.")) return;
+    var s = sampleState();
+    state.title = s.title; state.when = s.when; state.place = s.place;
+    state.attendees = s.attendees; state.dates = s.dates; state.menus = s.menus; state.venue = s.venue;
+    syncInfoInputs();
+    save(); renderAll();
+    toast("연말 송년회 샘플을 불러왔어요");
+  }
+
+  function clearAll() {
+    if (!state.attendees.length && !state.dates.length && !state.menus.length && !state.title) { toast("이미 비어 있어요"); return; }
+    if (!window.confirm("모임 정보를 모두 비울까요? 이 브라우저에 저장된 내용이 지워져요.")) return;
+    state.title = ""; state.when = ""; state.place = ""; state.attendees = []; state.dates = []; state.menus = []; state.venue = "";
+    syncInfoInputs();
+    save(); renderAll();
+    toast("모임 정보를 비웠어요");
+  }
+
+  function syncInfoInputs() {
+    $("#mtTitle").value = state.title || "";
+    $("#mtWhen").value = state.when || "";
+    $("#mtPlace").value = state.place || "";
+  }
+
+  function promptText() {
+    var t = todayMid();
+    return [
+      "[하루킷 · 모임 중간지점·약속 올인원 채우기]",
+      "오늘은 " + t.getFullYear() + "-" + pad2(t.getMonth() + 1) + "-" + pad2(t.getDate()) + " (" + WEEK[t.getDay()] + "요일)이야.",
+      "내가 대화·메시지에서 말한 모임 정보를 찾아서 아래 형식으로 정리해 줘.",
+      "형식:",
+      "모임 이름:",
+      "정한 일시(없으면 비움):",
+      "참석자: 이름(출발역) — 예) 민수(강남역), 지은(홍대입구역)",
+      "날짜 후보: 예) 12/26 (금) 저녁 7시 / 12/27 (토) 점심 12시",
+      "메뉴 후보: 예) 이자카야, 고기구이",
+      "조건:",
+      "- 출발역은 서울·수도권 지하철역이나 기차역 이름으로만 적어 줘",
+      "- 내가 말하지 않은 참석자·날짜는 지어내지 말고 ‘미정’으로 표시해",
+      "- 가능한 날짜가 겹치는지도 한 줄로 짚어 줘"
+    ].join("\n");
+  }
+
+  function init() {
+    load();
+    syncInfoInputs();
+
+    // info inputs
+    function onInfo() {
+      state.title = $("#mtTitle").value.slice(0, 30);
+      state.when = $("#mtWhen").value.slice(0, 40);
+      state.place = $("#mtPlace").value.slice(0, 40);
+      save(); renderInvite();
+    }
+    $("#mtTitle").addEventListener("input", onInfo);
+    $("#mtWhen").addEventListener("input", onInfo);
+    $("#mtPlace").addEventListener("input", onInfo);
+
+    // attendee form
+    $("#attForm").addEventListener("submit", addAttendee);
+    $("#attName").addEventListener("input", function () { this.classList.remove("err"); });
+    var stEl = $("#attStation");
+    stEl.addEventListener("input", function () {
+      this.classList.remove("err");
+      pendingStation = null;
+      var q = this.value.trim().replace(/\s+/g, "").replace(/역$/, "");
+      var exact = q.length >= 2 ? findStation(q) : null;
+      if (exact) { // exact match: auto-select and close the list so it never blocks the add button
+        pendingStation = exact;
+        this.value = stLabel(exact);
+        $("#attSuggest").hidden = true;
+        stEl.setAttribute("aria-expanded", "false");
+        return;
+      }
+      showSuggest(this.value);
+    });
+    stEl.addEventListener("focus", function () { if (this.value.trim()) showSuggest(this.value); });
+    stEl.addEventListener("keydown", function (e) {
+      var box = $("#attSuggest");
+      if (box.hidden) {
+        if (e.key === "ArrowDown" && this.value.trim()) { showSuggest(this.value); e.preventDefault(); }
+        return;
+      }
+      if (e.key === "ArrowDown") { e.preventDefault(); moveSug(1); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); moveSug(-1); }
+      else if (e.key === "Enter") {
+        var btns = $$("button[data-station]", box);
+        if (sugIndex >= 0 && btns[sugIndex]) { e.preventDefault(); chooseStation(btns[sugIndex].getAttribute("data-station")); }
+        else if (btns.length) { e.preventDefault(); chooseStation(btns[0].getAttribute("data-station")); }
+      }
+      else if (e.key === "Escape") { box.hidden = true; stEl.setAttribute("aria-expanded", "false"); }
+    });
+    $("#attSuggest").addEventListener("mousedown", function (e) { e.preventDefault(); });
+    $("#attSuggest").addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-station]");
+      if (b) chooseStation(b.getAttribute("data-station"));
+    });
+    document.addEventListener("click", function (e) {
+      if (!e.target.closest(".search-wrap")) { $("#attSuggest").hidden = true; stEl.setAttribute("aria-expanded", "false"); }
+    });
+    $("#attList").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-act='del-att']");
+      if (!b) return;
+      var li = b.closest(".att");
+      if (li) deleteAttendee(li.getAttribute("data-id"));
+    });
+
+    // midpoint picks
+    $("#recList").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-act='pick']");
+      if (!b) return;
+      var rec = b.closest(".rec");
+      if (rec) pickVenue(rec.getAttribute("data-station"));
+    });
+
+    // votes
+    function optClick(e) {
+      var b = e.target.closest("[data-act]");
+      if (!b) return;
+      var li = b.closest(".opt");
+      if (!li) return;
+      var kind = li.getAttribute("data-kind");
+      var id = li.getAttribute("data-id");
+      var act = b.getAttribute("data-act");
+      if (act === "plus") voteOpt(kind, id, 1);
+      else if (act === "del-opt") delOpt(kind, id);
+    }
+    $("#dateOpts").addEventListener("click", optClick);
+    $("#menuOpts").addEventListener("click", optClick);
+    $("#dateForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (addOption("dates", $("#dateOptInput").value)) { $("#dateOptInput").value = ""; $("#dateOptInput").focus(); }
+    });
+    $("#menuForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (addOption("menus", $("#menuOptInput").value)) { $("#menuOptInput").value = ""; $("#menuOptInput").focus(); }
+    });
+
+    // invite copy
+    $("#copyInviteBtn").addEventListener("click", copyInvite);
+    $("#copyInviteBtn2").addEventListener("click", copyInvite);
+
+    // sample / clear
+    $("#loadSampleBtn").addEventListener("click", loadSample);
+    $("#clearAllBtn").addEventListener("click", clearAll);
+
+    // pickle dialog
+    var dlg = $("#pickleDialog");
+    $("#pkText").value = promptText();
+    $("#pickleBtn").addEventListener("click", function () {
+      $("#pkText").value = promptText();
+      if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
+    });
+    function closeDlg() { if (typeof dlg.close === "function") dlg.close(); else dlg.removeAttribute("open"); }
+    $("#pkCloseBtn").addEventListener("click", closeDlg);
+    $("#pkCloseBtn2").addEventListener("click", closeDlg);
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) closeDlg(); });
+    $("#pkCopyBtn").addEventListener("click", function () {
+      copyToClipboard($("#pkText").value, function (ok) {
+        toast(ok ? "프롬프트를 복사했어요 — 피클 채팅에 붙여넣어 보세요" : "복사가 막혔어요. 문구를 길게 눌러 직접 복사해 주세요");
+      });
+    });
+
+    // theme
+    function applyTheme(t) {
+      document.documentElement.setAttribute("data-theme", t);
+      $$("[data-theme-toggle]").forEach(function (b) {
+        b.setAttribute("aria-label", t === "dark" ? "라이트 모드로 보기" : "다크 모드로 보기");
+      });
+    }
+    applyTheme(document.documentElement.getAttribute("data-theme") || "light");
+    $$("[data-theme-toggle]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        try { localStorage.setItem("harukit:theme", next); } catch (e) {}
+      });
+    });
+
+    window.addEventListener("storage", function (e) {
+      if (e.key === KEY) { load(); syncInfoInputs(); renderAll(); }
+    });
+
+    renderAll();
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
 </body>
 </html>

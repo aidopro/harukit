@@ -1,200 +1,1105 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>투어 일정·안내 보드 — 하루킷 harukit</title>
-<meta name="description" content="단체 여행·인솔자를 위한 시간별 일정·공지·현지 주소 보드. 손님용 보기 전용 공유 링크와 가이드 편집 모드까지.">
+<meta name="description" content="단체 여행·인솔자를 위한 시간별 일정 타임라인과 일행용·인솔자용 안내문 원클릭 복사 LIVE 보드.">
 <link rel="canonical" href="https://harukit.kr/tools/tour-board/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="harukit 하루킷">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="투어 일정·안내 보드 — 하루킷 harukit">
-<meta property="og:description" content="단체 여행·인솔자를 위한 시간별 일정·공지·현지 주소 보드. 손님용 보기 전용 공유 링크와 가이드 편집 모드까지.">
+<meta property="og:description" content="여행 제목·일자별 타임라인을 짜고, 일행용·인솔자용 안내문을 원클릭으로 복사하세요.">
 <meta property="og:url" content="https://harukit.kr/tools/tour-board/">
-<meta property="og:image" content="https://harukit.kr/assets/img/og-cover.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="투어 일정·안내 보드 — 하루킷 harukit">
-<meta name="twitter:description" content="단체 여행·인솔자를 위한 시간별 일정·공지·현지 주소 보드. 손님용 보기 전용 공유 링크와 가이드 편집 모드까지.">
-<meta name="twitter:image" content="https://harukit.kr/assets/img/og-cover.png">
-<meta name="theme-color" content="#f2efe8">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<script>(function(){try{var t=localStorage.getItem('harukit:theme');if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
-<link rel="stylesheet" href="/assets/css/base.css">
-<link rel="stylesheet" href="/assets/css/landing.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "투어 일정·안내 보드", "url": "https://harukit.kr/tools/tour-board/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ko-KR", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "단체 여행·인솔자를 위한 시간별 일정·공지·현지 주소 보드. 손님용 보기 전용 공유 링크와 가이드 편집 모드까지.", "publisher": {"@type": "Organization", "name": "harukit 하루킷", "url": "https://harukit.kr/"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "손님이 일정을 고칠 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 가이드 편집 모드에서만 수정할 수 있고, 손님에게는 보기 전용 화면만 보입니다."}}, {"@type": "Question", "name": "예시 일정이 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "후쿠오카·벳부 투어 예시로 채워 둔 보드가 있어, 내 투어에 맞게 고쳐 쓰기 좋습니다."}}, {"@type": "Question", "name": "오프라인에서도 보이나요?", "acceptedAnswer": {"@type": "Answer", "text": "한 번 열어 둔 화면은 남아 있지만, 최신 일정은 인터넷이 연결될 때 확인해 주세요."}}, {"@type": "Question", "name": "웹에서도 쓸 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "웹 버전은 준비 중입니다. 지금은 피클 미니앱에서 먼저 사용할 수 있어요."}}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "하루킷", "item": "https://harukit.kr/"}, {"@type": "ListItem", "position": 2, "name": "도구", "item": "https://harukit.kr/#tools"}, {"@type": "ListItem", "position": 3, "name": "투어 일정·안내 보드", "item": "https://harukit.kr/tools/tour-board/"}]}</script>
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#edf5f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1916" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230e8f72'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%23f3e9c9' stroke-width='3'/%3E%3Cpath d='M32 16v32M16 32h32M22 22c8 5 8 15 0 20M42 22c-8 5-8 15 0 20' fill='none' stroke='%23f3e9c9' stroke-width='2.4'/%3E%3C/svg%3E">
+<script>(function(){var t=null;try{t=localStorage.getItem('harukit:theme');}catch(e){}if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);})();</script>
+<style>
+:root{
+  --bg:#edf5f0; --bg-2:#e3efe8; --surface:#ffffff; --surface-2:#f6fbf8; --surface-3:#eaf4ee;
+  --ink:#143029; --ink-2:#4b6a61; --ink-3:#85a197;
+  --line:#d6e5dd; --line-2:#bcd4c8;
+  --brand:#0e8f72; --brand-2:#14a887; --brand-deep:#0a5c4b; --brand-soft:#dff2ea;
+  --gold:#b98a33; --gold-soft:#f6ecd4; --gold-ink:#7a5a14;
+  --danger:#c8483f; --danger-soft:#fbe8e5;
+  --shadow:0 12px 30px rgba(16,80,64,.10);
+  --shadow-sm:0 4px 12px rgba(16,80,64,.08);
+  --mono:"SFMono-Regular",ui-monospace,Menlo,Consolas,"Liberation Mono",monospace;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Batang",serif;
+  --sans:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+[data-theme="dark"]{
+  --bg:#0d1916; --bg-2:#10201c; --surface:#142622; --surface-2:#182c27; --surface-3:#1e352f;
+  --ink:#e7f3ee; --ink-2:#a9c4bb; --ink-3:#6f8d83;
+  --line:#274139; --line-2:#35564b;
+  --brand:#2bb896; --brand-2:#3fcfae; --brand-deep:#7fe0c6; --brand-soft:#123329;
+  --gold:#d9b25a; --gold-soft:#332a16; --gold-ink:#e8c574;
+  --danger:#ff8378; --danger-soft:#3a1f1c;
+  --shadow:0 14px 34px rgba(0,0,0,.36);
+  --shadow-sm:0 4px 12px rgba(0,0,0,.28);
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg);font-size:15px;line-height:1.55;min-height:100vh;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--brand) 10%,transparent) 1px,transparent 1.2px);background-size:26px 26px;}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+ul,ol{list-style:none;margin:0;padding:0}
+h1,h2,h3,p{margin:0}
+.skipl{position:absolute;left:16px;top:-60px;background:var(--brand);color:#fff;padding:8px 14px;border-radius:10px;z-index:100;font-weight:700;text-decoration:none}
+.skipl:focus{top:12px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);border-bottom:1.5px solid var(--line)}
+.nav__in{max-width:1220px;margin:0 auto;padding:11px 20px;display:flex;align-items:center;gap:10px;min-height:56px}
+.nav__back{display:inline-flex;align-items:center;gap:4px;font-weight:800;font-size:14.5px;text-decoration:none;padding:7px 10px 7px 8px;border-radius:11px;border:1.5px solid var(--line);background:var(--surface);white-space:nowrap;transition:.15s}
+.nav__back:hover{border-color:var(--brand);color:var(--brand)}
+.nav__sep{color:var(--ink-3)}
+.nav__cur{font-weight:800;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.live{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:.1em;color:#fff;background:var(--brand);padding:3px 8px;border-radius:999px;flex:none}
+.live i{width:6px;height:6px;border-radius:50%;background:#fff;animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.nav__right{margin-left:auto;display:flex;align-items:center;gap:8px;flex:none}
+.saved{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.saved::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--brand-2)}
+.saved.flash{color:var(--brand)}
+.iconbtn{width:38px;height:38px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);display:grid;place-items:center;color:var(--ink-2);transition:.15s}
+.iconbtn:hover{border-color:var(--brand);color:var(--brand)}
+.iconbtn svg{width:18px;height:18px}
+[data-theme="dark"] .i-moon{display:none}
+[data-theme="light"] .i-sun{display:none}
+
+.wrap{max-width:1220px;margin:0 auto;padding:22px 20px 40px}
+
+/* passport hero */
+.passport{position:relative;border-radius:24px;overflow:hidden;color:#f3ebd2;background:linear-gradient(128deg,#07453a 0%,#0a5c4b 30%,#0e8f72 72%,#13a384 100%);box-shadow:0 20px 44px rgba(8,74,60,.30);padding:26px 30px}
+.passport::before{content:"";position:absolute;inset:9px;border:1.5px solid rgba(226,188,112,.45);border-radius:16px;pointer-events:none}
+.passport::after{content:"";position:absolute;right:-90px;bottom:-130px;width:340px;height:340px;border-radius:50%;border:46px solid rgba(243,235,210,.06);pointer-events:none}
+.passport__in{position:relative;z-index:1;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.pass-emblem{flex:none;width:78px;height:78px;border-radius:50%;border:2px solid rgba(226,188,112,.75);display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.12),rgba(0,0,0,.12));box-shadow:inset 0 0 0 4px rgba(226,188,112,.16)}
+.pass-emblem svg{width:44px;height:44px;color:#e6c681}
+.pass-body{flex:1;min-width:220px}
+.pass-kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;font-weight:700;color:#d9c48f;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pass-kicker i{width:20px;height:1.5px;background:rgba(217,196,143,.7)}
+.pass-title{font-family:var(--serif);font-size:clamp(24px,3.1vw,36px);font-weight:800;letter-spacing:-.01em;line-height:1.2;margin-top:8px;color:#f6efd9;word-break:keep-all}
+.pass-meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.pass-chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:#f0e6c6;background:rgba(255,255,255,.10);border:1px solid rgba(230,198,129,.35);border-radius:999px;padding:4px 11px}
+.pass-chip svg{width:12px;height:12px;color:#e6c681}
+.pass-stamps{display:flex;gap:10px;align-items:center;flex:none}
+.stamp{width:92px;height:92px;border-radius:50%;border:2px dashed rgba(230,198,129,.65);display:grid;place-items:center;text-align:center;font-family:var(--mono);font-size:8.5px;font-weight:800;letter-spacing:.14em;line-height:1.5;color:rgba(240,224,174,.9);transform:rotate(-11deg);position:relative;padding:6px}
+.stamp::before{content:"";position:absolute;inset:5px;border:1px solid rgba(230,198,129,.45);border-radius:50%}
+.stamp b{display:block;font-size:15px;font-family:var(--serif);letter-spacing:.04em}
+.stamp--b{width:74px;height:74px;transform:rotate(9deg);opacity:.8}
+.stamp--b b{font-size:12px}
+
+/* toolbar */
+.toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 2px 18px}
+.toolbar__note{font-size:12.5px;color:var(--ink-2);display:inline-flex;align-items:center;gap:6px}
+.toolbar__note svg{width:15px;height:15px;color:var(--brand);flex:none}
+.toolbar__actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1.5px solid var(--line-2);background:var(--surface);color:var(--ink);border-radius:12px;padding:9px 14px;font-weight:800;font-size:13.5px;transition:.15s;white-space:nowrap}
+.btn:hover{border-color:var(--brand);color:var(--brand);transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn--primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn--primary:hover{background:#0b7c62;border-color:#0b7c62;color:#fff}
+.btn--pickle{background:linear-gradient(120deg,#4b8b3b,#6cb24a);border-color:transparent;color:#fff}
+.btn--pickle:hover{filter:brightness(1.06);color:#fff;border-color:transparent}
+.btn--wide{width:100%;padding:13px 16px;font-size:15px;border-radius:14px}
+.btn--sm{padding:6px 10px;font-size:12.5px;border-radius:9px}
+.btn:disabled{opacity:.55;cursor:default}
+.btn--gold{background:var(--gold);border-color:var(--gold);color:#2a1d04}
+.btn--gold:hover{filter:brightness(1.05);color:#2a1d04;border-color:var(--gold)}
+
+/* layout */
+.layout{display:grid;grid-template-columns:minmax(300px,350px) minmax(0,1fr);gap:20px;align-items:start}
+.col-left{display:flex;flex-direction:column;gap:20px;position:sticky;top:76px}
+.col-right{display:flex;flex-direction:column;gap:20px;min-width:0}
+.card{background:var(--surface);border:1.5px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:20px}
+.card__head{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.card__head h2{font-size:17px;font-weight:900;letter-spacing:-.01em}
+.no{font-family:var(--serif);font-style:italic;font-size:20px;font-weight:800;color:var(--brand);line-height:1;letter-spacing:-.02em}
+
+/* form */
+.field{margin-bottom:12px}
+.field__lab{display:block;font-size:12px;font-weight:800;color:var(--ink-2);margin-bottom:6px;letter-spacing:.02em}
+.field__lab span{color:var(--ink-3);font-weight:600}
+.input,.select{width:100%;border:1.5px solid var(--line);background:var(--surface-2);border-radius:12px;padding:11px 12px;font-size:14.5px;font-weight:600;outline:none;transition:.15s;color:var(--ink);min-height:46px}
+.input::placeholder{color:var(--ink-3);font-weight:500}
+.input:focus,.select:focus{border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 18%,transparent);background:var(--surface)}
+.input.err{border-color:var(--danger);box-shadow:0 0 0 3px color-mix(in srgb,var(--danger) 16%,transparent)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row2--time{grid-template-columns:1fr 1.4fr}
+.form-hint{font-size:12px;color:var(--ink-3);margin-top:8px;line-height:1.45}
+.editing-bar{display:flex;align-items:center;gap:8px;background:var(--gold-soft);border:1.5px solid color-mix(in srgb,var(--gold) 35%,transparent);border-radius:11px;padding:8px 10px;font-size:12px;font-weight:800;color:var(--gold-ink);margin-bottom:12px}
+.editing-bar span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.editing-bar button{border:none;background:transparent;color:var(--gold-ink);font-weight:900;text-decoration:underline;font-size:12px;padding:0 2px}
+
+/* day tabs */
+.tabs-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.tabs-head h2{font-size:19px;font-weight:900;letter-spacing:-.01em}
+.tabs-head .spacer{flex:1}
+.day-tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
+.day-tab{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--surface-2);color:var(--ink-2);font-weight:800;font-size:12.5px;border-radius:12px;padding:8px 11px;transition:.15s;white-space:nowrap}
+.day-tab b{font-family:var(--mono);font-size:11px;font-weight:700;opacity:.8}
+.day-tab:hover{border-color:var(--brand);color:var(--brand)}
+.day-tab.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.day-tab.on b{opacity:.9}
+.day-tab .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);flex:none}
+
+/* timeline */
+.day-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:2px 0 14px;padding-bottom:10px;border-bottom:1.5px dashed var(--line-2)}
+.day-head h3{font-family:var(--serif);font-size:22px;font-weight:800;color:var(--brand-deep);letter-spacing:-.01em}
+.day-head span{font-size:12.5px;font-weight:700;color:var(--ink-2)}
+.day-head .cnt{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+.tl{position:relative}
+.tl::before{content:"";position:absolute;left:71px;top:14px;bottom:14px;border-left:2px dashed var(--line-2)}
+.tl-item{display:grid;grid-template-columns:62px 18px minmax(0,1fr);align-items:start;padding-bottom:11px;position:relative}
+.tl-item:last-child{padding-bottom:0}
+.tl-time{padding-top:13px;padding-right:9px;text-align:right;font-family:var(--mono);font-weight:800;font-size:13.5px;color:var(--brand-deep);white-space:nowrap}
+[data-theme="dark"] .tl-time{color:var(--brand-2)}
+.tl-time.none{color:var(--ink-3);font-weight:600;font-size:12px}
+.tl-node{padding-top:17px;display:flex;justify-content:center;position:relative;z-index:1}
+.tl-node span{width:13px;height:13px;border-radius:50%;background:var(--surface);border:3.5px solid var(--brand);box-shadow:0 0 0 3px var(--surface)}
+.tl-item:first-child .tl-node span{background:var(--brand);box-shadow:0 0 0 3px var(--surface),0 0 0 6px color-mix(in srgb,var(--brand) 22%,transparent)}
+.tl-card{background:var(--surface-2);border:1.5px solid var(--line);border-radius:16px;padding:12px 13px;transition:.15s;position:relative}
+.tl-card:hover{border-color:var(--line-2);box-shadow:var(--shadow-sm);transform:translateY(-1px)}
+.tl-card__top{display:flex;align-items:flex-start;gap:8px}
+.tl-place{flex:1;min-width:0;font-size:16px;font-weight:800;letter-spacing:-.01em;line-height:1.35;word-break:break-word}
+.tl-actions{display:flex;gap:3px;flex:none}
+.ib{border:1.5px solid transparent;background:transparent;border-radius:9px;width:30px;height:30px;display:grid;place-items:center;color:var(--ink-3);transition:.15s}
+.ib svg{width:15px;height:15px}
+.ib:hover{color:var(--brand);background:var(--brand-soft);border-color:color-mix(in srgb,var(--brand) 25%,transparent)}
+.ib.ib--del:hover{color:var(--danger);background:var(--danger-soft);border-color:color-mix(in srgb,var(--danger) 30%,transparent)}
+.tl-memo{font-size:13px;color:var(--ink-2);margin-top:4px;word-break:break-word}
+.prep-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px}
+.prep-lab{font-size:10.5px;font-weight:800;color:var(--gold-ink);letter-spacing:.04em}
+.prep-chip{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:800;color:var(--gold-ink);background:var(--gold-soft);border:1px solid color-mix(in srgb,var(--gold) 35%,transparent);border-radius:999px;padding:2px 8px}
+.prep-chip::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold)}
+
+.empty{text-align:center;padding:34px 16px 30px;color:var(--ink-2)}
+.empty svg{width:70px;height:70px;color:var(--brand);opacity:.8;margin-bottom:8px}
+.empty h3{font-size:16px;font-weight:900;color:var(--ink)}
+.empty p{font-size:13px;margin-top:5px;color:var(--ink-3)}
+.empty .btn{margin-top:14px}
+.empty--day h3{font-size:15px}
+
+/* guide card */
+.guide-card .card__head{margin-bottom:10px}
+.guide-desc{font-size:12.5px;color:var(--ink-2);line-height:1.55;margin-bottom:12px}
+.seg{display:inline-flex;gap:4px;background:var(--surface-3);border:1.5px solid var(--line);border-radius:12px;padding:4px}
+.seg button{border:none;background:transparent;border-radius:9px;padding:7px 12px;font-size:12.5px;font-weight:800;color:var(--ink-2);transition:.15s}
+.seg button.on{background:var(--surface);color:var(--brand-deep);box-shadow:var(--shadow-sm)}
+[data-theme="dark"] .seg button.on{color:var(--brand-2);background:var(--surface-2)}
+.guide-text{width:100%;height:250px;margin-top:12px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface-2);padding:13px;font-family:var(--mono);font-size:12px;line-height:1.65;resize:vertical;outline:none;color:var(--ink);white-space:pre;overflow:auto}
+.guide-text:focus{border-color:var(--brand)}
+.guide-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.guide-count{font-family:var(--mono);font-size:11px;color:var(--ink-3);margin-left:auto;align-self:center}
+
+/* ad + footer */
+.ad-slot{height:110px;margin:26px 0 4px;display:flex;align-items:center;justify-content:center;gap:10px;border:1.5px dashed var(--line-2);border-radius:16px;background:repeating-linear-gradient(-45deg,transparent 0 10px,color-mix(in srgb,var(--ink) 4%,transparent) 10px 11px),var(--surface-2);color:var(--ink-3);font-family:var(--mono);font-size:11px;letter-spacing:.08em;overflow:hidden}
+.ad-slot .ad-tag{font-weight:800;font-size:9.5px;border:1px solid currentColor;border-radius:4px;padding:2px 6px;letter-spacing:.12em;flex:none}
+.foot{padding:14px 4px 0;text-align:center;color:var(--ink-3);font-size:12px;line-height:1.8}
+.foot a{color:var(--brand);font-weight:800;text-decoration:none}
+.foot a:hover{text-decoration:underline}
+
+/* toast + dialog */
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:var(--surface);padding:10px 16px;border-radius:12px;font-size:13px;font-weight:700;z-index:80;transition:.25s;box-shadow:0 10px 30px rgba(0,0,0,.25);display:flex;align-items:center;gap:10px;max-width:calc(100vw - 32px)}
+[data-theme="dark"] .toast{background:#e7f3ee;color:#0d1916}
+.toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast button{background:transparent;border:none;color:var(--brand);font-weight:900;padding:0 2px;text-decoration:underline;font-size:13px}
+[data-theme="dark"] .toast button{color:#0e6e59}
+
+dialog.pk{border:none;border-radius:22px;padding:0;width:min(560px,calc(100vw - 28px));background:var(--surface);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35);overflow:hidden}
+dialog.pk::backdrop{background:rgba(6,30,24,.55);backdrop-filter:blur(3px)}
+.pk__head{display:flex;gap:12px;align-items:flex-start;padding:20px 20px 14px;background:linear-gradient(120deg,color-mix(in srgb,#4b8b3b 12%,var(--surface)),var(--surface))}
+.pk__head h3{font-size:17px;font-weight:900;letter-spacing:-.01em}
+.pk__head p{font-size:12.5px;color:var(--ink-2);margin-top:5px;line-height:1.55}
+.pk__x{margin-left:auto;flex:none;width:32px;height:32px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);font-size:18px;line-height:1;color:var(--ink-2)}
+.pk__x:hover{border-color:var(--brand);color:var(--brand)}
+.pk__body{padding:0 20px 20px}
+.pk__body textarea{width:100%;height:200px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface-2);padding:12px;font-family:var(--mono);font-size:12px;line-height:1.6;resize:vertical;outline:none;color:var(--ink)}
+.pk__actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.pk__link{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;text-decoration:none;background:linear-gradient(120deg,#eef7e8,#f7fbf3);border:1.5px solid #cfe4c0;border-radius:14px;padding:12px 14px;font-size:13px;color:#2d4a22}
+[data-theme="dark"] .pk__link{background:#22301c;border-color:#3c5034;color:#d0e6c2}
+.pk__link b{display:block;font-size:13.5px}
+.pk__link span:last-child{font-size:18px}
+
+@media (max-width:980px){
+  .layout{grid-template-columns:1fr}
+  .col-left{position:static}
+}
+@media (max-width:720px){
+  .wrap{padding:14px 14px 34px}
+  .nav__in{padding:9px 14px}
+  .nav__cur{max-width:120px}
+  .passport{padding:20px 18px;border-radius:20px}
+  .pass-emblem{width:58px;height:58px}
+  .pass-emblem svg{width:34px;height:34px}
+  .passport__in{gap:14px}
+  .pass-stamps{display:none}
+  .card{padding:16px 14px;border-radius:18px}
+  .toolbar__actions{width:100%}
+  .toolbar__actions .btn{flex:1 1 auto}
+  .row2{grid-template-columns:1fr}
+  .row2--time{grid-template-columns:1fr 1.3fr}
+  .tl::before{left:55px}
+  .tl-item{grid-template-columns:48px 16px minmax(0,1fr)}
+  .tl-time{font-size:12px;padding-right:6px}
+  .tl-place{font-size:15px}
+  .guide-text{height:220px}
+  .day-head h3{font-size:19px}
+  .pk__head{padding:16px 16px 12px}
+  .pk__body{padding:0 16px 16px}
+}
+@media (max-width:420px){
+  .nav__cur{max-width:88px}
+  .saved{display:none}
+  .pass-title{font-size:23px}
+  .tabs-head h2{font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
 </head>
 <body>
-<header class="masthead">
-  <div class="wrap masthead__in">
-    <a class="brand" href="/" aria-label="하루킷 홈"><b>harukit</b><span class="brand-dot"></span><span class="brand-kr">하루킷</span></a>
-    <nav class="nav-links" aria-label="주요 메뉴">
-      <a href="/#tools" aria-current="page">도구 24</a>
-      <a href="/#games">게임·대전</a>
-      <a href="/ideas/">아이디어 Lab</a>
-      <a href="/#trust">왜 무료인가</a>
-      <a href="/#pickle">피클 비서</a>
-      <a href="/about.html">소개</a>
-    </nav>
-    <div class="masthead__right">
-      <button class="icon-btn" type="button" data-theme-toggle aria-label="다크 모드로 보기">
+<a class="skipl" href="#main">본문으로 건너뛰기</a>
+
+<header class="nav">
+  <div class="nav__in">
+    <a class="nav__back" href="../../">← 하루킷</a>
+    <span class="nav__sep" aria-hidden="true">/</span>
+    <span class="nav__cur">투어 일정·안내 보드</span>
+    <span class="live"><i></i>LIVE</span>
+    <div class="nav__right">
+      <span class="saved" id="savedState" aria-live="polite">자동 저장됨</span>
+      <button class="iconbtn" type="button" data-theme-toggle aria-label="다크 모드로 보기" title="테마 전환">
         <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a1 1 0 0 0-1.2-1.2A9.5 9.5 0 1 0 21.7 15.7a1 1 0 0 0-1.2-1.2Z"/></svg>
         <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
       </button>
-      <a class="btn btn--ink btn--sm" href="https://pickle.com/i/NQ3TF485" target="_blank" rel="noopener noreferrer">피클 시작하기 <span aria-hidden="true">↗</span></a>
     </div>
   </div>
-  <nav class="subnav" aria-label="간편 메뉴">
-    <a href="/#tools">도구 24</a>
-    <a href="/#games">게임·대전</a>
-    <a href="/ideas/">아이디어 Lab</a>
-    <a href="/#trust">왜 무료인가</a>
-    <a href="/#pickle">피클 비서</a>
-    <a href="/about.html">소개</a>
-    <a href="/contact.html">문의</a>
-  </nav>
 </header>
-<main>
-  <div class="wrap">
-    <nav class="crumb" aria-label="위치"> <a href="/">하루킷</a> <span>/</span> <a href="/#tools">도구 24</a> <span>/</span> <b>투어 일정·안내 보드</b></nav>
 
-    <section class="lp-hero" style="--t-bg:#0b5f8a;--t-ink:#eaf7ff;--t-sub:#a8d3ea;--t-accent:#ffd84d;--t-shadow:#ffd84d;--t-chip:#ffd84d;--t-chip-ink:#06314a">
-      <div class="lp-hero__in">
-        <div class="lp-hero__copy">
-          <div class="lp-badges">
-            <span class="lp-badge">20 · 일정·이동</span>
-            <span class="lp-status">GUIDE · 웹 버전 준비 중</span>
-            <span class="lp-credit" data-credit="제작 · @dopro"><b>제작</b> @dopro</span>
-          </div>
-          <h1>투어 일정·안내 보드</h1>
-          <p class="lp-tag">단체 여행·인솔자를 위한 시간별 일정·공지·보기 전용 링크 보드.</p>
-          <div class="lp-hero__btns">
-            <button class="lp-btn lp-btn--solid" type="button" data-pickle="tour-board">✦ 피클 비서로 자동 채우기</button><a class="lp-btn" href="https://pickle.com/i/NQ3TF485" target="_blank" rel="noopener noreferrer">피클 미니앱에서 먼저 쓰기</a>
-          </div>
-        </div>
-        <div class="lp-art" aria-hidden="true">
-          <span class="lp-art__no">20</span>
-          <div class="lp-art__tile"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="12" y="10" width="40" height="46" rx="6"/><path d="M24 10v7h16v-7"/><path d="M20 27h24M20 37h24M20 47h14"/></svg></div>
-          <span class="lp-art__chip lp-art__chip--a">시간별 일정 · 공지</span>
-          <span class="lp-art__chip lp-art__chip--b">손님용 보기 전용 링크</span>
+<main id="main" class="wrap">
+  <section class="passport" aria-labelledby="heroTitle">
+    <div class="passport__in">
+      <div class="pass-emblem" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="17"/><path d="M24 7v34M7 24h34M12 15c7 5 7 13 0 18M36 15c-7 5-7 13 0 18"/></svg>
+      </div>
+      <div class="pass-body">
+        <div class="pass-kicker"><i></i>TOUR PASSPORT · 인솔 보드</div>
+        <h1 class="pass-title" id="heroTitle">우리 투어 일정</h1>
+        <div class="pass-meta">
+          <span class="pass-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg><span id="heroDest">여행지</span></span>
+          <span class="pass-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span id="heroDates">날짜</span></span>
+          <span class="pass-chip" id="heroDays">1일</span>
+          <span class="pass-chip" id="heroCount">일정 0개</span>
         </div>
       </div>
-    </section>
-
-    <section class="lp-intro">
-      <span class="lp-side-t">Why this tool</span>
-      <p>단체 여행에서 제일 자주 오는 질문, ‘오늘 몇 시에 어디서 모여요?’ <b>투어 일정·안내 보드</b>는 <b>인솔자와 가이드</b>가 시간별 일정·공지·현지 주소를 한 장에 정리하고, 손님에게는 <b>보기 전용 링크</b>로 깔끔하게 보여 주는 단체 여행 안내판이에요.</p>
-    </section>
-
-    <section aria-label="주요 기능">
-      <div class="lp-features"><div class="lp-feature"><span class="no">01</span><h3>시간별 일정 보드</h3><p>아침부터 저녁까지 시간, 장소, 이동 수단을 순서대로 넣어 한 장에 정리해요.</p></div><div class="lp-feature"><span class="no">02</span><h3>공지·현지 주소 한곳에</h3><p>집합 시간, 준비물, 식당·호텔 주소처럼 반복해서 안내할 내용을 공지로 올려요.</p></div><div class="lp-feature"><span class="no">03</span><h3>가이드 편집 · 손님 보기 전용 링크</h3><p>가이드만 편집 모드로 고치고, 손님에게는 보기 전용 공유 링크를 보내 같은 화면을 보여 줘요.</p></div></div>
-    </section>
-
-    <section class="lp-how">
-      <div>
-        <span class="lp-side-t">How to use</span>
-        <h2 class="lp-h2">이렇게 씁니다</h2>
-        <div class="lp-steps"><div class="lp-step"><span class="n">01</span><div><h3>투어 만들기</h3><p>피클 미니앱에서 ‘투어 일정·안내 보드’를 열고 투어 이름과 기간을 적어요.</p></div></div><div class="lp-step"><span class="n">02</span><div><h3>가이드 편집 모드로 채우기</h3><p>시간별 일정과 공지, 현지 주소를 넣어요. 후쿠오카·벳부 같은 예시 일정을 시작점으로 쓸 수도 있어요.</p></div></div><div class="lp-step"><span class="n">03</span><div><h3>보기 전용 링크 공유</h3><p>손님에게는 보기 전용 링크를 보내요. 손님 화면에서는 수정 버튼이 보이지 않아요.</p></div></div><div class="lp-step"><span class="n">04</span><div><h3>현장에서 바로 고치기</h3><p>일정이 바뀌면 가이드 편집 모드에서 고치고, 손님은 같은 링크를 새로 열어 확인해요.</p></div></div></div>
-      </div>
-      <aside class="lp-aside">
-        <div class="lp-box">
-          <h3>이런 분께 좋아요</h3>
-          <ul><li>단체 여행 인솔자·투어 가이드</li><li>여행사 대표·기획자</li><li>가족·친구 단체 여행 총무</li><li>현장에서 일정 변경이 잦은 투어</li></ul>
-        </div>
-        <div class="lp-box lp-box--tone" style="--t-bg:#0b5f8a;--t-ink:#eaf7ff;--t-sub:#a8d3ea;--t-accent:#ffd84d;--t-shadow:#ffd84d;--t-chip:#ffd84d;--t-chip-ink:#06314a"><h3>피클 비서로 자동 채우기</h3><p>‘피클 비서로 자동 채우기’를 누르고 나온 문구를 복사해 피클(김비서) 채팅에 붙여넣으면, 비서가 연결된 메일·캘린더를 읽고 이 도구를 대신 채워 줍니다.</p><button class="lp-btn lp-btn--solid" type="button" data-pickle="tour-board">✦ 프롬프트 복사하기</button></div>
-      </aside>
-    </section>
-
-    <div class="lp-ad-row">
-      <!-- Google AdSense 슬롯: 출시 시 .ad-slot 박스를 <ins class="adsbygoogle"> 코드로 교체 (높이 110px 고정) -->
-      <div class="ad-slot ad-slot--leader" data-ad-slot="guide-tour-board" role="complementary" aria-label="광고">
-        <span class="ad-tag">AD</span> Advertisement · Google AdSense 반응형 (728×90 / 320×100)
+      <div class="pass-stamps" aria-hidden="true">
+        <div class="stamp"><span><b>HRK</b>TOUR<br>BOARD</span></div>
+        <div class="stamp stamp--b"><span><b>LIVE</b>2026</span></div>
       </div>
     </div>
+  </section>
 
-    <section class="lp-faq" aria-label="자주 묻는 질문">
-      <span class="lp-side-t">FAQ</span>
-      <h2 class="lp-h2">자주 묻는 질문</h2>
-      <div class="lp-faq__grid">
-        <p class="section-note">더 궁금한 점은 <a href="/contact.html" style="border-bottom:2px solid var(--accent);font-weight:700">문의 페이지</a>로 알려 주세요.</p>
-        <div><details open><summary>손님이 일정을 고칠 수 있나요?</summary><p>아니요. 가이드 편집 모드에서만 수정할 수 있고, 손님에게는 보기 전용 화면만 보입니다.</p></details><details><summary>예시 일정이 있나요?</summary><p>후쿠오카·벳부 투어 예시로 채워 둔 보드가 있어, 내 투어에 맞게 고쳐 쓰기 좋습니다.</p></details><details><summary>오프라인에서도 보이나요?</summary><p>한 번 열어 둔 화면은 남아 있지만, 최신 일정은 인터넷이 연결될 때 확인해 주세요.</p></details><details><summary>웹에서도 쓸 수 있나요?</summary><p>웹 버전은 준비 중입니다. 지금은 피클 미니앱에서 먼저 사용할 수 있어요.</p></details></div>
-      </div>
-    </section>
-
-    <section class="lp-related" aria-label="함께 쓰면 좋은 도구">
-      <span class="lp-side-t">Related tools</span>
-      <h2 class="lp-h2">함께 쓰면 좋은 도구</h2>
-      <div class="lp-rel-grid"><a class="lp-rel" href="/tools/travel-radar/" style="--r-bg:#d4eef5;--r-ink:#093b57;--r-sub:#43708a;--r-shadow:#0b78a8;--r-border:#093b57"><span class="no">09 · 일정·이동</span><h3>여행 특가 감시</h3><p>감시 노선의 항공 특가와 내 예약·일정을 한 보드에.</p><span class="go">도구 보기 →</span></a><a class="lp-rel" href="/tools/meetup-hub/" style="--r-bg:#ffd6e5;--r-ink:#5c1036;--r-sub:#8d456a;--r-shadow:#d81b76;--r-border:#5c1036"><span class="no">10 · 일정·이동</span><h3>모임 중간지점</h3><p>겹치는 날짜, 중간 만남역, 모임 안내문까지.</p><span class="go">도구 보기 →</span></a><a class="lp-rel" href="/tools/travel-split/" style="--r-bg:#d3f1e7;--r-ink:#0b3b32;--r-sub:#44706a;--r-shadow:#0e8f78;--r-border:#0b3b32"><span class="no">13 · 돈</span><h3>여행 경비 정산</h3><p>여러 명 여행 경비를 최소 이체 횟수로 정산.</p><span class="go">도구 보기 →</span></a></div>
-    </section>
-
-    <section class="lp-lab" aria-label="아이디어 Lab">
-      <div>
-        <span class="lp-side-t">Idea Lab — 같이 만드는 하루킷</span>
-        <h2 class="lp-h2">이런 도구의 아이디어, 누구나 낼 수 있어요.</h2>
-        <p>티켓도 코딩도 필요 없어요. 채택된 아이디어는 도구로 만들고 카드·상세 페이지에 <b>‘아이디어 제공: @피클이름’</b>을 영구 표기합니다. 수익화 포인트 리워드는 운영 정책에 따라 적립되는 커뮤니티 리워드로, <b>현재 준비 중</b>입니다.</p>
-      </div>
-      <a class="lp-btn" href="/ideas/">아이디어 Lab 가기 <span aria-hidden="true">→</span></a>
-    </section>
-
-    <section class="lp-cta">
-      <div>
-        <h2>이 도구는 <em>피클 미니앱</em>에서 지금 쓸 수 있어요.</h2>
-        <p>웹 버전은 순차 공개 중입니다. 지금은 ‘피클 비서로 자동 채우기’로 프롬프트를 복사해 피클 채팅에 붙여넣으면 바로 사용할 수 있어요.</p>
-      </div>
-      <button class="lp-btn" type="button" data-pickle="tour-board">✦ 피클 비서로 채우기</button>
-    </section>
+  <div class="toolbar">
+    <p class="toolbar__note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      입력한 내용은 이 브라우저(localStorage)에만 저장돼요.
+    </p>
+    <div class="toolbar__actions">
+      <button class="btn" type="button" id="loadSampleBtn">샘플 불러오기</button>
+      <button class="btn" type="button" id="clearAllBtn">비우기</button>
+      <button class="btn btn--pickle" type="button" id="pickleBtn">✦ 피클 비서로 채우기</button>
+    </div>
   </div>
+
+  <div class="layout">
+    <aside class="col-left">
+      <section class="card" aria-labelledby="tripInfoTitle">
+        <div class="card__head"><span class="no">01</span><h2 id="tripInfoTitle">여행 정보</h2></div>
+        <div class="field">
+          <label class="field__lab" for="tripTitle">여행 제목</label>
+          <input class="input" id="tripTitle" type="text" maxlength="40" placeholder="예: 오사카 3박 4일 인솔 투어" autocomplete="off">
+        </div>
+        <div class="field">
+          <label class="field__lab" for="tripDest">여행지</label>
+          <input class="input" id="tripDest" type="text" maxlength="24" placeholder="예: 일본 오사카" autocomplete="off">
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label class="field__lab" for="tripStart">시작일</label>
+            <input class="input" id="tripStart" type="date">
+          </div>
+          <div class="field">
+            <label class="field__lab" for="tripEnd">종료일</label>
+            <input class="input" id="tripEnd" type="date">
+          </div>
+        </div>
+        <p class="form-hint" id="tripDaysHint">시작일과 종료일을 고르면 일자 탭이 자동으로 만들어져요. (최대 21일)</p>
+      </section>
+
+      <section class="card" aria-labelledby="formTitle">
+        <div class="card__head"><span class="no">02</span><h2 id="formTitle">일정 추가</h2></div>
+        <div class="editing-bar" id="editingBar" hidden>
+          <span id="editingLabel">일정을 수정하는 중</span>
+          <button type="button" id="editExitBtn">수정 취소</button>
+        </div>
+        <form id="itemForm" novalidate autocomplete="off">
+          <input type="hidden" id="editId" value="">
+          <div class="field">
+            <label class="field__lab" for="itDay">일자</label>
+            <select class="select" id="itDay" aria-label="일자"></select>
+          </div>
+          <div class="row2 row2--time">
+            <div class="field">
+              <label class="field__lab" for="itTime">시간</label>
+              <input class="input" id="itTime" type="time" step="300">
+            </div>
+            <div class="field">
+              <label class="field__lab" for="itPlace">장소 · 일정</label>
+              <input class="input" id="itPlace" type="text" maxlength="44" placeholder="예: 오호리 공원 산책">
+            </div>
+          </div>
+          <div class="field">
+            <label class="field__lab" for="itMemo">메모 <span>(선택)</span></label>
+            <input class="input" id="itMemo" type="text" maxlength="80" placeholder="예: 매표소 앞 집합, 이동 10분">
+          </div>
+          <div class="field">
+            <label class="field__lab" for="itPrep">준비물 <span>(쉼표로 구분 · 선택)</span></label>
+            <input class="input" id="itPrep" type="text" maxlength="80" placeholder="예: 여권, 우산, 현금">
+          </div>
+          <button class="btn btn--primary btn--wide" type="submit" id="saveItemBtn">+ 일정 추가</button>
+          <p class="form-hint">시간을 비워 두면 맨 아래에 ‘시간 미정’으로 붙어요.</p>
+        </form>
+      </section>
+    </aside>
+
+    <div class="col-right">
+      <section class="card" aria-labelledby="timelineTitle">
+        <div class="tabs-head">
+          <h2 id="timelineTitle">일자별 타임라인</h2>
+          <span class="spacer"></span>
+          <button class="btn btn--gold btn--sm" type="button" id="guideQuickBtn">안내문 원클릭 복사</button>
+        </div>
+        <div class="day-tabs" id="dayTabs" role="tablist" aria-label="일자 선택"></div>
+        <div class="day-head">
+          <h3 id="dayHeadTitle">1일차</h3>
+          <span id="dayHeadDate"></span>
+          <span class="cnt" id="dayHeadCount">0개</span>
+        </div>
+        <div id="timelineWrap">
+          <ol class="tl" id="timeline" aria-live="polite"></ol>
+          <div class="empty empty--day" id="emptyState" hidden>
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 8l20 9v29l-20 10-20-10V17z"/><path d="M32 27v29M12 17l20 10 20-10"/><path d="M22 30v8M42 30v8"/></svg>
+            <h3>이 날은 아직 일정이 없어요</h3>
+            <p>왼쪽 ‘일정 추가’에서 시간과 장소를 넣어 보세요.</p>
+            <button class="btn btn--primary" type="button" id="emptyAddBtn">이 날에 첫 일정 추가</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card guide-card" aria-labelledby="guideTitle">
+        <div class="card__head">
+          <span class="no">03</span>
+          <h2 id="guideTitle">안내문 자동 만들기</h2>
+          <span class="spacer" style="flex:1"></span>
+          <div class="seg" id="guideMode" role="tablist" aria-label="안내문 종류">
+            <button type="button" class="on" data-mode="group" role="tab" aria-selected="true">일행용 안내문</button>
+            <button type="button" data-mode="staff" role="tab" aria-selected="false">인솔자용 체크</button>
+          </div>
+        </div>
+        <p class="guide-desc" id="guideDesc">일행에게 그대로 보낼 수 있는 시간별 공지 문구예요. 일정을 고치면 바로 다시 만들어져요.</p>
+        <textarea class="guide-text" id="guideText" readonly aria-label="안내문 미리보기"></textarea>
+        <div class="guide-actions">
+          <button class="btn btn--primary" type="button" id="copyGuideBtn">안내문 복사</button>
+          <button class="btn" type="button" id="copyGuideBtn2">일행용으로도 복사</button>
+          <span class="guide-count" id="guideCount"></span>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="ad-slot" data-ad-slot="live-tour-board" role="complementary" aria-label="광고">
+    <span class="ad-tag">AD</span>
+    <span>광고 슬롯 · 110px</span>
+  </section>
+
+  <footer class="foot">
+    <p>입력한 내용은 서버로 전송되지 않고 이 브라우저에만 저장됩니다.</p>
+    <p><a href="../../">← 하루킷 도구 모음으로 돌아가기</a></p>
+  </footer>
 </main>
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <a class="brand" href="/"><b>harukit</b><span class="brand-dot"></span><span class="brand-kr">하루킷</span></a>
-        <p>하루의 잔머리를 도구로 만듭니다. 돈·일정·일상·게임까지 24가지 도구를 가입 없이 브라우저에서 바로. 아이디어를 나누고 함께 키우는 커뮤니티 공간.</p>
-      </div>
-      <div class="footer-col">
-        <h4>Tools</h4>
-        <ul>
-          <li><a href="/tools/subscription-radar/">숨은 구독료 레이더</a></li>
-          <li><a href="/tools/life-receipt/">내 인생 영수증</a></li>
-          <li><a href="/tools/contract-shield/">독소조항 판독기</a></li>
-          <li><a href="/tools/travel-split/">여행 경비 정산기</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>More Tools</h4>
-        <ul>
-          <li><a href="/tools/pickle-arena/">피클 비서 아레나</a></li>
-          <li><a href="/tools/war-hero/">전쟁히어로</a></li>
-          <li><a href="/tools/pickle-language-school/">피클 전화어학당</a></li>
-          <li><a href="/tools/tour-board/">투어 일정·안내 보드</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>harukit</h4>
-        <ul>
-          <li><a href="/ideas/">아이디어 Lab</a></li>
-          <li><a href="/#games">게임·대전 아레나</a></li>
-          <li><a href="/about.html">소개</a></li>
-          <li><a href="/contact.html">문의</a></li>
-          <li><a href="/privacy.html">개인정보처리방침</a></li>
-          <li><a href="/terms.html">이용약관</a></li>
-          <li><a href="https://pickle.com/i/NQ3TF485" target="_blank" rel="noopener noreferrer">피클 무료 가입 ↗</a></li>
-        </ul>
-      </div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<dialog class="pk" id="pickleDialog" aria-labelledby="pkTitle">
+  <div class="pk__head">
+    <div>
+      <h3 id="pkTitle">투어 일정·안내 보드를 피클 비서로 채우기</h3>
+      <p>아래 문구를 복사해 피클(김비서) 채팅에 붙여넣으면, 비서가 예약 메일·문서에서 일정을 읽어 이 보드에 넣을 타임라인으로 정리해 줘요. 복사한 내용은 내가 확인한 뒤에 보내요.</p>
     </div>
+    <button class="pk__x" type="button" id="pkCloseBtn" aria-label="닫기">×</button>
   </div>
-  <div class="footer-giant" aria-hidden="true">harukit<span>.</span></div>
-  <div class="wrap">
-    <div class="footer-legal">
-      <span>© 2026 harukit. All rights reserved.</span>
-      <span>Made for the everyday.</span>
-      <span class="sep">harukit.kr</span>
+  <div class="pk__body">
+    <textarea id="pkText" readonly aria-label="피클 비서 프롬프트"></textarea>
+    <div class="pk__actions">
+      <button class="btn btn--primary" type="button" id="pkCopyBtn">프롬프트 복사</button>
+      <button class="btn" type="button" id="pkCloseBtn2">닫기</button>
     </div>
+    <a class="pk__link" href="https://pickle.com/i/NQ3TF485" target="_blank" rel="noopener noreferrer">
+      <span><b>피클이 처음이에요?</b> 가입 링크로 시작하기</span>
+      <span aria-hidden="true">↗</span>
+    </a>
   </div>
-</footer>
-<script src="/assets/js/base.js"></script>
+</dialog>
+
+<script>
+(function () {
+  "use strict";
+
+  var KEY = "harukit:tour-board:v1";
+  var WEEK = ["일", "월", "화", "수", "목", "금", "토"];
+  var MAX_DAYS = 21;
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function todayMid() { var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+  function ymd(d) { return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
+  function parseYMD(s) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(s || "")) return null;
+    var p = s.split("-");
+    var d = new Date(+p[0], +p[1] - 1, +p[2]);
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function md(d) { return (d.getMonth() + 1) + "." + pad2(d.getDate()); }
+  function mdW(d) { return md(d) + " (" + WEEK[d.getDay()] + ")"; }
+  function uid() { return "t" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function parsePrep(s) {
+    return String(s || "").split(/[,，、]/).map(function (x) { return x.trim(); }).filter(Boolean).slice(0, 8);
+  }
+
+  var state = {
+    trip: { title: "우리 투어 일정", dest: "", start: "", end: "" },
+    items: [],
+    ui: { day: 1, guideMode: "group" }
+  };
+  var lastDeleted = null;
+  var editingId = "";
+
+  function sampleState() {
+    var t = todayMid();
+    var start = addDays(t, 7);
+    var end = addDays(t, 10);
+    return {
+      trip: { title: "오사카 3박 4일 인솔 투어", dest: "일본 오사카", start: ymd(start), end: ymd(end) },
+      items: [
+        { id: uid(), day: 1, time: "08:30", place: "김해공항 국제선 출발 수속", memo: "2층 출발장 카운터 앞 집합 · 여권 확인", prep: "여권, eSIM, 엔화 현금" },
+        { id: uid(), day: 1, time: "11:40", place: "간사이공항 도착 · 입국", memo: "입국 심사 후 1층 로비에서 인원 점검", prep: "Visit Japan Web QR" },
+        { id: uid(), day: 1, time: "14:00", place: "난바 호텔 체크인", memo: "짐 맡기고 바로 나갈 준비", prep: "" },
+        { id: uid(), day: 1, time: "18:30", place: "도톤보리 저녁 식사", memo: "예약 19시 · 글루텐프리 메뉴 미리 말하기", prep: "" },
+        { id: uid(), day: 2, time: "09:00", place: "오사카성 산책", memo: "천수각 입장권 단체 할인 · 이동 25분", prep: "편한 신발, 물" },
+        { id: uid(), day: 2, time: "12:30", place: "구로몬 시장 점심", memo: "각자 결제 · 13:40 집결", prep: "현금" },
+        { id: uid(), day: 2, time: "15:00", place: "우메다 공중정원", memo: "일몰 시간대 전망대", prep: "" },
+        { id: uid(), day: 2, time: "19:00", place: "우메다 이자카야 저녁", memo: "단체석 예약 완료", prep: "" },
+        { id: uid(), day: 3, time: "09:30", place: "교토 청수사 당일치기", memo: "한큐·게이한 환승 안내 필요", prep: "교통카드, 우산" },
+        { id: uid(), day: 3, time: "13:00", place: "니시키 시장 점심", memo: "자유 시간 1시간", prep: "" },
+        { id: uid(), day: 3, time: "17:30", place: "후시미 이나리 신사", memo: "사진 찍고 19:00 출발", prep: "" },
+        { id: uid(), day: 4, time: "10:00", place: "호텔 체크아웃", memo: "짐 호텔 보관 → 13:30 수령", prep: "분실물 점검" },
+        { id: uid(), day: 4, time: "11:00", place: "신사이바시 쇼핑", memo: "면세 서류 챙기기", prep: "여권" },
+        { id: uid(), day: 4, time: "14:00", place: "간사이공항 이동", memo: "난카이 라피트 14:30", prep: "" },
+        { id: uid(), day: 4, time: "17:00", place: "귀국편 탑승", memo: "탑승구 최종 확인", prep: "여권, 탑승권" }
+      ],
+      ui: { day: 1, guideMode: "group" }
+    };
+  }
+
+  function clean(s) { return String(s == null ? "" : s).slice(0, 120); }
+
+  function load() {
+    var raw = null;
+    try { raw = localStorage.getItem(KEY); } catch (e) {}
+    if (raw == null) {
+      var s = sampleState();
+      state.trip = s.trip; state.items = s.items; state.ui = s.ui;
+      save(true);
+      return;
+    }
+    try {
+      var p = JSON.parse(raw);
+      if (p && p.trip) {
+        state.trip = {
+          title: clean(p.trip.title || "우리 투어 일정").slice(0, 40),
+          dest: clean(p.trip.dest || "").slice(0, 24),
+          start: p.trip.start || "",
+          end: p.trip.end || ""
+        };
+      }
+      if (p && Array.isArray(p.items)) {
+        state.items = p.items.filter(function (it) { return it && it.place; }).map(function (it) {
+          return {
+            id: it.id || uid(),
+            day: Math.max(1, parseInt(it.day, 10) || 1),
+            time: /^\d{2}:\d{2}$/.test(it.time || "") ? it.time : "",
+            place: clean(it.place).slice(0, 60),
+            memo: clean(it.memo).slice(0, 100),
+            prep: clean(it.prep).slice(0, 100)
+          };
+        });
+      }
+      if (p && p.ui) {
+        state.ui.day = Math.max(1, parseInt(p.ui.day, 10) || 1);
+        state.ui.guideMode = p.ui.guideMode === "staff" ? "staff" : "group";
+      }
+    } catch (e) {}
+  }
+
+  var savedTimer = null;
+  function save(silent) {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+    var el = $("#savedState");
+    if (!el) return;
+    if (!silent) {
+      el.textContent = "저장됨 " + pad2(new Date().getHours()) + ":" + pad2(new Date().getMinutes());
+      el.classList.add("flash");
+      clearTimeout(savedTimer);
+      savedTimer = setTimeout(function () { el.textContent = "자동 저장됨"; el.classList.remove("flash"); }, 1600);
+    }
+  }
+
+  var toastTimer = null;
+  function toast(msg, actionLabel, actionFn) {
+    var el = $("#toast");
+    el.innerHTML = "";
+    var span = document.createElement("span");
+    span.textContent = msg;
+    el.appendChild(span);
+    if (actionLabel && actionFn) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = actionLabel;
+      b.addEventListener("click", function () { actionFn(); el.classList.remove("show"); });
+      el.appendChild(b);
+    }
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove("show"); }, actionLabel ? 5200 : 2400);
+  }
+
+  function tripDays() {
+    var s = parseYMD(state.trip.start), e = parseYMD(state.trip.end);
+    if (!s || !e) return 1;
+    var n = Math.round((e.getTime() - s.getTime()) / 86400000) + 1;
+    if (n < 1) n = 1;
+    if (n > MAX_DAYS) n = MAX_DAYS;
+    return n;
+  }
+  function dayDate(day) {
+    var s = parseYMD(state.trip.start);
+    if (!s) return null;
+    return addDays(s, day - 1);
+  }
+  function nights() { return Math.max(0, tripDays() - 1); }
+
+  function sortedItems(day) {
+    return state.items.filter(function (it) { return it.day === day; }).sort(function (a, b) {
+      var ta = a.time || "99:99", tb = b.time || "99:99";
+      if (ta !== tb) return ta < tb ? -1 : 1;
+      return 0;
+    });
+  }
+
+  function syncDaySelect(force) {
+    var sel = $("#itDay");
+    if (!sel) return;
+    var days = tripDays();
+    var cur = parseInt(sel.value, 10) || state.ui.day || 1;
+    if (force || sel.options.length !== days) {
+      var h = "";
+      for (var i = 1; i <= days; i++) {
+        var d = dayDate(i);
+        h += '<option value="' + i + '">' + i + "일차" + (d ? " · " + mdW(d) : "") + "</option>";
+      }
+      sel.innerHTML = h;
+    }
+    if (cur > days) cur = days;
+    sel.value = String(cur);
+  }
+
+  function renderHero() {
+    var days = tripDays();
+    var dest = (state.trip.dest || "").trim();
+    $("#heroTitle").textContent = (state.trip.title || "").trim() || "우리 투어 일정";
+    $("#heroDest").textContent = dest || "여행지 미정";
+    var s = parseYMD(state.trip.start), e = parseYMD(state.trip.end);
+    $("#heroDates").textContent = s && e ? (md(s) + " ~ " + md(e)) : (s ? md(s) + " 시작" : "날짜 미정");
+    $("#heroDays").textContent = days + "일" + (days > 1 ? " · " + nights() + "박" : "");
+    $("#heroCount").textContent = "일정 " + state.items.length + "개";
+    var hint = s && e
+      ? nights() + "박 " + days + "일 일정이에요 · 일자 탭 " + days + "개가 만들어졌어요."
+      : "시작일과 종료일을 고르면 일자 탭이 자동으로 만들어져요. (최대 " + MAX_DAYS + "일)";
+    $("#tripDaysHint").textContent = hint;
+  }
+
+  function renderTabs(days) {
+    var h = "";
+    for (var i = 1; i <= days; i++) {
+      var d = dayDate(i);
+      var n = state.items.filter(function (it) { return it.day === i; }).length;
+      h += '<button type="button" class="day-tab' + (i === state.ui.day ? " on" : "") + '" data-day="' + i + '" role="tab" aria-selected="' + (i === state.ui.day ? "true" : "false") + '">' +
+        (n ? '<span class="dot" aria-hidden="true"></span>' : "") +
+        i + "일차" + (d ? " <b>" + mdW(d) + "</b>" : "") +
+        ' <b>' + n + "</b></button>";
+    }
+    $("#dayTabs").innerHTML = h;
+  }
+
+  function renderTimeline(days) {
+    var day = Math.min(state.ui.day, days);
+    state.ui.day = day;
+    var d = dayDate(day);
+    $("#dayHeadTitle").textContent = day + "일차";
+    $("#dayHeadDate").textContent = d ? mdW(d) + (d.getFullYear() !== todayMid().getFullYear() ? " · " + d.getFullYear() : "") : "날짜 미정";
+    var list = sortedItems(day);
+    $("#dayHeadCount").textContent = list.length + "개";
+
+    var tl = $("#timeline");
+    var html = "";
+    list.forEach(function (it) {
+      var prep = parsePrep(it.prep);
+      var prepHtml = "";
+      if (prep.length) {
+        prepHtml = '<div class="prep-row"><span class="prep-lab">준비물</span>' + prep.map(function (p) {
+          return '<span class="prep-chip">' + esc(p) + "</span>";
+        }).join("") + "</div>";
+      }
+      html +=
+        '<li class="tl-item" data-id="' + esc(it.id) + '">' +
+          '<div class="tl-time' + (it.time ? "" : " none") + '">' + (it.time ? esc(it.time) : "시간 미정") + "</div>" +
+          '<div class="tl-node" aria-hidden="true"><span></span></div>' +
+          '<div class="tl-card">' +
+            '<div class="tl-card__top">' +
+              '<div class="tl-place">' + esc(it.place) + "</div>" +
+              '<div class="tl-actions">' +
+                '<button type="button" class="ib" data-act="edit" aria-label="' + esc(it.place) + ' 편집" title="편집">' +
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4.2L19.5 8.7a2 2 0 0 0 0-2.8l-1.4-1.4a2 2 0 0 0-2.8 0L4 15.8V20z"/><path d="M13.5 6.5l4 4"/></svg>' +
+                "</button>" +
+                '<button type="button" class="ib ib--del" data-act="del" aria-label="' + esc(it.place) + ' 삭제" title="삭제">' +
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.8h5V7M7 7l.8 12.2a1.6 1.6 0 0 0 1.6 1.5h5.2a1.6 1.6 0 0 0 1.6-1.5L17 7M10 11v5.5M14 11v5.5"/></svg>' +
+                "</button>" +
+              "</div>" +
+            "</div>" +
+            (it.memo ? '<div class="tl-memo">' + esc(it.memo) + "</div>" : "") +
+            prepHtml +
+          "</div>" +
+        "</li>";
+    });
+    tl.innerHTML = html;
+    tl.hidden = list.length === 0;
+    $("#emptyState").hidden = list.length !== 0;
+  }
+
+  function buildGuide(mode) {
+    var days = tripDays();
+    var title = (state.trip.title || "").trim() || "우리 투어 일정";
+    var dest = (state.trip.dest || "").trim();
+    var s = parseYMD(state.trip.start), e = parseYMD(state.trip.end);
+    var lines = [];
+    if (mode === "staff") {
+      lines.push("[인솔자용 체크] " + title);
+      if (dest) lines.push("여행지: " + dest);
+      if (s && e) lines.push("일정: " + md(s) + " ~ " + md(e) + " · " + nights() + "박 " + days + "일");
+      lines.push("전체 일정 " + state.items.length + "개");
+      lines.push("");
+      for (var i = 1; i <= days; i++) {
+        var d = dayDate(i);
+        var list = sortedItems(i);
+        lines.push("■ " + i + "일차" + (d ? " · " + mdW(d) : "") + " (" + list.length + "개)");
+        if (!list.length) { lines.push("  (일정 없음)"); }
+        list.forEach(function (it) {
+          lines.push("[ ] " + (it.time ? it.time + " " : "시간 미정 · ") + it.place);
+          if (it.memo) lines.push("      메모: " + it.memo);
+          var prep = parsePrep(it.prep);
+          if (prep.length) lines.push("      준비물: " + prep.join(", "));
+        });
+        lines.push("");
+      }
+      // 준비물 모아보기
+      var counts = {};
+      var order = [];
+      state.items.forEach(function (it) {
+        parsePrep(it.prep).forEach(function (p) {
+          if (!counts[p]) { counts[p] = 0; order.push(p); }
+          counts[p]++;
+        });
+      });
+      if (order.length) {
+        lines.push("■ 준비물 모아보기");
+        lines.push("  " + order.map(function (p) { return p + "(" + counts[p] + ")"; }).join(", "));
+        lines.push("");
+      }
+      lines.push("※ 현장에서 확인한 내용을 [ ] 체크로 바꿔 가며 챙겨 주세요.");
+    } else {
+      lines.push("[투어 안내] " + title);
+      if (dest) lines.push("여행지: " + dest);
+      if (s && e) lines.push("일정: " + mdW(s) + " ~ " + mdW(e) + " · " + nights() + "박 " + days + "일");
+      lines.push("");
+      for (var j = 1; j <= days; j++) {
+        var dd = dayDate(j);
+        var l = sortedItems(j);
+        lines.push("■ " + j + "일차" + (dd ? " · " + mdW(dd) : ""));
+        if (!l.length) { lines.push("• 자유 일정"); }
+        l.forEach(function (it) {
+          var row = "• " + (it.time ? it.time + " " : "") + it.place;
+          if (it.memo) row += " — " + it.memo;
+          lines.push(row);
+          var prep = parsePrep(it.prep);
+          if (prep.length) lines.push("   준비물: " + prep.join(", "));
+        });
+        lines.push("");
+      }
+      lines.push("※ 시간은 현지 기준이며, 현장 상황에 따라 달라질 수 있어요.");
+    }
+    return lines.join("\n");
+  }
+
+  function renderGuide() {
+    var mode = state.ui.guideMode === "staff" ? "staff" : "group";
+    $$("#guideMode button").forEach(function (b) {
+      var on = b.getAttribute("data-mode") === mode;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    $("#guideDesc").textContent = mode === "staff"
+      ? "인솔자가 현장에서 쓰는 체크리스트예요. 일정별 메모와 준비물, 준비물 모아보기까지 담겨요."
+      : "일행에게 그대로 보낼 수 있는 시간별 공지 문구예요. 일정을 고치면 바로 다시 만들어져요.";
+    var text = buildGuide(mode);
+    $("#guideText").value = text;
+    $("#guideCount").textContent = text.length + "자 · " + text.split("\n").length + "줄";
+    $("#copyGuideBtn2").textContent = mode === "staff" ? "일행용으로도 복사" : "인솔자용으로도 복사";
+  }
+
+  function render(forceDaySelect) {
+    var days = tripDays();
+    if (state.ui.day > days) state.ui.day = days;
+    if (state.ui.day < 1) state.ui.day = 1;
+    renderHero();
+    syncDaySelect(forceDaySelect);
+    renderTabs(days);
+    renderTimeline(days);
+    renderGuide();
+  }
+
+  function readTripInputs() {
+    state.trip.title = $("#tripTitle").value.slice(0, 40);
+    state.trip.dest = $("#tripDest").value.slice(0, 24);
+  }
+
+  function clampAfterDateChange() {
+    var days = tripDays();
+    var changed = false;
+    state.items.forEach(function (it) { if (it.day > days) { it.day = days; changed = true; } });
+    if (state.ui.day > days) { state.ui.day = days; changed = true; }
+    return changed;
+  }
+
+  function handleDateChange() {
+    var s = parseYMD($("#tripStart").value), e = parseYMD($("#tripEnd").value);
+    if (s && e && e.getTime() < s.getTime()) {
+      // keep end at least same as start
+      $("#tripEnd").value = $("#tripStart").value;
+      toast("종료일을 시작일과 같게 맞췄어요");
+    }
+    state.trip.start = $("#tripStart").value;
+    state.trip.end = $("#tripEnd").value;
+    clampAfterDateChange();
+    save();
+    render(true);
+  }
+
+  function setDay(day) {
+    state.ui.day = day;
+    save(true);
+    syncDaySelect(false);
+    $("#itDay").value = String(day);
+    renderTabs(tripDays());
+    renderTimeline(tripDays());
+  }
+
+  function resetForm(keepDay) {
+    editingId = "";
+    $("#editId").value = "";
+    $("#itTime").value = "";
+    $("#itPlace").value = "";
+    $("#itMemo").value = "";
+    $("#itPrep").value = "";
+    $("#itPlace").classList.remove("err");
+    $("#editingBar").hidden = true;
+    $("#saveItemBtn").textContent = "+ 일정 추가";
+    $("#formTitle").textContent = "일정 추가";
+    if (!keepDay) syncDaySelect(false);
+  }
+
+  function startEdit(id) {
+    var it = state.items.filter(function (x) { return x.id === id; })[0];
+    if (!it) return;
+    editingId = id;
+    $("#editId").value = id;
+    $("#itDay").value = String(Math.min(it.day, tripDays()));
+    $("#itTime").value = it.time || "";
+    $("#itPlace").value = it.place;
+    $("#itMemo").value = it.memo || "";
+    $("#itPrep").value = it.prep || "";
+    $("#editingBar").hidden = false;
+    $("#editingLabel").textContent = "수정 중 · " + it.place;
+    $("#saveItemBtn").textContent = "✓ 수정 저장";
+    $("#formTitle").textContent = "일정 편집";
+    var card = $("#itemForm").closest(".card");
+    if (card && card.scrollIntoView) card.scrollIntoView({ behavior: "smooth", block: "center" });
+    $("#itPlace").focus({ preventScroll: true });
+  }
+
+  function saveItem(e) {
+    if (e) e.preventDefault();
+    var placeEl = $("#itPlace");
+    var place = placeEl.value.trim();
+    if (!place) {
+      placeEl.classList.add("err");
+      toast("장소 · 일정 이름을 적어 주세요");
+      placeEl.focus();
+      return;
+    }
+    placeEl.classList.remove("err");
+    var payload = {
+      day: Math.max(1, Math.min(tripDays(), parseInt($("#itDay").value, 10) || 1)),
+      time: /^\d{2}:\d{2}$/.test($("#itTime").value) ? $("#itTime").value : "",
+      place: place.slice(0, 60),
+      memo: $("#itMemo").value.trim().slice(0, 100),
+      prep: $("#itPrep").value.trim().slice(0, 100)
+    };
+    if (editingId) {
+      var it = state.items.filter(function (x) { return x.id === editingId; })[0];
+      if (it) { it.day = payload.day; it.time = payload.time; it.place = payload.place; it.memo = payload.memo; it.prep = payload.prep; }
+      state.ui.day = payload.day;
+      resetForm(true);
+      save(); render(true);
+      toast("일정을 수정했어요");
+    } else {
+      payload.id = uid();
+      state.items.push(payload);
+      state.ui.day = payload.day;
+      resetForm(true);
+      $("#itDay").value = String(payload.day);
+      save(); render(true);
+      toast("‘" + payload.place + "’ 일정을 추가했어요");
+    }
+    $("#itPlace").focus();
+  }
+
+  function deleteItem(id) {
+    var idx = state.items.findIndex(function (x) { return x.id === id; });
+    if (idx < 0) return;
+    lastDeleted = { item: state.items[idx], idx: idx };
+    if (editingId === id) resetForm(true);
+    state.items.splice(idx, 1);
+    save(); render();
+    toast("‘" + lastDeleted.item.place + "’ 일정을 삭제했어요", "되돌리기", function () {
+      if (!lastDeleted) return;
+      state.items.splice(Math.min(lastDeleted.idx, state.items.length), 0, lastDeleted.item);
+      lastDeleted = null;
+      save(); render();
+      toast("되돌렸어요");
+    });
+  }
+
+  function loadSample() {
+    if (state.items.length && !window.confirm("샘플 일정으로 바꿀까요? 지금 입력한 내용은 사라져요.")) return;
+    var s = sampleState();
+    state.trip = s.trip; state.items = s.items; state.ui = s.ui;
+    editingId = "";
+    syncTripInputs();
+    resetForm(true);
+    save(); render(true);
+    toast("오사카 3박 4일 샘플 일정 15개를 불러왔어요");
+  }
+
+  function clearAll() {
+    if (!state.items.length && !state.trip.title && !state.trip.dest) { toast("이미 비어 있어요"); return; }
+    if (!window.confirm("투어 일정을 모두 비울까요? 이 브라우저에 저장된 내용이 지워져요.")) return;
+    var t = todayMid();
+    state.trip = { title: "", dest: "", start: ymd(t), end: ymd(t) };
+    state.items = [];
+    state.ui = { day: 1, guideMode: state.ui.guideMode };
+    editingId = "";
+    syncTripInputs();
+    resetForm(true);
+    save(); render(true);
+    toast("일정을 비웠어요");
+  }
+
+  function syncTripInputs() {
+    $("#tripTitle").value = state.trip.title || "";
+    $("#tripDest").value = state.trip.dest || "";
+    $("#tripStart").value = state.trip.start || "";
+    $("#tripEnd").value = state.trip.end || "";
+  }
+
+  function copyToClipboard(text, cb) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { cb(true); }, function () { cb(fallbackCopy(text)); });
+    } else cb(fallbackCopy(text));
+  }
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0"; ta.style.top = "-1000px";
+      document.body.appendChild(ta); ta.select();
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  function copyGuide(mode) {
+    var m = mode || state.ui.guideMode;
+    var text = buildGuide(m);
+    copyToClipboard(text, function (ok) {
+      if (ok) toast((m === "staff" ? "인솔자용 체크리스트" : "일행용 안내문") + "를 복사했어요 (" + text.length + "자)");
+      else toast("복사가 막혔어요. 아래 미리보기에서 직접 복사해 주세요");
+    });
+  }
+
+  function promptText() {
+    var t = todayMid();
+    return [
+      "[하루킷 · 투어 일정·안내 보드 채우기]",
+      "오늘은 " + ymd(t) + " (" + WEEK[t.getDay()] + "요일)이야.",
+      "내가 예약한 항공·숙소·투어 메일이나 일정 문서를 읽고, 단체 투어 일정표를 아래 형식으로 정리해 줘.",
+      "형식:",
+      "여행 제목 / 여행지 / 시작일(YYYY-MM-DD) / 종료일(YYYY-MM-DD)",
+      "1일차 | 시간(HH:MM) | 장소·일정 | 메모 | 준비물(쉼표)",
+      "조건:",
+      "- 예약 확인서에 있는 시간·장소만 사용하고, 없는 내용은 ‘미정’으로 표시해",
+      "- 이동 시간이 필요한 구간은 메모에 ‘이동 ○분’을 적어 줘",
+      "- 일자별로 시간순 정렬, 마지막에 일행에게 보낼 안내문 초안도 한 번 정리해 줘"
+    ].join("\n");
+  }
+
+  function init() {
+    load();
+    syncTripInputs();
+
+    // trip info inputs
+    $("#tripTitle").addEventListener("input", function () { readTripInputs(); save(); renderHero(); renderGuide(); });
+    $("#tripDest").addEventListener("input", function () { readTripInputs(); save(); renderHero(); renderGuide(); });
+    $("#tripStart").addEventListener("change", handleDateChange);
+    $("#tripEnd").addEventListener("change", handleDateChange);
+
+    // item form
+    $("#itemForm").addEventListener("submit", saveItem);
+    $("#itPlace").addEventListener("input", function () { this.classList.remove("err"); });
+    $("#editExitBtn").addEventListener("click", function () { resetForm(false); toast("수정을 취소했어요"); });
+    $("#cancelEditBtn") && $("#cancelEditBtn").addEventListener("click", function () { resetForm(false); });
+
+    // day tabs
+    $("#dayTabs").addEventListener("click", function (e) {
+      var b = e.target.closest(".day-tab");
+      if (b) setDay(parseInt(b.getAttribute("data-day"), 10));
+    });
+
+    // timeline actions
+    $("#timeline").addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-act]");
+      if (!btn) return;
+      var li = btn.closest(".tl-item");
+      if (!li) return;
+      var id = li.getAttribute("data-id");
+      if (btn.getAttribute("data-act") === "edit") startEdit(id);
+      else if (btn.getAttribute("data-act") === "del") deleteItem(id);
+    });
+
+    // empty add
+    $("#emptyAddBtn").addEventListener("click", function () {
+      $("#itDay").value = String(state.ui.day);
+      var card = $("#itemForm").closest(".card");
+      if (card && card.scrollIntoView) card.scrollIntoView({ behavior: "smooth", block: "center" });
+      $("#itPlace").focus({ preventScroll: true });
+    });
+
+    // guide mode + copy
+    $("#guideMode").addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-mode]");
+      if (!b) return;
+      state.ui.guideMode = b.getAttribute("data-mode") === "staff" ? "staff" : "group";
+      save(true);
+      renderGuide();
+    });
+    $("#copyGuideBtn").addEventListener("click", function () { copyGuide(); });
+    $("#copyGuideBtn2").addEventListener("click", function () { copyGuide(state.ui.guideMode === "staff" ? "group" : "staff"); });
+    $("#guideQuickBtn").addEventListener("click", function () { copyGuide(); });
+
+    // sample / clear
+    $("#loadSampleBtn").addEventListener("click", loadSample);
+    $("#clearAllBtn").addEventListener("click", clearAll);
+
+    // pickle dialog
+    var dlg = $("#pickleDialog");
+    $("#pkText").value = promptText();
+    $("#pickleBtn").addEventListener("click", function () {
+      $("#pkText").value = promptText();
+      if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
+    });
+    function closeDlg() { if (typeof dlg.close === "function") dlg.close(); else dlg.removeAttribute("open"); }
+    $("#pkCloseBtn").addEventListener("click", closeDlg);
+    $("#pkCloseBtn2").addEventListener("click", closeDlg);
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) closeDlg(); });
+    $("#pkCopyBtn").addEventListener("click", function () {
+      copyToClipboard($("#pkText").value, function (ok) {
+        toast(ok ? "프롬프트를 복사했어요 — 피클 채팅에 붙여넣어 보세요" : "복사가 막혔어요. 문구를 길게 눌러 직접 복사해 주세요");
+      });
+    });
+
+    // theme
+    function applyTheme(t) {
+      document.documentElement.setAttribute("data-theme", t);
+      $$("[data-theme-toggle]").forEach(function (b) {
+        b.setAttribute("aria-label", t === "dark" ? "라이트 모드로 보기" : "다크 모드로 보기");
+      });
+    }
+    applyTheme(document.documentElement.getAttribute("data-theme") || "light");
+    $$("[data-theme-toggle]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        try { localStorage.setItem("harukit:theme", next); } catch (e) {}
+      });
+    });
+
+    window.addEventListener("storage", function (e) {
+      if (e.key === KEY) { load(); syncTripInputs(); render(true); }
+    });
+
+    render(true);
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
 </body>
 </html>
