@@ -1,200 +1,1031 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-page="health" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>헬스 프로 — 하루킷 harukit</title>
-<meta name="description" content="식단·운동 루틴·신체 변화를 한 화면에 기록하는 올인원 건강 기록 도구. 가입 없이 내 브라우저에만 저장.">
+<title>헬스 프로 — 식단·운동·체중·물 한 화면 건강 기록 | 하루킷 harukit</title>
+<meta name="description" content="오늘 먹은 칼로리와 단백질 합산, 운동 루틴 체크리스트, 체중 추이 그래프, 물 8잔 트래커를 한 화면에서. 날짜별 기록이 내 브라우저에 자동 저장되는 무료 건강 관리 도구.">
 <link rel="canonical" href="https://harukit.kr/tools/health-allinone/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="harukit 하루킷">
-<meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="헬스 프로 — 하루킷 harukit">
-<meta property="og:description" content="식단·운동 루틴·신체 변화를 한 화면에 기록하는 올인원 건강 기록 도구. 가입 없이 내 브라우저에만 저장.">
-<meta property="og:url" content="https://harukit.kr/tools/health-allinone/">
-<meta property="og:image" content="https://harukit.kr/assets/img/og-cover.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="헬스 프로 — 하루킷 harukit">
-<meta name="twitter:description" content="식단·운동 루틴·신체 변화를 한 화면에 기록하는 올인원 건강 기록 도구. 가입 없이 내 브라우저에만 저장.">
-<meta name="twitter:image" content="https://harukit.kr/assets/img/og-cover.png">
-<meta name="theme-color" content="#f2efe8">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f2f7f3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317805a'/%3E%3Cpath d='M32 12c8 10 14 16 14 25a14 14 0 0 1-28 0c0-9 6-15 14-25z' fill='%23b6f24a'/%3E%3C/svg%3E">
 <script>(function(){try{var t=localStorage.getItem('harukit:theme');if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
-<link rel="stylesheet" href="/assets/css/base.css">
-<link rel="stylesheet" href="/assets/css/landing.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "헬스 프로", "url": "https://harukit.kr/tools/health-allinone/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ko-KR", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "식단·운동 루틴·신체 변화를 한 화면에 기록하는 올인원 건강 기록 도구. 가입 없이 내 브라우저에만 저장.", "publisher": {"@type": "Organization", "name": "harukit 하루킷", "url": "https://harukit.kr/"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "기록은 어디에 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "모든 기록은 내 브라우저(localStorage)에만 저장되며 서버로 보내지 않습니다. 브라우저를 바꾸거나 데이터를 지우면 기록도 사라져요."}}, {"@type": "Question", "name": "수치로 건강 상태를 판정해 주나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 헬스 프로는 내가 적은 기록을 정리·시각화하는 도구이며, 의학적 진단이나 처방이 아닙니다. 건강 이상이 걱정되면 의료진과 상담하세요."}}, {"@type": "Question", "name": "운동 루틴은 몇 개까지 만들 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "루틴 개수 제한은 두지 않았어요. 루틴마다 운동 항목을 자유롭게 넣고 지울 수 있습니다."}}, {"@type": "Question", "name": "웹에서도 쓸 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "웹 버전은 준비 중입니다. 지금은 피클 미니앱에서 먼저 기록할 수 있어요."}}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "하루킷", "item": "https://harukit.kr/"}, {"@type": "ListItem", "position": 2, "name": "도구", "item": "https://harukit.kr/#tools"}, {"@type": "ListItem", "position": 3, "name": "헬스 프로", "item": "https://harukit.kr/tools/health-allinone/"}]}</script>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html[data-page="health"]{
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+  --bg:#f1f6f2;--bg-2:#e4efe8;
+  --card:#ffffff;--card-2:#f5faf7;
+  --line:#dce9e0;--line-2:#bfd5c7;
+  --ink:#0f241b;--ink-2:#4a6257;--ink-3:#7c9287;
+  --accent:#157a55;--accent-2:#0e6042;--accent-soft:rgba(21,122,85,.1);
+  --lime:#b7f04b;--lime-ink:#1d3a07;
+  --sky:#2b8fc7;--sky-soft:rgba(43,143,199,.12);
+  --amber:#ee9b2c;--amber-soft:rgba(238,155,44,.14);
+  --rose:#e0566a;--rose-soft:rgba(224,86,106,.12);
+  --shadow:0 12px 34px rgba(15,60,40,.08);
+  color-scheme:light;
+}
+html[data-page="health"][data-theme="dark"]{
+  --bg:#0a1410;--bg-2:#0f1d17;
+  --card:#12211a;--card-2:#172a21;
+  --line:rgba(160,220,190,.14);--line-2:rgba(160,220,190,.3);
+  --ink:#eef8f2;--ink-2:#a8c1b4;--ink-3:#789384;
+  --accent:#4ade80;--accent-2:#22c55e;--accent-soft:rgba(74,222,128,.12);
+  --lime:#b7f04b;--lime-ink:#1d3a07;
+  --sky:#5bb8e8;--sky-soft:rgba(91,184,232,.14);
+  --amber:#f6b24a;--amber-soft:rgba(246,178,74,.14);
+  --rose:#f4778a;--rose-soft:rgba(244,119,138,.14);
+  --shadow:0 18px 42px rgba(0,0,0,.35);
+  color-scheme:dark;
+}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--sans);color:var(--ink);line-height:1.5;min-height:100vh;overflow-x:hidden;
+  background:
+    radial-gradient(760px 420px at 8% -6%, rgba(183,240,75,.18), transparent 62%),
+    radial-gradient(820px 480px at 96% 0%, rgba(43,143,199,.12), transparent 62%),
+    linear-gradient(180deg,var(--bg),var(--bg-2));
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+}
+html[data-theme="dark"] body{background:
+    radial-gradient(760px 420px at 8% -6%, rgba(183,240,75,.08), transparent 62%),
+    radial-gradient(820px 480px at 96% 0%, rgba(43,143,199,.10), transparent 62%),
+    linear-gradient(180deg,var(--bg),var(--bg-2));background-attachment:fixed}
+a{color:inherit}
+button{font-family:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1220px;margin:0 auto;padding:0 28px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 84%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1220px;margin:0 auto;padding:0 28px;height:62px;display:flex;align-items:center;gap:10px}
+.back{font-size:14px;font-weight:800;text-decoration:none;white-space:nowrap}
+.back:hover{color:var(--accent)}
+.sep{color:var(--ink-3)}
+.cur{font-size:14px;font-weight:600;color:var(--ink-2);white-space:nowrap}
+.live{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;background:var(--accent);color:#fff;font-family:var(--mono);font-size:9.5px;font-weight:800;letter-spacing:.14em;white-space:nowrap}
+.live i{width:5px;height:5px;border-radius:50%;background:var(--lime)}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.saved{font-family:var(--mono);font-size:10.5px;letter-spacing:.03em;color:var(--ink-3);white-space:nowrap}
+.saved.on{color:var(--accent)}
+.nav-btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 13px;border-radius:999px;border:1px solid var(--line-2);background:var(--card);font-size:12.5px;font-weight:700;white-space:nowrap}
+.nav-btn:hover{border-color:var(--accent);color:var(--accent)}
+.icon-btn{width:38px;height:38px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line-2);background:var(--card);flex:none}
+.icon-btn:hover{border-color:var(--accent);color:var(--accent)}
+.icon-btn svg{width:17px;height:17px}
+html[data-theme="light"] .i-sun{display:none}
+html[data-theme="dark"] .i-moon{display:none}
+
+/* hero */
+.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;padding:40px 0 22px;flex-wrap:wrap}
+.kicker{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.2em;color:var(--accent)}
+.hero h1{margin:10px 0 0;font-size:clamp(34px,4.6vw,54px);font-weight:900;letter-spacing:-.045em;line-height:1.04;word-break:keep-all}
+.hero h1 em{font-style:normal;color:var(--accent);position:relative}
+.hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:.28em;background:var(--lime);z-index:-1;border-radius:3px;opacity:.85}
+html[data-theme="dark"] .hero h1 em::after{opacity:.35}
+.hero p{margin:12px 0 0;max-width:560px;color:var(--ink-2);font-size:15px;line-height:1.7;word-break:keep-all}
+.datecard{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 12px;box-shadow:var(--shadow);flex:none}
+.date-arrow{width:38px;height:38px;border-radius:50%;border:1px solid var(--line-2);background:var(--card-2);font-size:18px;line-height:1;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.date-arrow:hover{border-color:var(--accent);color:var(--accent)}
+.date-mid{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:136px}
+.date-mid input[type="date"]{border:none;background:transparent;color:var(--ink);font-family:inherit;font-size:14.5px;font-weight:800;text-align:center;padding:0;width:136px;cursor:pointer}
+.date-sub{font-size:11px;font-weight:700;color:var(--accent)}
+.date-today{height:38px;padding:0 13px;border-radius:999px;border:none;background:var(--accent);color:#fff;font-size:12px;font-weight:800;flex:none}
+.date-today:hover{background:var(--accent-2)}
+html[data-theme="dark"] .date-today{color:#062015}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 18px 16px;box-shadow:var(--shadow);min-width:0;position:relative;overflow:hidden}
+.stat::after{content:"";position:absolute;right:-28px;top:-28px;width:96px;height:96px;border-radius:50%;background:var(--tint,var(--accent-soft));pointer-events:none}
+.stat-top{display:flex;align-items:center;gap:8px;position:relative;z-index:1}
+.stat-ic{width:32px;height:32px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;background:var(--tint,var(--accent-soft));color:var(--tcol,var(--accent));flex:none}
+.stat-ic svg{width:17px;height:17px}
+.stat-label{font-size:12.5px;font-weight:800;color:var(--ink-2);letter-spacing:.01em}
+.stat-num{margin-top:12px;display:flex;align-items:baseline;gap:5px;position:relative;z-index:1}
+.stat-num b{font-size:30px;font-weight:900;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
+.stat-num small{font-size:12px;font-weight:700;color:var(--ink-3)}
+.bar{height:7px;border-radius:999px;background:var(--card-2);border:1px solid var(--line);margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:999px;background:var(--bcol,var(--accent));transition:width .35s ease;max-width:100%}
+.stat-foot{margin-top:8px;font-size:11.5px;color:var(--ink-3);font-weight:600;position:relative;z-index:1}
+.stat-foot b{color:var(--tcol,var(--accent));font-weight:800;font-variant-numeric:tabular-nums}
+.stat--kcal{--tint:var(--amber-soft);--tcol:var(--amber);--bcol:var(--amber)}
+.stat--prot{--tint:var(--sky-soft);--tcol:var(--sky);--bcol:var(--sky)}
+.stat--work{--tint:var(--accent-soft);--tcol:var(--accent);--bcol:var(--accent)}
+.stat--water{--tint:var(--sky-soft);--tcol:var(--sky);--bcol:var(--sky)}
+.goals{margin:-4px 0 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 16px}
+.goals summary{cursor:pointer;list-style:none;padding:11px 0;font-size:12.5px;font-weight:700;color:var(--ink-2);display:flex;align-items:center;gap:6px}
+.goals summary::-webkit-details-marker{display:none}
+.goals summary::before{content:"⚙";font-size:12px;color:var(--ink-3)}
+.goals-body{display:flex;gap:18px;flex-wrap:wrap;padding:0 0 14px}
+.goals label{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-2);font-weight:600}
+.goals input{width:84px;height:34px;border-radius:9px;border:1px solid var(--line-2);background:var(--card-2);color:var(--ink);padding:0 8px;font-family:var(--mono);font-size:13px;font-weight:700}
+
+/* layout */
+.cols{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:16px;align-items:start}
+.col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 20px 18px;box-shadow:var(--shadow);min-width:0}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.card-title{display:flex;align-items:center;gap:9px;margin:0;font-size:16.5px;font-weight:900;letter-spacing:-.02em}
+.card-title .dot{width:9px;height:9px;border-radius:3px;background:var(--accent);flex:none}
+.card-title small{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.12em;color:var(--ink-3)}
+.chip-note{font-size:11.5px;font-weight:700;color:var(--ink-2);background:var(--card-2);border:1px solid var(--line);border-radius:999px;padding:5px 11px;white-space:nowrap}
+.chip-note b{color:var(--accent);font-variant-numeric:tabular-nums}
+
+/* meal form */
+form.meal-form{display:grid;grid-template-columns:96px minmax(0,1.4fr) minmax(0,.7fr) minmax(0,.7fr) auto;gap:8px;margin-bottom:10px}
+.fld{display:flex;flex-direction:column;gap:4px;min-width:0}
+.fld label{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.08em;color:var(--ink-3)}
+.inp{height:42px;border-radius:12px;border:1px solid var(--line-2);background:var(--card-2);color:var(--ink);padding:0 11px;font-family:inherit;font-size:13.5px;font-weight:600;min-width:0;width:100%}
+.inp::placeholder{color:var(--ink-3);font-weight:500}
+.inp:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--accent-soft)}
+select.inp{-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink-3) 50%),linear-gradient(135deg,var(--ink-3) 50%,transparent 50%);background-position:calc(100% - 16px) 18px,calc(100% - 11px) 18px;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:26px}
+.add-btn{height:42px;align-self:flex-end;padding:0 16px;border-radius:12px;border:none;background:var(--accent);color:#fff;font-size:13px;font-weight:800;white-space:nowrap}
+html[data-theme="dark"] .add-btn{color:#062015}
+.add-btn:hover{background:var(--accent-2)}
+.quick{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:2px 0 14px}
+.quick span{font-size:11px;font-weight:700;color:var(--ink-3);margin-right:2px}
+.q-chip{height:30px;padding:0 11px;border-radius:999px;border:1px dashed var(--line-2);background:transparent;font-size:11.5px;font-weight:700;color:var(--ink-2)}
+.q-chip:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.meal-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.meal-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--card-2);min-width:0}
+.mtag{font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;flex:none;white-space:nowrap}
+.mt-breakfast{background:var(--amber-soft);color:var(--amber)}
+.mt-lunch{background:var(--accent-soft);color:var(--accent)}
+.mt-dinner{background:var(--sky-soft);color:var(--sky)}
+.mt-snack{background:var(--rose-soft);color:var(--rose)}
+.meal-name{flex:1;min-width:0;font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meal-macros{font-family:var(--mono);font-size:11.5px;color:var(--ink-2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.meal-macros b{color:var(--ink);font-weight:800}
+.del{width:26px;height:26px;border-radius:50%;border:none;background:transparent;color:var(--ink-3);font-size:16px;line-height:1;flex:none}
+.del:hover{color:var(--rose);background:var(--rose-soft)}
+.empty-msg{margin:0;padding:18px 10px;text-align:center;font-size:12.5px;color:var(--ink-3);border:1px dashed var(--line-2);border-radius:14px}
+
+/* water */
+.water-row{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin:4px 0 14px}
+.water-wide{margin-bottom:16px}
+.water-wrap{display:flex;align-items:flex-end;gap:28px;flex-wrap:wrap}
+.water-wrap .water-row{flex:1;min-width:240px;max-width:640px;margin:0}
+.water-wrap .water-foot{flex-direction:column;align-items:flex-end;gap:2px;margin-left:auto}
+.water-wrap .water-foot span{font-size:11px;color:var(--ink-3);font-weight:600}
+.glass{background:transparent;border:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:4px;aspect-ratio:auto;min-width:0}
+.glass svg{width:100%;max-width:38px;height:auto;display:block}
+.glass .g-out{fill:none;stroke:var(--line-2);stroke-width:1.6;stroke-linejoin:round;transition:stroke .15s}
+.glass .g-water{fill:var(--sky);opacity:0;transition:opacity .18s}
+.glass .g-wave{fill:none;stroke:rgba(255,255,255,.75);stroke-width:1.4;opacity:0}
+.glass span{font-family:var(--mono);font-size:9.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.glass:hover .g-out{stroke:var(--sky)}
+.glass.on .g-water{opacity:1}
+.glass.on .g-wave{opacity:1}
+.glass.on .g-out{stroke:var(--sky)}
+.glass.on span{color:var(--sky);font-weight:800}
+.glass.pop svg{animation:pop .22s ease}
+@keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.18)}100%{transform:scale(1)}}
+.water-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;color:var(--ink-2);font-weight:700}
+.water-foot b{color:var(--sky);font-family:var(--mono);font-size:13px}
+
+/* routine */
+.routine-list{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:7px}
+.routine-item{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:14px;border:1px solid var(--line);background:var(--card-2)}
+.routine-item.done{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+.check-btn{width:24px;height:24px;border-radius:8px;border:1.6px solid var(--line-2);background:var(--card);display:inline-flex;align-items:center;justify-content:center;flex:none;padding:0;transition:background .15s,border-color .15s}
+.check-btn svg{width:14px;height:14px;opacity:0;transform:scale(.6);transition:opacity .12s,transform .12s}
+.check-btn[aria-checked="true"]{background:var(--accent);border-color:var(--accent)}
+.check-btn[aria-checked="true"] svg{opacity:1;transform:scale(1)}
+html[data-theme="dark"] .check-btn svg path{stroke:#062015}
+.routine-name{flex:1;min-width:0;font-size:13.5px;font-weight:700;word-break:keep-all}
+.routine-item.done .routine-name{color:var(--ink-2);text-decoration:line-through;text-decoration-color:var(--line-2)}
+.routine-add{display:flex;gap:8px}
+.routine-add .inp{flex:1}
+.done-msg{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:linear-gradient(90deg,var(--accent-soft),transparent);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);font-size:12.5px;font-weight:800;color:var(--accent)}
+
+/* weight */
+.weight-form{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.9fr) auto;gap:8px;margin-bottom:14px}
+.chart-wrap{position:relative;border-radius:16px;border:1px solid var(--line);background:var(--card-2);padding:8px 6px 2px;margin-bottom:12px;overflow:hidden;max-width:580px}
+.weight-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:22px;align-items:start}
+.wg-left,.wg-right{min-width:0}
+.wg-right .weight-list{max-height:360px}
+.chart-wrap svg{display:block;width:100%;height:auto;color:var(--accent)}
+.chart-empty{padding:26px 10px;text-align:center;font-size:12.5px;color:var(--ink-3);border:none;border-radius:0;background:transparent}
+.chart-empty[hidden]{display:none}
+.weight-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;max-height:188px;overflow:auto}
+.w-item{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card-2);font-size:12.5px}
+.w-date{font-family:var(--mono);color:var(--ink-3);font-size:11.5px;width:46px;flex:none}
+.w-kg{font-family:var(--mono);font-weight:800;font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums}
+.w-kg small{font-size:10.5px;color:var(--ink-3);font-weight:600;margin-left:2px}
+.w-delta{font-family:var(--mono);font-size:11px;font-weight:700;margin-left:auto;white-space:nowrap}
+.w-delta.up{color:var(--rose)}
+.w-delta.down{color:var(--accent)}
+.w-delta.flat{color:var(--ink-3)}
+
+/* pickle */
+.pickle{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:22px;align-items:center;margin-top:16px}
+.pickle h2{margin:8px 0 6px;font-size:22px;font-weight:900;letter-spacing:-.02em}
+.pickle p{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.7;word-break:keep-all}
+.pickle .join{display:inline-flex;margin-top:12px;font-size:12.5px;font-weight:800;color:var(--accent);text-decoration:none;border-bottom:1px dashed var(--accent)}
+.prompt-box{background:var(--card-2);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;min-width:0}
+.prompt-box pre{margin:0 0 10px;white-space:pre-wrap;word-break:break-word;font-family:var(--sans);font-size:13px;line-height:1.65;color:var(--ink)}
+.copy-btn{height:38px;padding:0 16px;border-radius:999px;border:none;background:var(--accent);color:#fff;font-size:12.5px;font-weight:800}
+html[data-theme="dark"] .copy-btn{color:#062015}
+.copy-btn:hover{background:var(--accent-2)}
+.copy-btn.ok{background:var(--lime);color:var(--lime-ink)}
+
+/* ad + footer */
+.ad-wrap{max-width:1220px;margin:18px auto 0;padding:0 28px}
+.ad-slot{height:110px;display:flex;align-items:center;justify-content:center;gap:10px;border:1px dashed var(--line-2);border-radius:16px;color:var(--ink-3);font-family:var(--mono);font-size:11px;letter-spacing:.05em;background:var(--card);padding:0 14px;text-align:center}
+.ad-slot .ad-tag{font-size:9px;font-weight:800;letter-spacing:.14em;padding:2px 6px;border:1px solid var(--line-2);border-radius:4px;flex:none}
+footer{padding:22px 0 34px;text-align:center;font-size:12px;color:var(--ink-3)}
+footer b{font-family:var(--mono);letter-spacing:.12em;color:var(--ink-2)}
+
+/* dialog */
+dialog.pk-dialog{width:min(560px,calc(100vw - 28px));border:1px solid var(--line-2);border-radius:22px;background:var(--card);color:var(--ink);padding:0;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+dialog.pk-dialog::backdrop{background:rgba(8,22,16,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.pk-head{display:flex;align-items:flex-start;gap:12px;padding:18px 20px 10px}
+.pk-head h3{margin:0 0 4px;font-size:17px;font-weight:900}
+.pk-head p{margin:0;font-size:12px;color:var(--ink-2);line-height:1.6}
+.pk-x{margin-left:auto;width:30px;height:30px;flex:none;border-radius:50%;border:1px solid var(--line-2);background:var(--card-2);font-size:17px;line-height:1;color:var(--ink-2)}
+.pk-body{padding:0 20px 18px}
+.pk-body textarea{width:100%;min-height:150px;resize:vertical;border-radius:14px;border:1px solid var(--line-2);background:var(--card-2);color:var(--ink);padding:12px;font-family:var(--sans);font-size:13px;line-height:1.6}
+.pk-actions{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.pk-actions a{font-size:12px;font-weight:700;color:var(--accent);text-decoration:none;margin-left:auto}
+.pk-actions .ghost{height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--line-2);background:transparent;font-size:12.5px;font-weight:700;color:var(--ink-2)}
+
+@media (max-width:1020px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cols{grid-template-columns:minmax(0,1fr)}
+  .weight-grid{grid-template-columns:minmax(0,1fr)}
+  .wg-right .weight-list{max-height:280px}
+  .pickle{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:720px){
+  body{background-attachment:scroll}
+  .wrap,.nav-in{padding-left:16px;padding-right:16px}
+  .ad-wrap{padding-left:16px;padding-right:16px}
+  .cur,.sep,.saved{display:none}
+  .hero{padding:26px 0 16px}
+  .datecard{width:100%;justify-content:space-between}
+  .date-mid{flex:1}
+  .card{padding:16px 14px 14px;border-radius:18px}
+  .stat{padding:14px 13px;border-radius:18px}
+  .stat-num b{font-size:25px}
+  form.meal-form{grid-template-columns:1fr 1fr}
+  form.meal-form .fld-name{grid-column:1/-1}
+  form.meal-form .add-btn{grid-column:1/-1;width:100%}
+  .weight-form{grid-template-columns:1fr 1fr}
+  .weight-form .add-btn{grid-column:1/-1;width:100%}
+  .water-row{gap:5px}
+  .nav-btn span.txt{display:none}
+  .nav-btn{padding:0 11px}
+  .meal-macros{font-size:10.5px}
+  .meal-item{gap:7px;padding:9px 9px}
+  .nav-in{gap:8px}
+}
+</style>
 </head>
 <body>
-<header class="masthead">
-  <div class="wrap masthead__in">
-    <a class="brand" href="/" aria-label="하루킷 홈"><b>harukit</b><span class="brand-dot"></span><span class="brand-kr">하루킷</span></a>
-    <nav class="nav-links" aria-label="주요 메뉴">
-      <a href="/#tools" aria-current="page">도구 24</a>
-      <a href="/#games">게임·대전</a>
-      <a href="/ideas/">아이디어 Lab</a>
-      <a href="/#trust">왜 무료인가</a>
-      <a href="/#pickle">피클 비서</a>
-      <a href="/about.html">소개</a>
-    </nav>
-    <div class="masthead__right">
-      <button class="icon-btn" type="button" data-theme-toggle aria-label="다크 모드로 보기">
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="back" href="../../">← 하루킷</a>
+    <span class="sep">/</span>
+    <span class="cur">헬스 프로</span>
+    <span class="live"><i></i>LIVE</span>
+    <div class="nav-right">
+      <span class="saved" id="saved" aria-live="polite">자동 저장됨</span>
+      <button class="nav-btn" type="button" data-open-pickle aria-label="피클 비서로 채우기">✦ <span class="txt">피클 비서로 채우기</span></button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="다크 모드로 보기" title="테마 전환">
         <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a1 1 0 0 0-1.2-1.2A9.5 9.5 0 1 0 21.7 15.7a1 1 0 0 0-1.2-1.2Z"/></svg>
         <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
       </button>
-      <a class="btn btn--ink btn--sm" href="https://pickle.com/i/NQ3TF485" target="_blank" rel="noopener noreferrer">피클 시작하기 <span aria-hidden="true">↗</span></a>
     </div>
   </div>
-  <nav class="subnav" aria-label="간편 메뉴">
-    <a href="/#tools">도구 24</a>
-    <a href="/#games">게임·대전</a>
-    <a href="/ideas/">아이디어 Lab</a>
-    <a href="/#trust">왜 무료인가</a>
-    <a href="/#pickle">피클 비서</a>
-    <a href="/about.html">소개</a>
-    <a href="/contact.html">문의</a>
-  </nav>
 </header>
-<main>
-  <div class="wrap">
-    <nav class="crumb" aria-label="위치"> <a href="/">하루킷</a> <span>/</span> <a href="/#tools">도구 24</a> <span>/</span> <b>헬스 프로</b></nav>
 
-    <section class="lp-hero" style="--t-bg:#0d3b2e;--t-ink:#e9fff5;--t-sub:#9fd7bf;--t-accent:#c8ff4d;--t-shadow:#c8ff4d;--t-chip:#c8ff4d;--t-chip-ink:#0d3b2e">
-      <div class="lp-hero__in">
-        <div class="lp-hero__copy">
-          <div class="lp-badges">
-            <span class="lp-badge">17 · 일상</span>
-            <span class="lp-status">GUIDE · 웹 버전 준비 중</span>
-            <span class="lp-credit" data-credit="제작 · @dopro"><b>제작</b> @dopro</span>
-          </div>
-          <h1>헬스 프로</h1>
-          <p class="lp-tag">식단·운동 루틴·신체 변화 추이를 한 화면에 모은 올인원 건강 기록.</p>
-          <div class="lp-hero__btns">
-            <button class="lp-btn lp-btn--solid" type="button" data-pickle="health-allinone">✦ 피클 비서로 자동 채우기</button><a class="lp-btn" href="https://pickle.com/i/NQ3TF485" target="_blank" rel="noopener noreferrer">피클 미니앱에서 먼저 쓰기</a>
-          </div>
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <div class="kicker">HEALTH PRO · DAILY ALL-IN-ONE</div>
+      <h1><em>헬스</em> 프로</h1>
+      <p>오늘의 식단(칼로리·단백질), 운동 루틴, 체중 추이, 물 8잔까지 한 화면에서. 날짜별로 적으면 하루의 건강 흐름이 그대로 보입니다.</p>
+    </div>
+    <div class="datecard" aria-label="날짜 선택">
+      <button class="date-arrow" id="datePrev" type="button" aria-label="이전 날">‹</button>
+      <div class="date-mid">
+        <input type="date" id="datePick" aria-label="기록 날짜">
+        <span class="date-sub" id="dateSub">오늘</span>
+      </div>
+      <button class="date-arrow" id="dateNext" type="button" aria-label="다음 날">›</button>
+      <button class="date-today" id="dateToday" type="button">오늘</button>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats" aria-label="오늘 요약">
+    <div class="stat stat--kcal">
+      <div class="stat-top">
+        <span class="stat-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.5 4.2 6.5 7.2 6.5 11.2a6.5 6.5 0 0 1-13 0C5.5 10.2 8.5 7.2 12 3Z"/><path d="M12 13.5c1.3 1.5 2.2 2.4 2.2 3.7a2.2 2.2 0 0 1-4.4 0c0-1.3.9-2.2 2.2-3.7Z"/></svg></span>
+        <span class="stat-label">칼로리</span>
+      </div>
+      <div class="stat-num"><b id="kcalNow">0</b><small>/ <span id="kcalGoal">2000</span> kcal</small></div>
+      <div class="bar"><i id="kcalBar"></i></div>
+      <div class="stat-foot" id="kcalFoot">남은 칼로리 <b>2,000</b> kcal</div>
+    </div>
+    <div class="stat stat--prot">
+      <div class="stat-top">
+        <span class="stat-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15.5c3.5-5.5 9-8 15.5-8.5-.5 6.5-3.5 12-9.5 13.5-2.5.6-4.8-.2-6-1.5"/><path d="M4 20l5-5"/></svg></span>
+        <span class="stat-label">단백질</span>
+      </div>
+      <div class="stat-num"><b id="protNow">0</b><small>/ <span id="protGoal">120</span> g</small></div>
+      <div class="bar"><i id="protBar"></i></div>
+      <div class="stat-foot" id="protFoot">남은 단백질 <b>120</b> g</div>
+    </div>
+    <div class="stat stat--work">
+      <div class="stat-top">
+        <span class="stat-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 7.5v9M17.5 7.5v9M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg></span>
+        <span class="stat-label">운동 루틴</span>
+      </div>
+      <div class="stat-num"><b id="workDone">0</b><small>/ <span id="workTotal">0</span> 완료</small></div>
+      <div class="bar"><i id="workBar"></i></div>
+      <div class="stat-foot" id="workFoot">오늘 남은 루틴 <b>0</b>개</div>
+    </div>
+    <div class="stat stat--water">
+      <div class="stat-top">
+        <span class="stat-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c4 4.8 6.5 8 6.5 11.2a6.5 6.5 0 0 1-13 0C5.5 11.5 8 8.3 12 3.5Z"/></svg></span>
+        <span class="stat-label">물 섭취</span>
+      </div>
+      <div class="stat-num"><b id="waterNow">0</b><small>/ 8잔</small></div>
+      <div class="bar"><i id="waterBar"></i></div>
+      <div class="stat-foot" id="waterFoot"><b>0</b> ml · 목표 2,000 ml</div>
+    </div>
+  </section>
+
+  <details class="goals">
+    <summary>오늘의 목표 수정 (칼로리 · 단백질)</summary>
+    <div class="goals-body">
+      <label>칼로리 목표 <input type="number" id="goalKcal" min="800" max="6000" step="50" inputmode="numeric"> kcal</label>
+      <label>단백질 목표 <input type="number" id="goalProtein" min="20" max="400" step="5" inputmode="numeric"> g</label>
+    </div>
+  </details>
+
+  <div class="cols">
+    <!-- MEALS -->
+    <section class="card" aria-labelledby="mealTitle">
+        <div class="card-head">
+          <h2 class="card-title" id="mealTitle"><span class="dot"></span>오늘의 식단 <small>MEALS</small></h2>
+          <span class="chip-note" id="mealTotal">합계 <b>0</b> kcal · 단백질 <b>0</b> g</span>
         </div>
-        <div class="lp-art" aria-hidden="true">
-          <span class="lp-art__no">17</span>
-          <div class="lp-art__tile"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 24v16M24 20v24M40 20v24M46 24v16"/><path d="M8 28v8M56 28v8"/><path d="M24 32h16"/></svg></div>
-          <span class="lp-art__chip lp-art__chip--a">식단 · 루틴 · 신체 변화</span>
-          <span class="lp-art__chip lp-art__chip--b">올인원 건강 기록</span>
+        <form class="meal-form" id="mealForm" autocomplete="off">
+          <div class="fld fld-type">
+            <label for="mealType">식사</label>
+            <select class="inp" id="mealType">
+              <option value="breakfast">아침</option>
+              <option value="lunch">점심</option>
+              <option value="dinner">저녁</option>
+              <option value="snack">간식</option>
+            </select>
+          </div>
+          <div class="fld fld-name">
+            <label for="mealName">음식</label>
+            <input class="inp" id="mealName" type="text" maxlength="40" placeholder="예: 닭가슴살 샐러드" required>
+          </div>
+          <div class="fld">
+            <label for="mealKcal">칼로리</label>
+            <input class="inp" id="mealKcal" type="number" min="0" max="5000" step="1" inputmode="numeric" placeholder="kcal">
+          </div>
+          <div class="fld">
+            <label for="mealProtein">단백질</label>
+            <input class="inp" id="mealProtein" type="number" min="0" max="500" step="0.1" inputmode="decimal" placeholder="g">
+          </div>
+          <button class="add-btn" type="submit">+ 추가</button>
+        </form>
+        <div class="quick" aria-label="빠른 추가">
+          <span>빠른 추가</span>
+          <button class="q-chip" type="button" data-quick="닭가슴살 100g|165|31">닭가슴살 100g</button>
+          <button class="q-chip" type="button" data-quick="계란 2개|140|12">계란 2개</button>
+          <button class="q-chip" type="button" data-quick="프로틴 쉐이크|120|25">프로틴 쉐이크</button>
+          <button class="q-chip" type="button" data-quick="현미밥 1공기|310|7">현미밥 1공기</button>
+          <button class="q-chip" type="button" data-quick="바나나 1개|105|1.3">바나나 1개</button>
+        </div>
+        <ul class="meal-list" id="mealList" aria-label="식단 목록"></ul>
+      </section>
+
+    <!-- ROUTINE -->
+    <section class="card" aria-labelledby="workTitle">
+        <div class="card-head">
+          <h2 class="card-title" id="workTitle"><span class="dot"></span>운동 루틴 <small>WORKOUT</small></h2>
+          <span class="chip-note" id="workChip">0 / 0 완료</span>
+        </div>
+        <p class="done-msg" id="doneMsg" hidden>오늘 루틴 완료! 내일도 이 흐름 그대로 가요.</p>
+        <ul class="routine-list" id="routineList" aria-label="운동 루틴 체크리스트"></ul>
+        <form class="routine-add" id="routineForm" autocomplete="off">
+          <input class="inp" id="routineInput" type="text" maxlength="36" placeholder="운동 항목 추가 (예: 데드리프트 3세트)" aria-label="운동 항목 추가">
+          <button class="add-btn" type="submit">+ 추가</button>
+        </form>
+      </section>
+  </div>
+
+  <!-- WATER -->
+  <section class="card water-wide" aria-labelledby="waterTitle">
+    <div class="card-head">
+      <h2 class="card-title" id="waterTitle"><span class="dot" style="background:var(--sky)"></span>물 섭취 <small>WATER · 8잔</small></h2>
+      <span class="chip-note" id="waterChip">0 / 8잔</span>
+    </div>
+    <div class="water-wrap">
+      <div class="water-row" id="waterRow" role="group" aria-label="물 섭취 8잔"></div>
+      <div class="water-foot"><span>한 잔 = 250 ml</span><b id="waterMl">0 ml / 2,000 ml</b></div>
+    </div>
+  </section>
+
+  <!-- WEIGHT -->
+  <section class="card weight-wide" aria-labelledby="weightTitle">
+    <div class="card-head">
+      <h2 class="card-title" id="weightTitle"><span class="dot" style="background:var(--amber)"></span>신체 기록 <small>WEIGHT</small></h2>
+      <span class="chip-note" id="weightChip">기록 0회</span>
+    </div>
+    <div class="weight-grid">
+      <div class="wg-left">
+        <form class="weight-form" id="weightForm" autocomplete="off">
+          <div class="fld">
+            <label for="weightDate">날짜</label>
+            <input class="inp" id="weightDate" type="date">
+          </div>
+          <div class="fld">
+            <label for="weightKg">체중 (kg)</label>
+            <input class="inp" id="weightKg" type="number" min="20" max="300" step="0.1" inputmode="decimal" placeholder="72.4" required>
+          </div>
+          <button class="add-btn" type="submit">+ 기록</button>
+        </form>
+        <div class="chart-wrap">
+          <svg id="weightSvg" viewBox="0 0 360 168" role="img" aria-label="체중 추이 그래프" hidden>
+            <defs>
+              <linearGradient id="wgrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="currentColor" stop-opacity=".28"/>
+                <stop offset="100%" stop-color="currentColor" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <g id="weightG"></g>
+          </svg>
+          <p class="chart-empty" id="chartEmpty">체중을 기록하면 최근 추이가 이곳에 그려져요.</p>
         </div>
       </div>
-    </section>
-
-    <section class="lp-intro">
-      <span class="lp-side-t">Why this tool</span>
-      <p>식단은 한 앱, 운동은 또 다른 앱, 몸무게는 메모장. 흩어져 있던 건강 기록을 <b>헬스 프로</b> 한 장에 모으세요. 오늘 먹은 것, 한 운동 루틴, 체중·체지방 같은 신체 변화를 <b>한 줄로 이어 보여 주는</b> 올인원 건강 기록이에요.</p>
-    </section>
-
-    <section aria-label="주요 기능">
-      <div class="lp-features"><div class="lp-feature"><span class="no">01</span><h3>식단 기록</h3><p>끼니별로 먹은 음식과 시간을 적으면 하루 섭취 기록이 한눈에 정리돼요.</p></div><div class="lp-feature"><span class="no">02</span><h3>운동 루틴 체크</h3><p>내가 정한 운동 루틴을 체크리스트로 만들어 두고, 한 세트씩 완료해요.</p></div><div class="lp-feature"><span class="no">03</span><h3>신체 변화 추이</h3><p>체중·체지방·허리둘레를 기록하면 변화 추이를 그래프로 보여 줘요.</p></div></div>
-    </section>
-
-    <section class="lp-how">
-      <div>
-        <span class="lp-side-t">How to use</span>
-        <h2 class="lp-h2">이렇게 씁니다</h2>
-        <div class="lp-steps"><div class="lp-step"><span class="n">01</span><div><h3>오늘의 식단 적기</h3><p>아침·점심·저녁에 먹은 것을 간단히 적어요. 자주 먹는 메뉴는 즐겨찾기로 남겨 두면 빨라요.</p></div></div><div class="lp-step"><span class="n">02</span><div><h3>운동 루틴 만들기</h3><p>루틴 이름과 운동 종류를 넣어 체크리스트를 만들어요. 오늘 완료한 루틴은 체크해요.</p></div></div><div class="lp-step"><span class="n">03</span><div><h3>신체 기록 남기기</h3><p>같은 시간대에 체중·체지방·허리둘레를 적으면 변화가 더 정확하게 보여요.</p></div></div><div class="lp-step"><span class="n">04</span><div><h3>주간 추이 확인</h3><p>일주일 단위로 식단·운동·변화를 돌아보고 다음 주 목표를 하나 정해요.</p></div></div></div>
-      </div>
-      <aside class="lp-aside">
-        <div class="lp-box">
-          <h3>이런 분께 좋아요</h3>
-          <ul><li>식단과 운동 기록을 한곳에서 보고 싶은 분</li><li>다이어트·근력 운동 루틴을 꾸준히 체크하고 싶은 분</li><li>체중 변화를 그래프로 따라가고 싶은 분</li><li>기록 앱 여러 개를 오가는 게 귀찮은 분</li></ul>
-        </div>
-        <div class="lp-box lp-box--tone" style="--t-bg:#0d3b2e;--t-ink:#e9fff5;--t-sub:#9fd7bf;--t-accent:#c8ff4d;--t-shadow:#c8ff4d;--t-chip:#c8ff4d;--t-chip-ink:#0d3b2e"><h3>피클 비서로 자동 채우기</h3><p>‘피클 비서로 자동 채우기’를 누르고 나온 문구를 복사해 피클(김비서) 채팅에 붙여넣으면, 비서가 연결된 메일·캘린더를 읽고 이 도구를 대신 채워 줍니다.</p><button class="lp-btn lp-btn--solid" type="button" data-pickle="health-allinone">✦ 프롬프트 복사하기</button></div>
-      </aside>
-    </section>
-
-    <div class="lp-ad-row">
-      <!-- Google AdSense 슬롯: 출시 시 .ad-slot 박스를 <ins class="adsbygoogle"> 코드로 교체 (높이 110px 고정) -->
-      <div class="ad-slot ad-slot--leader" data-ad-slot="guide-health-allinone" role="complementary" aria-label="광고">
-        <span class="ad-tag">AD</span> Advertisement · Google AdSense 반응형 (728×90 / 320×100)
+      <div class="wg-right">
+        <ul class="weight-list" id="weightList" aria-label="체중 기록 목록"></ul>
       </div>
     </div>
+  </section>
 
-    <section class="lp-faq" aria-label="자주 묻는 질문">
-      <span class="lp-side-t">FAQ</span>
-      <h2 class="lp-h2">자주 묻는 질문</h2>
-      <div class="lp-faq__grid">
-        <p class="section-note">더 궁금한 점은 <a href="/contact.html" style="border-bottom:2px solid var(--accent);font-weight:700">문의 페이지</a>로 알려 주세요.</p>
-        <div><details open><summary>기록은 어디에 저장되나요?</summary><p>모든 기록은 내 브라우저(localStorage)에만 저장되며 서버로 보내지 않습니다. 브라우저를 바꾸거나 데이터를 지우면 기록도 사라져요.</p></details><details><summary>수치로 건강 상태를 판정해 주나요?</summary><p>아니요. 헬스 프로는 내가 적은 기록을 정리·시각화하는 도구이며, 의학적 진단이나 처방이 아닙니다. 건강 이상이 걱정되면 의료진과 상담하세요.</p></details><details><summary>운동 루틴은 몇 개까지 만들 수 있나요?</summary><p>루틴 개수 제한은 두지 않았어요. 루틴마다 운동 항목을 자유롭게 넣고 지울 수 있습니다.</p></details><details><summary>웹에서도 쓸 수 있나요?</summary><p>웹 버전은 준비 중입니다. 지금은 피클 미니앱에서 먼저 기록할 수 있어요.</p></details></div>
-      </div>
-    </section>
-
-    <section class="lp-related" aria-label="함께 쓰면 좋은 도구">
-      <span class="lp-side-t">Related tools</span>
-      <h2 class="lp-h2">함께 쓰면 좋은 도구</h2>
-      <div class="lp-rel-grid"><a class="lp-rel" href="/tools/morning-outfit-board/" style="--r-bg:#cde3ff;--r-ink:#0b2b6b;--r-sub:#40598f;--r-shadow:#1e5bff;--r-border:#0b2b6b"><span class="no">06 · 일상</span><h3>출발 브리핑</h3><p>날씨·일정 보고 옷차림, 챙길 것, 출발 시각까지.</p><span class="go">도구 보기 →</span></a><a class="lp-rel" href="/tools/pickle-language-school/" style="--r-bg:#fff1bd;--r-ink:#3a2a00;--r-sub:#7a6420;--r-shadow:#e0481f;--r-border:#3a2a00"><span class="no">16 · 성장·학습</span><h3>피클 전화어학당</h3><p>매일 지정 시간, 피클이 전화를 걸어 함께하는 5개국어 회화 수업.</p><span class="go">도구 보기 →</span></a><a class="lp-rel" href="/tools/pro-drum-studio/" style="--r-bg:#9b5cff;--r-ink:#ffffff;--r-sub:#eadfff;--r-shadow:#2a0d66;--r-border:#1c0833"><span class="no">19 · 성장·학습</span><h3>프로 드럼 연습실</h3><p>9패드 멀티터치 드럼과 메트로놈으로 박자를 맞추는 리듬 연습실.</p><span class="go">도구 보기 →</span></a></div>
-    </section>
-
-    <section class="lp-lab" aria-label="아이디어 Lab">
-      <div>
-        <span class="lp-side-t">Idea Lab — 같이 만드는 하루킷</span>
-        <h2 class="lp-h2">이런 도구의 아이디어, 누구나 낼 수 있어요.</h2>
-        <p>티켓도 코딩도 필요 없어요. 채택된 아이디어는 도구로 만들고 카드·상세 페이지에 <b>‘아이디어 제공: @피클이름’</b>을 영구 표기합니다. 수익화 포인트 리워드는 운영 정책에 따라 적립되는 커뮤니티 리워드로, <b>현재 준비 중</b>입니다.</p>
-      </div>
-      <a class="lp-btn" href="/ideas/">아이디어 Lab 가기 <span aria-hidden="true">→</span></a>
-    </section>
-
-    <section class="lp-cta">
-      <div>
-        <h2>이 도구는 <em>피클 미니앱</em>에서 지금 쓸 수 있어요.</h2>
-        <p>웹 버전은 순차 공개 중입니다. 지금은 ‘피클 비서로 자동 채우기’로 프롬프트를 복사해 피클 채팅에 붙여넣으면 바로 사용할 수 있어요.</p>
-      </div>
-      <button class="lp-btn" type="button" data-pickle="health-allinone">✦ 피클 비서로 채우기</button>
-    </section>
-  </div>
+  <!-- PICKLE -->
+  <section class="card pickle" id="pickle" aria-labelledby="pickleTitle">
+    <div>
+      <div class="kicker">PICKLE ASSISTANT</div>
+      <h2 id="pickleTitle">피클 비서로 채우기</h2>
+      <p>아래 프롬프트를 복사해 피클 채팅에 붙여넣으면, 비서가 오늘의 식단·운동·체중 기록 초안을 대신 정리해 줍니다.</p>
+      <a class="join" href="https://pickle.com/i/NQ3TF485" target="_blank" rel="noopener noreferrer">피클 시작하기 · 도프로 님 초대 링크 ↗</a>
+    </div>
+    <div class="prompt-box">
+      <pre id="promptText"></pre>
+      <button class="copy-btn" id="copyPrompt" type="button">프롬프트 복사</button>
+    </div>
+  </section>
 </main>
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <a class="brand" href="/"><b>harukit</b><span class="brand-dot"></span><span class="brand-kr">하루킷</span></a>
-        <p>하루의 잔머리를 도구로 만듭니다. 돈·일정·일상·게임까지 24가지 도구를 가입 없이 브라우저에서 바로. 아이디어를 나누고 함께 키우는 커뮤니티 공간.</p>
-      </div>
-      <div class="footer-col">
-        <h4>Tools</h4>
-        <ul>
-          <li><a href="/tools/subscription-radar/">숨은 구독료 레이더</a></li>
-          <li><a href="/tools/life-receipt/">내 인생 영수증</a></li>
-          <li><a href="/tools/contract-shield/">독소조항 판독기</a></li>
-          <li><a href="/tools/travel-split/">여행 경비 정산기</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>More Tools</h4>
-        <ul>
-          <li><a href="/tools/pickle-arena/">피클 비서 아레나</a></li>
-          <li><a href="/tools/war-hero/">전쟁히어로</a></li>
-          <li><a href="/tools/pickle-language-school/">피클 전화어학당</a></li>
-          <li><a href="/tools/tour-board/">투어 일정·안내 보드</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>harukit</h4>
-        <ul>
-          <li><a href="/ideas/">아이디어 Lab</a></li>
-          <li><a href="/#games">게임·대전 아레나</a></li>
-          <li><a href="/about.html">소개</a></li>
-          <li><a href="/contact.html">문의</a></li>
-          <li><a href="/privacy.html">개인정보처리방침</a></li>
-          <li><a href="/terms.html">이용약관</a></li>
-          <li><a href="https://pickle.com/i/NQ3TF485" target="_blank" rel="noopener noreferrer">피클 무료 가입 ↗</a></li>
-        </ul>
-      </div>
+
+<div class="ad-wrap">
+  <div class="ad-slot" data-ad-slot="health-bottom" role="complementary" aria-label="광고">
+    <span class="ad-tag">AD</span>
+    <span>Advertisement · Google AdSense 반응형 (728×90 / 320×100) · 고정 높이 110px</span>
+  </div>
+</div>
+
+<footer><b>HARUKIT</b> · 헬스 프로 · 기록은 의학적 진단이 아니며 내 브라우저에만 저장됩니다</footer>
+
+<dialog class="pk-dialog" id="pickleDialog" aria-labelledby="pkTitle">
+  <div class="pk-head">
+    <div>
+      <h3 id="pkTitle">헬스 프로를 피클 비서로 채우기</h3>
+      <p>아래 문구를 복사해 피클 채팅에 붙여넣으세요. 복사한 내용은 내가 확인한 뒤에 보냅니다.</p>
+    </div>
+    <button class="pk-x" type="button" data-close-dialog aria-label="닫기">×</button>
+  </div>
+  <div class="pk-body">
+    <textarea id="pkText" readonly aria-label="피클 프롬프트"></textarea>
+    <div class="pk-actions">
+      <button class="copy-btn" id="pkCopy" type="button">프롬프트 복사</button>
+      <button class="ghost" type="button" data-close-dialog>닫기</button>
+      <a href="https://pickle.com/i/NQ3TF485" target="_blank" rel="noopener noreferrer">피클 시작하기 ↗</a>
     </div>
   </div>
-  <div class="footer-giant" aria-hidden="true">harukit<span>.</span></div>
-  <div class="wrap">
-    <div class="footer-legal">
-      <span>© 2026 harukit. All rights reserved.</span>
-      <span>Made for the everyday.</span>
-      <span class="sep">harukit.kr</span>
-    </div>
-  </div>
-</footer>
-<script src="/assets/js/base.js"></script>
+</dialog>
+
+<script>
+(function(){
+  "use strict";
+  var KEY = "harukit:health-allinone";
+  var MEAL_NAMES = { breakfast:"아침", lunch:"점심", dinner:"저녁", snack:"간식" };
+  var WEEK = ["일","월","화","수","목","금","토"];
+
+  function pad2(n){ return String(n).padStart(2,"0"); }
+  function ymd(d){ return d.getFullYear() + "-" + pad2(d.getMonth()+1) + "-" + pad2(d.getDate()); }
+  function parseYmd(s){ var a = String(s).split("-").map(Number); return new Date(a[0], (a[1]||1)-1, a[2]||1); }
+  function addDays(s, n){ var d = parseYmd(s); d.setDate(d.getDate() + n); return ymd(d); }
+  function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+  function num(v){ var n = Number(v); return isFinite(n) ? n : 0; }
+  function fmtNum(n){ return Math.round(n).toLocaleString("ko-KR"); }
+  function fmt1(n){ var r = Math.round(n*10)/10; return (Math.abs(r - Math.round(r)) < 0.001) ? String(Math.round(r)) : r.toFixed(1); }
+
+  var today = ymd(new Date());
+  var currentDate = today;
+
+  var state = {
+    goals: { kcal: 2000, protein: 120 },
+    routine: [
+      { id: "r1", name: "스쿼트 3세트" },
+      { id: "r2", name: "푸시업 3세트" },
+      { id: "r3", name: "러닝 30분" },
+      { id: "r4", name: "플랭크 3세트" },
+      { id: "r5", name: "스트레칭 10분" }
+    ],
+    weights: [],
+    logs: {}
+  };
+
+  var el = {};
+  ["saved","datePick","dateSub","datePrev","dateNext","dateToday",
+   "kcalNow","kcalGoal","kcalBar","kcalFoot","protNow","protGoal","protBar","protFoot",
+   "workDone","workTotal","workBar","workFoot","waterNow","waterBar","waterFoot",
+   "goalKcal","goalProtein",
+   "mealForm","mealType","mealName","mealKcal","mealProtein","mealList","mealTotal",
+   "waterRow","waterChip","waterMl",
+   "workChip","doneMsg","routineList","routineForm","routineInput",
+   "weightChip","weightForm","weightDate","weightKg","weightSvg","weightG","chartEmpty","weightList",
+   "promptText","copyPrompt","pickleDialog","pkText","pkCopy"
+  ].forEach(function(id){ el[id] = document.getElementById(id); });
+
+  /* ───────── storage ───────── */
+  var savedTimer = null;
+  function save(){
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){}
+    el.saved.textContent = "저장됨 ✓";
+    el.saved.classList.add("on");
+    clearTimeout(savedTimer);
+    savedTimer = setTimeout(function(){ el.saved.textContent = "자동 저장됨"; el.saved.classList.remove("on"); }, 1300);
+  }
+  function load(){
+    try {
+      var raw = localStorage.getItem(KEY);
+      if(!raw) return;
+      var d = JSON.parse(raw);
+      if(!d || typeof d !== "object") return;
+      if(d.goals && typeof d.goals === "object"){
+        var gk = Number(d.goals.kcal), gp = Number(d.goals.protein);
+        if(gk >= 800 && gk <= 6000) state.goals.kcal = Math.round(gk);
+        if(gp >= 20 && gp <= 400) state.goals.protein = Math.round(gp);
+      }
+      if(Array.isArray(d.routine)){
+        var rr = d.routine.filter(function(r){ return r && typeof r.name === "string" && r.name.trim(); }).map(function(r){
+          return { id: String(r.id || uid()), name: r.name.slice(0,36) };
+        });
+        if(rr.length || Array.isArray(d.routine)) state.routine = rr;
+      }
+      if(Array.isArray(d.weights)){
+        state.weights = d.weights.filter(function(w){ return w && typeof w.kg === "number" && isFinite(w.kg) && /^\d{4}-\d{2}-\d{2}$/.test(w.date); })
+          .map(function(w){ return { id: String(w.id || uid()), date: w.date, kg: Math.round(w.kg*10)/10 }; });
+      }
+      if(d.logs && typeof d.logs === "object"){
+        Object.keys(d.logs).forEach(function(k){
+          var l = d.logs[k];
+          if(!l || typeof l !== "object" || !/^\d{4}-\d{2}-\d{2}$/.test(k)) return;
+          state.logs[k] = {
+            meals: Array.isArray(l.meals) ? l.meals.filter(function(m){ return m && typeof m.name === "string"; }).map(function(m){
+              return { id: String(m.id || uid()), meal: MEAL_NAMES[m.meal] ? m.meal : "snack", name: m.name.slice(0,40), kcal: Math.max(0, num(m.kcal)), protein: Math.max(0, num(m.protein)) };
+            }) : [],
+            checks: (l.checks && typeof l.checks === "object") ? l.checks : {},
+            water: Math.max(0, Math.min(8, Math.round(num(l.water))))
+          };
+        });
+      }
+    } catch(e){}
+  }
+  function getLog(date){
+    if(!state.logs[date]) state.logs[date] = { meals: [], checks: {}, water: 0 };
+    var l = state.logs[date];
+    if(!Array.isArray(l.meals)) l.meals = [];
+    if(!l.checks || typeof l.checks !== "object") l.checks = {};
+    if(typeof l.water !== "number") l.water = 0;
+    return l;
+  }
+
+  /* ───────── date nav ───────── */
+  function renderDate(){
+    el.datePick.value = currentDate;
+    var diffDays = Math.round((parseYmd(currentDate) - parseYmd(today)) / 86400000);
+    var sub = diffDays === 0 ? "오늘" : diffDays === -1 ? "어제" : diffDays === 1 ? "내일" : (currentDate.slice(0,4) + "년 " + Number(currentDate.slice(5,7)) + "월 " + Number(currentDate.slice(8,10)) + "일 (" + WEEK[parseYmd(currentDate).getDay()] + ")");
+    el.dateSub.textContent = sub;
+    el.dateToday.disabled = (diffDays === 0);
+    el.dateToday.style.opacity = diffDays === 0 ? ".55" : "1";
+  }
+  el.datePrev.addEventListener("click", function(){ currentDate = addDays(currentDate, -1); renderAll(); });
+  el.dateNext.addEventListener("click", function(){ currentDate = addDays(currentDate, 1); renderAll(); });
+  el.dateToday.addEventListener("click", function(){ currentDate = today; renderAll(); });
+  el.datePick.addEventListener("change", function(){
+    if(/^\d{4}-\d{2}-\d{2}$/.test(el.datePick.value)){ currentDate = el.datePick.value; renderAll(); }
+  });
+
+  /* ───────── summary ───────── */
+  function renderSummary(){
+    var log = getLog(currentDate);
+    var kcal = 0, prot = 0;
+    log.meals.forEach(function(m){ kcal += num(m.kcal); prot += num(m.protein); });
+    var g = state.goals;
+    el.kcalNow.textContent = fmtNum(kcal);
+    el.kcalGoal.textContent = fmtNum(g.kcal);
+    el.kcalBar.style.width = Math.min(100, g.kcal > 0 ? (kcal / g.kcal * 100) : 0) + "%";
+    if(kcal > g.kcal) el.kcalFoot.innerHTML = "목표 초과 <b>" + fmtNum(kcal - g.kcal) + "</b> kcal";
+    else el.kcalFoot.innerHTML = "남은 칼로리 <b>" + fmtNum(g.kcal - kcal) + "</b> kcal";
+
+    el.protNow.textContent = fmt1(prot);
+    el.protGoal.textContent = fmtNum(g.protein);
+    el.protBar.style.width = Math.min(100, g.protein > 0 ? (prot / g.protein * 100) : 0) + "%";
+    el.protFoot.innerHTML = prot > g.protein ? "목표 초과 <b>" + fmt1(prot - g.protein) + "</b> g" : "남은 단백질 <b>" + fmt1(g.protein - prot) + "</b> g";
+
+    var total = state.routine.length, done = 0;
+    state.routine.forEach(function(r){ if(log.checks[r.id]) done++; });
+    el.workDone.textContent = done;
+    el.workTotal.textContent = total;
+    el.workBar.style.width = Math.min(100, total ? (done / total * 100) : 0) + "%";
+    el.workFoot.innerHTML = total === 0 ? "루틴 항목을 추가해 보세요" : (done >= total ? "오늘 루틴 <b>완료</b>!" : "오늘 남은 루틴 <b>" + (total - done) + "</b>개");
+    el.workChip.innerHTML = "<b>" + done + "</b> / " + total + " 완료";
+    el.doneMsg.hidden = !(total > 0 && done === total);
+
+    var w = Math.max(0, Math.min(8, log.water || 0));
+    el.waterNow.textContent = w;
+    el.waterBar.style.width = (w / 8 * 100) + "%";
+    el.waterFoot.innerHTML = "<b>" + fmtNum(w * 250) + "</b> ml · 목표 2,000 ml";
+    el.waterChip.textContent = w + " / 8잔";
+    el.waterMl.textContent = fmtNum(w * 250) + " ml / 2,000 ml";
+
+    el.mealTotal.innerHTML = "합계 <b>" + fmtNum(kcal) + "</b> kcal · 단백질 <b>" + fmt1(prot) + "</b> g";
+  }
+
+  /* ───────── meals ───────── */
+  function renderMeals(){
+    var log = getLog(currentDate);
+    if(!log.meals.length){
+      el.mealList.innerHTML = '<li><p class="empty-msg">아직 기록한 식단이 없어요. 위에서 음식을 추가하거나 빠른 추가를 눌러 보세요.</p></li>';
+      return;
+    }
+    el.mealList.innerHTML = "";
+    log.meals.forEach(function(m){
+      var li = document.createElement("li");
+      li.className = "meal-item";
+      var tag = document.createElement("span");
+      tag.className = "mtag mt-" + m.meal;
+      tag.textContent = MEAL_NAMES[m.meal] || "간식";
+      var name = document.createElement("span");
+      name.className = "meal-name";
+      name.textContent = m.name;
+      var macros = document.createElement("span");
+      macros.className = "meal-macros";
+      macros.innerHTML = "<b>" + fmtNum(m.kcal) + "</b> kcal · <b>" + fmt1(m.protein) + "</b> g";
+      var del = document.createElement("button");
+      del.className = "del"; del.type = "button"; del.setAttribute("aria-label", m.name + " 삭제"); del.textContent = "×";
+      del.addEventListener("click", function(){
+        var i = log.meals.indexOf(m);
+        if(i >= 0){ log.meals.splice(i, 1); save(); renderMeals(); renderSummary(); }
+      });
+      li.appendChild(tag); li.appendChild(name); li.appendChild(macros); li.appendChild(del);
+      el.mealList.appendChild(li);
+    });
+  }
+  function addMeal(meal, name, kcal, protein){
+    var log = getLog(currentDate);
+    log.meals.push({ id: uid(), meal: MEAL_NAMES[meal] ? meal : "snack", name: name.slice(0,40), kcal: Math.max(0, num(kcal)), protein: Math.max(0, num(protein)) });
+    save();
+    renderMeals(); renderSummary();
+  }
+  el.mealForm.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var name = el.mealName.value.trim();
+    if(!name){ el.mealName.focus(); return; }
+    addMeal(el.mealType.value, name, el.mealKcal.value, el.mealProtein.value);
+    el.mealName.value = ""; el.mealKcal.value = ""; el.mealProtein.value = "";
+    el.mealName.focus();
+  });
+  document.querySelectorAll("[data-quick]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var p = b.getAttribute("data-quick").split("|");
+      addMeal(el.mealType.value, p[0], p[1], p[2]);
+    });
+  });
+
+  /* ───────── water ───────── */
+  var GLASS_SVG = '<svg viewBox="0 0 30 38" aria-hidden="true"><path class="g-out" d="M5 4h20l-2.2 27.5a3.2 3.2 0 0 1-3.2 2.9h-9.2a3.2 3.2 0 0 1-3.2-2.9L5 4z"/><path class="g-water" d="M6.4 16h17.2l-1.6 15.2a2.2 2.2 0 0 1-2.2 2h-9.6a2.2 2.2 0 0 1-2.2-2L6.4 16z"/><path class="g-wave" d="M7 17.2c2.6-1.8 5.3 1.8 8 0s5.4 1.8 8 0"/></svg>';
+  function buildWater(){
+    el.waterRow.innerHTML = "";
+    for(var i=0;i<8;i++){
+      var b = document.createElement("button");
+      b.className = "glass"; b.type = "button"; b.setAttribute("data-i", i);
+      b.innerHTML = GLASS_SVG + "<span>" + (i+1) + "</span>";
+      b.addEventListener("click", onGlass);
+      el.waterRow.appendChild(b);
+    }
+  }
+  function onGlass(ev){
+    var b = ev.currentTarget;
+    var i = Number(b.getAttribute("data-i"));
+    var log = getLog(currentDate);
+    var cur = Math.max(0, Math.min(8, log.water || 0));
+    log.water = (cur === i + 1) ? i : i + 1;
+    save();
+    renderWater();
+    var target = el.waterRow.querySelector('.glass[data-i="' + i + '"]');
+    if(target){ target.classList.add("pop"); setTimeout(function(){ target.classList.remove("pop"); }, 240); }
+    renderSummary();
+  }
+  function renderWater(){
+    var w = Math.max(0, Math.min(8, getLog(currentDate).water || 0));
+    el.waterRow.querySelectorAll(".glass").forEach(function(b){
+      var i = Number(b.getAttribute("data-i"));
+      var on = i < w;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.setAttribute("aria-label", "물 " + (i+1) + "잔 " + (on ? "채움" : "비움"));
+    });
+  }
+
+  /* ───────── routine ───────── */
+  function renderRoutine(){
+    var log = getLog(currentDate);
+    if(!state.routine.length){
+      el.routineList.innerHTML = '<li><p class="empty-msg">루틴 항목이 없어요. 아래에서 운동 항목을 추가해 보세요.</p></li>';
+    } else {
+      el.routineList.innerHTML = "";
+      state.routine.forEach(function(r){
+        var done = !!log.checks[r.id];
+        var li = document.createElement("li");
+        li.className = "routine-item" + (done ? " done" : "");
+        var btn = document.createElement("button");
+        btn.className = "check-btn"; btn.type = "button"; btn.setAttribute("role", "checkbox");
+        btn.setAttribute("aria-checked", done ? "true" : "false");
+        btn.setAttribute("aria-label", r.name + (done ? " 완료 해제" : " 완료 체크"));
+        btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+        btn.addEventListener("click", function(){
+          if(log.checks[r.id]) delete log.checks[r.id]; else log.checks[r.id] = true;
+          save(); renderRoutine(); renderSummary();
+        });
+        var name = document.createElement("span");
+        name.className = "routine-name"; name.textContent = r.name;
+        var del = document.createElement("button");
+        del.className = "del"; del.type = "button"; del.setAttribute("aria-label", r.name + " 루틴에서 삭제"); del.textContent = "×";
+        del.addEventListener("click", function(){
+          state.routine = state.routine.filter(function(x){ return x.id !== r.id; });
+          Object.keys(state.logs).forEach(function(k){
+            if(state.logs[k] && state.logs[k].checks) delete state.logs[k].checks[r.id];
+          });
+          save(); renderRoutine(); renderSummary();
+        });
+        li.appendChild(btn); li.appendChild(name); li.appendChild(del);
+        el.routineList.appendChild(li);
+      });
+    }
+    renderSummary();
+  }
+  el.routineForm.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var name = el.routineInput.value.trim();
+    if(!name) return;
+    state.routine.push({ id: uid(), name: name.slice(0,36) });
+    el.routineInput.value = "";
+    save(); renderRoutine();
+  });
+
+  /* ───────── weight ───────── */
+  function sortedWeights(){
+    return state.weights.slice().sort(function(a,b){
+      if(a.date < b.date) return -1;
+      if(a.date > b.date) return 1;
+      return 0;
+    });
+  }
+  function renderWeights(){
+    var list = sortedWeights();
+    el.weightChip.textContent = "기록 " + list.length + "회";
+    if(list.length){
+      var last = list[list.length-1];
+      el.weightChip.textContent = "최근 " + fmt1(last.kg) + " kg · " + Number(last.date.slice(5,7)) + "/" + Number(last.date.slice(8,10));
+    }
+    drawChart(list);
+    // list latest first
+    el.weightList.innerHTML = "";
+    var desc = list.slice().reverse().slice(0, 10);
+    if(!desc.length){
+      el.weightList.innerHTML = '<li><p class="empty-msg">첫 체중을 기록해 보세요. 날짜별 추이가 그래프로 이어집니다.</p></li>';
+      return;
+    }
+    desc.forEach(function(w, i){
+      var li = document.createElement("li");
+      li.className = "w-item";
+      var d = document.createElement("span");
+      d.className = "w-date";
+      d.textContent = w.date.slice(5).replace("-", "/");
+      var kg = document.createElement("span");
+      kg.className = "w-kg";
+      kg.innerHTML = fmt1(w.kg) + "<small>kg</small>";
+      var delta = document.createElement("span");
+      delta.className = "w-delta";
+      // chronological previous
+      var idx = list.indexOf(w);
+      if(idx > 0){
+        var diff = w.kg - list[idx-1].kg;
+        if(Math.abs(diff) < 0.05){ delta.textContent = "변화 없음"; delta.classList.add("flat"); }
+        else if(diff > 0){ delta.textContent = "▲ +" + fmt1(diff) + " kg"; delta.classList.add("up"); }
+        else { delta.textContent = "▼ " + fmt1(diff) + " kg"; delta.classList.add("down"); }
+      } else {
+        delta.textContent = "첫 기록"; delta.classList.add("flat");
+      }
+      var del = document.createElement("button");
+      del.className = "del"; del.type = "button"; del.setAttribute("aria-label", w.date + " 체중 기록 삭제"); del.textContent = "×";
+      del.addEventListener("click", function(){
+        state.weights = state.weights.filter(function(x){ return x.id !== w.id; });
+        save(); renderWeights();
+      });
+      li.appendChild(d); li.appendChild(kg); li.appendChild(delta); li.appendChild(del);
+      el.weightList.appendChild(li);
+    });
+  }
+  function drawChart(list){
+    var svg = el.weightSvg, g = el.weightG, empty = el.chartEmpty;
+    if(!list.length){
+      svg.setAttribute("hidden", "");
+      empty.hidden = false;
+      return;
+    }
+    svg.removeAttribute("hidden");
+    empty.hidden = true;
+    var pts = list.slice(-10);
+    var W = 360, H = 168, L = 34, R = 16, T = 20, B = 132;
+    var kgs = pts.map(function(p){ return p.kg; });
+    var mn = Math.min.apply(null, kgs), mx = Math.max.apply(null, kgs);
+    if(mx - mn < 0.6){ var mid = (mx + mn) / 2; mn = mid - 0.6; mx = mid + 0.6; }
+    else { var pad = (mx - mn) * 0.18; mn -= pad; mx += pad; }
+    var span = mx - mn;
+    function X(i){ return pts.length === 1 ? (L + R + (W - L - R)/2) : (L + (W - L - R) * i / (pts.length - 1)); }
+    function Y(v){ return B - (v - mn) / span * (B - T); }
+    var out = "";
+    // grid + y labels
+    for(var gi=0; gi<=2; gi++){
+      var gv = mn + span * gi / 2, gy = Y(gv);
+      out += '<line x1="' + L + '" y1="' + gy.toFixed(1) + '" x2="' + (W - R) + '" y2="' + gy.toFixed(1) + '" stroke="currentColor" stroke-opacity=".12" stroke-width="1" stroke-dasharray="3 4"/>';
+      out += '<text x="' + (L - 6) + '" y="' + (gy + 3).toFixed(1) + '" text-anchor="end" font-size="9" font-family="ui-monospace,monospace" fill="currentColor" fill-opacity=".55">' + fmt1(gv) + '</text>';
+    }
+    // area + line
+    var dLine = "", dArea = "";
+    pts.forEach(function(p, i){
+      var x = X(i).toFixed(1), y = Y(p.kg).toFixed(1);
+      dLine += (i === 0 ? "M" : "L") + x + "," + y + " ";
+      if(i === 0) dArea = "M" + x + "," + B + " L" + x + "," + y + " ";
+      else dArea += "L" + x + "," + y + " ";
+    });
+    var lastX = X(pts.length - 1).toFixed(1);
+    dArea += "L" + lastX + "," + B + " Z";
+    out += '<path d="' + dArea + '" fill="url(#wgrad)"/>';
+    out += '<path d="' + dLine + '" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>';
+    // dots + labels
+    pts.forEach(function(p, i){
+      var x = X(i), y = Y(p.kg);
+      var last = (i === pts.length - 1);
+      out += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (last ? 5 : 3.6) + '" fill="currentColor" stroke="var(--card)" stroke-width="2"/>';
+      if(last){
+        out += '<text x="' + x.toFixed(1) + '" y="' + (y - 11).toFixed(1) + '" text-anchor="middle" font-size="10.5" font-weight="800" font-family="ui-monospace,monospace" fill="currentColor">' + fmt1(p.kg) + ' kg</text>';
+      }
+      // x labels: first, last, and mids if <= 5 points
+      if(pts.length <= 6 || i === 0 || last || i === Math.floor(pts.length/2)){
+        var lab = Number(p.date.slice(5,7)) + "/" + Number(p.date.slice(8,10));
+        // avoid overlap: skip middle if few space
+        out += '<text x="' + x.toFixed(1) + '" y="' + (H - 12) + '" text-anchor="' + (i === 0 && pts.length > 1 ? "start" : last && pts.length > 1 ? "end" : "middle") + '" font-size="9" font-family="ui-monospace,monospace" fill="currentColor" fill-opacity=".55">' + lab + '</text>';
+      }
+    });
+    g.innerHTML = out;
+  }
+  el.weightForm.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var kg = Number(el.weightKg.value);
+    var date = el.weightDate.value;
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(date)) date = currentDate;
+    if(!isFinite(kg) || kg < 20 || kg > 300){ el.weightKg.focus(); return; }
+    kg = Math.round(kg * 10) / 10;
+    var existing = state.weights.find(function(w){ return w.date === date; });
+    if(existing) existing.kg = kg;
+    else state.weights.push({ id: uid(), date: date, kg: kg });
+    el.weightKg.value = "";
+    save(); renderWeights();
+  });
+
+  /* ───────── goals ───────── */
+  function syncGoalsInputs(){
+    el.goalKcal.value = state.goals.kcal;
+    el.goalProtein.value = state.goals.protein;
+  }
+  el.goalKcal.addEventListener("change", function(){
+    var v = Number(el.goalKcal.value);
+    if(v >= 800 && v <= 6000){ state.goals.kcal = Math.round(v); save(); renderSummary(); renderPrompt(); }
+    else { el.goalKcal.value = state.goals.kcal; }
+  });
+  el.goalProtein.addEventListener("change", function(){
+    var v = Number(el.goalProtein.value);
+    if(v >= 20 && v <= 400){ state.goals.protein = Math.round(v); save(); renderSummary(); renderPrompt(); }
+    else { el.goalProtein.value = state.goals.protein; }
+  });
+
+  /* ───────── prompt + dialog + copy ───────── */
+  function promptText(){
+    return "피클아, ‘헬스 프로’의 오늘 기록을 채워 줘. 내 메일·캘린더·최근 기록에서 오늘 먹은 식단(음식명·칼로리·단백질)과 한 운동을 찾아 ‘헬스 프로’의 " + today + " 날짜에 넣고, 이번 주에 이어갈 운동 루틴 체크리스트와 최근 체중 기록도 정리해 줘. 내 목표는 " + fmtNum(state.goals.kcal) + "kcal, 단백질 " + state.goals.protein + "g이야.";
+  }
+  function renderPrompt(){ el.promptText.textContent = promptText(); }
+  function copyText(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text).then(function(){ return true; }).catch(function(){ return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+  function fallbackCopy(text){
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch(e){ return false; }
+  }
+  el.copyPrompt.addEventListener("click", function(){
+    copyText(promptText()).then(function(ok){
+      el.copyPrompt.textContent = ok ? "복사됨 ✓" : "복사 실패 — 직접 선택해 주세요";
+      el.copyPrompt.classList.toggle("ok", ok);
+      setTimeout(function(){ el.copyPrompt.textContent = "프롬프트 복사"; el.copyPrompt.classList.remove("ok"); }, 1700);
+    });
+  });
+  function openPickle(){
+    el.pkText.value = promptText();
+    if(typeof el.pickleDialog.showModal === "function"){
+      if(!el.pickleDialog.open) el.pickleDialog.showModal();
+    } else el.pickleDialog.setAttribute("open", "");
+  }
+  document.querySelectorAll("[data-open-pickle]").forEach(function(b){ b.addEventListener("click", openPickle); });
+  document.querySelectorAll("[data-close-dialog]").forEach(function(b){
+    b.addEventListener("click", function(){ if(el.pickleDialog.close) el.pickleDialog.close(); else el.pickleDialog.removeAttribute("open"); });
+  });
+  if(el.pickleDialog){
+    el.pickleDialog.addEventListener("click", function(ev){ if(ev.target === el.pickleDialog && el.pickleDialog.close) el.pickleDialog.close(); });
+  }
+  el.pkCopy.addEventListener("click", function(){
+    copyText(el.pkText.value).then(function(ok){
+      el.pkCopy.textContent = ok ? "복사됨 ✓" : "복사 실패";
+      setTimeout(function(){ el.pkCopy.textContent = "프롬프트 복사"; }, 1600);
+    });
+  });
+
+  /* ───────── theme toggle ───────── */
+  function syncThemeBtn(){
+    var dark = document.documentElement.getAttribute("data-theme") === "dark";
+    var btn = document.querySelector("[data-theme-toggle]");
+    if(!btn) return;
+    btn.setAttribute("aria-label", dark ? "라이트 모드로 보기" : "다크 모드로 보기");
+    btn.setAttribute("title", dark ? "라이트 모드" : "다크 모드");
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if(meta) meta.setAttribute("content", dark ? "#0a1410" : "#f2f7f3");
+  }
+  document.querySelectorAll("[data-theme-toggle]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("harukit:theme", next); } catch(e){}
+      syncThemeBtn();
+    });
+  });
+
+  /* ───────── init ───────── */
+  function renderAll(){
+    renderDate();
+    renderMeals();
+    renderRoutine();
+    renderWater();
+    renderSummary();
+    renderPrompt();
+  }
+  load();
+  // 오늘 날짜 기준 로그 보장
+  getLog(currentDate);
+  buildWater();
+  syncGoalsInputs();
+  el.weightDate.value = today;
+  renderWeights();
+  renderAll();
+  syncThemeBtn();
+})();
+</script>
 </body>
 </html>

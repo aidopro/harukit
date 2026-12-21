@@ -1,200 +1,1004 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>오늘 뭐 먹지? 비서 픽 룰렛 — 하루킷 harukit</title>
-<meta name="description" content="위치·날씨·입맛을 반영한 후보 메뉴 사이에서 오늘의 한 끼를 뽑아 주는 ‘오늘 뭐 먹지?’ 점심 룰렛. 피클 미니앱에서 먼저 사용할 수 있어요.">
+<meta name="description" content="카테고리 고르고 레버만 당기면 3초 만에 오늘의 점심이 정해지는 무료 슬롯 룰렛. 한식·중식·일식·양식·분식·혼밥 후보, 내 단골집 추가, 최근 먹은 메뉴 자동 제외까지. 입력은 내 브라우저에만 저장됩니다.">
 <link rel="canonical" href="https://harukit.kr/tools/lunch-roulette/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="harukit 하루킷">
-<meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="오늘 뭐 먹지? 비서 픽 룰렛 — 하루킷 harukit">
-<meta property="og:description" content="위치·날씨·입맛을 반영한 후보 메뉴 사이에서 오늘의 한 끼를 뽑아 주는 ‘오늘 뭐 먹지?’ 점심 룰렛. 피클 미니앱에서 먼저 사용할 수 있어요.">
+<meta property="og:description" content="오늘의 점심, 3초면 결정 끝. 3칸 슬롯 룰렛으로 메뉴를 골라 드려요. 최근 먹은 메뉴는 알아서 제외.">
 <meta property="og:url" content="https://harukit.kr/tools/lunch-roulette/">
-<meta property="og:image" content="https://harukit.kr/assets/img/og-cover.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="오늘 뭐 먹지? 비서 픽 룰렛 — 하루킷 harukit">
-<meta name="twitter:description" content="위치·날씨·입맛을 반영한 후보 메뉴 사이에서 오늘의 한 끼를 뽑아 주는 ‘오늘 뭐 먹지?’ 점심 룰렛. 피클 미니앱에서 먼저 사용할 수 있어요.">
-<meta name="twitter:image" content="https://harukit.kr/assets/img/og-cover.png">
-<meta name="theme-color" content="#f2efe8">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<script>(function(){try{var t=localStorage.getItem('harukit:theme');if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
-<link rel="stylesheet" href="/assets/css/base.css">
-<link rel="stylesheet" href="/assets/css/landing.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "오늘 뭐 먹지? 비서 픽 룰렛", "url": "https://harukit.kr/tools/lunch-roulette/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ko-KR", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "위치·날씨·입맛을 반영한 후보 메뉴 사이에서 오늘의 한 끼를 뽑아 주는 ‘오늘 뭐 먹지?’ 점심 룰렛. 피클 미니앱에서 먼저 사용할 수 있어요.", "publisher": {"@type": "Organization", "name": "harukit 하루킷", "url": "https://harukit.kr/"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "맛집 평점이나 영업시간도 알려 주나요?", "acceptedAnswer": {"@type": "Answer", "text": "추천 후보에 가격대와 거리 같은 참고 정보가 붙지만, 실제 영업시간·휴무는 지도 앱에서 확인해 주세요."}}, {"@type": "Question", "name": "같은 메뉴만 추천받아요", "acceptedAnswer": {"@type": "Answer", "text": "최근 기록을 반영해 중복을 줄이지만, 조건을 바꿔 ‘새로운 메뉴’를 요청하면 더 다양하게 받을 수 있어요."}}, {"@type": "Question", "name": "혼밥도 괜찮은 곳으로 받을 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. ‘혼밥 가능’처럼 조건을 적으면 후보를 그에 맞춰 골라 줍니다."}}, {"@type": "Question", "name": "웹에서도 쓸 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "웹 버전은 준비 중입니다. 지금은 피클 미니앱에서 ‘피클 비서로 자동 채우기’로 사용할 수 있어요."}}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "하루킷", "item": "https://harukit.kr/"}, {"@type": "ListItem", "position": 2, "name": "도구", "item": "https://harukit.kr/#tools"}, {"@type": "ListItem", "position": 3, "name": "오늘 뭐 먹지? 비서 픽 룰렛", "item": "https://harukit.kr/tools/lunch-roulette/"}]}</script>
+<meta name="theme-color" content="#ffe9df">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff4a2a'/%3E%3Ccircle cx='32' cy='32' r='17' fill='%23fff7f1'/%3E%3Cpath d='M32 20v12l8 6' stroke='%23ff4a2a' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+<script>
+(function(){var t=null;try{t=localStorage.getItem('harukit:theme');}catch(e){}if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);})();
+</script>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#ffe9df; --bg-2:#ffd4c2; --surface:#fffaf7; --surface-2:#fff1ea;
+  --ink:#3a1208; --ink-2:#8a4a38; --ink-3:#b48170;
+  --line:#ffc9b3; --line-2:#ffb094;
+  --neon:#ff4a2a; --neon-2:#ff2e7e; --lime:#a9e000;
+  --shadow:rgba(74,23,6,.16);
+  --cab-bg:#2a0d1a; --cab-ink:#ffe9df; --cab-line:#ff5a36; --cab-shadow:rgba(42,13,26,.4);
+  --reel-bg:#fff7f1; --reel-ink:#2a0d06;
+  --check-a:#2a0d06; --check-b:#fff6ef;
+  --hero-bg:linear-gradient(135deg,#fff3ec 0%,#ffd9c8 100%);
+  --hero-line:#ffb094;
+  --btn-neon-bg:linear-gradient(135deg,#ff5a36,#ff2e7e);
+  --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+  --sans:"Pretendard Variable",Pretendard,"Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,sans-serif;
+}
+[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#150a14; --bg-2:#21101c; --surface:#21121f; --surface-2:#2b1728;
+  --ink:#fff0e8; --ink-2:#d2a898; --ink-3:#93675c;
+  --line:#452438; --line-2:#5c314b;
+  --neon:#ff5c3a; --neon-2:#ff4d94; --lime:#c2ff3d;
+  --shadow:rgba(0,0,0,.5);
+  --cab-bg:#1d0a17; --cab-ink:#ffe9df; --cab-line:#ff5c3a; --cab-shadow:rgba(0,0,0,.6);
+  --reel-bg:#fff7f1; --reel-ink:#2a0d06;
+  --check-a:#ff5c3a; --check-b:#1d0a17;
+  --hero-bg:linear-gradient(135deg,#2b1021 0%,#1b0a18 100%);
+  --hero-line:#5c314b;
+  --btn-neon-bg:linear-gradient(135deg,#ff5a36,#ff2e7e);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(780px 400px at 90% -8%, rgba(255,74,42,.18), transparent 62%),radial-gradient(640px 360px at -8% 30%, rgba(255,46,126,.14), transparent 60%)}
+[data-theme="dark"] body::before{background:radial-gradient(780px 400px at 90% -8%, rgba(255,92,58,.16), transparent 62%),radial-gradient(640px 360px at -8% 30%, rgba(255,77,148,.12), transparent 60%)}
+h1,h2,h3,p,ul{margin:0}
+ul{list-style:none;padding:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--neon);outline-offset:2px;border-radius:8px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:10px;z-index:99}
+.skip:focus{left:8px}
+
+/* ── Nav ── */
+.nav{position:sticky;top:0;z-index:40;background:color-mix(in srgb, var(--bg) 86%, transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1.5px solid var(--line)}
+.nav__in{max-width:1180px;margin:0 auto;padding:0 clamp(14px,4vw,32px);height:58px;display:flex;align-items:center;gap:8px;min-width:0}
+.nav__back{display:inline-flex;align-items:center;height:36px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line-2);background:var(--surface);font-weight:800;font-size:13px;text-decoration:none;white-space:nowrap;flex:none;transition:transform .12s}
+.nav__back:hover{transform:translateY(-1px);border-color:var(--neon)}
+.nav__sep{color:var(--ink-3);flex:none}
+.nav__cur{font-weight:800;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.live{flex:none;display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:.12em;padding:3px 8px;border-radius:999px;background:var(--neon);color:#fff}
+.live i{width:6px;height:6px;border-radius:50%;background:currentColor;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.nav__right{margin-left:auto;display:flex;align-items:center;gap:8px;flex:none}
+.saved{font-size:12px;color:var(--ink-3);white-space:nowrap}
+.saved.is-flash{color:var(--neon);font-weight:700}
+.iconbtn{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line-2);background:var(--surface);display:inline-flex;align-items:center;justify-content:center;transition:transform .12s}
+.iconbtn:hover{transform:translateY(-1px)}
+.iconbtn svg{width:18px;height:18px}
+[data-theme="dark"] .i-moon{display:none}
+[data-theme="light"] .i-sun{display:none}
+
+/* ── Layout ── */
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:20px clamp(14px,4vw,32px) 0}
+.hero{position:relative;background:var(--hero-bg);border:1.5px solid var(--hero-line);border-radius:26px;padding:clamp(20px,3.2vw,32px) clamp(18px,3.4vw,34px) calc(clamp(20px,3.2vw,32px) + 12px);box-shadow:8px 8px 0 var(--shadow);overflow:hidden}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:repeating-conic-gradient(var(--check-a) 0% 25%, var(--check-b) 0% 50%) 0 0 / 14px 14px;opacity:.92}
+.hero::before{content:"";position:absolute;right:-70px;top:-80px;width:280px;height:280px;border-radius:50%;border:26px solid color-mix(in srgb, var(--neon) 14%, transparent);pointer-events:none}
+.hero__in{position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.hero__left{min-width:0}
+.hero__tag{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.open{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:.14em;padding:3px 9px;border-radius:999px;border:1.5px solid var(--neon);color:var(--neon);background:color-mix(in srgb, var(--neon) 10%, transparent)}
+.open i{width:6px;height:6px;border-radius:50%;background:currentColor;animation:pulse 1.2s infinite}
+.hero__kicker{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.15em;color:var(--ink-2)}
+.hero h1{margin-top:10px;font-size:clamp(36px,6.2vw,62px);line-height:1.02;letter-spacing:-.055em;font-weight:900}
+.hero h1 .dot{color:var(--neon)}
+[data-theme="dark"] .hero h1{text-shadow:0 0 22px rgba(255,92,58,.55),0 0 60px rgba(255,77,148,.25)}
+.hero__sub{margin-top:10px;font-size:clamp(13px,1.5vw,15px);color:var(--ink-2);font-weight:600;max-width:520px;line-height:1.6}
+.hero__actions{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:42px;padding:0 15px;border-radius:12px;border:1.5px solid var(--line-2);background:var(--surface);color:var(--ink);font-weight:800;font-size:13.5px;white-space:nowrap;text-decoration:none;transition:transform .12s,box-shadow .12s,border-color .15s,background .15s;line-height:1}
+.btn:hover{transform:translateY(-1px);border-color:var(--neon)}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.btn--neon{background:var(--btn-neon-bg);color:#fff;border-color:transparent;box-shadow:4px 4px 0 var(--shadow)}
+.btn--neon:hover{filter:brightness(1.08);border-color:transparent}
+.btn--wide{width:100%;height:48px;font-size:15px;border-radius:14px}
+.btn--sm{height:32px;padding:0 10px;font-size:12px;border-radius:9px}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:22px;align-items:start;margin-top:20px}
+.col-main{display:flex;flex-direction:column;gap:18px;min-width:0}
+.col-side{display:flex;flex-direction:column;gap:18px;min-width:0}
+
+.card{background:var(--surface);border:1.5px solid var(--line-2);border-radius:22px;padding:clamp(16px,2.3vw,24px);box-shadow:5px 5px 0 var(--shadow);min-width:0}
+.card__head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.card__head h2{font-size:17px;font-weight:900;letter-spacing:-.03em;display:flex;align-items:center;gap:8px}
+.step{font-family:var(--mono);font-size:10px;letter-spacing:.08em;padding:3px 7px;border-radius:6px;background:var(--neon);color:#fff}
+.card__head p{font-size:12.5px;color:var(--ink-2);margin-left:auto}
+.count-pill{font-family:var(--mono);font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line-2);color:var(--ink-2);font-weight:700}
+.mini{background:none;border:0;padding:0;font-size:12px;font-weight:800;color:var(--neon);text-decoration:underline;text-underline-offset:2px}
+
+/* category filter */
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fchip{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 13px;border-radius:999px;border:1.5px solid var(--line-2);background:var(--surface-2);color:var(--ink-2);font-weight:800;font-size:13.5px;transition:transform .12s,background .15s,border-color .15s,color .15s}
+.fchip:hover{transform:translateY(-1px)}
+.fchip .dot{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+.fchip .n{font-family:var(--mono);font-size:11px;font-weight:700;opacity:.75}
+.fchip.is-on{background:var(--c);border-color:var(--c);color:#fff}
+.fchip.is-on .dot{background:#fff}
+.fchip:not(.is-on){opacity:.72}
+.fchip:not(.is-on) .dot{opacity:.55}
+.filter-foot{display:flex;align-items:center;gap:8px;margin-left:auto;font-size:12px;color:var(--ink-2);font-weight:700}
+
+/* ── Slot machine ── */
+.machine{position:relative;background:var(--cab-bg);color:var(--cab-ink);border:2px solid var(--cab-line);border-radius:26px;padding:14px clamp(12px,2.4vw,20px) 18px;box-shadow:8px 8px 0 var(--cab-shadow),0 0 30px color-mix(in srgb, var(--neon) 26%, transparent);min-width:0}
+.machine.is-win{animation:machineWin .5s ease}
+@keyframes machineWin{25%{transform:scale(1.012)}60%{transform:scale(.997)}}
+.machine__marquee{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 4px 12px}
+.machine__marquee h2{font-family:var(--mono);font-size:11px;letter-spacing:.26em;font-weight:800;color:#ffd84d;white-space:nowrap}
+.bulbs{display:inline-flex;gap:6px}
+.bulbs i{width:8px;height:8px;border-radius:50%;background:#ffd84d;box-shadow:0 0 8px #ffd84d}
+.bulbs i:nth-child(even){background:#ff4d94;box-shadow:0 0 8px #ff4d94;animation:pulse 1s infinite}
+.bulbs i:nth-child(3n){background:#c2ff3d;box-shadow:0 2px 8px #c2ff3d;animation:pulse 1.3s .2s infinite}
+.machine__window{display:grid;grid-template-columns:0.85fr 1.3fr 1.3fr;gap:8px;padding:11px;border-radius:18px;background:#14060e;border:2px solid rgba(255,255,255,.09);position:relative}
+.reel{position:relative;height:104px;overflow:hidden;border-radius:13px;background:var(--reel-bg);color:var(--reel-ink);border:2px solid rgba(255,216,77,.5);box-shadow:inset 0 10px 16px -10px rgba(42,13,6,.35),inset 0 -10px 16px -10px rgba(42,13,6,.35)}
+.reel__strip{will-change:transform;transition:none}
+.reel__item{display:flex;align-items:center;justify-content:center;text-align:center;padding:0 6px;font-weight:900;letter-spacing:-.02em;line-height:1.18;overflow:hidden}
+.reel__item span{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.reel--cat .reel__item{font-size:clamp(14px,2.6vw,17px);color:#e5481f}
+.reel--cat .reel__item span{-webkit-line-clamp:1}
+.reel--menu .reel__item{font-size:clamp(13.5px,2.8vw,18px);padding:0 7px}
+.reel--menu .reel__item span{-webkit-line-clamp:1}
+.reel--note .reel__item{font-size:clamp(10.5px,1.7vw,12px);font-weight:700;color:#7a4a3a;line-height:1.3}
+.reel--note .reel__item span{-webkit-line-clamp:2}
+.reel.is-spinning .reel__strip{filter:blur(1.4px)}
+.reel.is-stop{animation:reelStop .3s ease}
+@keyframes reelStop{0%{transform:translateY(-3px)}45%{transform:translateY(2px)}100%{transform:translateY(0)}}
+.machine__labels{display:grid;grid-template-columns:0.85fr 1.3fr 1.3fr;gap:8px;padding:8px 13px 0;text-align:center;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:rgba(255,233,223,.55);font-weight:700}
+.machine__pool{text-align:center;font-size:12px;font-weight:700;color:rgba(255,233,223,.72);margin-top:10px;min-height:18px}
+.spin{width:100%;height:58px;margin-top:8px;border-radius:16px;border:2px solid rgba(255,255,255,.25);background:var(--btn-neon-bg);color:#fff;font-weight:900;font-size:18px;letter-spacing:-.02em;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 5px 0 #8f1632,0 0 28px rgba(255,74,42,.45);transition:transform .1s,box-shadow .1s,filter .15s;touch-action:manipulation}
+.spin:hover{filter:brightness(1.08)}
+.spin:active{transform:translateY(3px);box-shadow:0 2px 0 #8f1632,0 0 18px rgba(255,74,42,.45)}
+.spin:disabled{filter:grayscale(.55) brightness(.85);cursor:not-allowed;box-shadow:0 5px 0 #3a1626;transform:none;opacity:.85}
+.spin__icon{font-size:22px;line-height:1}
+.spin.is-spinning .spin__icon{animation:shake .35s infinite}
+@keyframes shake{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+
+/* result card */
+.result{position:relative;margin-top:14px;background:var(--reel-bg);color:var(--reel-ink);border:2px dashed #ff9a82;border-radius:18px;padding:14px 16px 16px;overflow:hidden}
+.result::after{content:"";position:absolute;right:-26px;top:-26px;width:92px;height:92px;border-radius:50%;background:repeating-conic-gradient(rgba(255,74,42,.14) 0% 25%, transparent 0% 50%) 0 0 / 14px 14px;pointer-events:none}
+.result.pop{animation:popIn .5s cubic-bezier(.2,1.35,.35,1)}
+@keyframes popIn{0%{transform:scale(.94) translateY(8px);opacity:0}100%{transform:scale(1) translateY(0);opacity:1}}
+.result__head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.result__stamp{display:inline-block;background:#ff4a2a;color:#fff;font-weight:900;font-size:11px;letter-spacing:.04em;padding:3px 9px;border-radius:8px;transform:rotate(-2.5deg)}
+.result__cat{font-weight:900;font-size:11.5px;padding:3px 9px;border-radius:999px;border:1.5px solid currentColor}
+.result__name{margin-top:9px;font-size:clamp(26px,4.6vw,36px);font-weight:900;letter-spacing:-.045em;line-height:1.1;word-break:keep-all;position:relative;z-index:1}
+.result__note{margin-top:4px;font-size:13.5px;color:#7a4a3a;font-weight:700;position:relative;z-index:1}
+.result__acts{display:flex;gap:8px;margin-top:13px;position:relative;z-index:1}
+.result .btn{flex:1;min-width:0;height:40px;border-radius:11px;background:#fff;color:#2a0d06;border:1.5px solid #f0b7a5;font-size:13px;box-shadow:none;white-space:nowrap}
+.result .btn:hover{border-color:#2a0d06;transform:translateY(-1px)}
+.result .btn--copy{background:#2a0d06;color:#ffd84d;border-color:#2a0d06}
+
+/* ── switch + recent ── */
+.switch{position:relative;display:flex;align-items:center;gap:11px;cursor:pointer;user-select:none}
+.switch input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.switch__track{flex:none;width:46px;height:27px;border-radius:999px;background:var(--line-2);position:relative;transition:background .18s}
+.switch__knob{position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25);transition:transform .18s}
+.switch input:checked + .switch__track{background:var(--neon)}
+.switch input:checked + .switch__track .switch__knob{transform:translateX(19px)}
+.switch input:focus-visible + .switch__track{outline:3px solid var(--neon);outline-offset:2px}
+.switch__txt{min-width:0}
+.switch__txt b{display:block;font-size:14px;font-weight:900;letter-spacing:-.02em}
+.switch__txt span{display:block;font-size:12px;color:var(--ink-2);margin-top:1px}
+.recent-row{margin-top:13px;padding-top:12px;border-top:1.5px dashed var(--line-2)}
+.recent-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;font-size:12px;font-weight:800;color:var(--ink-2)}
+.recent-list{display:flex;flex-wrap:wrap;gap:6px}
+.recent-chip{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 10px;border-radius:999px;background:var(--surface-2);border:1.5px solid var(--line);font-size:12px;font-weight:700;color:var(--ink-2)}
+.recent-chip:first-child{border-color:var(--neon);color:var(--ink)}
+.recent-chip i{font-style:normal;font-family:var(--mono);font-size:10px;color:var(--neon);font-weight:800}
+.recent-empty{font-size:12px;color:var(--ink-3)}
+
+/* ── pool list + add form ── */
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field__label{font-size:12px;font-weight:800;color:var(--ink-2)}
+.text-input{height:46px;width:100%;min-width:0;border-radius:12px;border:1.5px solid var(--line-2);background:var(--surface-2);padding:0 12px;font-size:14px;font-weight:600}
+.text-input::placeholder{color:var(--ink-3);font-weight:500}
+.text-input:focus{outline:none;border-color:var(--neon);background:var(--surface)}
+.pool{display:flex;flex-direction:column;gap:6px;max-height:318px;overflow:auto;padding-right:3px;margin:0 -3px 0 0}
+.pool::-webkit-scrollbar{width:6px}
+.pool::-webkit-scrollbar-thumb{background:var(--line-2);border-radius:999px}
+.pool__item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:9px;align-items:center;padding:9px 10px;border-radius:13px;border:1.5px solid var(--line);background:var(--surface-2)}
+.pool__dot{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
+.pool__main{min-width:0}
+.pool__top{display:flex;align-items:center;gap:6px;min-width:0}
+.pool__name{font-weight:800;font-size:13.5px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pool__cat{flex:none;font-size:10px;font-weight:800;padding:1px 6px;border-radius:999px;background:var(--cs);color:var(--c)}
+.pool__note{font-size:11px;color:var(--ink-2);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pool__del{flex:none;width:28px;height:28px;border-radius:50%;border:0;background:transparent;color:var(--ink-3);font-size:12px;display:inline-flex;align-items:center;justify-content:center;transition:background .15s,color .15s}
+.pool__del:hover{background:color-mix(in srgb, var(--neon) 15%, transparent);color:var(--neon)}
+.empty{padding:22px 14px;text-align:center;color:var(--ink-2);font-size:13px;border:1.5px dashed var(--line-2);border-radius:14px;background:var(--surface-2)}
+.add-form{margin-top:14px;padding-top:14px;border-top:1.5px dashed var(--line-2);display:flex;flex-direction:column;gap:10px}
+.cat-pick{display:flex;flex-wrap:wrap;gap:6px}
+.cat-pick button{height:34px;padding:0 10px;border-radius:999px;border:1.5px solid var(--line-2);background:var(--surface-2);font-weight:800;font-size:12px;color:var(--ink-2);display:inline-flex;align-items:center;gap:5px}
+.cat-pick button .dot{width:7px;height:7px;border-radius:50%;background:var(--c)}
+.cat-pick button.on{background:var(--c);border-color:var(--c);color:#fff}
+.cat-pick button.on .dot{background:#fff}
+
+/* ad slot */
+.ad-slot{height:110px;margin:26px 0 4px;display:flex;align-items:center;justify-content:center;gap:10px;border:1.5px dashed var(--line-2);border-radius:16px;background:repeating-linear-gradient(-45deg, transparent 0 10px, color-mix(in srgb, var(--ink) 4%, transparent) 10px 11px), var(--surface-2);color:var(--ink-3);font-family:var(--mono);font-size:11px;letter-spacing:.08em;overflow:hidden}
+.ad-slot .ad-tag{font-weight:800;font-size:9.5px;border:1px solid currentColor;border-radius:4px;padding:2px 6px;letter-spacing:.12em;flex:none}
+
+.foot{padding:18px 2px 34px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;font-size:12px;color:var(--ink-2)}
+.foot a{font-weight:700;color:var(--ink);text-underline-offset:3px}
+
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);z-index:80;background:var(--ink);color:var(--bg);font-weight:800;font-size:13.5px;padding:11px 18px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* pickle dialog */
+.pk{width:min(540px,calc(100vw - 28px));max-height:calc(100vh - 36px);overflow:auto;border:1.5px solid var(--line-2);border-radius:22px;padding:0;background:var(--surface);color:var(--ink);box-shadow:8px 8px 0 var(--shadow)}
+.pk::backdrop{background:rgba(30,7,16,.6);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.pk__head{display:flex;align-items:flex-start;gap:12px;padding:20px 20px 12px}
+.pk__head h3{font-size:17.5px;font-weight:900;letter-spacing:-.03em;line-height:1.3}
+.pk__head p{font-size:12.5px;color:var(--ink-2);margin-top:6px;line-height:1.55}
+.pk__x{flex:none;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line-2);background:var(--surface);font-size:17px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+.pk__x:hover{background:var(--ink);color:var(--bg)}
+.pk__body{padding:4px 20px 20px}
+.pk textarea{width:100%;min-height:118px;resize:vertical;border:1.5px solid var(--line-2);border-radius:13px;background:var(--surface-2);padding:12px 13px;font-size:13.5px;line-height:1.6;color:var(--ink)}
+.pk textarea:focus{outline:none;border-color:var(--neon)}
+.pk__actions{display:flex;gap:8px;margin-top:12px}
+.pk__actions .btn{flex:1}
+.pk__link{margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 13px;border-radius:13px;background:color-mix(in srgb, var(--neon) 10%, var(--surface));border:1.5px solid color-mix(in srgb, var(--neon) 40%, transparent);text-decoration:none;font-size:12.5px;color:var(--ink);font-weight:700}
+.pk__link b{color:var(--neon)}
+.pk__link:hover{border-color:var(--neon)}
+
+@media (max-width:980px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:18px}
+  .hero__actions{margin-top:2px}
+}
+@media (max-width:720px){
+  .hero__in{align-items:stretch}
+  .hero__actions{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  .hero__actions .btn--neon{grid-column:1/-1}
+  .card__head p{margin-left:0;flex-basis:100%}
+  .saved{display:none}
+  .nav__sep{display:none}
+  .reel{height:88px}
+  .machine__window{padding:9px;gap:6px}
+  .machine__labels{padding:7px 11px 0}
+  .filter-foot{margin-left:0;flex-basis:100%}
+  .pool{max-height:280px}
+}
+@media (max-width:420px){
+  .nav__cur{font-size:12.5px}
+  .card{padding:15px 14px;border-radius:18px}
+  .machine{padding:12px 10px 14px;border-radius:22px}
+  .spin{font-size:16.5px;height:54px}
+  .result .btn{padding:0 8px;font-size:12.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
 </head>
 <body>
-<header class="masthead">
-  <div class="wrap masthead__in">
-    <a class="brand" href="/" aria-label="하루킷 홈"><b>harukit</b><span class="brand-dot"></span><span class="brand-kr">하루킷</span></a>
-    <nav class="nav-links" aria-label="주요 메뉴">
-      <a href="/#tools" aria-current="page">도구 24</a>
-      <a href="/#games">게임·대전</a>
-      <a href="/ideas/">아이디어 Lab</a>
-      <a href="/#trust">왜 무료인가</a>
-      <a href="/#pickle">피클 비서</a>
-      <a href="/about.html">소개</a>
-    </nav>
-    <div class="masthead__right">
-      <button class="icon-btn" type="button" data-theme-toggle aria-label="다크 모드로 보기">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="nav">
+  <div class="nav__in">
+    <a class="nav__back" href="../../">← 하루킷</a>
+    <span class="nav__sep" aria-hidden="true">/</span>
+    <span class="nav__cur">오늘 뭐 먹지? 비서 픽 룰렛</span>
+    <span class="live"><i></i>LIVE</span>
+    <div class="nav__right">
+      <span class="saved" id="savedState" aria-live="polite">자동 저장됨</span>
+      <button class="iconbtn" type="button" data-theme-toggle aria-label="다크 모드로 보기" title="테마 전환">
         <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a1 1 0 0 0-1.2-1.2A9.5 9.5 0 1 0 21.7 15.7a1 1 0 0 0-1.2-1.2Z"/></svg>
         <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
       </button>
-      <a class="btn btn--ink btn--sm" href="https://pickle.com/i/NQ3TF485" target="_blank" rel="noopener noreferrer">피클 시작하기 <span aria-hidden="true">↗</span></a>
     </div>
   </div>
-  <nav class="subnav" aria-label="간편 메뉴">
-    <a href="/#tools">도구 24</a>
-    <a href="/#games">게임·대전</a>
-    <a href="/ideas/">아이디어 Lab</a>
-    <a href="/#trust">왜 무료인가</a>
-    <a href="/#pickle">피클 비서</a>
-    <a href="/about.html">소개</a>
-    <a href="/contact.html">문의</a>
-  </nav>
 </header>
-<main>
-  <div class="wrap">
-    <nav class="crumb" aria-label="위치"> <a href="/">하루킷</a> <span>/</span> <a href="/#tools">도구 24</a> <span>/</span> <b>오늘 뭐 먹지? 비서 픽 룰렛</b></nav>
 
-    <section class="lp-hero" style="--t-bg:#ffdfcf;--t-ink:#4a1706;--t-sub:#86503b;--t-accent:#e5481f;--t-shadow:#e5481f;--t-chip:#4a1706;--t-chip-ink:#ffe9de">
-      <div class="lp-hero__in">
-        <div class="lp-hero__copy">
-          <div class="lp-badges">
-            <span class="lp-badge">08 · 일상</span>
-            <span class="lp-status">GUIDE · 웹 버전 준비 중</span>
-            <span class="lp-credit" data-credit="제작 · @dopro"><b>제작</b> @dopro</span>
-          </div>
-          <h1>오늘 뭐 먹지? 비서 픽 룰렛</h1>
-          <p class="lp-tag">위치·날씨·입맛을 반영한 후보 메뉴 사이에서 오늘의 한 끼를 뽑아 주는 점심 룰렛.</p>
-          <div class="lp-hero__btns">
-            <button class="lp-btn lp-btn--solid" type="button" data-pickle="lunch-roulette">✦ 피클 비서로 자동 채우기</button><a class="lp-btn" href="https://pickle.com/i/NQ3TF485" target="_blank" rel="noopener noreferrer">피클 미니앱에서 먼저 쓰기</a>
-          </div>
+<main id="main" class="wrap">
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero__in">
+      <div class="hero__left">
+        <div class="hero__tag">
+          <span class="open"><i></i>OPEN</span>
+          <span class="hero__kicker">LUNCH ROULETTE · 비서 픽</span>
         </div>
-        <div class="lp-art" aria-hidden="true">
-          <span class="lp-art__no">08</span>
-          <div class="lp-art__tile"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 31h48a24 24 0 0 1-48 0z"/><path d="M20 25c0-4 4-4 4-8M32 25c0-4 4-4 4-8M44 25c0-4 4-4 4-8"/><path d="M21 54h22"/></svg></div>
-          <span class="lp-art__chip lp-art__chip--a">오늘의 픽 · 김치찌개</span>
-          <span class="lp-art__chip lp-art__chip--b">₩9,000 · 도보 4분</span>
-        </div>
+        <h1 id="heroTitle">오늘 뭐 먹지?<span class="dot">.</span></h1>
+        <p class="hero__sub">카테고리 고르고 레버만 당기면 3초 만에 결정 끝. 최근 먹은 메뉴는 알아서 빼 드려요.</p>
       </div>
-    </section>
-
-    <section class="lp-intro">
-      <span class="lp-side-t">Why this tool</span>
-      <p>점심시간 30분, 메뉴를 고르느라 20분을 쓰는 날이 있어요. 비서 픽 룰렛은 <b>내 위치 주변과 오늘 날씨, 평소 입맛</b>을 반영한 후보 메뉴 5개를 만들어 놓고, 그중 하나를 뽑아 주는 점심 도우미예요.</p>
-    </section>
-
-    <section aria-label="주요 기능">
-      <div class="lp-features"><div class="lp-feature"><span class="no">01</span><h3>내 주변 후보 5곳</h3><p>내 위치 주변과 최근에 먹은 메뉴를 고려해 후보를 만들어, 매일 같은 메뉴만 나오지 않아요.</p></div><div class="lp-feature"><span class="no">02</span><h3>돌려서 고르는 재미</h3><p>후보 사이에서 룰렛을 돌리면 오늘의 픽 하나를 정해 줘요. 고민하는 시간을 줄여 줍니다.</p></div><div class="lp-feature"><span class="no">03</span><h3>가격·거리·날씨 반영</h3><p>비 오는 날엔 가까운 곳, 월급날엔 조금 더 좋은 곳처럼 날과 상황에 맞춰 추천해요.</p></div></div>
-    </section>
-
-    <section class="lp-how">
-      <div>
-        <span class="lp-side-t">How to use</span>
-        <h2 class="lp-h2">이렇게 씁니다</h2>
-        <div class="lp-steps"><div class="lp-step"><span class="n">01</span><div><h3>피클 비서로 후보 받기</h3><p>‘피클 비서로 채우기’로 오늘 날씨와 내 위치를 반영한 후보 메뉴 5개를 받아요.</p></div></div><div class="lp-step"><span class="n">02</span><div><h3>조건 넣기</h3><p>예산, 걸어갈 수 있는 거리, 땡기는 종류(국물·밥·면)를 적어 조건을 좁히세요.</p></div></div><div class="lp-step"><span class="n">03</span><div><h3>룰렛 돌리기</h3><p>오늘의 픽 룰렛을 돌려 한 가지를 고릅니다. 결과가 아쉽으면 후보를 바꿔 다시 돌려요.</p></div></div><div class="lp-step"><span class="n">04</span><div><h3>먹고 나면 기록</h3><p>오늘 픽을 기록해 두면 다음 추천이 더 내 입맛에 맞아집니다.</p></div></div></div>
-      </div>
-      <aside class="lp-aside">
-        <div class="lp-box">
-          <h3>이런 분께 좋아요</h3>
-          <ul><li>매일 점심 메뉴 고르느라 지치는 직장인</li><li>동료와 ‘뭐 먹지’로 시간 보내는 팀</li><li>비 오는 날 가까운 곳을 찾는 분</li><li>새 동네에 막 이사 온 분</li></ul>
-        </div>
-        <div class="lp-box lp-box--tone" style="--t-bg:#ffdfcf;--t-ink:#4a1706;--t-sub:#86503b;--t-accent:#e5481f;--t-shadow:#e5481f;--t-chip:#4a1706;--t-chip-ink:#ffe9de"><h3>피클 비서로 자동 채우기</h3><p>‘피클 비서로 자동 채우기’를 누르고 나온 문구를 복사해 피클(김비서) 채팅에 붙여넣으면, 비서가 연결된 메일·캘린더를 읽고 이 도구를 대신 채워 줍니다.</p><button class="lp-btn lp-btn--solid" type="button" data-pickle="lunch-roulette">✦ 프롬프트 복사하기</button></div>
-      </aside>
-    </section>
-
-    <div class="lp-ad-row">
-      <!-- Google AdSense 슬롯: 출시 시 .ad-slot 박스를 <ins class="adsbygoogle"> 코드로 교체 (높이 110px 고정) -->
-      <div class="ad-slot ad-slot--leader" data-ad-slot="guide-lunch-roulette" role="complementary" aria-label="광고">
-        <span class="ad-tag">AD</span> Advertisement · Google AdSense 반응형 (728×90 / 320×100)
+      <div class="hero__actions">
+        <button class="btn" type="button" id="loadSampleBtn">샘플 불러오기</button>
+        <button class="btn" type="button" id="clearAllBtn">샘플 비우기</button>
+        <button class="btn btn--neon" type="button" id="pickleBtn">✦ 피클 비서로 채우기</button>
       </div>
     </div>
+  </section>
 
-    <section class="lp-faq" aria-label="자주 묻는 질문">
-      <span class="lp-side-t">FAQ</span>
-      <h2 class="lp-h2">자주 묻는 질문</h2>
-      <div class="lp-faq__grid">
-        <p class="section-note">더 궁금한 점은 <a href="/contact.html" style="border-bottom:2px solid var(--accent);font-weight:700">문의 페이지</a>로 알려 주세요.</p>
-        <div><details open><summary>맛집 평점이나 영업시간도 알려 주나요?</summary><p>추천 후보에 가격대와 거리 같은 참고 정보가 붙지만, 실제 영업시간·휴무는 지도 앱에서 확인해 주세요.</p></details><details><summary>같은 메뉴만 추천받아요</summary><p>최근 기록을 반영해 중복을 줄이지만, 조건을 바꿔 ‘새로운 메뉴’를 요청하면 더 다양하게 받을 수 있어요.</p></details><details><summary>혼밥도 괜찮은 곳으로 받을 수 있나요?</summary><p>네. ‘혼밥 가능’처럼 조건을 적으면 후보를 그에 맞춰 골라 줍니다.</p></details><details><summary>웹에서도 쓸 수 있나요?</summary><p>웹 버전은 준비 중입니다. 지금은 피클 미니앱에서 ‘피클 비서로 자동 채우기’로 사용할 수 있어요.</p></details></div>
-      </div>
-    </section>
+  <div class="layout">
+    <div class="col-main">
 
-    <section class="lp-related" aria-label="함께 쓰면 좋은 도구">
-      <span class="lp-side-t">Related tools</span>
-      <h2 class="lp-h2">함께 쓰면 좋은 도구</h2>
-      <div class="lp-rel-grid"><a class="lp-rel" href="/tools/where-to-go/" style="--r-bg:#e2f0be;--r-ink:#203a0f;--r-sub:#52683c;--r-shadow:#2e6b12;--r-border:#203a0f"><span class="no">11 · 일상</span><h3>어디갈까</h3><p>주말마다 내 주변 축제·문화 행사를 한눈에.</p><span class="go">도구 보기 →</span></a><a class="lp-rel" href="/tools/morning-outfit-board/" style="--r-bg:#cde3ff;--r-ink:#0b2b6b;--r-sub:#40598f;--r-shadow:#1e5bff;--r-border:#0b2b6b"><span class="no">06 · 일상</span><h3>출발 브리핑</h3><p>날씨·일정 보고 옷차림, 챙길 것, 출발 시각까지.</p><span class="go">도구 보기 →</span></a><a class="lp-rel" href="/tools/meetup-hub/" style="--r-bg:#ffd6e5;--r-ink:#5c1036;--r-sub:#8d456a;--r-shadow:#d81b76;--r-border:#5c1036"><span class="no">10 · 일정·이동</span><h3>모임 중간지점</h3><p>겹치는 날짜, 중간 만남역, 모임 안내문까지.</p><span class="go">도구 보기 →</span></a></div>
-    </section>
+      <section class="card" aria-labelledby="filterTitle">
+        <div class="card__head">
+          <h2 id="filterTitle"><span class="step">01</span> 오늘 땡기는 카테고리</h2>
+          <p>켜 둔 카테고리 안에서만 골라 드려요.</p>
+        </div>
+        <div class="filters" id="filterRow" role="group" aria-label="카테고리 필터"></div>
+        <div class="filter-foot">
+          <span id="poolCountText">후보 18개</span>
+          <button class="mini" type="button" id="allCatsBtn">전체 선택</button>
+        </div>
+      </section>
 
-    <section class="lp-lab" aria-label="아이디어 Lab">
-      <div>
-        <span class="lp-side-t">Idea Lab — 같이 만드는 하루킷</span>
-        <h2 class="lp-h2">이런 도구의 아이디어, 누구나 낼 수 있어요.</h2>
-        <p>티켓도 코딩도 필요 없어요. 채택된 아이디어는 도구로 만들고 카드·상세 페이지에 <b>‘아이디어 제공: @피클이름’</b>을 영구 표기합니다. 수익화 포인트 리워드는 운영 정책에 따라 적립되는 커뮤니티 리워드로, <b>현재 준비 중</b>입니다.</p>
-      </div>
-      <a class="lp-btn" href="/ideas/">아이디어 Lab 가기 <span aria-hidden="true">→</span></a>
-    </section>
+      <section class="machine" id="machine" aria-labelledby="machineTitle">
+        <div class="machine__marquee">
+          <span class="bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <h2 id="machineTitle">LUNCH SLOT</h2>
+          <span class="bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+        <div class="machine__window" aria-hidden="true">
+          <div class="reel reel--cat" id="reel0"><div class="reel__strip"></div></div>
+          <div class="reel reel--menu" id="reel1"><div class="reel__strip"></div></div>
+          <div class="reel reel--note" id="reel2"><div class="reel__strip"></div></div>
+        </div>
+        <div class="machine__labels" aria-hidden="true"><span>카테고리</span><span>메뉴</span><span>한 줄 메모</span></div>
+        <div class="machine__pool" id="poolHint">후보를 불러오는 중…</div>
+        <button class="spin" type="button" id="spinBtn"><span class="spin__icon" aria-hidden="true">🎰</span><span id="spinLabel">룰렛 돌리기</span></button>
+        <div class="result" id="resultCard" aria-live="polite" hidden>
+          <div class="result__head">
+            <span class="result__stamp">오늘의 픽!</span>
+            <span class="result__cat" id="resCat">한식</span>
+          </div>
+          <div class="result__name" id="resName">김치찌개</div>
+          <div class="result__note" id="resNote">점심 9,000원 · 국물 진한</div>
+          <div class="result__acts">
+            <button class="btn btn--copy" type="button" id="copyResultBtn">결과 복사</button>
+            <button class="btn" type="button" id="againBtn">한 번 더 돌리기</button>
+          </div>
+        </div>
+      </section>
 
-    <section class="lp-cta">
-      <div>
-        <h2>이 도구는 <em>피클 미니앱</em>에서 지금 쓸 수 있어요.</h2>
-        <p>웹 버전은 순차 공개 중입니다. 지금은 ‘피클 비서로 자동 채우기’로 프롬프트를 복사해 피클 채팅에 붙여넣으면 바로 사용할 수 있어요.</p>
-      </div>
-      <button class="lp-btn" type="button" data-pickle="lunch-roulette">✦ 피클 비서로 채우기</button>
-    </section>
+      <section class="card" aria-labelledby="recentTitle">
+        <div class="card__head">
+          <h2 id="recentTitle"><span class="step">02</span> 최근 먹은 메뉴</h2>
+          <p>룰렛에서 당첨된 메뉴는 여기에 쌓여요.</p>
+        </div>
+        <label class="switch" for="excludeToggle">
+          <input type="checkbox" id="excludeToggle" checked>
+          <span class="switch__track" aria-hidden="true"><span class="switch__knob"></span></span>
+          <span class="switch__txt"><b>최근 먹은 메뉴 자동 제외</b><span>최근 당첨된 메뉴는 다음 룰렛에서 빼요</span></span>
+        </label>
+        <div class="recent-row">
+          <div class="recent-head"><span>최근 픽 (최대 5개)</span><button class="mini" type="button" id="clearRecentBtn">최근 기록 지우기</button></div>
+          <ul class="recent-list" id="recentList"></ul>
+        </div>
+      </section>
+
+    </div>
+
+    <aside class="col-side">
+      <section class="card" aria-labelledby="poolTitle">
+        <div class="card__head">
+          <h2 id="poolTitle"><span class="step">03</span> 내 단골집</h2>
+          <span class="count-pill" id="poolCount">0개</span>
+        </div>
+        <ul class="pool" id="poolList"></ul>
+        <form class="add-form" id="itemForm" novalidate autocomplete="off">
+          <div class="field">
+            <label class="field__label" for="itemName">메뉴·가게 이름</label>
+            <input class="text-input" id="itemName" type="text" maxlength="18" placeholder="예: 엄마손 김치찌개" enterkeyhint="next">
+          </div>
+          <div class="field">
+            <span class="field__label" id="catLabel">카테고리</span>
+            <div class="cat-pick" id="catPick" role="radiogroup" aria-labelledby="catLabel"></div>
+          </div>
+          <div class="field">
+            <label class="field__label" for="itemNote">한 줄 메모 <span style="font-weight:600;color:var(--ink-3)">(선택)</span></label>
+            <input class="text-input" id="itemNote" type="text" maxlength="26" placeholder="예: 9,000원 · 국물 진한" enterkeyhint="done">
+          </div>
+          <button class="btn btn--neon btn--wide" type="submit">+ 단골집 추가</button>
+        </form>
+      </section>
+    </aside>
   </div>
+
+  <section class="ad-slot" data-ad-slot="live-lunch-roulette" role="complementary" aria-label="광고">
+    <span class="ad-tag">AD</span>
+    <span>광고 슬롯 · 110px</span>
+  </section>
+
+  <footer class="foot">
+    <p>입력한 내용은 서버로 전송되지 않고 이 브라우저에만 저장됩니다.</p>
+    <p><a href="../../">하루킷 도구 모음으로 돌아가기</a></p>
+  </footer>
 </main>
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <a class="brand" href="/"><b>harukit</b><span class="brand-dot"></span><span class="brand-kr">하루킷</span></a>
-        <p>하루의 잔머리를 도구로 만듭니다. 돈·일정·일상·게임까지 24가지 도구를 가입 없이 브라우저에서 바로. 아이디어를 나누고 함께 키우는 커뮤니티 공간.</p>
-      </div>
-      <div class="footer-col">
-        <h4>Tools</h4>
-        <ul>
-          <li><a href="/tools/subscription-radar/">숨은 구독료 레이더</a></li>
-          <li><a href="/tools/life-receipt/">내 인생 영수증</a></li>
-          <li><a href="/tools/contract-shield/">독소조항 판독기</a></li>
-          <li><a href="/tools/travel-split/">여행 경비 정산기</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>More Tools</h4>
-        <ul>
-          <li><a href="/tools/pickle-arena/">피클 비서 아레나</a></li>
-          <li><a href="/tools/war-hero/">전쟁히어로</a></li>
-          <li><a href="/tools/pickle-language-school/">피클 전화어학당</a></li>
-          <li><a href="/tools/tour-board/">투어 일정·안내 보드</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>harukit</h4>
-        <ul>
-          <li><a href="/ideas/">아이디어 Lab</a></li>
-          <li><a href="/#games">게임·대전 아레나</a></li>
-          <li><a href="/about.html">소개</a></li>
-          <li><a href="/contact.html">문의</a></li>
-          <li><a href="/privacy.html">개인정보처리방침</a></li>
-          <li><a href="/terms.html">이용약관</a></li>
-          <li><a href="https://pickle.com/i/NQ3TF485" target="_blank" rel="noopener noreferrer">피클 무료 가입 ↗</a></li>
-        </ul>
-      </div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<dialog class="pk" id="pickleDialog" aria-labelledby="pkTitle">
+  <div class="pk__head">
+    <div>
+      <h3 id="pkTitle">오늘 뭐 먹지? 비서 픽 룰렛을 피클 비서로 채우기</h3>
+      <p>아래 문구를 복사해 피클(김비서) 채팅에 붙여넣으면, 비서가 내 위치·입맛 기록·날씨를 보고 이 룰렛의 후보를 추천해 줘요. 복사한 내용은 내가 확인한 뒤에 보내요.</p>
     </div>
+    <button class="pk__x" type="button" id="pkCloseBtn" aria-label="닫기">×</button>
   </div>
-  <div class="footer-giant" aria-hidden="true">harukit<span>.</span></div>
-  <div class="wrap">
-    <div class="footer-legal">
-      <span>© 2026 harukit. All rights reserved.</span>
-      <span>Made for the everyday.</span>
-      <span class="sep">harukit.kr</span>
+  <div class="pk__body">
+    <textarea id="pkText" readonly aria-label="피클 비서 프롬프트"></textarea>
+    <div class="pk__actions">
+      <button class="btn btn--neon" type="button" id="pkCopyBtn">프롬프트 복사</button>
+      <button class="btn" type="button" id="pkCloseBtn2">닫기</button>
     </div>
+    <a class="pk__link" href="https://pickle.com/i/NQ3TF485" target="_blank" rel="noopener noreferrer">
+      <span><b>피클이 처음이에요?</b> 가입 링크로 시작하기</span>
+      <span aria-hidden="true">↗</span>
+    </a>
   </div>
-</footer>
-<script src="/assets/js/base.js"></script>
+</dialog>
+
+<script>
+(function () {
+  "use strict";
+
+  var KEY = "harukit:lunch-roulette:v1";
+  var CATS = [
+    { id: "한식", color: "#e5481f", soft: "#ffe1d8", emoji: "🍲" },
+    { id: "중식", color: "#b26a00", soft: "#ffe9c9", emoji: "🥟" },
+    { id: "일식", color: "#1f78d1", soft: "#dceeff", emoji: "🍣" },
+    { id: "양식", color: "#6d45d6", soft: "#e9e0ff", emoji: "🍝" },
+    { id: "분식", color: "#cf2e78", soft: "#ffe0ee", emoji: "🍢" },
+    { id: "혼밥", color: "#12805c", soft: "#d9f5e9", emoji: "🥡" }
+  ];
+  var CAT = {};
+  CATS.forEach(function (c) { CAT[c.id] = c; });
+  var CAT_IDS = CATS.map(function (c) { return c.id; });
+  var PROMPT_TEXT = "피클아, 오늘 내 위치 주변과 내 입맛 기록을 보고 ‘오늘 뭐 먹지? 비서 픽 룰렛’ 후보 메뉴 5개를 추천해 줘. 가격대와 거리, 오늘 날씨까지 고려해서 오늘의 픽 하나를 골라 줘.";
+
+  var SAMPLE = [
+    ["김치찌개", "한식", "점심 9,000원 · 국물 진한"],
+    ["비빔밥", "한식", "8,500원 · 나물 가득"],
+    ["제육볶음", "한식", "10,000원 · 밥 두 공기"],
+    ["국밥", "한식", "9,500원 · 해장용"],
+    ["짜장면", "중식", "7,000원 · 고기 추가"],
+    ["마라탕", "중식", "11,000원 · 2단계 맵기"],
+    ["짬뽕", "중식", "9,000원 · 불맛 진하게"],
+    ["초밥 세트", "일식", "12,000원 · 회전초밥"],
+    ["돈카츠", "일식", "11,000원 · 바삭하게"],
+    ["규동", "일식", "8,500원 · 든든하게"],
+    ["파스타", "양식", "13,000원 · 알리오올리오"],
+    ["햄버거 세트", "양식", "9,900원 · 감튀 포함"],
+    ["떡볶이", "분식", "5,000원 · 튀김 추가"],
+    ["김밥", "분식", "3,500원 · 참치로"],
+    ["라면", "분식", "4,500원 · 공기밥까지"],
+    ["편의점 도시락", "혼밥", "4,800원 · 5분 컷"],
+    ["샐러드", "혼밥", "7,500원 · 닭가슴살"],
+    ["삼각김밥", "혼밥", "2,500원 · 가볍게"]
+  ];
+
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function uid() { return "m" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function rand(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+  function sampleItems() {
+    return SAMPLE.map(function (r, i) { return { id: "sample-" + (i + 1), name: r[0], cat: r[1], note: r[2] }; });
+  }
+
+  function normalize(raw) {
+    var st = {
+      items: [],
+      activeCats: CAT_IDS.slice(),
+      excludeRecent: true,
+      recent: [],
+      lastPick: null,
+      draftCat: "한식"
+    };
+    if (!raw || typeof raw !== "object" || !Array.isArray(raw.items)) return null;
+    raw.items.forEach(function (it) {
+      if (!it || !it.name) return;
+      st.items.push({
+        id: String(it.id || uid()),
+        name: String(it.name).slice(0, 18),
+        cat: CAT[it.cat] ? it.cat : "한식",
+        note: String(it.note || "").slice(0, 26)
+      });
+    });
+    if (Array.isArray(raw.activeCats)) {
+      var cats = raw.activeCats.filter(function (c) { return CAT[c]; });
+      st.activeCats = cats.filter(function (c, i) { return cats.indexOf(c) === i; });
+    }
+    st.excludeRecent = raw.excludeRecent !== false;
+    if (Array.isArray(raw.recent)) {
+      var seen = {};
+      raw.recent.forEach(function (r) {
+        if (!r || !r.id || seen[r.id]) return;
+        seen[r.id] = true;
+        st.recent.push({ id: String(r.id), name: String(r.name || "").slice(0, 18), at: Number(r.at) || 0 });
+      });
+      st.recent = st.recent.slice(0, 5);
+    }
+    if (raw.lastPick && raw.lastPick.name && CAT[raw.lastPick.cat]) {
+      st.lastPick = {
+        id: String(raw.lastPick.id || ""),
+        name: String(raw.lastPick.name).slice(0, 18),
+        cat: raw.lastPick.cat,
+        note: String(raw.lastPick.note || "").slice(0, 26),
+        at: Number(raw.lastPick.at) || 0
+      };
+    }
+    if (CAT[raw.draftCat]) st.draftCat = raw.draftCat;
+    return st;
+  }
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw === null) {
+        var seed = normalize({ items: sampleItems() });
+        try { localStorage.setItem(KEY, JSON.stringify(seed)); } catch (e) {}
+        return seed;
+      }
+      return normalize(JSON.parse(raw)) || normalize({ items: sampleItems() });
+    } catch (e) {
+      return normalize({ items: sampleItems() });
+    }
+  }
+
+  var state = load();
+  var spinning = false;
+
+  /* ── save / toast / copy ── */
+  var savedTimer = null;
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+    var el = $("#savedState");
+    el.textContent = "저장됨 ✓";
+    el.classList.add("is-flash");
+    clearTimeout(savedTimer);
+    savedTimer = setTimeout(function () {
+      el.textContent = "자동 저장됨";
+      el.classList.remove("is-flash");
+    }, 1200);
+  }
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $("#toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2000);
+  }
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus(); ta.select();
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  /* ── pool ── */
+  function catBase() {
+    return state.items.filter(function (it) { return state.activeCats.indexOf(it.cat) !== -1; });
+  }
+  function getPool() {
+    var base = catBase();
+    if (!base.length) return { pool: [], fallback: false, baseCount: 0, excluded: 0 };
+    if (state.excludeRecent && state.recent.length) {
+      var ids = {};
+      state.recent.forEach(function (r) { ids[r.id] = true; });
+      var filtered = base.filter(function (it) { return !ids[it.id]; });
+      var excluded = base.length - filtered.length;
+      if (filtered.length) return { pool: filtered, fallback: false, baseCount: base.length, excluded: excluded };
+      return { pool: base, fallback: true, baseCount: base.length, excluded: 0 };
+    }
+    return { pool: base, fallback: false, baseCount: base.length, excluded: 0 };
+  }
+
+  /* ── render: filter chips ── */
+  function renderFilter() {
+    var row = $("#filterRow");
+    row.innerHTML = CATS.map(function (c) {
+      var n = state.items.filter(function (it) { return it.cat === c.id; }).length;
+      var on = state.activeCats.indexOf(c.id) !== -1;
+      return '<button class="fchip' + (on ? " is-on" : "") + '" type="button" data-cat="' + esc(c.id) + '" aria-pressed="' + (on ? "true" : "false") + '" style="--c:' + c.color + '">' +
+        '<span class="dot" aria-hidden="true"></span>' + esc(c.id) + '<span class="n">' + n + '</span></button>';
+    }).join("");
+    var allOn = state.activeCats.length === CAT_IDS.length;
+    $("#allCatsBtn").textContent = allOn ? "전체 해제" : "전체 선택";
+  }
+
+  function renderPoolMeta() {
+    var p = getPool();
+    var pct = p.baseCount ? "후보 " + p.pool.length + "개" : "후보 0개";
+    if (p.excluded) pct += " · 최근 픽 " + p.excluded + "개 제외";
+    if (p.fallback) pct += " · 최근 픽이 후보를 다 먹어 전체에서 골라요";
+    $("#poolCountText").textContent = pct;
+    $("#poolCount").textContent = state.items.length + "개";
+
+    var hint = $("#poolHint");
+    if (!state.items.length) hint.textContent = "단골집을 추가하면 룰렛이 돌아가요";
+    else if (!p.baseCount) hint.textContent = "켜 둔 카테고리에 메뉴가 없어요 · 다른 카테고리를 켜 보세요";
+    else hint.textContent = p.excluded ? (p.baseCount + "개 중 " + p.pool.length + "개가 오늘의 후보") : (p.pool.length + "개 메뉴가 오늘의 후보");
+
+    var btn = $("#spinBtn");
+    var canSpin = !spinning && p.pool.length > 0;
+    btn.disabled = !canSpin;
+    if (!spinning) $("#spinLabel").textContent = state.lastPick ? "한 번 더 돌리기" : "룰렛 돌리기";
+  }
+
+  /* ── render: recent ── */
+  function renderRecent() {
+    var el = $("#recentList");
+    if (!state.recent.length) {
+      el.innerHTML = '<li class="recent-empty">아직 최근 픽이 없어요. 룰렛을 돌리면 여기에 쌓여요.</li>';
+    } else {
+      el.innerHTML = state.recent.map(function (r, i) {
+        return '<li class="recent-chip">' + (i === 0 ? '<i>NEW</i>' : '') + esc(r.name) + '</li>';
+      }).join("");
+    }
+    $("#excludeToggle").checked = !!state.excludeRecent;
+  }
+
+  /* ── render: pool list ── */
+  function renderPoolList() {
+    var el = $("#poolList");
+    if (!state.items.length) {
+      el.innerHTML = '<li class="empty">아직 단골집이 없어요.<br>아래에서 추가하거나 ‘샘플 불러오기’를 눌러 보세요.</li>';
+      return;
+    }
+    el.innerHTML = state.items.map(function (it) {
+      var c = CAT[it.cat] || CATS[0];
+      return '<li class="pool__item" style="--c:' + c.color + ';--cs:' + c.soft + '">' +
+        '<span class="pool__dot" aria-hidden="true"></span>' +
+        '<div class="pool__main">' +
+          '<div class="pool__top"><span class="pool__name">' + esc(it.name) + '</span><span class="pool__cat">' + esc(it.cat) + '</span></div>' +
+          '<div class="pool__note">' + esc(it.note || "메모 없음") + '</div>' +
+        '</div>' +
+        '<button class="pool__del" type="button" data-del-item="' + esc(it.id) + '" aria-label="' + esc(it.name) + ' 삭제" title="삭제">✕</button>' +
+      '</li>';
+    }).join("");
+  }
+
+  /* ── render: add-form category picker ── */
+  function renderCatPick() {
+    var el = $("#catPick");
+    el.innerHTML = CATS.map(function (c) {
+      var on = state.draftCat === c.id;
+      return '<button type="button" class="' + (on ? "on" : "") + '" data-pick-cat="' + esc(c.id) + '" role="radio" aria-checked="' + (on ? "true" : "false") + '" style="--c:' + c.color + '"><span class="dot" aria-hidden="true"></span>' + esc(c.id) + '</button>';
+    }).join("");
+  }
+
+  /* ── reels: idle ── */
+  var reels = [$("#reel0"), $("#reel1"), $("#reel2")];
+  function reelValues(arr) { return arr.length ? arr : ["—"]; }
+  function idleReel(pick) {
+    var H = reels[0].clientHeight || 100;
+    var vals = pick ? [pick.cat, pick.name, pick.note || "메모 없음"] : ["—", "후보 없음", "카테고리나 단골집을 추가해요"];
+    reels.forEach(function (reel, i) {
+      var strip = reel.querySelector(".reel__strip");
+      strip.style.transition = "none";
+      strip.style.transform = "translate3d(0,0,0)";
+      strip.innerHTML = '<div class="reel__item" style="height:' + H + 'px"><span>' + esc(vals[i]) + '</span></div>';
+    });
+  }
+  function setReelsToLastPick() {
+    if (state.lastPick) {
+      idleReel({ cat: state.lastPick.cat, name: state.lastPick.name, note: state.lastPick.note });
+    } else {
+      var p = getPool();
+      idleReel(p.pool.length ? p.pool[0] : null);
+    }
+  }
+
+  /* ── render: result card ── */
+  function renderResult(animate) {
+    var card = $("#resultCard");
+    if (!state.lastPick) { card.hidden = true; return; }
+    var pick = state.lastPick;
+    var c = CAT[pick.cat] || CATS[0];
+    var catEl = $("#resCat");
+    catEl.textContent = pick.cat;
+    catEl.style.background = c.soft;
+    catEl.style.color = c.color;
+    $("#resName").textContent = pick.name;
+    $("#resNote").textContent = pick.note || "한 줄 메모 없음";
+    card.hidden = false;
+    if (animate) {
+      card.classList.remove("pop");
+      void card.offsetWidth;
+      card.classList.add("pop");
+    }
+  }
+
+  function renderAll() {
+    renderFilter();
+    renderPoolList();
+    renderCatPick();
+    renderRecent();
+    renderPoolMeta();
+    renderResult(false);
+  }
+
+  /* ── spin ── */
+  function animateReel(idx, values, finalValue, duration, delay, done) {
+    var reel = reels[idx];
+    var strip = reel.querySelector(".reel__strip");
+    var H = reel.clientHeight || 100;
+    var n = 15 + Math.floor(Math.random() * 4);
+    var seq = [];
+    for (var i = 0; i < n - 1; i++) seq.push(rand(values));
+    seq.push(finalValue);
+    strip.style.transition = "none";
+    strip.innerHTML = seq.map(function (v) {
+      return '<div class="reel__item" style="height:' + H + 'px"><span>' + esc(v) + '</span></div>';
+    }).join("");
+    strip.style.transform = "translate3d(0,0,0)";
+    var end = (seq.length - 1) * H;
+    var startAt = null;
+    var started = false;
+    function step(now) {
+      if (startAt === null) startAt = now;
+      var t = now - startAt;
+      if (t < delay) { requestAnimationFrame(step); return; }
+      if (!started) { started = true; reel.classList.add("is-spinning"); }
+      var p = Math.min(1, (t - delay) / duration);
+      var e = 1 - Math.pow(1 - p, 4);
+      strip.style.transform = "translate3d(0," + (-end * e).toFixed(2) + "px,0)";
+      if (p < 1) {
+        requestAnimationFrame(step);
+      } else {
+        strip.style.transform = "translate3d(0," + (-end) + "px,0)";
+        reel.classList.remove("is-spinning");
+        reel.classList.add("is-stop");
+        setTimeout(function () { reel.classList.remove("is-stop"); }, 340);
+        done();
+      }
+    }
+    requestAnimationFrame(step);
+  }
+
+  function spin() {
+    if (spinning) return;
+    var res = getPool();
+    if (!res.pool.length) {
+      toast(state.items.length ? "켜 둔 카테고리에 메뉴가 없어요" : "먼저 단골집을 추가해 주세요");
+      return;
+    }
+    spinning = true;
+    var pick = rand(res.pool);
+    var card = $("#resultCard");
+    card.hidden = true;
+    var machine = $("#machine");
+    var btn = $("#spinBtn");
+    var label = $("#spinLabel");
+    btn.disabled = true;
+    btn.classList.add("is-spinning");
+    label.textContent = "두근두근…";
+    var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var speed = reduced ? 0.35 : 1;
+
+    var poolCats = [], poolNames = [], poolNotes = [];
+    res.pool.forEach(function (it) {
+      if (poolCats.indexOf(it.cat) === -1) poolCats.push(it.cat);
+      if (poolNames.indexOf(it.name) === -1) poolNames.push(it.name);
+      poolNotes.push(it.note || "메모 없음");
+    });
+    var done = 0;
+    function onReelDone() {
+      done += 1;
+      if (done < 3) return;
+      finishSpin(pick);
+    }
+    animateReel(0, reelValues(poolCats), pick.cat, 1050 * speed, 0, onReelDone);
+    animateReel(1, reelValues(poolNames), pick.name, 1500 * speed, 180 * speed, onReelDone);
+    animateReel(2, reelValues(poolNotes), pick.note || "메모 없음", 1950 * speed, 360 * speed, onReelDone);
+
+    function finishSpin(chosen) {
+      spinning = false;
+      btn.classList.remove("is-spinning");
+      machine.classList.remove("is-win");
+      void machine.offsetWidth;
+      machine.classList.add("is-win");
+      setTimeout(function () { machine.classList.remove("is-win"); }, 600);
+
+      state.lastPick = { id: chosen.id, name: chosen.name, cat: chosen.cat, note: chosen.note, at: Date.now() };
+      var rec = state.recent.filter(function (r) { return r.id !== chosen.id; });
+      rec.unshift({ id: chosen.id, name: chosen.name, at: Date.now() });
+      state.recent = rec.slice(0, 5);
+      save();
+      renderRecent();
+      renderResult(true);
+      renderPoolMeta();
+      btn.disabled = false;
+      label.textContent = "한 번 더 돌리기";
+    }
+  }
+
+  /* ── events: filter ── */
+  $("#filterRow").addEventListener("click", function (ev) {
+    var btn = ev.target.closest ? ev.target.closest("[data-cat]") : null;
+    if (!btn) return;
+    var cat = btn.getAttribute("data-cat");
+    var i = state.activeCats.indexOf(cat);
+    if (i === -1) state.activeCats.push(cat); else state.activeCats.splice(i, 1);
+    state.activeCats = CAT_IDS.filter(function (c) { return state.activeCats.indexOf(c) !== -1; });
+    save();
+    renderFilter();
+    renderPoolMeta();
+  });
+  $("#allCatsBtn").addEventListener("click", function () {
+    if (state.activeCats.length === CAT_IDS.length) state.activeCats = [];
+    else state.activeCats = CAT_IDS.slice();
+    save();
+    renderFilter();
+    renderPoolMeta();
+  });
+
+  /* ── events: spin ── */
+  $("#spinBtn").addEventListener("click", spin);
+  $("#againBtn").addEventListener("click", spin);
+
+  /* ── events: copy result ── */
+  $("#copyResultBtn").addEventListener("click", function () {
+    var p = state.lastPick;
+    if (!p) return;
+    var txt = "🍽️ 오늘의 점심 픽: " + p.name + " (" + p.cat + ")" + (p.note ? " · " + p.note : "") + "\n— 하루킷 ‘오늘 뭐 먹지?’ 룰렛";
+    copyText(txt).then(function (ok) {
+      var btn = $("#copyResultBtn");
+      btn.textContent = ok ? "복사됨 ✓" : "복사 실패 — 직접 선택해 주세요";
+      toast(ok ? "결정 결과를 복사했어요. 같이 먹는 사람에게 보내 보세요!" : "복사가 안 됐어요");
+      setTimeout(function () { btn.textContent = "결과 복사"; }, 1800);
+    });
+  });
+
+  /* ── events: exclude toggle + clear recent ── */
+  $("#excludeToggle").addEventListener("change", function () {
+    state.excludeRecent = this.checked;
+    save();
+    renderPoolMeta();
+    toast(this.checked ? "최근 먹은 메뉴는 다음 룰렛에서 빼요" : "최근 먹은 메뉴도 다시 후보에 넣어요");
+  });
+  $("#clearRecentBtn").addEventListener("click", function () {
+    if (!state.recent.length) { toast("지울 최근 기록이 없어요"); return; }
+    state.recent = [];
+    save();
+    renderRecent();
+    renderPoolMeta();
+    toast("최근 픽 기록을 지웠어요");
+  });
+
+  /* ── events: add item ── */
+  $("#catPick").addEventListener("click", function (ev) {
+    var btn = ev.target.closest ? ev.target.closest("[data-pick-cat]") : null;
+    if (!btn) return;
+    state.draftCat = btn.getAttribute("data-pick-cat");
+    renderCatPick();
+  });
+
+  $("#itemForm").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var name = ($("#itemName").value || "").trim().replace(/\s+/g, " ");
+    if (!name) { toast("메뉴·가게 이름을 입력해 주세요"); $("#itemName").focus(); return; }
+    if (state.items.some(function (it) { return it.name === name; })) {
+      toast("‘" + name + "’은(는) 이미 단골집에 있어요");
+      $("#itemName").select();
+      return;
+    }
+    if (state.items.length >= 60) { toast("단골집은 60개까지 넣을 수 있어요"); return; }
+    var it = { id: uid(), name: name.slice(0, 18), cat: state.draftCat, note: ($("#itemNote").value || "").trim().slice(0, 26) };
+    state.items.push(it);
+    if (state.activeCats.indexOf(it.cat) === -1) state.activeCats = CAT_IDS.filter(function (c) { return state.activeCats.indexOf(c) !== -1 || c === it.cat; });
+    save();
+    renderAll();
+    $("#itemName").value = "";
+    $("#itemNote").value = "";
+    toast("‘" + it.name + "’을 " + it.cat + " 단골집에 추가했어요");
+    $("#itemName").focus();
+  });
+
+  /* ── events: delete item ── */
+  $("#poolList").addEventListener("click", function (ev) {
+    var btn = ev.target.closest ? ev.target.closest("[data-del-item]") : null;
+    if (!btn) return;
+    var id = btn.getAttribute("data-del-item");
+    var it = state.items.find(function (x) { return x.id === id; });
+    if (!it) return;
+    state.items = state.items.filter(function (x) { return x.id !== id; });
+    state.recent = state.recent.filter(function (r) { return r.id !== id; });
+    if (state.lastPick && state.lastPick.id === id) { state.lastPick = null; renderResult(false); }
+    save();
+    renderAll();
+    toast("‘" + it.name + "’ 삭제했어요");
+  });
+
+  /* ── events: sample / clear ── */
+  $("#loadSampleBtn").addEventListener("click", function () {
+    if (state.items.length) {
+      if (!window.confirm("샘플 데이터로 바꿀까요? 지금 입력한 내용은 사라져요.")) return;
+    }
+    state = normalize({ items: sampleItems() });
+    save();
+    renderAll();
+    setReelsToLastPick();
+    toast("단골집 18개 샘플을 불러왔어요");
+  });
+  $("#clearAllBtn").addEventListener("click", function () {
+    if (!state.items.length) { toast("비울 내용이 없어요"); return; }
+    if (!window.confirm("단골집을 모두 비울까요? 최근 픽 기록도 함께 지워집니다.")) return;
+    state = normalize({ items: [] });
+    state.activeCats = CAT_IDS.slice();
+    save();
+    renderAll();
+    setReelsToLastPick();
+    toast("비웠어요. 새 단골집을 추가해 보세요");
+  });
+
+  /* ── theme toggle ── */
+  function applyTheme(t) {
+    document.documentElement.setAttribute("data-theme", t);
+    $$("[data-theme-toggle]").forEach(function (b) {
+      b.setAttribute("aria-label", t === "dark" ? "라이트 모드로 보기" : "다크 모드로 보기");
+    });
+  }
+  $$("[data-theme-toggle]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+      try { localStorage.setItem("harukit:theme", next); } catch (e) {}
+    });
+  });
+  applyTheme(document.documentElement.getAttribute("data-theme") || "light");
+
+  /* ── pickle dialog ── */
+  var dlg = $("#pickleDialog");
+  $("#pkText").value = PROMPT_TEXT;
+  function openPickle() {
+    if (typeof dlg.showModal === "function") { if (!dlg.open) dlg.showModal(); }
+    else dlg.setAttribute("open", "");
+  }
+  function closePickle() {
+    if (typeof dlg.close === "function") dlg.close(); else dlg.removeAttribute("open");
+  }
+  $("#pickleBtn").addEventListener("click", openPickle);
+  $("#pkCloseBtn").addEventListener("click", closePickle);
+  $("#pkCloseBtn2").addEventListener("click", closePickle);
+  dlg.addEventListener("click", function (ev) { if (ev.target === dlg) closePickle(); });
+  $("#pkCopyBtn").addEventListener("click", function () {
+    var btn = this;
+    copyText($("#pkText").value).then(function (ok) {
+      btn.textContent = ok ? "복사됨 ✓" : "선택해서 복사해 주세요";
+      setTimeout(function () { btn.textContent = "프롬프트 복사"; }, 1800);
+    });
+  });
+
+  /* ── init ── */
+  var pool0 = getPool();
+  if (state.lastPick) {
+    idleReel({ cat: state.lastPick.cat, name: state.lastPick.name, note: state.lastPick.note });
+  } else {
+    idleReel(pool0.pool.length ? pool0.pool[0] : null);
+  }
+  renderAll();
+})();
+</script>
 </body>
 </html>

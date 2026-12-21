@@ -1,200 +1,1142 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-page="lang" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>피클 전화어학당 — 하루킷 harukit</title>
-<meta name="description" content="매일 지정한 시간, 피클이 전화를 걸어 5개국어 회화를 함께 연습하는 전화 어학당. 5개국어 × 12단계 240문장.">
+<title>피클 전화어학당 — 5개국어 실전 회화 카드·발음·퀴즈 | 하루킷 harukit</title>
+<meta name="description" content="영어·일본어·중국어·스페인어·프랑스어 실전 회화 26문장을 플래시카드로 뒤집고, 실제 발음을 듣고, 퀴즈로 복습하세요. 매일 전화 수업용 피클 명령과 학습 스트릭까지. 무료, 가입 없이 바로.">
 <link rel="canonical" href="https://harukit.kr/tools/pickle-language-school/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="harukit 하루킷">
-<meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="피클 전화어학당 — 하루킷 harukit">
-<meta property="og:description" content="매일 지정한 시간, 피클이 전화를 걸어 5개국어 회화를 함께 연습하는 전화 어학당. 5개국어 × 12단계 240문장.">
-<meta property="og:url" content="https://harukit.kr/tools/pickle-language-school/">
-<meta property="og:image" content="https://harukit.kr/assets/img/og-cover.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="피클 전화어학당 — 하루킷 harukit">
-<meta name="twitter:description" content="매일 지정한 시간, 피클이 전화를 걸어 5개국어 회화를 함께 연습하는 전화 어학당. 5개국어 × 12단계 240문장.">
-<meta name="twitter:image" content="https://harukit.kr/assets/img/og-cover.png">
-<meta name="theme-color" content="#f2efe8">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#fff7f2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23fff7f2'/%3E%3Cpath d='M20 16h18a8 8 0 0 1 0 16H28v16h-8V16z' fill='%23ff6a55'/%3E%3Ccircle cx='46' cy='44' r='7' fill='%232f9fe0'/%3E%3C/svg%3E">
 <script>(function(){try{var t=localStorage.getItem('harukit:theme');if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
-<link rel="stylesheet" href="/assets/css/base.css">
-<link rel="stylesheet" href="/assets/css/landing.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "피클 전화어학당", "url": "https://harukit.kr/tools/pickle-language-school/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ko-KR", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "매일 지정한 시간, 피클이 전화를 걸어 5개국어 회화를 함께 연습하는 전화 어학당. 5개국어 × 12단계 240문장.", "publisher": {"@type": "Organization", "name": "harukit 하루킷", "url": "https://harukit.kr/"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "어떤 언어를 배울 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "영어·일본어·중국어·스페인어·프랑스어 5개국어를 지원합니다. 언어마다 12단계, 모두 240문장이 준비되어 있어요."}}, {"@type": "Question", "name": "전화는 어떻게 오나요?", "acceptedAnswer": {"@type": "Answer", "text": "피클 미니앱에서 정한 시간에 ‘데일리 콜’ 스케줄로 피클이 전화를 걸어 옵니다. 통화가 어렵다면 채팅으로 이어서 연습할 수 있어요."}}, {"@type": "Question", "name": "수업 내용은 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 배운 문장과 진행 단계는 내 공간에 저장되어 다음 수업에서 이어집니다."}}, {"@type": "Question", "name": "웹에서도 들을 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "웹 버전은 준비 중입니다. 지금은 피클 미니앱에서 먼저 시작할 수 있어요."}}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "하루킷", "item": "https://harukit.kr/"}, {"@type": "ListItem", "position": 2, "name": "도구", "item": "https://harukit.kr/#tools"}, {"@type": "ListItem", "position": 3, "name": "피클 전화어학당", "item": "https://harukit.kr/tools/pickle-language-school/"}]}</script>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html[data-page="lang"]{
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+  --bg:#fff7f2;--bg-2:#ffecdf;
+  --card:#ffffff;--card-2:#fffaf6;
+  --line:#f3dcd1;--line-2:#e7c2b1;
+  --ink:#2c1c18;--ink-2:#6c534c;--ink-3:#a08b84;
+  --coral:#ff6a55;--coral-2:#e64e3b;--coral-soft:#ffe8e2;
+  --sky:#2f9fe0;--sky-soft:#e2f3fc;
+  --yellow:#ffc94a;--yellow-soft:#fff2cc;
+  --green:#27a56b;--green-soft:#e1f5eb;
+  --purple:#8b6cf0;--purple-soft:#efeaff;
+  --shadow:0 14px 36px rgba(150,70,40,.10);
+  color-scheme:light;
+}
+html[data-page="lang"][data-theme="dark"]{
+  --bg:#191215;--bg-2:#23191d;
+  --card:#251b1f;--card-2:#2e2227;
+  --line:rgba(255,200,180,.14);--line-2:rgba(255,200,180,.28);
+  --ink:#fff3ee;--ink-2:#ceb9b1;--ink-3:#9d8781;
+  --coral:#ff8573;--coral-2:#ff6a55;--coral-soft:rgba(255,133,115,.14);
+  --sky:#5bb8ee;--sky-soft:rgba(91,184,238,.14);
+  --yellow:#ffd166;--yellow-soft:rgba(255,209,102,.14);
+  --green:#4ade80;--green-soft:rgba(74,222,128,.12);
+  --purple:#a78bfa;--purple-soft:rgba(167,139,250,.14);
+  --shadow:0 18px 44px rgba(0,0,0,.35);
+  color-scheme:dark;
+}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--sans);color:var(--ink);line-height:1.5;min-height:100vh;overflow-x:hidden;
+  background:
+    radial-gradient(780px 440px at 6% -8%, var(--coral-soft), transparent 62%),
+    radial-gradient(820px 480px at 96% 0%, var(--sky-soft), transparent 62%),
+    linear-gradient(180deg,var(--bg),var(--bg-2));
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+button{font-family:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+.wrap{max-width:1220px;margin:0 auto;padding:0 28px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 84%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1220px;margin:0 auto;padding:0 28px;height:62px;display:flex;align-items:center;gap:10px}
+.back{font-size:14px;font-weight:800;text-decoration:none;white-space:nowrap}
+.back:hover{color:var(--coral)}
+.sep{color:var(--ink-3)}
+.cur{font-size:14px;font-weight:600;color:var(--ink-2);white-space:nowrap}
+.live{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;background:var(--coral);color:#fff;font-family:var(--mono);font-size:9.5px;font-weight:800;letter-spacing:.14em;white-space:nowrap}
+.live i{width:5px;height:5px;border-radius:50%;background:#fff}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.saved{font-family:var(--mono);font-size:10.5px;letter-spacing:.03em;color:var(--ink-3);white-space:nowrap}
+.saved.on{color:var(--coral)}
+.nav-btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 13px;border-radius:999px;border:1px solid var(--line-2);background:var(--card);font-size:12.5px;font-weight:700;white-space:nowrap}
+.nav-btn:hover{border-color:var(--coral);color:var(--coral)}
+.icon-btn{width:38px;height:38px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line-2);background:var(--card);flex:none}
+.icon-btn:hover{border-color:var(--coral);color:var(--coral)}
+.icon-btn svg{width:17px;height:17px}
+html[data-theme="light"] .i-sun{display:none}
+html[data-theme="dark"] .i-moon{display:none}
+
+/* hero */
+.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:40px 0 22px;flex-wrap:wrap}
+.kicker{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.2em;color:var(--coral)}
+.hero h1{margin:10px 0 0;font-size:clamp(34px,4.6vw,54px);font-weight:900;letter-spacing:-.045em;line-height:1.04;word-break:keep-all;background:linear-gradient(95deg,var(--coral),#ff9a6b 55%,var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:12px 0 0;max-width:560px;color:var(--ink-2);font-size:15px;line-height:1.7;word-break:keep-all}
+.hero-flags{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}
+.hero-flags span{font-family:var(--mono);font-size:10.5px;font-weight:800;letter-spacing:.08em;padding:4px 9px;border-radius:8px;background:var(--card);border:1px solid var(--line);color:var(--ink-2)}
+.hero-flags span:nth-child(1){color:var(--coral)}
+.hero-flags span:nth-child(2){color:var(--sky)}
+.hero-flags span:nth-child(3){color:var(--green)}
+.hero-flags span:nth-child(4){color:var(--yellow)}
+.hero-flags span:nth-child(5){color:var(--purple)}
+
+/* streak card */
+.streak-card{flex:none;width:292px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px 18px;box-shadow:var(--shadow)}
+.streak-top{display:flex;align-items:center;gap:10px}
+.flame{width:38px;height:38px;border-radius:12px;background:var(--coral-soft);color:var(--coral);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.flame svg{width:20px;height:20px}
+.streak-top .lb{display:flex;flex-direction:column;line-height:1.2}
+.streak-top .lb small{font-size:10.5px;color:var(--ink-3);font-weight:700;font-family:var(--mono);letter-spacing:.06em}
+.streak-top .lb b{font-size:21px;font-weight:900;letter-spacing:-.02em}
+.streak-top .lb b span{color:var(--coral)}
+.today-prog{margin-top:12px}
+.tp-row{display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;color:var(--ink-2)}
+.tp-row b{color:var(--coral);font-variant-numeric:tabular-nums}
+.bar{height:7px;border-radius:999px;background:var(--card-2);border:1px solid var(--line);margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--coral),#ff9a6b);transition:width .35s ease}
+.week-dots{display:flex;justify-content:space-between;margin-top:12px;gap:4px}
+.wd{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;min-width:0}
+.wd b{width:24px;height:24px;border-radius:50%;background:var(--card-2);border:1.5px solid var(--line);display:inline-flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:8.5px;font-weight:800;color:var(--ink-3)}
+.wd small{font-size:8.5px;color:var(--ink-3);font-family:var(--mono)}
+.wd.part b{background:linear-gradient(180deg,var(--coral) 50%,var(--card-2) 50%);border-color:var(--coral);color:var(--coral-2)}
+.wd.done b{background:var(--coral);border-color:var(--coral);color:#fff}
+.wd.today b{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--sky)}
+.wd.done.today b{color:#fff}
+
+/* language tabs */
+.lang-tabs{display:flex;gap:8px;margin-bottom:14px;overflow-x:auto;padding:2px 2px 6px;max-width:100%}
+.lang-tab{flex:1 0 auto;min-width:118px;display:flex;align-items:center;gap:9px;padding:9px 13px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);text-align:left;transition:border-color .15s,box-shadow .15s,transform .1s}
+.lang-tab:hover{border-color:var(--coral);transform:translateY(-1px)}
+.lang-tab .code{width:34px;height:34px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11px;font-weight:900;letter-spacing:.04em;background:var(--card-2);color:var(--ink-2);flex:none}
+.lang-tab .nm{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.lang-tab .nm b{font-size:13px;font-weight:800;white-space:nowrap}
+.lang-tab .nm small{font-size:10.5px;color:var(--ink-3);white-space:nowrap}
+.lang-tab[aria-selected="true"]{border-color:var(--coral);background:var(--coral-soft);box-shadow:0 6px 18px rgba(255,106,85,.18)}
+.lang-tab[aria-selected="true"] .code{background:var(--coral);color:#fff}
+.lang-tab[aria-selected="true"] .nm b{color:var(--coral-2)}
+html[data-theme="dark"] .lang-tab[aria-selected="true"] .nm b{color:var(--coral)}
+
+/* cats */
+.cat-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.cat-chip{height:32px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:12px;font-weight:700;color:var(--ink-2);white-space:nowrap}
+.cat-chip:hover{border-color:var(--coral);color:var(--ink)}
+.cat-chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+html[data-theme="dark"] .cat-chip[aria-pressed="true"]{background:var(--coral);border-color:var(--coral);color:#2a100a}
+
+/* layout */
+.study-grid{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,.88fr);gap:16px;align-items:start;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 18px 18px;box-shadow:var(--shadow);min-width:0}
+.side{display:flex;flex-direction:column;gap:16px;min-width:0}
+.side-card .card-title{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:15.5px;font-weight:900;letter-spacing:-.02em}
+.side-card .card-title .em{color:var(--coral)}
+.side-card .card-title small{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--ink-3);margin-left:auto}
+
+/* toolbar */
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.mode-switch{display:inline-flex;background:var(--card-2);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.mode-switch button{height:32px;padding:0 15px;border-radius:999px;border:none;background:transparent;font-size:12.5px;font-weight:800;color:var(--ink-2)}
+.mode-switch button[aria-selected="true"]{background:var(--coral);color:#fff;box-shadow:0 4px 12px rgba(255,106,85,.3)}
+.progress{font-family:var(--mono);font-size:11.5px;font-weight:700;color:var(--ink-2);white-space:nowrap}
+.progress b{color:var(--coral);font-size:13px}
+
+/* flashcard */
+.flashcard{perspective:1600px;height:344px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.fc-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.35,.15,.2,1)}
+.flashcard.flipped .fc-inner{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px 22px;overflow:hidden;pointer-events:none}
+.flashcard:not(.flipped) .fc-front,.flashcard.flipped .fc-back{pointer-events:auto}
+.fc-front{background:var(--card-2);border:2px solid var(--line);box-shadow:inset 0 0 0 6px var(--card),inset 0 0 0 7px var(--line)}
+.fc-front::before{content:"";position:absolute;top:-46px;right:-46px;width:150px;height:150px;border-radius:50%;background:var(--coral-soft)}
+.fc-front::after{content:"";position:absolute;bottom:-56px;left:-46px;width:150px;height:150px;border-radius:50%;background:var(--sky-soft)}
+.fc-back{transform:rotateY(180deg);background:linear-gradient(140deg,#ff7a66 0%,#ff9770 55%,#ffb07f 100%);color:#fff;box-shadow:0 18px 44px rgba(230,78,59,.28)}
+.fc-back::before{content:"";position:absolute;top:-50px;right:-40px;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.16)}
+.fc-back::after{content:"";position:absolute;bottom:-70px;left:-40px;width:190px;height:190px;border-radius:50%;background:rgba(47,159,224,.26)}
+.fc-cat{position:relative;z-index:1;font-size:11px;font-weight:800;letter-spacing:.04em;padding:4px 11px;border-radius:999px;background:var(--coral-soft);color:var(--coral-2)}
+.fc-back .fc-cat{background:rgba(255,255,255,.24);color:#fff}
+.fc-ko{position:relative;z-index:1;margin-top:18px;font-size:clamp(25px,3.2vw,36px);font-weight:900;letter-spacing:-.025em;line-height:1.32;word-break:keep-all;color:var(--ink)}
+.fc-hint{position:relative;z-index:1;margin-top:16px;font-size:12.5px;font-weight:600;color:var(--ink-3)}
+.fc-hint b{color:var(--coral)}
+.fc-tap{position:absolute;bottom:16px;left:0;right:0;font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.14em;opacity:.55;z-index:1}
+.fc-target{position:relative;z-index:1;margin-top:16px;font-size:clamp(23px,3vw,34px);font-weight:900;letter-spacing:-.01em;line-height:1.3;word-break:break-word;max-width:100%}
+.fc-pron{position:relative;z-index:1;margin-top:9px;font-size:14px;font-weight:700;font-style:italic;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.22);letter-spacing:.01em}
+.fc-pron[hidden]{display:none}
+.fc-actions{position:relative;z-index:1;display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;justify-content:center}
+.listen-btn{height:38px;padding:0 16px;border-radius:999px;border:none;background:#fff;color:var(--coral-2);font-size:12.5px;font-weight:800;box-shadow:0 4px 12px rgba(150,50,30,.18)}
+.listen-btn:hover{transform:translateY(-1px)}
+.listen-btn.ghost{background:rgba(255,255,255,.22);color:#fff;border:1px solid rgba(255,255,255,.5);box-shadow:none}
+.fc-back .fc-tap{color:#fff;opacity:.7}
+
+.card-nav{display:flex;align-items:center;gap:8px;margin-top:14px;flex-wrap:wrap}
+.nav-arrow{width:42px;height:42px;border-radius:50%;border:1px solid var(--line-2);background:var(--card-2);font-size:20px;line-height:1;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.nav-arrow:hover{border-color:var(--coral);color:var(--coral)}
+.flip-btn{height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line-2);background:var(--card-2);font-size:13px;font-weight:800;color:var(--ink)}
+.flip-btn:hover{border-color:var(--coral);color:var(--coral)}
+.review-btn{height:42px;padding:0 15px;border-radius:999px;border:1.5px solid var(--line-2);background:transparent;font-size:12.5px;font-weight:800;color:var(--ink-2);white-space:nowrap}
+.review-btn[aria-pressed="true"]{border-color:var(--yellow);background:var(--yellow-soft);color:#8a5a00}
+html[data-theme="dark"] .review-btn[aria-pressed="true"]{color:var(--yellow)}
+.know-btn{margin-left:auto;height:42px;padding:0 18px;border-radius:999px;border:none;background:var(--sky);color:#fff;font-size:13px;font-weight:800;white-space:nowrap;box-shadow:0 6px 16px rgba(47,159,224,.28)}
+html[data-theme="dark"] .know-btn{color:#04222f}
+.know-btn:hover{filter:brightness(1.05)}
+.know-btn:disabled{opacity:.5;cursor:default}
+
+/* quiz */
+.quiz-card{background:var(--card-2);border:2px solid var(--line);border-radius:26px;padding:24px 22px;min-height:344px;display:flex;flex-direction:column}
+.quiz-card .fc-cat{align-self:flex-start;background:var(--sky-soft);color:var(--sky)}
+.quiz-ko{margin-top:14px;font-size:clamp(23px,2.8vw,32px);font-weight:900;letter-spacing:-.025em;line-height:1.3;word-break:keep-all}
+.quiz-q{margin:8px 0 16px;font-size:12.5px;font-weight:700;color:var(--ink-3)}
+.quiz-opts{display:grid;grid-template-columns:1fr;gap:8px}
+.q-opt{width:100%;text-align:left;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line-2);background:var(--card);font-size:14px;font-weight:700;color:var(--ink);line-height:1.4;word-break:break-word;transition:border-color .12s,background .12s}
+.q-opt:hover:not(:disabled){border-color:var(--coral);background:var(--coral-soft)}
+.q-opt:disabled{cursor:default}
+.q-opt.right{border-color:var(--green);background:var(--green-soft);color:var(--ink)}
+.q-opt.wrong{border-color:var(--coral);background:var(--coral-soft);color:var(--ink)}
+.quiz-feedback{margin:12px 0 0;font-size:13px;font-weight:800;min-height:20px}
+.quiz-feedback.ok{color:var(--green)}
+.quiz-feedback.no{color:var(--coral)}
+.quiz-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;flex-wrap:wrap}
+.quiz-foot .score{font-family:var(--mono);font-size:11.5px;font-weight:700;color:var(--ink-2)}
+.quiz-foot .know-btn{margin-left:0;height:38px}
+
+/* review */
+.review-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.rv-item{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:14px;border:1px solid var(--line);background:var(--card-2);cursor:pointer}
+.rv-item:hover{border-color:var(--coral)}
+.rv-check{width:24px;height:24px;border-radius:50%;border:1.6px solid var(--line-2);background:var(--card);display:inline-flex;align-items:center;justify-content:center;flex:none;padding:0}
+.rv-check:hover{border-color:var(--green);background:var(--green-soft)}
+.rv-check svg{width:13px;height:13px;opacity:0}
+.rv-check:hover svg{opacity:1}
+.rv-txt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.rv-txt b{font-size:12.5px;font-weight:800;word-break:keep-all}
+.rv-txt small{font-size:11.5px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.empty-msg{margin:0;padding:16px 10px;text-align:center;font-size:12.5px;color:var(--ink-3);border:1px dashed var(--line-2);border-radius:14px}
+
+/* phone card */
+.phone-card p{margin:0 0 12px;font-size:12.5px;color:var(--ink-2);line-height:1.65;word-break:keep-all}
+.phone-row{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.phone-row label{font-size:12px;font-weight:800;color:var(--ink-2)}
+.phone-row input{height:40px;flex:1;border-radius:12px;border:1px solid var(--line-2);background:var(--card-2);color:var(--ink);padding:0 10px;font-family:var(--mono);font-size:14px;font-weight:700;min-width:0}
+.phone-prompt{background:var(--card-2);border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin:0 0 10px;white-space:pre-wrap;word-break:break-word;font-family:var(--sans);font-size:12px;line-height:1.6;color:var(--ink);max-height:132px;overflow:auto}
+.coral-btn{width:100%;height:42px;border-radius:999px;border:none;background:linear-gradient(135deg,#ff8a72,var(--coral));color:#fff;font-size:13px;font-weight:800;box-shadow:0 6px 18px rgba(255,106,85,.3)}
+.coral-btn:hover{filter:brightness(1.04)}
+.join{display:inline-flex;margin-top:10px;font-size:12px;font-weight:800;color:var(--coral-2);text-decoration:none;border-bottom:1px dashed var(--coral)}
+html[data-theme="dark"] .join{color:var(--coral)}
+
+/* list card */
+.list-card{margin-bottom:16px}
+.list-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.list-head h2{margin:0;font-size:16px;font-weight:900;letter-spacing:-.02em}
+.list-head span{font-size:11.5px;font-weight:700;color:var(--ink-3)}
+.phrase-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pl-item{display:flex;align-items:stretch;gap:8px;border-radius:16px;border:1px solid var(--line);background:var(--card-2);padding:10px 10px 10px 12px;min-width:0}
+.pl-item:hover{border-color:var(--coral)}
+.pl-main{flex:1;min-width:0;text-align:left;border:none;background:transparent;padding:0;display:flex;flex-direction:column;gap:4px}
+.pl-top{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.cat-tag{font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:999px;white-space:nowrap}
+.cat-greet{background:var(--coral-soft);color:var(--coral-2)}
+.cat-travel{background:var(--sky-soft);color:var(--sky)}
+.cat-food{background:var(--yellow-soft);color:#9a6400}
+.cat-shop{background:var(--green-soft);color:var(--green)}
+.cat-biz{background:var(--purple-soft);color:var(--purple)}
+html[data-theme="dark"] .cat-food{color:var(--yellow)}
+.badge{font-size:9px;font-weight:800;padding:2px 6px;border-radius:6px;white-space:nowrap}
+.badge.mastered{background:var(--green-soft);color:var(--green)}
+.badge.review{background:var(--yellow-soft);color:#9a6400}
+html[data-theme="dark"] .badge.review{color:var(--yellow)}
+.pl-ko{font-size:13px;font-weight:800;line-height:1.35;word-break:keep-all}
+.pl-tr{font-size:12.5px;color:var(--ink-2);line-height:1.35;word-break:break-word}
+.pl-mini-listen{align-self:center;width:32px;height:32px;border-radius:50%;border:1px solid var(--line-2);background:var(--card);color:var(--coral);display:inline-flex;align-items:center;justify-content:center;flex:none;font-size:12px}
+.pl-mini-listen:hover{background:var(--coral);color:#fff;border-color:var(--coral)}
+
+/* pickle section */
+.pickle{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:22px;align-items:center;margin-bottom:16px}
+.pickle h2{margin:8px 0 6px;font-size:22px;font-weight:900;letter-spacing:-.02em}
+.pickle p{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.7;word-break:keep-all}
+.prompt-box{background:var(--card-2);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;min-width:0}
+.prompt-box pre{margin:0 0 10px;white-space:pre-wrap;word-break:break-word;font-family:var(--sans);font-size:13px;line-height:1.65;color:var(--ink)}
+.copy-btn{height:38px;padding:0 16px;border-radius:999px;border:none;background:var(--coral);color:#fff;font-size:12.5px;font-weight:800}
+.copy-btn:hover{filter:brightness(1.05)}
+.copy-btn.ok{background:var(--green);color:#fff}
+
+/* ad + footer */
+.ad-wrap{max-width:1220px;margin:0 auto;padding:0 28px}
+.ad-slot{height:110px;display:flex;align-items:center;justify-content:center;gap:10px;border:1px dashed var(--line-2);border-radius:16px;color:var(--ink-3);font-family:var(--mono);font-size:11px;letter-spacing:.05em;background:var(--card);padding:0 14px;text-align:center}
+.ad-slot .ad-tag{font-size:9px;font-weight:800;letter-spacing:.14em;padding:2px 6px;border:1px solid var(--line-2);border-radius:4px;flex:none}
+footer{padding:22px 0 34px;text-align:center;font-size:12px;color:var(--ink-3)}
+footer b{font-family:var(--mono);letter-spacing:.12em;color:var(--ink-2)}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);z-index:99;max-width:calc(100vw - 28px);padding:10px 16px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:12.5px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* dialog */
+dialog.pk-dialog{width:min(560px,calc(100vw - 28px));border:1px solid var(--line-2);border-radius:22px;background:var(--card);color:var(--ink);padding:0;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+dialog.pk-dialog::backdrop{background:rgba(40,20,15,.5);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.pk-head{display:flex;align-items:flex-start;gap:12px;padding:18px 20px 10px}
+.pk-head h3{margin:0 0 4px;font-size:17px;font-weight:900}
+.pk-head p{margin:0;font-size:12px;color:var(--ink-2);line-height:1.6}
+.pk-x{margin-left:auto;width:30px;height:30px;flex:none;border-radius:50%;border:1px solid var(--line-2);background:var(--card-2);font-size:17px;line-height:1;color:var(--ink-2)}
+.pk-body{padding:0 20px 18px}
+.pk-body textarea{width:100%;min-height:150px;resize:vertical;border-radius:14px;border:1px solid var(--line-2);background:var(--card-2);color:var(--ink);padding:12px;font-family:var(--sans);font-size:13px;line-height:1.6}
+.pk-actions{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.pk-actions a{font-size:12px;font-weight:700;color:var(--coral-2);text-decoration:none;margin-left:auto}
+html[data-theme="dark"] .pk-actions a{color:var(--coral)}
+.pk-actions .ghost{height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--line-2);background:transparent;font-size:12.5px;font-weight:700;color:var(--ink-2)}
+
+@media (max-width:1020px){
+  .study-grid{grid-template-columns:minmax(0,1fr)}
+  .side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  .pickle{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:720px){
+  body{background-attachment:scroll}
+  .wrap,.nav-in{padding-left:16px;padding-right:16px}
+  .ad-wrap{padding-left:16px;padding-right:16px}
+  .cur,.sep,.saved{display:none}
+  .hero{padding:26px 0 14px;gap:14px}
+  .streak-card{width:100%}
+  .card{padding:15px 13px;border-radius:18px}
+  .side{display:flex}
+  .flashcard{height:318px}
+  .fc-face{padding:20px 16px;border-radius:22px}
+  .quiz-card{padding:18px 15px;min-height:318px;border-radius:22px}
+  .card-nav{gap:6px}
+  .nav-arrow{width:38px;height:38px}
+  .flip-btn,.review-btn,.know-btn{height:38px;padding:0 12px;font-size:12px}
+  .know-btn{margin-left:0;flex:1}
+  .phrase-list{grid-template-columns:minmax(0,1fr)}
+  .lang-tab{min-width:104px;padding:8px 10px;gap:7px}
+  .lang-tab .code{width:30px;height:30px}
+  .nav-btn span.txt{display:none}
+  .nav-btn{padding:0 11px}
+}
+</style>
 </head>
 <body>
-<header class="masthead">
-  <div class="wrap masthead__in">
-    <a class="brand" href="/" aria-label="하루킷 홈"><b>harukit</b><span class="brand-dot"></span><span class="brand-kr">하루킷</span></a>
-    <nav class="nav-links" aria-label="주요 메뉴">
-      <a href="/#tools" aria-current="page">도구 24</a>
-      <a href="/#games">게임·대전</a>
-      <a href="/ideas/">아이디어 Lab</a>
-      <a href="/#trust">왜 무료인가</a>
-      <a href="/#pickle">피클 비서</a>
-      <a href="/about.html">소개</a>
-    </nav>
-    <div class="masthead__right">
-      <button class="icon-btn" type="button" data-theme-toggle aria-label="다크 모드로 보기">
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="back" href="../../">← 하루킷</a>
+    <span class="sep">/</span>
+    <span class="cur">피클 전화어학당</span>
+    <span class="live"><i></i>LIVE</span>
+    <div class="nav-right">
+      <span class="saved" id="saved" aria-live="polite">자동 저장됨</span>
+      <button class="nav-btn" type="button" data-open-pickle aria-label="피클 비서로 채우기">✦ <span class="txt">피클 비서로 채우기</span></button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="다크 모드로 보기" title="테마 전환">
         <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a1 1 0 0 0-1.2-1.2A9.5 9.5 0 1 0 21.7 15.7a1 1 0 0 0-1.2-1.2Z"/></svg>
         <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
       </button>
-      <a class="btn btn--ink btn--sm" href="https://pickle.com/i/NQ3TF485" target="_blank" rel="noopener noreferrer">피클 시작하기 <span aria-hidden="true">↗</span></a>
     </div>
   </div>
-  <nav class="subnav" aria-label="간편 메뉴">
-    <a href="/#tools">도구 24</a>
-    <a href="/#games">게임·대전</a>
-    <a href="/ideas/">아이디어 Lab</a>
-    <a href="/#trust">왜 무료인가</a>
-    <a href="/#pickle">피클 비서</a>
-    <a href="/about.html">소개</a>
-    <a href="/contact.html">문의</a>
-  </nav>
 </header>
-<main>
-  <div class="wrap">
-    <nav class="crumb" aria-label="위치"> <a href="/">하루킷</a> <span>/</span> <a href="/#tools">도구 24</a> <span>/</span> <b>피클 전화어학당</b></nav>
 
-    <section class="lp-hero" style="--t-bg:#fff1bd;--t-ink:#3a2a00;--t-sub:#7a6420;--t-accent:#e0481f;--t-shadow:#e0481f;--t-chip:#3a2a00;--t-chip-ink:#fff1bd">
-      <div class="lp-hero__in">
-        <div class="lp-hero__copy">
-          <div class="lp-badges">
-            <span class="lp-badge">16 · 성장·학습</span>
-            <span class="lp-status">GUIDE · 웹 버전 준비 중</span>
-            <span class="lp-credit" data-credit="제작 · @dopro"><b>제작</b> @dopro</span>
-          </div>
-          <h1>피클 전화어학당</h1>
-          <p class="lp-tag">매일 지정한 시간, 피클이 전화를 걸어 5개국어 회화를 함께 연습하는 전화 어학당.</p>
-          <div class="lp-hero__btns">
-            <button class="lp-btn lp-btn--solid" type="button" data-pickle="pickle-language-school">✦ 피클 비서로 자동 채우기</button><a class="lp-btn" href="https://pickle.com/i/NQ3TF485" target="_blank" rel="noopener noreferrer">피클 미니앱에서 먼저 쓰기</a>
-          </div>
-        </div>
-        <div class="lp-art" aria-hidden="true">
-          <span class="lp-art__no">16</span>
-          <div class="lp-art__tile"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10l9 13-5 5c3.5 7.5 10 14 17.5 17.5l5-5 13 9c-1 8-6 12-13 12C24 61 5 42 5 23c0-7 4-12 13-13z"/><path d="M42 12c5 3 8 8 8 14M38 19c3 2 4 5 4 8"/></svg></div>
-          <span class="lp-art__chip lp-art__chip--a">5개국어 × 12단계</span>
-          <span class="lp-art__chip lp-art__chip--b">240문장 · 데일리 콜</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="lp-intro">
-      <span class="lp-side-t">Why this tool</span>
-      <p>책 펴는 시간은 없어도, 전화 받는 3분은 있어요. <b>피클 전화어학당</b>은 매일 지정한 시간에 피클이 전화를 걸어, <b>영어·일본어·중국어·스페인어·프랑스어 5개국어</b> 회화를 한 문장씩 함께 연습하는 전화 수업이에요. 12단계 240문장을 내 속도에 맞춰 넘어가요.</p>
-    </section>
-
-    <section aria-label="주요 기능">
-      <div class="lp-features"><div class="lp-feature"><span class="no">01</span><h3>지정 시간에 전화로 호출</h3><p>매일 내가 정한 시간에 피클이 전화를 걸어 와 수업을 시작해요. 정해 둔 시간을 잊을 일이 없어요.</p></div><div class="lp-feature"><span class="no">02</span><h3>5개국어 × 12단계 240문장</h3><p>언어를 고르고 12단계 중 지금 수준에 맞는 단계부터 문장을 하나씩 연습해요.</p></div><div class="lp-feature"><span class="no">03</span><h3>선생님 스타일·진도 저장</h3><p>다정한 선생님, 깐깐한 선생님처럼 말투를 고르고, 배운 문장과 진도는 내 공간에 저장돼요.</p></div></div>
-    </section>
-
-    <section class="lp-how">
-      <div>
-        <span class="lp-side-t">How to use</span>
-        <h2 class="lp-h2">이렇게 씁니다</h2>
-        <div class="lp-steps"><div class="lp-step"><span class="n">01</span><div><h3>언어와 시간 정하기</h3><p>피클 미니앱에서 언어(5개국어)와 매일 수업받을 시간을 골라요.</p></div></div><div class="lp-step"><span class="n">02</span><div><h3>단계·선생님 스타일 고르기</h3><p>12단계 중 시작 단계를 정하고, 어떤 말투의 선생님에게 배울지 골라요.</p></div></div><div class="lp-step"><span class="n">03</span><div><h3>전화 받아서 한 문장씩</h3><p>정한 시간에 오는 전화를 받으면 오늘의 문장을 듣고 따라 말해요. 틀려도 괜찮아요.</p></div></div><div class="lp-step"><span class="n">04</span><div><h3>진도 확인·다음 문장</h3><p>배운 문장과 진도는 저장되고, 다음 수업에서 이어서 시작해요.</p></div></div></div>
-      </div>
-      <aside class="lp-aside">
-        <div class="lp-box">
-          <h3>이런 분께 좋아요</h3>
-          <ul><li>회화를 매일 조금씩 하고 싶은 분</li><li>학원 갈 시간은 없지만 전화는 받는 분</li><li>여행 가기 전 기본 회화를 익히고 싶은 분</li><li>5개국어를 하나씩 맛보고 싶은 분</li></ul>
-        </div>
-        <div class="lp-box lp-box--tone" style="--t-bg:#fff1bd;--t-ink:#3a2a00;--t-sub:#7a6420;--t-accent:#e0481f;--t-shadow:#e0481f;--t-chip:#3a2a00;--t-chip-ink:#fff1bd"><h3>피클 비서로 자동 채우기</h3><p>‘피클 비서로 자동 채우기’를 누르고 나온 문구를 복사해 피클(김비서) 채팅에 붙여넣으면, 비서가 연결된 메일·캘린더를 읽고 이 도구를 대신 채워 줍니다.</p><button class="lp-btn lp-btn--solid" type="button" data-pickle="pickle-language-school">✦ 프롬프트 복사하기</button></div>
-      </aside>
-    </section>
-
-    <div class="lp-ad-row">
-      <!-- Google AdSense 슬롯: 출시 시 .ad-slot 박스를 <ins class="adsbygoogle"> 코드로 교체 (높이 110px 고정) -->
-      <div class="ad-slot ad-slot--leader" data-ad-slot="guide-pickle-language-school" role="complementary" aria-label="광고">
-        <span class="ad-tag">AD</span> Advertisement · Google AdSense 반응형 (728×90 / 320×100)
-      </div>
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <div class="kicker">PICKLE LANGUAGE SCHOOL · 5 LANGUAGES</div>
+      <h1>피클 전화어학당</h1>
+      <p>영어·일본어·중국어·스페인어·프랑스어 실전 회화 26문장. 카드를 뒤집어 뜻과 표현을 익히고, 실제 발음을 듣고, 퀴즈로 오늘 배운 걸 확인하세요.</p>
+      <div class="hero-flags" aria-hidden="true"><span>EN English</span><span>JA 日本語</span><span>ZH 中文</span><span>ES Español</span><span>FR Français</span></div>
     </div>
+    <aside class="streak-card" aria-label="오늘의 학습 현황">
+      <div class="streak-top">
+        <span class="flame" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.5 4.2 6.5 7.2 6.5 11.2a6.5 6.5 0 0 1-13 0C5.5 10.2 8.5 7.2 12 3Z"/><path d="M12 13.5c1.3 1.5 2.2 2.4 2.2 3.7a2.2 2.2 0 0 1-4.4 0c0-1.3.9-2.2 2.2-3.7Z"/></svg></span>
+        <div class="lb"><small>STUDY STREAK</small><b>연속 <span id="streakDays">0</span>일</b></div>
+      </div>
+      <div class="today-prog">
+        <div class="tp-row"><span>오늘 학습한 문장</span><span><b id="todayDone">0</b> / 5문장</span></div>
+        <div class="bar"><i id="todayBar"></i></div>
+      </div>
+      <div class="week-dots" id="weekDots" aria-label="최근 7일 학습 기록"></div>
+    </aside>
+  </section>
 
-    <section class="lp-faq" aria-label="자주 묻는 질문">
-      <span class="lp-side-t">FAQ</span>
-      <h2 class="lp-h2">자주 묻는 질문</h2>
-      <div class="lp-faq__grid">
-        <p class="section-note">더 궁금한 점은 <a href="/contact.html" style="border-bottom:2px solid var(--accent);font-weight:700">문의 페이지</a>로 알려 주세요.</p>
-        <div><details open><summary>어떤 언어를 배울 수 있나요?</summary><p>영어·일본어·중국어·스페인어·프랑스어 5개국어를 지원합니다. 언어마다 12단계, 모두 240문장이 준비되어 있어요.</p></details><details><summary>전화는 어떻게 오나요?</summary><p>피클 미니앱에서 정한 시간에 ‘데일리 콜’ 스케줄로 피클이 전화를 걸어 옵니다. 통화가 어렵다면 채팅으로 이어서 연습할 수 있어요.</p></details><details><summary>수업 내용은 저장되나요?</summary><p>네. 배운 문장과 진행 단계는 내 공간에 저장되어 다음 수업에서 이어집니다.</p></details><details><summary>웹에서도 들을 수 있나요?</summary><p>웹 버전은 준비 중입니다. 지금은 피클 미니앱에서 먼저 시작할 수 있어요.</p></details></div>
+  <!-- LANGUAGE TABS -->
+  <div class="lang-tabs" id="langTabs" role="tablist" aria-label="배울 언어 선택"></div>
+  <div class="cat-row" id="catChips" role="group" aria-label="상황 카테고리"></div>
+
+  <div class="study-grid" id="study">
+    <!-- MAIN -->
+    <section class="card" aria-label="회화 학습">
+      <div class="toolbar">
+        <div class="mode-switch" role="tablist" aria-label="학습 모드">
+          <button type="button" role="tab" data-mode="card" aria-selected="true">🃏 플래시카드</button>
+          <button type="button" role="tab" data-mode="quiz" aria-selected="false">❓ 퀴즈</button>
+        </div>
+        <span class="progress" id="progress">1 <span>/ 26</span></span>
+      </div>
+
+      <!-- FLASHCARD -->
+      <div id="cardMode">
+        <div class="flashcard" id="flashcard" tabindex="0" role="button" aria-label="카드를 눌러 앞뒤로 뒤집기">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <span class="fc-cat" id="fcCat">인사·기본</span>
+              <div class="fc-ko" id="fcKo">안녕하세요?</div>
+              <span class="fc-hint">카드를 눌러 <b id="fcLangHint">영어</b> 표현 보기</span>
+              <span class="fc-tap">TAP TO FLIP ↻</span>
+            </div>
+            <div class="fc-face fc-back">
+              <span class="fc-cat" id="fcCatBack">인사·기본 · English</span>
+              <div class="fc-target" id="fcTarget" lang="en">Hello!</div>
+              <div class="fc-pron" id="fcPron" hidden></div>
+              <div class="fc-actions">
+                <button class="listen-btn" type="button" data-listen="normal">▶ 발음 듣기</button>
+                <button class="listen-btn ghost" type="button" data-listen="slow">🐢 천천히</button>
+              </div>
+              <span class="fc-tap">↻ 다시 누르면 뜻</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-nav">
+          <button class="nav-arrow" id="prevBtn" type="button" aria-label="이전 문장">‹</button>
+          <button class="flip-btn" id="flipBtn" type="button">카드 뒤집기 ↻</button>
+          <button class="review-btn" id="reviewBtn" type="button" aria-pressed="false">☆ 복습 필요</button>
+          <button class="know-btn" id="knowBtn" type="button">외웠어요 ✓</button>
+          <button class="nav-arrow" id="nextBtn" type="button" aria-label="다음 문장">›</button>
+        </div>
+      </div>
+
+      <!-- QUIZ -->
+      <div id="quizMode" hidden>
+        <div class="quiz-card">
+          <span class="fc-cat" id="quizCat">인사·기본</span>
+          <div class="quiz-ko" id="quizKo">안녕하세요?</div>
+          <p class="quiz-q" id="quizQ">이 문장을 영어로 말하면?</p>
+          <div class="quiz-opts" id="quizOpts" role="group" aria-label="보기"></div>
+          <p class="quiz-feedback" id="quizFeedback" aria-live="polite"></p>
+          <div class="quiz-foot">
+            <span class="score" id="quizScore">아직 퀴즈 기록이 없어요</span>
+            <button class="know-btn" id="quizNext" type="button" hidden>다음 문제 →</button>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="lp-related" aria-label="함께 쓰면 좋은 도구">
-      <span class="lp-side-t">Related tools</span>
-      <h2 class="lp-h2">함께 쓰면 좋은 도구</h2>
-      <div class="lp-rel-grid"><a class="lp-rel" href="/tools/secret-follow/" style="--r-bg:#5a0f2c;--r-ink:#ffe9f0;--r-sub:#e3a7bd;--r-shadow:#ff5c8a;--r-border:#5a0f2c"><span class="no">18 · 성장·학습</span><h3>시크릿 맞팔 알리미</h3><p>인스타·스레드·X 공개 팔로잉의 변화와 언팔, 맞팔 상태를 조용히 체크.</p><span class="go">도구 보기 →</span></a><a class="lp-rel" href="/tools/pro-drum-studio/" style="--r-bg:#9b5cff;--r-ink:#ffffff;--r-sub:#eadfff;--r-shadow:#2a0d66;--r-border:#1c0833"><span class="no">19 · 성장·학습</span><h3>프로 드럼 연습실</h3><p>9패드 멀티터치 드럼과 메트로놈으로 박자를 맞추는 리듬 연습실.</p><span class="go">도구 보기 →</span></a><a class="lp-rel" href="/tools/health-allinone/" style="--r-bg:#0d3b2e;--r-ink:#e9fff5;--r-sub:#9fd7bf;--r-shadow:#c8ff4d;--r-border:#0d3b2e"><span class="no">17 · 일상</span><h3>헬스 프로</h3><p>식단·운동 루틴·신체 변화 추이를 한 화면에 모은 올인원 건강 기록.</p><span class="go">도구 보기 →</span></a></div>
-    </section>
+    <!-- SIDE -->
+    <aside class="side">
+      <section class="card side-card" aria-labelledby="reviewTitle">
+        <h2 class="card-title" id="reviewTitle">★ <span class="em">복습</span> 체크리스트 <small id="reviewCount">0개</small></h2>
+        <ul class="review-list" id="reviewList" aria-label="복습 필요 문장"></ul>
+      </section>
 
-    <section class="lp-lab" aria-label="아이디어 Lab">
-      <div>
-        <span class="lp-side-t">Idea Lab — 같이 만드는 하루킷</span>
-        <h2 class="lp-h2">이런 도구의 아이디어, 누구나 낼 수 있어요.</h2>
-        <p>티켓도 코딩도 필요 없어요. 채택된 아이디어는 도구로 만들고 카드·상세 페이지에 <b>‘아이디어 제공: @피클이름’</b>을 영구 표기합니다. 수익화 포인트 리워드는 운영 정책에 따라 적립되는 커뮤니티 리워드로, <b>현재 준비 중</b>입니다.</p>
-      </div>
-      <a class="lp-btn" href="/ideas/">아이디어 Lab 가기 <span aria-hidden="true">→</span></a>
-    </section>
-
-    <section class="lp-cta">
-      <div>
-        <h2>이 도구는 <em>피클 미니앱</em>에서 지금 쓸 수 있어요.</h2>
-        <p>웹 버전은 순차 공개 중입니다. 지금은 ‘피클 비서로 자동 채우기’로 프롬프트를 복사해 피클 채팅에 붙여넣으면 바로 사용할 수 있어요.</p>
-      </div>
-      <button class="lp-btn" type="button" data-pickle="pickle-language-school">✦ 피클 비서로 채우기</button>
-    </section>
+      <section class="card side-card phone-card" aria-labelledby="phoneTitle">
+        <h2 class="card-title" id="phoneTitle">☎ 매일 <span class="em">전화 수업</span> <small>PICKLE CALL</small></h2>
+        <p>매일 정한 시간에 피클이 전화를 걸어 회화를 연습하도록, 오늘 고른 언어와 시간으로 피클 명령을 만들어 드려요.</p>
+        <div class="phone-row">
+          <label for="phoneTime">전화 시간</label>
+          <input type="time" id="phoneTime" value="07:00">
+        </div>
+        <pre class="phone-prompt" id="phonePrompt"></pre>
+        <button class="coral-btn" id="copyPhone" type="button">전화 수업 명령 복사</button>
+        <div><a class="join" href="https://pickle.com/i/NQ3TF485" target="_blank" rel="noopener noreferrer">피클 시작하기 · 도프로 님 초대 링크 ↗</a></div>
+      </section>
+    </aside>
   </div>
+
+  <!-- PHRASE LIST -->
+  <section class="card list-card" aria-labelledby="listTitle">
+    <div class="list-head">
+      <h2 id="listTitle">문장 목록 <span id="listLangName">영어</span> · <span id="listCount">26문장</span></h2>
+      <span>문장을 누르면 카드로 열려요 · ▶ 를 누르면 발음이 나와요</span>
+    </div>
+    <ul class="phrase-list" id="phraseList"></ul>
+  </section>
+
+  <!-- PICKLE -->
+  <section class="card pickle" id="pickle" aria-labelledby="pickleTitle">
+    <div>
+      <div class="kicker">PICKLE ASSISTANT</div>
+      <h2 id="pickleTitle">피클 비서로 채우기</h2>
+      <p>아래 프롬프트를 복사해 피클 채팅에 붙여넣으면, 비서가 내 수준에 맞는 오늘의 문장을 골라 전화 수업을 이어 가 줍니다.</p>
+      <a class="join" href="https://pickle.com/i/NQ3TF485" target="_blank" rel="noopener noreferrer">피클 시작하기 · 도프로 님 초대 링크 ↗</a>
+    </div>
+    <div class="prompt-box">
+      <pre id="promptText"></pre>
+      <button class="copy-btn" id="copyPrompt" type="button">프롬프트 복사</button>
+    </div>
+  </section>
 </main>
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <a class="brand" href="/"><b>harukit</b><span class="brand-dot"></span><span class="brand-kr">하루킷</span></a>
-        <p>하루의 잔머리를 도구로 만듭니다. 돈·일정·일상·게임까지 24가지 도구를 가입 없이 브라우저에서 바로. 아이디어를 나누고 함께 키우는 커뮤니티 공간.</p>
-      </div>
-      <div class="footer-col">
-        <h4>Tools</h4>
-        <ul>
-          <li><a href="/tools/subscription-radar/">숨은 구독료 레이더</a></li>
-          <li><a href="/tools/life-receipt/">내 인생 영수증</a></li>
-          <li><a href="/tools/contract-shield/">독소조항 판독기</a></li>
-          <li><a href="/tools/travel-split/">여행 경비 정산기</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>More Tools</h4>
-        <ul>
-          <li><a href="/tools/pickle-arena/">피클 비서 아레나</a></li>
-          <li><a href="/tools/war-hero/">전쟁히어로</a></li>
-          <li><a href="/tools/pickle-language-school/">피클 전화어학당</a></li>
-          <li><a href="/tools/tour-board/">투어 일정·안내 보드</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>harukit</h4>
-        <ul>
-          <li><a href="/ideas/">아이디어 Lab</a></li>
-          <li><a href="/#games">게임·대전 아레나</a></li>
-          <li><a href="/about.html">소개</a></li>
-          <li><a href="/contact.html">문의</a></li>
-          <li><a href="/privacy.html">개인정보처리방침</a></li>
-          <li><a href="/terms.html">이용약관</a></li>
-          <li><a href="https://pickle.com/i/NQ3TF485" target="_blank" rel="noopener noreferrer">피클 무료 가입 ↗</a></li>
-        </ul>
-      </div>
+
+<div class="ad-wrap">
+  <div class="ad-slot" data-ad-slot="language-bottom" role="complementary" aria-label="광고">
+    <span class="ad-tag">AD</span>
+    <span>Advertisement · Google AdSense 반응형 (728×90 / 320×100) · 고정 높이 110px</span>
+  </div>
+</div>
+
+<footer><b>HARUKIT</b> · 피클 전화어학당 · 학습 기록은 내 브라우저에만 저장됩니다</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<dialog class="pk-dialog" id="pickleDialog" aria-labelledby="pkTitle">
+  <div class="pk-head">
+    <div>
+      <h3 id="pkTitle">피클 전화어학당을 피클 비서로 시작하기</h3>
+      <p>아래 문구를 복사해 피클 채팅에 붙여넣으세요. 복사한 내용은 내가 확인한 뒤에 보냅니다.</p>
+    </div>
+    <button class="pk-x" type="button" data-close-dialog aria-label="닫기">×</button>
+  </div>
+  <div class="pk-body">
+    <textarea id="pkText" readonly aria-label="피클 프롬프트"></textarea>
+    <div class="pk-actions">
+      <button class="copy-btn" id="pkCopy" type="button">프롬프트 복사</button>
+      <button class="ghost" type="button" data-close-dialog>닫기</button>
+      <a href="https://pickle.com/i/NQ3TF485" target="_blank" rel="noopener noreferrer">피클 시작하기 ↗</a>
     </div>
   </div>
-  <div class="footer-giant" aria-hidden="true">harukit<span>.</span></div>
-  <div class="wrap">
-    <div class="footer-legal">
-      <span>© 2026 harukit. All rights reserved.</span>
-      <span>Made for the everyday.</span>
-      <span class="sep">harukit.kr</span>
-    </div>
-  </div>
-</footer>
-<script src="/assets/js/base.js"></script>
+</dialog>
+
+<script>
+(function(){
+  "use strict";
+  var KEY = "harukit:pickle-language-school";
+  var GOAL = 5;
+  var LANG_ORDER = ["en","ja","zh","es","fr"];
+  var LANGS = {
+    en: { name:"영어", native:"English", code:"EN", speech:"en-US", short:"en" },
+    ja: { name:"일본어", native:"日本語", code:"JA", speech:"ja-JP", short:"ja" },
+    zh: { name:"중국어", native:"中文", code:"ZH", speech:"zh-CN", short:"zh" },
+    es: { name:"스페인어", native:"Español", code:"ES", speech:"es-ES", short:"es" },
+    fr: { name:"프랑스어", native:"Français", code:"FR", speech:"fr-FR", short:"fr" }
+  };
+  var CATS = {
+    greet:  { name:"인사·기본" },
+    travel: { name:"공항·이동" },
+    food:   { name:"식당·카페" },
+    shop:   { name:"쇼핑·여행" },
+    biz:    { name:"비즈니스·전화" }
+  };
+  var PHRASES = [
+    { id:"g1", cat:"greet",  ko:"안녕하세요?", tr:{ en:{t:"Hello!",p:""}, ja:{t:"こんにちは。",p:"konnichiwa"}, zh:{t:"你好。",p:"nǐ hǎo"}, es:{t:"¡Hola!",p:""}, fr:{t:"Bonjour !",p:""} } },
+    { id:"g2", cat:"greet",  ko:"잘 지내세요?", tr:{ en:{t:"How are you?",p:""}, ja:{t:"お元気ですか？",p:"o-genki desu ka"}, zh:{t:"你好吗？",p:"nǐ hǎo ma"}, es:{t:"¿Cómo estás?",p:""}, fr:{t:"Comment allez-vous ?",p:""} } },
+    { id:"g3", cat:"greet",  ko:"감사합니다.", tr:{ en:{t:"Thank you.",p:""}, ja:{t:"ありがとうございます。",p:"arigatō gozaimasu"}, zh:{t:"谢谢。",p:"xièxie"}, es:{t:"Gracias.",p:""}, fr:{t:"Merci.",p:""} } },
+    { id:"g4", cat:"greet",  ko:"죄송합니다.", tr:{ en:{t:"I'm sorry.",p:""}, ja:{t:"すみません。",p:"sumimasen"}, zh:{t:"对不起。",p:"duìbuqǐ"}, es:{t:"Lo siento.",p:""}, fr:{t:"Je suis désolé.",p:""} } },
+    { id:"g5", cat:"greet",  ko:"천천히 말씀해 주세요.", tr:{ en:{t:"Could you speak slowly, please?",p:""}, ja:{t:"ゆっくり話してください。",p:"yukkuri hanashite kudasai"}, zh:{t:"请说慢一点。",p:"qǐng shuō màn yìdiǎn"}, es:{t:"¿Podría hablar más despacio, por favor?",p:""}, fr:{t:"Pourriez-vous parler plus lentement, s'il vous plaît ?",p:""} } },
+    { id:"g6", cat:"greet",  ko:"처음 뵙겠습니다.", tr:{ en:{t:"Nice to meet you.",p:""}, ja:{t:"はじめまして。",p:"hajimemashite"}, zh:{t:"初次见面。",p:"chūcì jiànmiàn"}, es:{t:"Mucho gusto.",p:""}, fr:{t:"Enchanté.",p:""} } },
+
+    { id:"t1", cat:"travel", ko:"공항까지 얼마나 걸려요?", tr:{ en:{t:"How long does it take to get to the airport?",p:""}, ja:{t:"空港までどのくらいかかりますか？",p:"kūkō made dono kurai kakarimasu ka"}, zh:{t:"到机场要多长时间？",p:"dào jīchǎng yào duō cháng shíjiān"}, es:{t:"¿Cuánto se tarda en llegar al aeropuerto?",p:""}, fr:{t:"Combien de temps faut-il pour aller à l'aéroport ?",p:""} } },
+    { id:"t2", cat:"travel", ko:"이 버스는 시내로 가나요?", tr:{ en:{t:"Does this bus go downtown?",p:""}, ja:{t:"このバスは市内に行きますか？",p:"kono basu wa shinai ni ikimasu ka"}, zh:{t:"这趟公交车去市中心吗？",p:"zhè tàng gōngjiāochē qù shì zhōngxīn ma"}, es:{t:"¿Este autobús va al centro?",p:""}, fr:{t:"Ce bus va-t-il au centre-ville ?",p:""} } },
+    { id:"t3", cat:"travel", ko:"짐을 맡기고 싶어요.", tr:{ en:{t:"I'd like to check my luggage.",p:""}, ja:{t:"荷物を預けたいです。",p:"nimotsu o azuketai desu"}, zh:{t:"我想托运行李。",p:"wǒ xiǎng tuōyùn xíngli"}, es:{t:"Quisiera facturar mi equipaje.",p:""}, fr:{t:"Je voudrais enregistrer mon bagage.",p:""} } },
+    { id:"t4", cat:"travel", ko:"길을 잃었어요. 도와주세요.", tr:{ en:{t:"I'm lost. Could you help me?",p:""}, ja:{t:"道に迷いました。助けてください。",p:"michi ni mayoimashita. tasukete kudasai"}, zh:{t:"我迷路了，请帮帮我。",p:"wǒ mílù le, qǐng bāngbang wǒ"}, es:{t:"Me he perdido. ¿Puede ayudarme?",p:""}, fr:{t:"Je suis perdu. Pouvez-vous m'aider ?",p:""} } },
+    { id:"t5", cat:"travel", ko:"여기서 내려야 하나요?", tr:{ en:{t:"Do I need to get off here?",p:""}, ja:{t:"ここで降りるべきですか？",p:"koko de oriru beki desu ka"}, zh:{t:"我要在这里下车吗？",p:"wǒ yào zài zhèlǐ xiàchē ma"}, es:{t:"¿Tengo que bajarme aquí?",p:""}, fr:{t:"Est-ce que je dois descendre ici ?",p:""} } },
+
+    { id:"f1", cat:"food", ko:"이거 추천 메뉴예요?", tr:{ en:{t:"Is this a recommended dish?",p:""}, ja:{t:"これはおすすめメニューですか？",p:"kore wa osusume menyū desu ka"}, zh:{t:"这是推荐的菜吗？",p:"zhè shì tuījiàn de cài ma"}, es:{t:"¿Es este un plato recomendado?",p:""}, fr:{t:"Est-ce un plat recommandé ?",p:""} } },
+    { id:"f2", cat:"food", ko:"이걸로 주세요.", tr:{ en:{t:"I'll have this, please.",p:""}, ja:{t:"これをください。",p:"kore o kudasai"}, zh:{t:"请给我这个。",p:"qǐng gěi wǒ zhège"}, es:{t:"Quisiera esto, por favor.",p:""}, fr:{t:"Je vais prendre ça, s'il vous plaît.",p:""} } },
+    { id:"f3", cat:"food", ko:"계산서 좀 주세요.", tr:{ en:{t:"Could I have the check, please?",p:""}, ja:{t:"お会計をお願いします。",p:"o-kaikei o onegaishimasu"}, zh:{t:"请买单。",p:"qǐng mǎidān"}, es:{t:"La cuenta, por favor.",p:""}, fr:{t:"L'addition, s'il vous plaît.",p:""} } },
+    { id:"f4", cat:"food", ko:"포장해 갈 수 있나요?", tr:{ en:{t:"Can I get this to go?",p:""}, ja:{t:"持ち帰りできますか？",p:"mochikaeri dekimasu ka"}, zh:{t:"可以打包带走吗？",p:"kěyǐ dǎbāo dàizǒu ma"}, es:{t:"¿Me lo puede poner para llevar?",p:""}, fr:{t:"Est-ce que je peux l'emporter ?",p:""} } },
+    { id:"f5", cat:"food", ko:"견과류 알레르기가 있어요.", tr:{ en:{t:"I have a nut allergy.",p:""}, ja:{t:"ナッツアレルギーがあります。",p:"nattsu arerugī ga arimasu"}, zh:{t:"我对坚果过敏。",p:"wǒ duì jiānguǒ guòmǐn"}, es:{t:"Tengo alergia a los frutos secos.",p:""}, fr:{t:"J'ai une allergie aux noix.",p:""} } },
+
+    { id:"s1", cat:"shop", ko:"이거 얼마예요?", tr:{ en:{t:"How much is this?",p:""}, ja:{t:"これはいくらですか？",p:"kore wa ikura desu ka"}, zh:{t:"这个多少钱？",p:"zhège duōshao qián"}, es:{t:"¿Cuánto cuesta esto?",p:""}, fr:{t:"Combien ça coûte ?",p:""} } },
+    { id:"s2", cat:"shop", ko:"카드로 결제할 수 있어요?", tr:{ en:{t:"Can I pay by card?",p:""}, ja:{t:"カードで払えますか？",p:"kādo de haraemasu ka"}, zh:{t:"可以刷卡吗？",p:"kěyǐ shuākǎ ma"}, es:{t:"¿Puedo pagar con tarjeta?",p:""}, fr:{t:"Est-ce que je peux payer par carte ?",p:""} } },
+    { id:"s3", cat:"shop", ko:"더 큰 사이즈 있나요?", tr:{ en:{t:"Do you have a bigger size?",p:""}, ja:{t:"もっと大きいサイズはありますか？",p:"motto ōkii saizu wa arimasu ka"}, zh:{t:"有大一点的尺码吗？",p:"yǒu dà yìdiǎn de chǐmǎ ma"}, es:{t:"¿Tiene una talla más grande?",p:""}, fr:{t:"Vous avez une taille au-dessus ?",p:""} } },
+    { id:"s4", cat:"shop", ko:"환불이 되나요?", tr:{ en:{t:"Can I get a refund?",p:""}, ja:{t:"返金できますか？",p:"henkin dekimasu ka"}, zh:{t:"可以退款吗？",p:"kěyǐ tuìkuǎn ma"}, es:{t:"¿Me pueden devolver el dinero?",p:""}, fr:{t:"Est-ce que je peux être remboursé ?",p:""} } },
+    { id:"s5", cat:"shop", ko:"이거 면세인가요?", tr:{ en:{t:"Is this tax-free?",p:""}, ja:{t:"これは免税ですか？",p:"kore wa menzei desu ka"}, zh:{t:"这个可以免税吗？",p:"zhège kěyǐ miǎnshuì ma"}, es:{t:"¿Esto está libre de impuestos?",p:""}, fr:{t:"Est-ce que c'est détaxé ?",p:""} } },
+
+    { id:"b1", cat:"biz", ko:"전화해 주셔서 감사합니다.", tr:{ en:{t:"Thank you for calling.",p:""}, ja:{t:"お電話ありがとうございます。",p:"o-denwa arigatō gozaimasu"}, zh:{t:"感谢您来电。",p:"gǎnxiè nín láidiàn"}, es:{t:"Gracias por llamar.",p:""}, fr:{t:"Merci de votre appel.",p:""} } },
+    { id:"b2", cat:"biz", ko:"다시 한번 확인해 주시겠어요?", tr:{ en:{t:"Could you confirm that once more?",p:""}, ja:{t:"もう一度確認していただけますか？",p:"mō ichido kakunin shite itadakemasu ka"}, zh:{t:"能再确认一次吗？",p:"néng zài quèrèn yí cì ma"}, es:{t:"¿Podría confirmarlo una vez más?",p:""}, fr:{t:"Pourriez-vous confirmer encore une fois ?",p:""} } },
+    { id:"b3", cat:"biz", ko:"몇 시에 만날까요?", tr:{ en:{t:"What time shall we meet?",p:""}, ja:{t:"何時に会いましょうか？",p:"nanji ni aimashō ka"}, zh:{t:"我们几点见？",p:"wǒmen jǐ diǎn jiàn"}, es:{t:"¿A qué hora nos vemos?",p:""}, fr:{t:"À quelle heure on se retrouve ?",p:""} } },
+    { id:"b4", cat:"biz", ko:"메일로 보내 드릴게요.", tr:{ en:{t:"I'll send it to you by email.",p:""}, ja:{t:"メールでお送りします。",p:"mēru de okuri shimasu"}, zh:{t:"我会用邮件发给您。",p:"wǒ huì yòng yóujiàn fā gěi nín"}, es:{t:"Se lo enviaré por correo electrónico.",p:""}, fr:{t:"Je vous l'enverrai par e-mail.",p:""} } },
+    { id:"b5", cat:"biz", ko:"통화가 잘 안 들려요.", tr:{ en:{t:"I can't hear you very well.",p:""}, ja:{t:"電話が聞き取りにくいです。",p:"denwa ga kikitore nikui desu"}, zh:{t:"我听不太清楚。",p:"wǒ tīng bú tài qīngchu"}, es:{t:"No le oigo bien.",p:""}, fr:{t:"Je ne vous entends pas bien.",p:""} } }
+  ];
+
+  function pad2(n){ return String(n).padStart(2,"0"); }
+  function ymd(d){ return d.getFullYear() + "-" + pad2(d.getMonth()+1) + "-" + pad2(d.getDate()); }
+  function parseYmd(s){ var a = String(s).split("-").map(Number); return new Date(a[0], (a[1]||1)-1, a[2]||1); }
+  function addDays(s, n){ var d = parseYmd(s); d.setDate(d.getDate()+n); return ymd(d); }
+  var WEEK = ["일","월","화","수","목","금","토"];
+  var today = ymd(new Date());
+
+  function emptyLangMap(){ var m = {}; LANG_ORDER.forEach(function(l){ m[l] = []; }); return m; }
+  var state = {
+    lang: "en",
+    cat: "all",
+    mode: "card",
+    idx: 0,
+    phoneTime: "07:00",
+    review: emptyLangMap(),
+    mastered: emptyLangMap(),
+    study: {},
+    quiz: { total: 0, correct: 0 }
+  };
+  var flipped = false;
+  var quiz = null;
+
+  var el = {};
+  ["saved","streakDays","todayDone","todayBar","weekDots","langTabs","catChips",
+   "progress","cardMode","quizMode","flashcard","fcCat","fcKo","fcLangHint","fcCatBack","fcTarget","fcPron",
+   "prevBtn","flipBtn","reviewBtn","knowBtn","nextBtn",
+   "quizCat","quizKo","quizQ","quizOpts","quizFeedback","quizScore","quizNext",
+   "reviewCount","reviewList","phoneTime","phonePrompt","copyPhone",
+   "listLangName","listCount","phraseList",
+   "promptText","copyPrompt","toast","pickleDialog","pkText","pkCopy"
+  ].forEach(function(id){ el[id] = document.getElementById(id); });
+
+  function findPhrase(id){ for(var i=0;i<PHRASES.length;i++) if(PHRASES[i].id === id) return PHRASES[i]; return null; }
+
+  /* ───────── storage ───────── */
+  var savedTimer = null;
+  function save(){
+    // prune study history to last 90 days
+    var keys = Object.keys(state.study).sort();
+    if(keys.length > 90){ keys.slice(0, keys.length - 90).forEach(function(k){ delete state.study[k]; }); }
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){}
+    el.saved.textContent = "저장됨 ✓";
+    el.saved.classList.add("on");
+    clearTimeout(savedTimer);
+    savedTimer = setTimeout(function(){ el.saved.textContent = "자동 저장됨"; el.saved.classList.remove("on"); }, 1300);
+  }
+  function load(){
+    try {
+      var raw = localStorage.getItem(KEY);
+      if(!raw) return;
+      var d = JSON.parse(raw);
+      if(!d || typeof d !== "object") return;
+      if(LANGS[d.lang]) state.lang = d.lang;
+      if(d.cat === "all" || CATS[d.cat]) state.cat = d.cat;
+      if(d.mode === "card" || d.mode === "quiz") state.mode = d.mode;
+      if(typeof d.idx === "number" && d.idx >= 0) state.idx = Math.floor(d.idx);
+      if(/^\d{2}:\d{2}$/.test(d.phoneTime || "")) state.phoneTime = d.phoneTime;
+      LANG_ORDER.forEach(function(l){
+        if(d.review && Array.isArray(d.review[l])) state.review[l] = d.review[l].filter(function(id){ return !!findPhrase(id); });
+        if(d.mastered && Array.isArray(d.mastered[l])) state.mastered[l] = d.mastered[l].filter(function(id){ return !!findPhrase(id); });
+      });
+      if(d.study && typeof d.study === "object"){
+        Object.keys(d.study).forEach(function(k){
+          if(/^\d{4}-\d{2}-\d{2}$/.test(k) && d.study[k] && typeof d.study[k] === "object") state.study[k] = d.study[k];
+        });
+      }
+      if(d.quiz && typeof d.quiz === "object"){
+        state.quiz.total = Math.max(0, Math.floor(Number(d.quiz.total) || 0));
+        state.quiz.correct = Math.max(0, Math.min(state.quiz.total, Math.floor(Number(d.quiz.correct) || 0)));
+      }
+    } catch(e){}
+  }
+
+  /* ───────── helpers ───────── */
+  function phrasesForCat(){ return state.cat === "all" ? PHRASES : PHRASES.filter(function(p){ return p.cat === state.cat; }); }
+  function currentPhrase(){
+    var list = phrasesForCat();
+    if(!list.length) return PHRASES[0];
+    if(state.idx < 0) state.idx = 0;
+    if(state.idx >= list.length) state.idx = list.length - 1;
+    return list[state.idx];
+  }
+  function inList(arr, id){ return arr.indexOf(id) >= 0; }
+  function markStudied(pid){
+    if(!state.study[today]) state.study[today] = {};
+    var key = state.lang + ":" + pid;
+    if(!state.study[today][key]){ state.study[today][key] = true; return true; }
+    return false;
+  }
+  function dayCount(date){ var m = state.study[date]; return m ? Object.keys(m).length : 0; }
+  function dayDone(date){ return dayCount(date) >= GOAL; }
+  function streakCount(){
+    var s = 0, d = parseYmd(today);
+    if(!dayDone(today)) d.setDate(d.getDate() - 1);
+    while(dayDone(ymd(d))){ s++; d.setDate(d.getDate() - 1); }
+    return s;
+  }
+  function timeKo(t){
+    var m = /^(\d{2}):(\d{2})$/.exec(t || "07:00");
+    if(!m) return "오전 7시";
+    var h = Number(m[1]), mi = Number(m[2]);
+    var period = h < 12 ? "오전" : "오후";
+    var h12 = h % 12; if(h12 === 0) h12 = 12;
+    return period + " " + h12 + "시" + (mi ? " " + mi + "분" : "");
+  }
+
+  /* ───────── toast ───────── */
+  var toastTimer = null;
+  function showToast(msg){
+    el.toast.textContent = msg;
+    el.toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.toast.classList.remove("show"); }, 1900);
+  }
+  function copyText(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text).then(function(){ return true; }).catch(function(){ return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+  function fallbackCopy(text){
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch(e){ return false; }
+  }
+
+  /* ───────── speech ───────── */
+  function speak(text, langKey, rate){
+    if(!("speechSynthesis" in window) || typeof window.SpeechSynthesisUtterance === "undefined"){
+      showToast("이 브라우저는 음성 합성을 지원하지 않아요.");
+      return false;
+    }
+    try {
+      var syn = window.speechSynthesis;
+      syn.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = LANGS[langKey].speech;
+      u.rate = rate || 0.95;
+      var voices = (typeof syn.getVoices === "function") ? syn.getVoices() : [];
+      var prefix = LANGS[langKey].short;
+      for(var i=0;i<voices.length;i++){
+        if(voices[i].lang && voices[i].lang.toLowerCase().indexOf(prefix) === 0){ u.voice = voices[i]; break; }
+      }
+      syn.speak(u);
+      showToast("🔊 " + text);
+      return true;
+    } catch(e){
+      showToast("발음을 재생하지 못했어요.");
+      return false;
+    }
+  }
+
+  /* ───────── build static controls ───────── */
+  function buildLangTabs(){
+    el.langTabs.innerHTML = "";
+    LANG_ORDER.forEach(function(key){
+      var b = document.createElement("button");
+      b.className = "lang-tab"; b.type = "button"; b.setAttribute("role", "tab");
+      b.setAttribute("data-lang", key); b.setAttribute("aria-selected", "false");
+      b.innerHTML = '<span class="code">' + LANGS[key].code + '</span><span class="nm"><b>' + LANGS[key].name + '</b><small>' + LANGS[key].native + '</small></span>';
+      b.addEventListener("click", function(){ setLang(key); });
+      el.langTabs.appendChild(b);
+    });
+  }
+  function buildCatChips(){
+    el.catChips.innerHTML = "";
+    var items = [["all","전체"]].concat(Object.keys(CATS).map(function(k){ return [k, CATS[k].name]; }));
+    items.forEach(function(it){
+      var b = document.createElement("button");
+      b.className = "cat-chip"; b.type = "button"; b.setAttribute("data-cat", it[0]);
+      b.setAttribute("aria-pressed", "false");
+      b.textContent = it[1];
+      b.addEventListener("click", function(){
+        state.cat = it[0];
+        state.idx = 0;
+        flipped = false;
+        quiz = null;
+        save();
+        renderAll();
+        if(state.mode === "quiz") newQuiz();
+      });
+      el.catChips.appendChild(b);
+    });
+  }
+  function syncLangTabs(){
+    el.langTabs.querySelectorAll(".lang-tab").forEach(function(b){
+      var on = b.getAttribute("data-lang") === state.lang;
+      b.setAttribute("aria-selected", on ? "true" : "false");
+      b.tabIndex = on ? 0 : -1;
+    });
+  }
+  function syncCatChips(){
+    el.catChips.querySelectorAll(".cat-chip").forEach(function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-cat") === state.cat ? "true" : "false");
+    });
+  }
+  function setLang(key){
+    if(!LANGS[key] || key === state.lang) return;
+    state.lang = key;
+    flipped = false;
+    quiz = null;
+    save();
+    renderAll();
+    if(state.mode === "quiz") newQuiz();
+  }
+  function setMode(mode){
+    if(mode !== "card" && mode !== "quiz") return;
+    state.mode = mode;
+    flipped = false;
+    save();
+    renderMode();
+    if(mode === "quiz"){ if(!quiz) newQuiz(); else renderQuiz(); }
+    else renderCard();
+  }
+  function renderMode(){
+    var quizOn = state.mode === "quiz";
+    el.cardMode.hidden = quizOn;
+    el.quizMode.hidden = !quizOn;
+    document.querySelectorAll(".mode-switch [data-mode]").forEach(function(b){
+      b.setAttribute("aria-selected", b.getAttribute("data-mode") === state.mode ? "true" : "false");
+    });
+  }
+  document.querySelectorAll(".mode-switch [data-mode]").forEach(function(b){
+    b.addEventListener("click", function(){ setMode(b.getAttribute("data-mode")); });
+  });
+
+  /* ───────── card ───────── */
+  function renderCard(){
+    var list = phrasesForCat();
+    if(state.idx >= list.length) state.idx = 0;
+    var p = list[state.idx] || PHRASES[0];
+    var lang = LANGS[state.lang];
+    var tr = p.tr[state.lang];
+    el.fcCat.textContent = CATS[p.cat].name;
+    el.fcKo.textContent = p.ko;
+    el.fcLangHint.textContent = lang.name;
+    el.fcCatBack.textContent = CATS[p.cat].name + " · " + lang.native;
+    el.fcTarget.textContent = tr.t;
+    el.fcTarget.setAttribute("lang", lang.short);
+    if(tr.p){ el.fcPron.hidden = false; el.fcPron.textContent = "[" + tr.p + "]"; }
+    else { el.fcPron.hidden = true; el.fcPron.textContent = ""; }
+    el.flashcard.classList.toggle("flipped", flipped);
+    el.progress.innerHTML = "<b>" + (state.idx + 1) + "</b> <span>/ " + list.length + " · " + lang.name + "</span>";
+    var rv = inList(state.review[state.lang], p.id);
+    el.reviewBtn.setAttribute("aria-pressed", rv ? "true" : "false");
+    el.reviewBtn.textContent = rv ? "★ 복습 필요" : "☆ 복습 필요";
+    var ms = inList(state.mastered[state.lang], p.id);
+    el.knowBtn.textContent = ms ? "외웠어요 ✓ (완료)" : "외웠어요 ✓";
+  }
+  function flipCard(){
+    flipped = !flipped;
+    el.flashcard.classList.toggle("flipped", flipped);
+    if(flipped){
+      var p = currentPhrase();
+      if(markStudied(p.id)) { save(); renderStreak(); renderList(); }
+    }
+  }
+  el.flashcard.addEventListener("click", function(ev){
+    if(ev.target.closest && ev.target.closest("button")) return;
+    flipCard();
+  });
+  el.flashcard.addEventListener("keydown", function(ev){
+    if(ev.key === " " || ev.key === "Enter"){ ev.preventDefault(); flipCard(); }
+  });
+  document.querySelectorAll(".fc-actions .listen-btn").forEach(function(b){
+    b.addEventListener("click", function(ev){
+      ev.stopPropagation();
+      var p = currentPhrase();
+      var slow = b.getAttribute("data-listen") === "slow";
+      speak(p.tr[state.lang].t, state.lang, slow ? 0.62 : 0.95);
+      if(markStudied(p.id)){ save(); renderStreak(); renderList(); }
+    });
+  });
+  function go(delta){
+    var list = phrasesForCat();
+    if(!list.length) return;
+    state.idx = (state.idx + delta + list.length) % list.length;
+    flipped = false;
+    save();
+    renderCard();
+  }
+  el.prevBtn.addEventListener("click", function(){ go(-1); });
+  el.nextBtn.addEventListener("click", function(){ go(1); });
+  el.flipBtn.addEventListener("click", flipCard);
+  el.reviewBtn.addEventListener("click", function(){
+    var p = currentPhrase();
+    var arr = state.review[state.lang];
+    var i = arr.indexOf(p.id);
+    if(i >= 0) arr.splice(i, 1); else arr.push(p.id);
+    save();
+    renderCard(); renderReview(); renderList(); renderPrompt();
+  });
+  el.knowBtn.addEventListener("click", function(){
+    var p = currentPhrase();
+    var arr = state.mastered[state.lang];
+    if(!inList(arr, p.id)) arr.push(p.id);
+    var rv = state.review[state.lang];
+    var ri = rv.indexOf(p.id);
+    if(ri >= 0) rv.splice(ri, 1);
+    markStudied(p.id);
+    state.idx = (state.idx + 1) % phrasesForCat().length;
+    flipped = false;
+    save();
+    renderCard(); renderStreak(); renderReview(); renderList();
+  });
+
+  /* ───────── quiz ───────── */
+  function newQuiz(){
+    var pool = phrasesForCat();
+    var p = pool[Math.floor(Math.random() * pool.length)];
+    var lang = state.lang;
+    var all = PHRASES.filter(function(x){ return x.id !== p.id; });
+    var opts = [p.tr[lang].t];
+    var tries = 0;
+    while(opts.length < 4 && all.length && tries < 300){
+      tries++;
+      var cand = all[Math.floor(Math.random() * all.length)].tr[lang].t;
+      if(opts.indexOf(cand) < 0) opts.push(cand);
+    }
+    for(var i = opts.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = opts[i]; opts[i] = opts[j]; opts[j] = tmp;
+    }
+    quiz = { phrase: p, options: opts, correctIdx: opts.indexOf(p.tr[lang].t), answered: false, chosen: -1 };
+    renderQuiz();
+  }
+  function renderQuiz(){
+    if(!quiz){ newQuiz(); return; }
+    var p = quiz.phrase, lang = LANGS[state.lang];
+    el.quizCat.textContent = CATS[p.cat].name;
+    el.quizKo.textContent = p.ko;
+    el.quizQ.textContent = "이 문장을 " + lang.name + "로 말하면?";
+    el.quizOpts.innerHTML = "";
+    quiz.options.forEach(function(opt, i){
+      var b = document.createElement("button");
+      b.className = "q-opt"; b.type = "button"; b.setAttribute("data-i", i);
+      b.textContent = opt;
+      b.setAttribute("lang", lang.short);
+      if(quiz.answered){
+        b.disabled = true;
+        if(i === quiz.correctIdx) b.classList.add("right");
+        else if(i === quiz.chosen) b.classList.add("wrong");
+      }
+      b.addEventListener("click", function(){ answerQuiz(i); });
+      el.quizOpts.appendChild(b);
+    });
+    if(quiz.answered){
+      var ok = quiz.chosen === quiz.correctIdx;
+      el.quizFeedback.textContent = ok ? "정답이에요! 🎉" : "아쉬워요. 정답은 “" + quiz.options[quiz.correctIdx] + "”";
+      el.quizFeedback.className = "quiz-feedback " + (ok ? "ok" : "no");
+      el.quizNext.hidden = false;
+    } else {
+      el.quizFeedback.textContent = "";
+      el.quizFeedback.className = "quiz-feedback";
+      el.quizNext.hidden = true;
+    }
+    var q = state.quiz;
+    el.quizScore.textContent = q.total ? ("누적 정답률 " + Math.round(q.correct / q.total * 100) + "% · " + q.correct + "/" + q.total) : "아직 퀴즈 기록이 없어요";
+    el.progress.innerHTML = "<b>QUIZ</b> <span>· " + lang.name + "</span>";
+  }
+  function answerQuiz(i){
+    if(!quiz || quiz.answered) return;
+    quiz.answered = true;
+    quiz.chosen = i;
+    state.quiz.total++;
+    if(i === quiz.correctIdx) state.quiz.correct++;
+    markStudied(quiz.phrase.id);
+    save();
+    renderQuiz(); renderStreak(); renderList();
+  }
+  el.quizNext.addEventListener("click", function(){ newQuiz(); });
+
+  /* ───────── streak ───────── */
+  function renderStreak(){
+    el.streakDays.textContent = streakCount();
+    var t = dayCount(today);
+    el.todayDone.textContent = t;
+    el.todayBar.style.width = Math.min(100, t / GOAL * 100) + "%";
+    el.weekDots.innerHTML = "";
+    for(var i=6;i>=0;i--){
+      var date = addDays(today, -i);
+      var d = parseYmd(date);
+      var cnt = dayCount(date);
+      var wd = document.createElement("span");
+      wd.className = "wd" + (cnt >= GOAL ? " done" : (cnt > 0 ? " part" : "")) + (i === 0 ? " today" : "");
+      wd.title = (d.getMonth()+1) + "/" + d.getDate() + " · " + cnt + "문장";
+      wd.innerHTML = "<b>" + (cnt >= GOAL ? "✓" : cnt > 0 ? cnt : "") + "</b><small>" + WEEK[d.getDay()] + "</small>";
+      el.weekDots.appendChild(wd);
+    }
+  }
+
+  /* ───────── review checklist ───────── */
+  function renderReview(){
+    var ids = state.review[state.lang] || [];
+    el.reviewCount.textContent = ids.length + "개 · " + LANGS[state.lang].name;
+    if(!ids.length){
+      el.reviewList.innerHTML = '<li><p class="empty-msg">복습 필요로 표시한 문장이 없어요.<br>카드의 ☆ 복습 필요를 눌러 담아 보세요.</p></li>';
+      return;
+    }
+    el.reviewList.innerHTML = "";
+    ids.forEach(function(id){
+      var p = findPhrase(id); if(!p) return;
+      var li = document.createElement("li");
+      li.className = "rv-item";
+      var check = document.createElement("button");
+      check.className = "rv-check"; check.type = "button";
+      check.setAttribute("aria-label", p.ko + " 복습 완료");
+      check.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+      check.addEventListener("click", function(ev){
+        ev.stopPropagation();
+        var arr = state.review[state.lang];
+        var k = arr.indexOf(id);
+        if(k >= 0) arr.splice(k, 1);
+        var m = state.mastered[state.lang];
+        if(!inList(m, id)) m.push(id);
+        markStudied(id);
+        save();
+        renderReview(); renderCard(); renderStreak(); renderList();
+        showToast("복습 완료로 옮겼어요 ✓");
+      });
+      var txt = document.createElement("div");
+      txt.className = "rv-txt";
+      var b = document.createElement("b"); b.textContent = p.ko;
+      var s = document.createElement("small"); s.textContent = p.tr[state.lang].t;
+      txt.appendChild(b); txt.appendChild(s);
+      li.appendChild(check); li.appendChild(txt);
+      li.addEventListener("click", function(){ openPhrase(p); });
+      el.reviewList.appendChild(li);
+    });
+  }
+
+  /* ───────── phrase list ───────── */
+  function openPhrase(p){
+    state.cat = "all";
+    state.idx = PHRASES.indexOf(p);
+    state.mode = "card";
+    flipped = false;
+    quiz = null;
+    save();
+    renderAll();
+    if(el.study && el.study.scrollIntoView) el.study.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  function renderList(){
+    var lang = LANGS[state.lang];
+    el.listLangName.textContent = lang.name;
+    var list = phrasesForCat();
+    el.listCount.textContent = list.length + "문장";
+    el.phraseList.innerHTML = "";
+    list.forEach(function(p){
+      var li = document.createElement("li");
+      li.className = "pl-item";
+      var main = document.createElement("button");
+      main.className = "pl-main"; main.type = "button";
+      main.setAttribute("aria-label", p.ko + " 카드로 열기");
+      var top = document.createElement("span");
+      top.className = "pl-top";
+      var tag = document.createElement("span");
+      tag.className = "cat-tag cat-" + p.cat; tag.textContent = CATS[p.cat].name;
+      top.appendChild(tag);
+      if(inList(state.mastered[state.lang], p.id)){
+        var bm = document.createElement("span"); bm.className = "badge mastered"; bm.textContent = "✓ 외움"; top.appendChild(bm);
+      }
+      if(inList(state.review[state.lang], p.id)){
+        var br = document.createElement("span"); br.className = "badge review"; br.textContent = "★ 복습"; top.appendChild(br);
+      }
+      var ko = document.createElement("span"); ko.className = "pl-ko"; ko.textContent = p.ko;
+      var tr = document.createElement("span"); tr.className = "pl-tr"; tr.textContent = p.tr[state.lang].t; tr.setAttribute("lang", lang.short);
+      main.appendChild(top); main.appendChild(ko); main.appendChild(tr);
+      main.addEventListener("click", function(){ openPhrase(p); });
+      var listen = document.createElement("button");
+      listen.className = "pl-mini-listen"; listen.type = "button";
+      listen.setAttribute("aria-label", p.ko + " " + lang.name + " 발음 듣기");
+      listen.textContent = "▶";
+      listen.addEventListener("click", function(ev){
+        ev.stopPropagation();
+        speak(p.tr[state.lang].t, state.lang, 0.95);
+        if(markStudied(p.id)){ save(); renderStreak(); }
+        renderList();
+      });
+      li.appendChild(main); li.appendChild(listen);
+      el.phraseList.appendChild(li);
+    });
+  }
+
+  /* ───────── phone prompt ───────── */
+  function phonePromptText(){
+    var lang = LANGS[state.lang];
+    return "피클아, 매일 " + timeKo(state.phoneTime) + "에 내게 전화해서 " + lang.name + "(" + lang.native + ") 회화 수업을 해 줘. ‘피클 전화어학당’(https://harukit.kr/tools/pickle-language-school/)에서 오늘 배우는 문장을 한 문장씩 불러 주고, 내가 따라 말하면 발음과 억양을 짚어 줘. 틀린 문장은 다음 날 복습으로 다시 물어봐 줘.";
+  }
+  function renderPhonePrompt(){ el.phonePrompt.textContent = phonePromptText(); }
+  el.phoneTime.addEventListener("change", function(){
+    if(/^\d{2}:\d{2}$/.test(el.phoneTime.value)){
+      state.phoneTime = el.phoneTime.value;
+      save(); renderPhonePrompt(); renderPrompt();
+    }
+  });
+  el.copyPhone.addEventListener("click", function(){
+    copyText(phonePromptText()).then(function(ok){
+      el.copyPhone.textContent = ok ? "복사됨 ✓" : "복사 실패 — 직접 선택해 주세요";
+      showToast(ok ? "전화 수업 명령을 복사했어요 ✓" : "복사하지 못했어요");
+      setTimeout(function(){ el.copyPhone.textContent = "전화 수업 명령 복사"; }, 1700);
+    });
+  });
+
+  /* ───────── general pickle prompt ───────── */
+  function promptText(){
+    var lang = LANGS[state.lang];
+    var p = currentPhrase();
+    return "피클아, ‘피클 전화어학당’에서 내가 고른 " + lang.name + "(" + lang.native + ") 회화를 매일 " + timeKo(state.phoneTime) + "에 전화로 함께 연습하게 시간을 맞춰 줘. 오늘의 문장 “" + p.ko + "”을 시작으로, 내가 복습 필요로 표시한 문장과 새 문장을 섞어 세 문장을 내밀어 줘. 내가 따라 말하면 발음과 표현을 봐 줘.";
+  }
+  function renderPrompt(){ el.promptText.textContent = promptText(); }
+  el.copyPrompt.addEventListener("click", function(){
+    copyText(promptText()).then(function(ok){
+      el.copyPrompt.textContent = ok ? "복사됨 ✓" : "복사 실패 — 직접 선택해 주세요";
+      el.copyPrompt.classList.toggle("ok", ok);
+      showToast(ok ? "프롬프트를 복사했어요 ✓" : "복사하지 못했어요");
+      setTimeout(function(){ el.copyPrompt.textContent = "프롬프트 복사"; el.copyPrompt.classList.remove("ok"); }, 1700);
+    });
+  });
+  function openPickle(){
+    el.pkText.value = promptText();
+    if(typeof el.pickleDialog.showModal === "function"){
+      if(!el.pickleDialog.open) el.pickleDialog.showModal();
+    } else el.pickleDialog.setAttribute("open", "");
+  }
+  document.querySelectorAll("[data-open-pickle]").forEach(function(b){ b.addEventListener("click", openPickle); });
+  document.querySelectorAll("[data-close-dialog]").forEach(function(b){
+    b.addEventListener("click", function(){ if(el.pickleDialog.close) el.pickleDialog.close(); else el.pickleDialog.removeAttribute("open"); });
+  });
+  if(el.pickleDialog){
+    el.pickleDialog.addEventListener("click", function(ev){ if(ev.target === el.pickleDialog && el.pickleDialog.close) el.pickleDialog.close(); });
+  }
+  el.pkCopy.addEventListener("click", function(){
+    copyText(el.pkText.value).then(function(ok){
+      el.pkCopy.textContent = ok ? "복사됨 ✓" : "복사 실패";
+      showToast(ok ? "프롬프트를 복사했어요 ✓" : "복사하지 못했어요");
+      setTimeout(function(){ el.pkCopy.textContent = "프롬프트 복사"; }, 1600);
+    });
+  });
+
+  /* ───────── theme toggle ───────── */
+  function syncThemeBtn(){
+    var dark = document.documentElement.getAttribute("data-theme") === "dark";
+    var btn = document.querySelector("[data-theme-toggle]");
+    if(!btn) return;
+    btn.setAttribute("aria-label", dark ? "라이트 모드로 보기" : "다크 모드로 보기");
+    btn.setAttribute("title", dark ? "라이트 모드" : "다크 모드");
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if(meta) meta.setAttribute("content", dark ? "#191215" : "#fff7f2");
+  }
+  document.querySelectorAll("[data-theme-toggle]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("harukit:theme", next); } catch(e){}
+      syncThemeBtn();
+    });
+  });
+
+  /* ───────── init ───────── */
+  function renderAll(){
+    syncLangTabs();
+    syncCatChips();
+    renderMode();
+    renderCard();
+    renderStreak();
+    renderReview();
+    renderList();
+    renderPhonePrompt();
+    renderPrompt();
+    if(state.mode === "quiz" && quiz) renderQuiz();
+  }
+  load();
+  buildLangTabs();
+  buildCatChips();
+  el.phoneTime.value = state.phoneTime;
+  // clamp idx within filtered list
+  var initList = phrasesForCat();
+  if(state.idx >= initList.length) state.idx = 0;
+  renderAll();
+  syncThemeBtn();
+  if(state.mode === "quiz") newQuiz();
+})();
+</script>
 </body>
 </html>
