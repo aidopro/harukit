@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>여행 경비 정산기 — 하루킷 harukit</title>
+<meta name="description" content="여러 명이 쓴 여행 경비를 최소 이체 횟수로 깔끔하게 정산하는 무료 여행 경비 정산기. 참여자와 지출만 넣으면 누가 누구에게 얼마를 보내면 되는지 알려 줘요.">
+<link rel="canonical" href="https://harukit.kr/tools/travel-split/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="harukit 하루킷">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="여행 경비 정산기 — 하루킷 harukit">
+<meta property="og:description" content="여러 명이 쓴 여행 경비를 최소 이체 횟수로 깔끔하게 정산하는 무료 여행 경비 정산기. 참여자와 지출만 넣으면 누가 누구에게 얼마를 보내면 되는지 알려 줘요.">
+<meta property="og:url" content="https://harukit.kr/tools/travel-split/">
+<meta property="og:image" content="https://harukit.kr/assets/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="여행 경비 정산기 — 하루킷 harukit">
+<meta name="twitter:description" content="여러 명이 쓴 여행 경비를 최소 이체 횟수로 깔끔하게 정산하는 무료 여행 경비 정산기. 참여자와 지출만 넣으면 누가 누구에게 얼마를 보내면 되는지 알려 줘요.">
+<meta name="twitter:image" content="https://harukit.kr/assets/img/og-cover.png">
+<meta name="theme-color" content="#f2efe8">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('harukit:theme');if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/landing.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "여행 경비 정산기", "url": "https://harukit.kr/tools/travel-split/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ko-KR", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "여러 명이 쓴 여행 경비를 최소 이체 횟수로 깔끔하게 정산하는 무료 여행 경비 정산기. 참여자와 지출만 넣으면 누가 누구에게 얼마를 보내면 되는지 알려 줘요.", "publisher": {"@type": "Organization", "name": "harukit 하루킷", "url": "https://harukit.kr/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "정산 결과는 어떻게 계산되나요?", "acceptedAnswer": {"@type": "Answer", "text": "참여자별 결제 금액과 1인당 부담액의 차이를 계산한 뒤, 이체 횟수를 최소화하는 조합으로 정리합니다. 식비·숙소처럼 나누는 기준이 다르면 지출을 나눠서 넣어 주세요."}}, {"@type": "Question", "name": "입력한 이름과 금액이 서버로 가나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 입력값은 내 브라우저에만 저장됩니다. 화면에 보이는 결과를 복사해 단체방에 보내세요."}}, {"@type": "Question", "name": "소수점 금액은 어떻게 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "원 단위로 반올림해 정산하고, 1~2원 차이가 날 수 있어요. 최종 확인 후 전송하세요."}}, {"@type": "Question", "name": "웹에서도 쓸 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "웹 버전은 준비 중입니다. 지금은 피클 미니앱에서 ‘피클 비서로 자동 채우기’로 사용할 수 있어요."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "하루킷", "item": "https://harukit.kr/"}, {"@type": "ListItem", "position": 2, "name": "도구", "item": "https://harukit.kr/#tools"}, {"@type": "ListItem", "position": 3, "name": "여행 경비 정산기", "item": "https://harukit.kr/tools/travel-split/"}]}</script>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap masthead__in">
+    <a class="brand" href="/" aria-label="하루킷 홈"><b>harukit</b><span class="brand-dot"></span><span class="brand-kr">하루킷</span></a>
+    <nav class="nav-links" aria-label="주요 메뉴">
+      <a href="/#tools" aria-current="page">도구 13</a>
+      <a href="/#trust">왜 무료인가</a>
+      <a href="/#pickle">피클 비서</a>
+      <a href="/about.html">소개</a>
+    </nav>
+    <div class="masthead__right">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="다크 모드로 보기">
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a1 1 0 0 0-1.2-1.2A9.5 9.5 0 1 0 21.7 15.7a1 1 0 0 0-1.2-1.2Z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
+      </button>
+      <a class="btn btn--ink btn--sm" href="/#pickle">피클 미니앱 <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <nav class="subnav" aria-label="간편 메뉴">
+    <a href="/#tools">도구 13</a>
+    <a href="/#trust">왜 무료인가</a>
+    <a href="/#pickle">피클 비서</a>
+    <a href="/about.html">소개</a>
+    <a href="/contact.html">문의</a>
+  </nav>
+</header>
+<main>
+  <div class="wrap">
+    <nav class="crumb" aria-label="위치"> <a href="/">하루킷</a> <span>/</span> <a href="/#tools">도구 13</a> <span>/</span> <b>여행 경비 정산기</b></nav>
+
+    <section class="lp-hero" style="--t-bg:#d3f1e7;--t-ink:#0b3b32;--t-sub:#44706a;--t-accent:#0e8f78;--t-shadow:#0e8f78;--t-chip:#0b3b32;--t-chip-ink:#e0f7f0">
+      <div class="lp-hero__in">
+        <div class="lp-hero__copy">
+          <div class="lp-badges">
+            <span class="lp-badge">13 · 돈</span>
+            <span class="lp-status">GUIDE · 웹 버전 준비 중</span>
+          </div>
+          <h1>여행 경비 정산기</h1>
+          <p class="lp-tag">여러 명이 쓴 여행 경비를 최소 이체 횟수로 깔끔하게 정산하는 여행 정산기.</p>
+          <div class="lp-hero__btns">
+            <button class="lp-btn lp-btn--solid" type="button" data-pickle="travel-split">✦ 피클 비서로 자동 채우기</button>
+            <a class="lp-btn" href="/#pickle">피클 미니앱에서 먼저 쓰기</a>
+          </div>
+        </div>
+        <div class="lp-art" aria-hidden="true">
+          <span class="lp-art__no">13</span>
+          <div class="lp-art__tile"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21h46M47 13l8 8-8 8M55 43H9M17 35l-8 8 8 8"/></svg></div>
+          <span class="lp-art__chip lp-art__chip--a">도프로 → 민지 ₩24,000</span>
+          <span class="lp-art__chip lp-art__chip--b">최소 2회 이체</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="lp-intro">
+      <span class="lp-side-t">Why this tool</span>
+      <p>여행 다녀와서 제일 귀찮은 일은 정산이죠. 여행 경비 정산기는 <b>참여자와 지출 내역</b>만 넣으면 각자 얼마를 썼는지 계산하고, <b>최소한의 이체 횟수</b>로 정리해 누가 누구에게 얼마를 보내면 되는지 알려 주는 정산기예요.</p>
+    </section>
+
+    <section aria-label="주요 기능">
+      <div class="lp-features"><div class="lp-feature"><span class="no">01</span><h3>참여자별 지출 정리</h3><p>누가 얼마를 결제했는지 넣으면 1인당 부담액과 정산 차액을 자동으로 계산해요.</p></div><div class="lp-feature"><span class="no">02</span><h3>최소 이체 횟수 계산</h3><p>여러 명이 얽히지 않도록, 이체 횟수를 가장 적게 만드는 조합으로 정산 결과를 정리해요.</p></div><div class="lp-feature"><span class="no">03</span><h3>정산 결과 복사</h3><p>정산 결과를 단체방에 붙여넣을 수 있는 문구로 복사해 줄 수 있어요.</p></div></div>
+    </section>
+
+    <section class="lp-how">
+      <div>
+        <span class="lp-side-t">How to use</span>
+        <h2 class="lp-h2">이렇게 씁니다</h2>
+        <div class="lp-steps"><div class="lp-step"><span class="n">01</span><div><h3>참여자 추가</h3><p>함께 간 사람 이름을 넣어요. 이름은 부를 수 있는 별명이면 충분해요.</p></div></div><div class="lp-step"><span class="n">02</span><div><h3>지출 추가</h3><p>누가 얼마를 냈는지 지출 목록에 차례로 넣으면, 품목별 정산 내역이 자동으로 계산돼요.</p></div></div><div class="lp-step"><span class="n">03</span><div><h3>최종 정산 확인</h3><p>‘최소 이체’ 결과를 보고 누가 누구에게 얼마를 보내면 되는지 확인합니다.</p></div></div><div class="lp-step"><span class="n">04</span><div><h3>피클 비서로 채우기</h3><p>영수증·카톡 정산 내역이 많다면 ‘피클 비서로 채우기’로 한 번에 정리해 달라고 요청하세요.</p></div></div></div>
+      </div>
+      <aside class="lp-aside">
+        <div class="lp-box">
+          <h3>이런 분께 좋아요</h3>
+          <ul><li>MT·단체 여행 정산을 맡은 총무</li><li>3~6명 친구 여행 경비를 정리하는 분</li><li>법인카드·개인카드가 섞인 출장 정산</li><li>정산하다 실수할까 봐 귀찮은 분</li></ul>
+        </div>
+        <div class="lp-box lp-box--tone" style="--t-bg:#d3f1e7;--t-ink:#0b3b32;--t-sub:#44706a;--t-accent:#0e8f78;--t-shadow:#0e8f78;--t-chip:#0b3b32;--t-chip-ink:#e0f7f0">
+          <h3>피클 비서로 자동 채우기</h3>
+          <p>‘피클 비서로 자동 채우기’를 누르고 나온 문구를 복사해 피클(김비서) 채팅에 붙여넣으면, 비서가 연결된 메일·캘린더를 읽고 이 도구를 대신 채워 줍니다.</p>
+          <button class="lp-btn lp-btn--solid" type="button" data-pickle="travel-split">✦ 프롬프트 복사하기</button>
+        </div>
+      </aside>
+    </section>
+
+    <div class="lp-ad-row">
+      <!-- Google AdSense 슬롯: 출시 시 .ad-slot 박스를 <ins class="adsbygoogle"> 코드로 교체 (높이 110px 고정) -->
+      <div class="ad-slot ad-slot--leader" data-ad-slot="guide-travel-split" role="complementary" aria-label="광고">
+        <span class="ad-tag">AD</span> Advertisement · Google AdSense 반응형 (728×90 / 320×100)
+      </div>
+    </div>
+
+    <section class="lp-faq" aria-label="자주 묻는 질문">
+      <span class="lp-side-t">FAQ</span>
+      <h2 class="lp-h2">자주 묻는 질문</h2>
+      <div class="lp-faq__grid">
+        <p class="section-note">더 궁금한 점은 <a href="/contact.html" style="border-bottom:2px solid var(--accent);font-weight:700">문의 페이지</a>로 알려 주세요.</p>
+        <div><details open><summary>정산 결과는 어떻게 계산되나요?</summary><p>참여자별 결제 금액과 1인당 부담액의 차이를 계산한 뒤, 이체 횟수를 최소화하는 조합으로 정리합니다. 식비·숙소처럼 나누는 기준이 다르면 지출을 나눠서 넣어 주세요.</p></details><details><summary>입력한 이름과 금액이 서버로 가나요?</summary><p>아니요. 입력값은 내 브라우저에만 저장됩니다. 화면에 보이는 결과를 복사해 단체방에 보내세요.</p></details><details><summary>소수점 금액은 어떻게 하나요?</summary><p>원 단위로 반올림해 정산하고, 1~2원 차이가 날 수 있어요. 최종 확인 후 전송하세요.</p></details><details><summary>웹에서도 쓸 수 있나요?</summary><p>웹 버전은 준비 중입니다. 지금은 피클 미니앱에서 ‘피클 비서로 자동 채우기’로 사용할 수 있어요.</p></details></div>
+      </div>
+    </section>
+
+    <section class="lp-related" aria-label="함께 쓰면 좋은 도구">
+      <span class="lp-side-t">Related tools</span>
+      <h2 class="lp-h2">함께 쓰면 좋은 도구</h2>
+      <div class="lp-rel-grid"><a class="lp-rel" href="/tools/travel-radar/" style="--r-bg:#d4eef5;--r-ink:#093b57;--r-sub:#43708a;--r-shadow:#0b78a8;--r-border:#093b57"><span class="no">09 · 일정·이동</span><h3>여행 특가 감시</h3><p>감시 노선의 항공 특가와 내 예약·일정을 한 보드에.</p><span class="go">도구 보기 →</span></a><a class="lp-rel" href="/tools/subscription-radar/" style="--r-bg:#0b1740;--r-ink:#f3f7ff;--r-sub:#a9b8dd;--r-shadow:#4df2c4;--r-border:#0b1740"><span class="no">01 · 돈</span><h3>구독료 레이더</h3><p>정기결제·구독을 한눈에 정리하고 절약액을 계산.</p><span class="go">도구 보기 →</span></a><a class="lp-rel" href="/tools/meetup-hub/" style="--r-bg:#ffd6e5;--r-ink:#5c1036;--r-sub:#8d456a;--r-shadow:#d81b76;--r-border:#5c1036"><span class="no">10 · 일정·이동</span><h3>모임 중간지점</h3><p>겹치는 날짜, 중간 만남역, 모임 안내문까지.</p><span class="go">도구 보기 →</span></a></div>
+    </section>
+
+    <section class="lp-cta">
+      <div>
+        <h2>이 도구는 <em>피클 미니앱</em>에서 지금 쓸 수 있어요.</h2>
+        <p>웹 버전은 순차 공개 중입니다. 지금은 ‘피클 비서로 자동 채우기’로 프롬프트를 복사해 피클 채팅에 붙여넣으면 바로 사용할 수 있어요.</p>
+      </div>
+      <button class="lp-btn" type="button" data-pickle="travel-split">✦ 피클 비서로 채우기</button>
+    </section>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/"><b>harukit</b><span class="brand-dot"></span><span class="brand-kr">하루킷</span></a>
+        <p>하루의 잔머리를 도구로 만듭니다. 돈·일정·일상을 위한 13개의 생활 도구, 가입 없이 브라우저에서 바로.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="/tools/subscription-radar/">숨은 구독료 레이더</a></li>
+          <li><a href="/tools/life-receipt/">내 인생 영수증</a></li>
+          <li><a href="/tools/contract-shield/">독소조항 판독기</a></li>
+          <li><a href="/tools/travel-split/">여행 경비 정산기</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>More Tools</h4>
+        <ul>
+          <li><a href="/tools/ai-roast-report/">AI 팩폭 리포트</a></li>
+          <li><a href="/tools/gifticon-radar/">기프티콘 소멸 레이더</a></li>
+          <li><a href="/tools/travel-radar/">여행 특가 감시 보드</a></li>
+          <li><a href="/tools/meetup-hub/">모임 중간지점</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>harukit</h4>
+        <ul>
+          <li><a href="/about.html">소개</a></li>
+          <li><a href="/contact.html">문의</a></li>
+          <li><a href="/privacy.html">개인정보처리방침</a></li>
+          <li><a href="/terms.html">이용약관</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-giant" aria-hidden="true">harukit<span>.</span></div>
+  <div class="wrap">
+    <div class="footer-legal">
+      <span>© 2026 harukit. All rights reserved.</span>
+      <span>Made for the everyday.</span>
+      <span class="sep">harukit.kr</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/base.js"></script>
+</body>
+</html>

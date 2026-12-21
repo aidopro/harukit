@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ko" data-app="shield" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>독소조항·환불 방어 판독기 — 계약서 위험 조항 &amp; 요청 초안 | 하루킷 harukit</title>
+<meta name="description" content="약관·계약 문구를 붙여넣으면 위험 조항을 짚어 주고, 근거 기준과 보낼 요청 메시지 초안까지 만들어 주는 무료 판독기. 헬스·수강권, 월세, 알바, 여행 위약금, 쇼핑 환불까지. 브라우저에서 바로, 입력은 내 브라우저에만.">
+<link rel="canonical" href="https://harukit.kr/tools/contract-shield/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="harukit 하루킷">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="독소조항·환불 방어 판독기 — 하루킷">
+<meta property="og:description" content="계약서·약관의 독소조항을 레드라인으로 짚고, 요청 메시지 초안까지. 가입 없이 바로 쓰는 무료 판독기.">
+<meta property="og:url" content="https://harukit.kr/tools/contract-shield/">
+<meta property="og:image" content="https://harukit.kr/assets/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f3f1ea">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<script>(function(){var t=null;try{t=localStorage.getItem('harukit:theme');}catch(e){}if(!t)t='light';document.documentElement.setAttribute('data-theme',t);})();</script>
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/tools/contract-shield/app.css">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"SoftwareApplication",
+  "name":"독소조항·환불 방어 판독기",
+  "url":"https://harukit.kr/tools/contract-shield/",
+  "applicationCategory":"UtilitiesApplication",
+  "operatingSystem":"Web",
+  "inLanguage":"ko-KR",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},
+  "description":"계약서·약관 문구에서 위험 조항을 찾아 근거 기준과 요청 메시지 초안을 만들어 주는 무료 웹 판독기.",
+  "publisher":{"@type":"Organization","name":"harukit 하루킷","url":"https://harukit.kr/"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"이 판독 결과가 법률 자문인가요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 일반적인 소비자분쟁해결기준과 약관 규제 기준을 바탕으로 위험 신호를 짚어 주는 참고 자료입니다. 중요한 분쟁은 변호사·노무사 상담, 1372 소비자상담센터, 한국소비자원 분쟁조정을 함께 이용하세요."}},
+    {"@type":"Question","name":"붙여넣은 계약서 내용이 서버로 전송되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 판독은 모두 내 브라우저 안에서 실행되고, 입력과 판독 결과는 브라우저 localStorage에만 저장됩니다."}},
+    {"@type":"Question","name":"위약금이나 환불 불가 조항은 왜 독소로 표시되나요?","acceptedAnswer":{"@type":"Answer","text":"사업자가 실제 손해보다 과도한 위약금을 정하거나, 법에서 정한 청약철회·해지 권리를 일괄 차단하는 조항은 약관의 규제에 관한 법률과 소비자분쟁해결기준에서 불공정 소지가 있기 때문입니다."}},
+    {"@type":"Question","name":"요청 메시지 초안은 어떻게 보내나요?","acceptedAnswer":{"@type":"Answer","text":"초안의 ‘정중하게/단호하게’ 톤을 고르고 ‘초안 복사’를 누른 뒤, 업체 고객센터·이메일·채팅에 그대로 붙여넣어 내용을 확인하고 보내세요. 더 정교한 초안은 피클 비서에게 요청할 수 있습니다."}}
+  ]
+}
+</script>
+</head>
+<body class="shield">
+
+<header class="s-nav">
+  <div class="s-wrap s-nav__in">
+    <a class="s-back" href="/">← 하루킷</a>
+    <span class="s-nav__sep">/</span>
+    <span class="s-nav__cur">독소조항 판독기</span>
+    <span class="s-live"><i></i>LIVE</span>
+    <div class="s-nav__right">
+      <span class="s-saved" id="savedState" aria-live="polite">자동 저장됨</span>
+      <button class="s-icon" type="button" data-theme-toggle aria-label="다크 모드로 보기" title="테마 전환">
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a1 1 0 0 0-1.2-1.2A9.5 9.5 0 1 0 21.7 15.7a1 1 0 0 0-1.2-1.2Z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="s-wrap">
+
+  <section class="s-head">
+    <div class="s-head__rule">
+      <span>CONTRACT SHIELD <b>— CLAUSE READER</b></span>
+      <span>CASE FILE NO. 01 · 2026.12</span>
+    </div>
+    <div class="s-head__grid">
+      <div>
+        <h1>독소조항·환불 방어 <span>판독기</span></h1>
+        <p>약관·계약 문구를 붙여넣으면 위험 조항을 레드라인으로 짚어 주고, 근거 기준과 보낼 요청 메시지 초안까지 만들어 줍니다. 판독은 이 브라우저 안에서만 실행돼요.</p>
+      </div>
+      <div class="s-head__tags" aria-hidden="true">
+        <span>01 붙여넣기</span>
+        <span>02 판독 · 레드라인</span>
+        <span>03 요청 초안 복사</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="s-work">
+    <!-- LEFT: INPUT -->
+    <div class="s-input">
+      <span class="s-step">01 / 의뢰서</span>
+      <h2>계약서·상황을 붙여넣으세요</h2>
+      <div class="s-cats" role="tablist" aria-label="계약 분야">
+        <button class="s-cat is-on" type="button" role="tab" aria-selected="true" data-cat="gym">헬스·수강권</button>
+        <button class="s-cat" type="button" role="tab" aria-selected="false" data-cat="rent">부동산·월세</button>
+        <button class="s-cat" type="button" role="tab" aria-selected="false" data-cat="work">근로·알바</button>
+        <button class="s-cat" type="button" role="tab" aria-selected="false" data-cat="travel">여행·위약금</button>
+        <button class="s-cat" type="button" role="tab" aria-selected="false" data-cat="shop">쇼핑·환불</button>
+      </div>
+      <label class="s-flabel" for="clauseInput">조항 또는 상황 메모 <span>예시를 불러와 바로 눌러볼 수 있어요</span></label>
+      <textarea class="s-textarea" id="clauseInput" spellcheck="false" placeholder="예) 중도 해지 시 잔여 요금의 30%를 위약금으로 공제하며, 결제 후 7일이 지나면 환불은 불가하다."></textarea>
+      <div class="s-input__row">
+        <span><b id="charCount">0</b>자 · 브라우저에만 저장</span>
+        <button class="s-linkbtn" type="button" id="sampleBtn">예시 불러오기 · 헬스·수강권</button>
+      </div>
+      <button class="s-go" type="button" id="analyzeBtn">판독 시작 <span aria-hidden="true">→</span></button>
+      <p class="s-disclaimer"><b>참고용 안내</b> — 이 판독은 일반적인 소비자 분쟁 기준을 바탕으로 한 참고 자료이며 법률 자문이 아닙니다. 중요한 사안은 변호사·노무사 상담, 소비자상담센터(1372), 한국소비자원 분쟁조정을 함께 이용하세요.</p>
+    </div>
+
+    <!-- RIGHT: REPORT VIEWER -->
+    <section class="s-report" id="report" aria-live="polite">
+      <div class="s-report__top">
+        <span class="s-doclabel">REPORT · <b id="caseCat">헬스·수강권</b></span>
+        <div class="s-score">
+          <div class="s-score__num" id="scoreNum">—</div>
+          <div class="s-score__meta"><span>SAFETY INDEX</span><b id="scoreLabel">판독 전</b></div>
+          <div class="s-score__bar" aria-hidden="true"><i id="scoreBar"></i></div>
+        </div>
+      </div>
+
+      <div class="s-empty" id="reportEmpty">
+        <div class="glyph" aria-hidden="true">§</div>
+        <h3>아직 판독 전입니다</h3>
+        <p>왼쪽에 계약서 조항이나 상황 메모를 붙여넣고 <b>‘판독 시작’</b>을 누르면, 위험 조항과 근거, 보낼 요청 초안이 여기에 정리됩니다.</p>
+      </div>
+
+      <div class="s-report__body" id="reportBody" hidden>
+        <div class="s-summary" id="reportSummary"></div>
+        <ol class="s-findings" id="findingList"></ol>
+
+        <h3 class="s-sec"><span class="no">02</span> 원문 레드라인</h3>
+        <p class="s-redline__doc" id="redlineDoc"></p>
+
+        <div class="s-draft">
+          <div class="s-draft__head">
+            <h3><span class="no">03</span> 요청 메시지 초안</h3>
+            <div class="s-seg" role="group" aria-label="초안 말투">
+              <button type="button" class="is-on" data-tone="polite">정중하게</button>
+              <button type="button" data-tone="firm">단호하게</button>
+            </div>
+          </div>
+          <textarea id="draftBox" readonly aria-label="요청 메시지 초안"></textarea>
+          <div class="s-draft__foot">
+            <span id="draftNote">정중한 문의 톤 — 처음 연락할 때 좋아요.</span>
+            <button type="button" class="s-copy" id="copyDraft">초안 복사</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- CTA -->
+  <section class="s-cta">
+    <div>
+      <span class="s-step">PICKLE AUTO-FILL</span>
+      <h2>상황 설명이 길다면, 피클 비서에게 판독을 맡기세요.</h2>
+      <p>‘피클 비서로 자동 채우기’를 누르고 문구를 복사해 피클 채팅에 붙여넣으면, 비서가 최근 메일·계약 내용을 읽고 위험 조항·근거·요청 초안을 더 구체적으로 채워 줍니다.</p>
+    </div>
+    <button class="s-btn" type="button" data-pickle="contract-shield">✦ 피클 비서로 자동 채우기</button>
+  </section>
+
+  <!-- Google AdSense 슬롯: 출시 시 .ad-slot 박스를 <ins class="adsbygoogle"> 코드로 교체 (높이 90px 고정) -->
+  <div class="ad-slot" data-ad-slot="shield-mid" role="complementary" aria-label="광고">
+    <span class="ad-tag">AD</span> Advertisement · Google AdSense 반응형 (728×90 / 320×100)
+  </div>
+
+  <section class="s-info">
+    <div>
+      <span class="s-step">HOW TO USE</span>
+      <h2>이렇게 씁니다</h2>
+      <p class="s-info__lede">계약서는 다 읽기 전에 서명하는 경우가 많죠. 서명 전에는 1분만, 문제가 생겼다면 지금 붙여넣어 보세요.</p>
+    </div>
+    <div class="s-steps">
+      <div class="s-steprow"><b>01</b><div><h3>분야를 고르고 조항을 붙여넣기</h3><p>헬스·수강권, 부동산·월세, 근로·알바, 여행·위약금, 쇼핑·환불 중 가까운 분야를 고르고 계약서의 조항이나 상황 메모를 그대로 붙여넣어요. ‘예시 불러오기’로 먼저 체험해 볼 수도 있어요.</p></div></div>
+      <div class="s-steprow"><b>02</b><div><h3>위험 조항·근거·레드라인 확인</h3><p>독소·주의·양호 조항을 근거 기준과 함께 보여 주고, 원문에는 위험한 문장을 레드라인으로 표시합니다.</p></div></div>
+      <div class="s-steprow"><b>03</b><div><h3>요청 메시지 초안을 골라 복사</h3><p>‘정중하게’ 또는 ‘단호하게’ 톤을 고르고 초안을 복사해 업체에 그대로 보내면 됩니다. 보내기 전 내용은 꼭 한 번 확인하세요.</p></div></div>
+      <div class="s-steprow"><b>04</b><div><h3>협의가 안 되면 분쟁조정으로</h3><p>소비자상담센터(1372) 상담이나 한국소비자원 분쟁조정, 공정거래위원회 약관 신고를 함께 이용할 수 있어요.</p></div></div>
+    </div>
+  </section>
+
+  <section class="s-faq">
+    <h2>자주 묻는 질문</h2>
+    <details open>
+      <summary>이 판독 결과가 법률 자문인가요?</summary>
+      <p>아니요. 일반적인 소비자분쟁해결기준과 약관 규제 기준을 바탕으로 위험 신호를 짚어 주는 참고 자료입니다. 실제 분쟁 결과를 보장하지 않으며, 금액이 크거나 중요한 사안은 변호사·노무사 상담, 1372 소비자상담센터, 한국소비자원 분쟁조정을 함께 이용하세요.</p>
+    </details>
+    <details>
+      <summary>붙여넣은 계약서 내용이 서버로 전송되나요?</summary>
+      <p>아니요. 모든 판독은 지금 쓰는 브라우저 안에서 실행되고, 입력한 내용과 판독 결과는 이 브라우저의 localStorage에만 저장됩니다. 브라우저 데이터를 지우면 함께 사라집니다.</p>
+    </details>
+    <details>
+      <summary>위약금이나 ‘환불 불가’ 조항은 왜 독소로 표시되나요?</summary>
+      <p>사업자가 실제 손해보다 과도한 위약금을 미리 정해 두거나, 법에서 정한 청약철회·해지 권리를 일괄 차단하는 조항은 ‘약관의 규제에 관한 법률’과 ‘소비자분쟁해결기준’에서 불공정 소지가 있기 때문입니다. 다만 구체적인 사정에 따라 판단이 달라질 수 있어요.</p>
+    </details>
+    <details>
+      <summary>요청 메시지 초안은 어떻게 보내나요?</summary>
+      <p>‘정중하게/단호하게’ 톤을 고른 뒤 ‘초안 복사’를 누르고, 업체 고객센터·이메일·채팅에 붙여넣어 내용을 확인한 뒤 보내세요. 통화보다는 문자·이메일처럼 기록이 남는 방법을 권합니다. 더 구체적인 초안이 필요하면 ‘피클 비서로 자동 채우기’를 이용하세요.</p>
+    </details>
+  </section>
+
+</main>
+
+<footer class="s-foot">
+  <div class="s-wrap s-foot__in">
+    <span>© 2026 harukit 하루킷</span>
+    <a href="/about.html">소개</a>
+    <a href="/privacy.html">개인정보처리방침</a>
+    <a href="/terms.html">이용약관</a>
+    <a href="/contact.html">문의</a>
+    <span class="sp">입력값은 이 브라우저에만 저장됩니다 · <a href="/#tools">도구 전체 보기</a></span>
+  </div>
+</footer>
+
+<script src="/assets/js/base.js"></script>
+<script src="/tools/contract-shield/app.js"></script>
+</body>
+</html>

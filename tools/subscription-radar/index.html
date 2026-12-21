@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ko" data-app="radar" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>숨은 구독료·새는 돈 레이더 — 하루킷 harukit</title>
+<meta name="description" content="매달 조용히 빠져나가는 정기결제를 한눈에. 이번 달 구독료, 카테고리별 지출, 해지 추천 절약액을 계산하는 무료 구독 관리 대시보드. 가입 없이 브라우저에서 바로, 입력은 내 브라우저에만 저장됩니다.">
+<link rel="canonical" href="https://harukit.kr/tools/subscription-radar/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="harukit 하루킷">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="숨은 구독료·새는 돈 레이더 — 하루킷">
+<meta property="og:description" content="이번 달 구독료·연간 환산·절약 가능액을 한 판에. 지금 바로 쓰는 무료 구독 관리 대시보드.">
+<meta property="og:url" content="https://harukit.kr/tools/subscription-radar/">
+<meta property="og:image" content="https://harukit.kr/assets/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#060d22">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<script>(function(){var t=null;try{t=localStorage.getItem('harukit:theme');}catch(e){}if(!t)t='dark';document.documentElement.setAttribute('data-theme',t);})();</script>
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/tools/subscription-radar/app.css">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"SoftwareApplication",
+  "name":"숨은 구독료·새는 돈 레이더",
+  "url":"https://harukit.kr/tools/subscription-radar/",
+  "applicationCategory":"FinanceApplication",
+  "operatingSystem":"Web",
+  "inLanguage":"ko-KR",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},
+  "description":"정기결제·구독을 한눈에 정리하고 월 구독료, 카테고리별 지출, 해지 추천 절약액을 계산하는 무료 웹 도구.",
+  "publisher":{"@type":"Organization","name":"harukit 하루킷","url":"https://harukit.kr/"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"입력한 구독 정보는 어디에 저장되나요?","acceptedAnswer":{"@type":"Answer","text":"고객님의 브라우저 localStorage에만 저장됩니다. 서버로 전송하지 않으며, 브라우저 데이터를 지우거나 다른 기기로 옮기면 사라집니다."}},
+    {"@type":"Question","name":"‘유지·해지 검토·해지 완료’ 상태는 어떻게 다른가요?","acceptedAnswer":{"@type":"Answer","text":"유지와 해지 검토는 이번 달 구독료 합계에 포함됩니다. 해지 검토 금액은 절약 가능액으로 따로 계산되고, 해지 완료로 바꾸면 합계와 절약액에서 모두 빠집니다."}},
+    {"@type":"Question","name":"구독료는 어떻게 수정하나요?","acceptedAnswer":{"@type":"Answer","text":"목록에서 수정(✎) 버튼을 누르면 서비스명·금액·결제일·카테고리·상태를 바꿀 수 있습니다."}},
+    {"@type":"Question","name":"이 도구가 실제로 구독을 해지해 주나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 이 도구는 정리와 계산만 합니다. 해지 방법이나 고객센터 안내가 필요하면 ‘피클 비서로 채우기’를 눌러 비서에게 요청하세요."}}
+  ]
+}
+</script>
+</head>
+<body class="radar">
+
+<header class="r-nav">
+  <div class="r-wrap r-nav__in">
+    <a class="r-back" href="/">← 하루킷</a>
+    <span class="r-nav__sep">/</span>
+    <span class="r-nav__cur">구독 레이더</span>
+    <span class="r-live"><i></i>LIVE</span>
+    <div class="r-nav__right">
+      <span class="r-saved" id="savedState" aria-live="polite">자동 저장됨</span>
+      <button class="r-icon" type="button" data-theme-toggle aria-label="라이트 모드로 보기" title="테마 전환">
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a1 1 0 0 0-1.2-1.2A9.5 9.5 0 1 0 21.7 15.7a1 1 0 0 0-1.2-1.2Z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="r-wrap">
+
+  <section class="r-head">
+    <div>
+      <div class="r-kicker">SUBSCRIPTION RADAR / <span id="periodLabel">2026.12</span></div>
+      <h1>숨은 구독료·<br><span>새는 돈</span> 레이더</h1>
+      <p class="r-sub">매달 조용히 빠져나가는 정기결제를 한 판에 모으고, 해지했을 때 아낄 돈까지 계산합니다. 입력한 내용은 이 브라우저에만 저장돼요.</p>
+    </div>
+    <div class="r-head__actions">
+      <button class="r-btn r-btn--ghost" type="button" id="clearSampleBtn">샘플 비우기</button>
+      <button class="r-btn r-btn--mint" type="button" id="addSubBtn">+ 구독 추가</button>
+    </div>
+  </section>
+
+  <section class="r-kpis" aria-label="구독 요약">
+    <div class="r-kpi r-kpi--main">
+      <span class="r-kpi__label">이번 달 총 구독료</span>
+      <b class="r-kpi__num" id="kpiMonthly">₩0</b>
+      <div class="r-kpi__foot"><span id="kpiCount">구독 0개</span><span>연간 환산 <b id="kpiAnnual">₩0</b></span></div>
+      <svg class="r-spark" viewBox="0 0 150 40" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,32 25,28 50,30 75,22 100,24 125,14 150,9"/></svg>
+    </div>
+    <div class="r-kpi">
+      <span class="r-kpi__label">해지 추천 절약액</span>
+      <b class="r-kpi__num r-kpi__num--mint" id="kpiSaveMonthly">₩0</b>
+      <div class="r-kpi__foot"><span>월 기준</span><span>연 <b id="kpiSaveAnnual">₩0</b></span></div>
+    </div>
+    <div class="r-kpi">
+      <span class="r-kpi__label">유지 중</span>
+      <b class="r-kpi__num" id="kpiKeep">0</b>
+      <div class="r-kpi__foot"><span>계속 쓸 구독</span></div>
+    </div>
+    <div class="r-kpi">
+      <span class="r-kpi__label">해지 검토</span>
+      <b class="r-kpi__num r-kpi__num--amber" id="kpiReview">0</b>
+      <div class="r-kpi__foot"><span>안 쓰거나 중복</span></div>
+    </div>
+  </section>
+
+  <section class="r-grid" aria-label="구독 분석">
+    <div class="r-panel">
+      <div class="r-panel__head"><h2>카테고리별 지출</h2><span class="r-mono">MONTHLY MIX</span></div>
+      <div class="r-donutwrap">
+        <div class="r-donut">
+          <svg id="donutSvg" viewBox="0 0 180 180" aria-hidden="true"></svg>
+          <div class="r-donut__c"><small>월 구독료</small><b id="donutTotal">₩0</b><em id="donutTop">—</em></div>
+        </div>
+        <ul class="r-legend" id="donutLegend"></ul>
+      </div>
+      <div class="r-toplist">
+        <span class="r-toplist__t">지출 많은 구독 TOP 3</span>
+        <ul id="topSubs"></ul>
+      </div>
+    </div>
+
+    <div class="r-panel">
+      <div class="r-panel__head"><h2>절약 게이지</h2><span class="r-mono">SAVINGS</span></div>
+      <div class="r-gauge">
+        <svg viewBox="0 0 200 118" aria-hidden="true">
+          <path d="M 22 102 A 78 78 0 0 1 178 102" fill="none" stroke="var(--r-line)" stroke-width="14" stroke-linecap="round"/>
+          <path id="gaugeArc" d="M 22 102 A 78 78 0 0 1 178 102" fill="none" stroke="var(--r-mint)" stroke-width="14" stroke-linecap="round" stroke-dasharray="0 999"/>
+        </svg>
+        <div class="r-gauge__c"><b id="gaugePct">0%</b><span>절약 가능 비율</span></div>
+      </div>
+      <p class="r-gauge__hint" id="gaugeHint">해지 검토로 표시한 구독이 없어요.</p>
+      <div class="r-gauge__target" id="gaugeTarget"><span>월 ₩30,000 목표</span><i style="--tw:0%"></i><span id="gaugeTargetTxt">0%</span></div>
+      <ul class="r-gauge__stats" id="gaugeStats"></ul>
+    </div>
+
+    <div class="r-panel r-panel--cal">
+      <div class="r-panel__head"><h2>결제일 캘린더</h2><span class="r-mono" id="calLabel">DEC 2026</span></div>
+      <div class="r-cal" id="calStrip"></div>
+      <ul class="r-upcoming" id="upcomingList"></ul>
+    </div>
+  </section>
+
+  <section class="r-panel r-panel--table" aria-label="내 구독 목록">
+    <div class="r-panel__head">
+      <h2>내 구독 목록 <span class="r-count" id="listCount">0</span></h2>
+      <div class="r-filters" role="tablist" aria-label="상태 필터">
+        <button class="r-chip is-on" type="button" data-filter="all">전체</button>
+        <button class="r-chip" type="button" data-filter="keep">유지</button>
+        <button class="r-chip" type="button" data-filter="review">해지 검토</button>
+        <button class="r-chip" type="button" data-filter="done">해지 완료</button>
+      </div>
+    </div>
+    <div class="r-tr r-tr--head" aria-hidden="true">
+      <span class="r-td--svc">SERVICE</span><span class="r-td--meta">CATEGORY · 결제일</span><span class="r-td--amt">월 금액</span><span class="r-td--st">STATUS</span><span></span>
+    </div>
+    <div id="subList"></div>
+    <div class="r-empty" id="emptyState" hidden>아직 구독이 없어요. <b>+ 구독 추가</b>로 첫 번째 구독을 넣어 보세요.</div>
+    <p class="r-tipline">상태 배지를 누르면 유지 → 해지 검토 → 해지 완료 순서로 바뀌어요. 해지 검토 금액은 ‘절약 가능액’으로 자동 계산됩니다.</p>
+  </section>
+
+  <section class="r-cta">
+    <div>
+      <div class="r-kicker">PICKLE AUTO-FILL</div>
+      <h2>메일에서 구독 찾아 채우는 건, 피클 비서에게.</h2>
+      <p>“정기결제 찾아서 넣어 줘” 한 줄이면, 피클이 메일·결제 알림을 훑어 서비스명·금액·결제일을 정리하고 안 쓰는 구독은 해지 검토로 표시해 줍니다.</p>
+    </div>
+    <button class="r-btn r-btn--dark" type="button" data-pickle="subscription-radar">✦ 피클 비서로 자동 채우기</button>
+  </section>
+
+  <!-- Google AdSense 슬롯: 출시 시 .ad-slot 박스를 <ins class="adsbygoogle"> 코드로 교체 (높이 90px 고정) -->
+  <div class="ad-slot" data-ad-slot="radar-mid" role="complementary" aria-label="광고">
+    <span class="ad-tag">AD</span> Advertisement · Google AdSense 반응형 (728×90 / 320×100)
+  </div>
+
+  <section class="r-info">
+    <div>
+      <div class="r-kicker">HOW TO USE</div>
+      <h2>이렇게 씁니다</h2>
+      <p class="r-info__lede">구독을 몰라서 새는 돈은 없어요. 알면서도 그냥 두는 구독이 문제죠. 4단계면 정리가 끝납니다.</p>
+    </div>
+    <div class="r-steps">
+      <div class="r-step"><b class="n">01</b><div><h3>구독을 추가하거나 피클 비서로 채우기</h3><p>‘+ 구독 추가’로 직접 넣거나, ‘피클 비서로 자동 채우기’로 메일에 있는 정기결제를 한 번에 불러오세요.</p></div></div>
+      <div class="r-step"><b class="n">02</b><div><h3>카테고리와 상태 정리하기</h3><p>OTT·AI·툴·쇼핑·음악·기타로 나누고, 계속 쓸 건 ‘유지’, 안 쓰거나 중복인 건 ‘해지 검토’로 표시합니다.</p></div></div>
+      <div class="r-step"><b class="n">03</b><div><h3>대시보드에서 새는 돈 확인하기</h3><p>이번 달 총 구독료와 연간 환산, 카테고리별 지출 비율, 절약 가능액을 게이지로 보여 줍니다.</p></div></div>
+      <div class="r-step"><b class="n">04</b><div><h3>해지한 구독은 ‘해지 완료’로</h3><p>해지한 구독의 상태를 바꾸면 합계와 결제일 캘린더에서 빠지고, 아낀 금액이 눈에 보입니다.</p></div></div>
+    </div>
+  </section>
+
+  <section class="r-faq">
+    <h2>자주 묻는 질문</h2>
+    <details open>
+      <summary>입력한 구독 정보는 어디에 저장되나요?</summary>
+      <p>이 브라우저의 localStorage에만 저장됩니다. 서버로 전송하지 않고 계정도 만들지 않아요. 브라우저 데이터를 지우거나 다른 기기·브라우저로 옮기면 입력한 내용은 사라집니다.</p>
+    </details>
+    <details>
+      <summary>‘유지·해지 검토·해지 완료’ 상태는 어떻게 다른가요?</summary>
+      <p>유지와 해지 검토는 이번 달 구독료 합계에 포함됩니다. 해지 검토 금액은 ‘절약 가능액’으로 따로 계산되고, 해지 완료로 바꾸면 합계와 절약액에서 모두 빠집니다. 상태 배지를 누를 때마다 순서대로 바뀌어요.</p>
+    </details>
+    <details>
+      <summary>구독료를 수정하거나 삭제하려면?</summary>
+      <p>목록에서 수정(✎) 버튼을 누르면 서비스명·금액·결제일·카테고리·상태·메모를 바꿀 수 있습니다. 삭제(✕)는 한 번 더 누르면 지워지고, ‘샘플 비우기’로 처음 상태를 초기화할 수 있습니다.</p>
+    </details>
+    <details>
+      <summary>이 도구가 실제로 구독을 해지해 주나요?</summary>
+      <p>아니요. 이 도구는 정리와 계산만 합니다. 해지 방법이나 고객센터 안내가 필요하면 ‘피클 비서로 자동 채우기’를 누르고, 나온 문구를 피클 채팅에 붙여넣어 요청하세요.</p>
+    </details>
+  </section>
+
+</main>
+
+<footer class="r-foot">
+  <div class="r-wrap r-foot__in">
+    <span>© 2026 harukit 하루킷</span>
+    <a href="/about.html">소개</a>
+    <a href="/privacy.html">개인정보처리방침</a>
+    <a href="/terms.html">이용약관</a>
+    <a href="/contact.html">문의</a>
+    <span class="sp">입력값은 이 브라우저에만 저장됩니다 · <a href="/#tools">도구 전체 보기</a></span>
+  </div>
+</footer>
+
+<!-- 구독 추가/수정 dialog -->
+<dialog class="r-dialog" id="subDialog" aria-labelledby="subDialogTitle">
+  <div class="r-dialog__head">
+    <h3 id="subDialogTitle">구독 추가</h3>
+    <button class="r-dialog__x" type="button" id="subDialogClose" aria-label="닫기">×</button>
+  </div>
+  <form class="r-form" id="subForm" novalidate>
+    <div class="r-field">
+      <label for="fName">서비스명</label>
+      <input id="fName" name="name" type="text" maxlength="40" placeholder="예) 넷플릭스 스탠다드" required autocomplete="off">
+    </div>
+    <div class="r-field-row">
+      <div class="r-field">
+        <label for="fAmount">월 금액 (원)</label>
+        <input id="fAmount" name="amount" type="number" min="0" step="100" inputmode="numeric" placeholder="13500" required>
+      </div>
+      <div class="r-field">
+        <label for="fDay">결제일</label>
+        <input id="fDay" name="day" type="number" min="1" max="31" step="1" value="1" required>
+      </div>
+    </div>
+    <div class="r-field-row">
+      <div class="r-field">
+        <label for="fCat">카테고리</label>
+        <select id="fCat" name="cat">
+          <option value="ott">OTT</option>
+          <option value="ai">AI·툴</option>
+          <option value="shop">쇼핑·음악</option>
+          <option value="etc">기타</option>
+        </select>
+      </div>
+      <div class="r-field">
+        <label for="fStatusKeep">상태</label>
+        <div class="r-seg" role="radiogroup" aria-label="상태">
+          <label><input type="radio" name="status" value="keep" checked><span>유지</span></label>
+          <label><input type="radio" name="status" value="review"><span>해지 검토</span></label>
+          <label><input type="radio" name="status" value="done"><span>해지 완료</span></label>
+        </div>
+      </div>
+    </div>
+    <div class="r-field">
+      <label for="fMemo">메모 (선택) · 해지 추천 이유</label>
+      <input id="fMemo" name="memo" type="text" maxlength="60" placeholder="예) 3개월째 안 읽음" autocomplete="off">
+    </div>
+    <div class="r-form__actions">
+      <button class="r-btn r-btn--ghost" type="button" id="subCancelBtn">취소</button>
+      <button class="r-btn r-btn--mint" type="submit" id="subSaveBtn">저장</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="/assets/js/base.js"></script>
+<script src="/tools/subscription-radar/app.js"></script>
+</body>
+</html>

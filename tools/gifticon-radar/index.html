@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>기프티콘·포인트 소멸 레이더 — 하루킷 harukit</title>
+<meta name="description" content="메일 속 기프티콘·상품권·포인트를 찾아 소멸 임박 순으로 정리하는 무료 도구. 브랜드·금액·유효기간을 뽑아 잊고 있던 쿠폰을 쓰게 해 줍니다.">
+<link rel="canonical" href="https://harukit.kr/tools/gifticon-radar/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="harukit 하루킷">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="기프티콘·포인트 소멸 레이더 — 하루킷 harukit">
+<meta property="og:description" content="메일 속 기프티콘·상품권·포인트를 찾아 소멸 임박 순으로 정리하는 무료 도구. 브랜드·금액·유효기간을 뽑아 잊고 있던 쿠폰을 쓰게 해 줍니다.">
+<meta property="og:url" content="https://harukit.kr/tools/gifticon-radar/">
+<meta property="og:image" content="https://harukit.kr/assets/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="기프티콘·포인트 소멸 레이더 — 하루킷 harukit">
+<meta name="twitter:description" content="메일 속 기프티콘·상품권·포인트를 찾아 소멸 임박 순으로 정리하는 무료 도구. 브랜드·금액·유효기간을 뽑아 잊고 있던 쿠폰을 쓰게 해 줍니다.">
+<meta name="twitter:image" content="https://harukit.kr/assets/img/og-cover.png">
+<meta name="theme-color" content="#f2efe8">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('harukit:theme');if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/landing.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "기프티콘·포인트 소멸 레이더", "url": "https://harukit.kr/tools/gifticon-radar/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ko-KR", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "메일 속 기프티콘·상품권·포인트를 찾아 소멸 임박 순으로 정리하는 무료 도구. 브랜드·금액·유효기간을 뽑아 잊고 있던 쿠폰을 쓰게 해 줍니다.", "publisher": {"@type": "Organization", "name": "harukit 하루킷", "url": "https://harukit.kr/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "어떤 메일을 찾아 주나요?", "acceptedAnswer": {"@type": "Answer", "text": "기프티콘·상품권·포인트 교환권 안내 메일을 찾습니다. 실제 사용 조건과 유효기간은 원본 메일을 한 번 더 확인해 주세요."}}, {"@type": "Question", "name": "유효기간을 잘못 읽었을 때는?", "acceptedAnswer": {"@type": "Answer", "text": "목록에서 해당 항목을 눌러 브랜드·금액·유효기간을 직접 고칠 수 있습니다."}}, {"@type": "Question", "name": "사용한 기프티콘은 어떻게 처리하나요?", "acceptedAnswer": {"@type": "Answer", "text": "‘사용 완료’로 바꾸면 목록에서 빠지고 총액에서도 제외됩니다."}}, {"@type": "Question", "name": "웹에서도 쓸 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "웹 버전은 준비 중입니다. 지금은 피클 미니앱에서 ‘피클 비서로 자동 채우기’로 사용할 수 있어요."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "하루킷", "item": "https://harukit.kr/"}, {"@type": "ListItem", "position": 2, "name": "도구", "item": "https://harukit.kr/#tools"}, {"@type": "ListItem", "position": 3, "name": "기프티콘·포인트 소멸 레이더", "item": "https://harukit.kr/tools/gifticon-radar/"}]}</script>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap masthead__in">
+    <a class="brand" href="/" aria-label="하루킷 홈"><b>harukit</b><span class="brand-dot"></span><span class="brand-kr">하루킷</span></a>
+    <nav class="nav-links" aria-label="주요 메뉴">
+      <a href="/#tools" aria-current="page">도구 13</a>
+      <a href="/#trust">왜 무료인가</a>
+      <a href="/#pickle">피클 비서</a>
+      <a href="/about.html">소개</a>
+    </nav>
+    <div class="masthead__right">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="다크 모드로 보기">
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a1 1 0 0 0-1.2-1.2A9.5 9.5 0 1 0 21.7 15.7a1 1 0 0 0-1.2-1.2Z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
+      </button>
+      <a class="btn btn--ink btn--sm" href="/#pickle">피클 미니앱 <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <nav class="subnav" aria-label="간편 메뉴">
+    <a href="/#tools">도구 13</a>
+    <a href="/#trust">왜 무료인가</a>
+    <a href="/#pickle">피클 비서</a>
+    <a href="/about.html">소개</a>
+    <a href="/contact.html">문의</a>
+  </nav>
+</header>
+<main>
+  <div class="wrap">
+    <nav class="crumb" aria-label="위치"> <a href="/">하루킷</a> <span>/</span> <a href="/#tools">도구 13</a> <span>/</span> <b>기프티콘·포인트 소멸 레이더</b></nav>
+
+    <section class="lp-hero" style="--t-bg:#ffd84d;--t-ink:#1a1708;--t-sub:#59521c;--t-accent:#1a1708;--t-shadow:#1a1708;--t-chip:#1a1708;--t-chip-ink:#ffd84d">
+      <div class="lp-hero__in">
+        <div class="lp-hero__copy">
+          <div class="lp-badges">
+            <span class="lp-badge">04 · 돈</span>
+            <span class="lp-status">GUIDE · 웹 버전 준비 중</span>
+          </div>
+          <h1>기프티콘·포인트 소멸 레이더</h1>
+          <p class="lp-tag">메일 속 기프티콘·포인트를 찾아 소멸 임박 순으로. 쓰기 전에 사라지는 돈을 막아 줘요.</p>
+          <div class="lp-hero__btns">
+            <button class="lp-btn lp-btn--solid" type="button" data-pickle="gifticon-radar">✦ 피클 비서로 자동 채우기</button>
+            <a class="lp-btn" href="/#pickle">피클 미니앱에서 먼저 쓰기</a>
+          </div>
+        </div>
+        <div class="lp-art" aria-hidden="true">
+          <span class="lp-art__no">04</span>
+          <div class="lp-art__tile"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17h50v11a5 5 0 0 0 0 10v9H7v-9a5 5 0 0 0 0-10z"/><path d="M24 17v30" stroke-dasharray="3 5"/><path d="M32 27h17M32 35h11"/></svg></div>
+          <span class="lp-art__chip lp-art__chip--a">아메리카노 D-3</span>
+          <span class="lp-art__chip lp-art__chip--b">영화 관람권 D-12</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="lp-intro">
+      <span class="lp-side-t">Why this tool</span>
+      <p>생일 선물로 받은 커피 쿠폰, 이벤트로 받은 상품권, 쌓아 둔 포인트. 아까워서 아껴 뒀다가 <b>유효기간이 지나 버리는 돈</b>이 한 달에 몇만 원씩이에요. 기프티콘 레이더는 메일함에 잠든 기프티콘과 포인트를 찾아 소멸 임박 순으로 세워 줍니다.</p>
+    </section>
+
+    <section aria-label="주요 기능">
+      <div class="lp-features"><div class="lp-feature"><span class="no">01</span><h3>소멸 임박 순 자동 정렬</h3><p>유효기간이 가까운 것부터 위로 올려 주니, 이번 주에 뭘 먼저 써야 할지 고민할 필요가 없어요.</p></div><div class="lp-feature"><span class="no">02</span><h3>브랜드·금액·유효기간을 한 번에</h3><p>메일 본문에서 브랜드, 금액, 유효기간을 뽑아 목록에 정리하고, 사용 완료한 것은 체크해 지울 수 있어요.</p></div><div class="lp-feature"><span class="no">03</span><h3>안 쓴 쿠폰 놓치지 않기</h3><p>‘사용 완료’로 표시하면 목록에서 빠지고 남은 항목만 다시 계산되니, 매주 한 번만 열어도 돼요.</p></div></div>
+    </section>
+
+    <section class="lp-how">
+      <div>
+        <span class="lp-side-t">How to use</span>
+        <h2 class="lp-h2">이렇게 씁니다</h2>
+        <div class="lp-steps"><div class="lp-step"><span class="n">01</span><div><h3>피클 비서로 자동 채우기</h3><p>프롬프트를 복사해 피클 채팅에 보내면, 비서가 메일함의 기프티콘·상품권·포인트 교환권을 찾아 목록에 넣어요.</p></div></div><div class="lp-step"><span class="n">02</span><div><h3>소멸 임박순 확인</h3><p>상단에 정렬된 D-day를 보고 이번 주에 써야 할 쿠폰부터 챙기세요.</p></div></div><div class="lp-step"><span class="n">03</span><div><h3>직접 추가·수정</h3><p>메일로 안 온 종이 상품권이나 앱 포인트도 직접 추가하고, 금액과 유효기간을 고칠 수 있어요.</p></div></div><div class="lp-step"><span class="n">04</span><div><h3>쓰고 나면 ‘사용 완료’</h3><p>사용한 항목은 사용 완료로 바꿔 목록을 관리하세요.</p></div></div></div>
+      </div>
+      <aside class="lp-aside">
+        <div class="lp-box">
+          <h3>이런 분께 좋아요</h3>
+          <ul><li>받은 기프티콘이 쌓여 있는 분</li><li>포인트 소멸 문자를 자주 놓치는 분</li><li>한 달에 쿠폰 몇 장씩 버리는 분</li><li>선물 받은 상품권을 까먹고 있는 분</li></ul>
+        </div>
+        <div class="lp-box lp-box--tone" style="--t-bg:#ffd84d;--t-ink:#1a1708;--t-sub:#59521c;--t-accent:#1a1708;--t-shadow:#1a1708;--t-chip:#1a1708;--t-chip-ink:#ffd84d">
+          <h3>피클 비서로 자동 채우기</h3>
+          <p>‘피클 비서로 자동 채우기’를 누르고 나온 문구를 복사해 피클(김비서) 채팅에 붙여넣으면, 비서가 연결된 메일·캘린더를 읽고 이 도구를 대신 채워 줍니다.</p>
+          <button class="lp-btn lp-btn--solid" type="button" data-pickle="gifticon-radar">✦ 프롬프트 복사하기</button>
+        </div>
+      </aside>
+    </section>
+
+    <div class="lp-ad-row">
+      <!-- Google AdSense 슬롯: 출시 시 .ad-slot 박스를 <ins class="adsbygoogle"> 코드로 교체 (높이 110px 고정) -->
+      <div class="ad-slot ad-slot--leader" data-ad-slot="guide-gifticon-radar" role="complementary" aria-label="광고">
+        <span class="ad-tag">AD</span> Advertisement · Google AdSense 반응형 (728×90 / 320×100)
+      </div>
+    </div>
+
+    <section class="lp-faq" aria-label="자주 묻는 질문">
+      <span class="lp-side-t">FAQ</span>
+      <h2 class="lp-h2">자주 묻는 질문</h2>
+      <div class="lp-faq__grid">
+        <p class="section-note">더 궁금한 점은 <a href="/contact.html" style="border-bottom:2px solid var(--accent);font-weight:700">문의 페이지</a>로 알려 주세요.</p>
+        <div><details open><summary>어떤 메일을 찾아 주나요?</summary><p>기프티콘·상품권·포인트 교환권 안내 메일을 찾습니다. 실제 사용 조건과 유효기간은 원본 메일을 한 번 더 확인해 주세요.</p></details><details><summary>유효기간을 잘못 읽었을 때는?</summary><p>목록에서 해당 항목을 눌러 브랜드·금액·유효기간을 직접 고칠 수 있습니다.</p></details><details><summary>사용한 기프티콘은 어떻게 처리하나요?</summary><p>‘사용 완료’로 바꾸면 목록에서 빠지고 총액에서도 제외됩니다.</p></details><details><summary>웹에서도 쓸 수 있나요?</summary><p>웹 버전은 준비 중입니다. 지금은 피클 미니앱에서 ‘피클 비서로 자동 채우기’로 사용할 수 있어요.</p></details></div>
+      </div>
+    </section>
+
+    <section class="lp-related" aria-label="함께 쓰면 좋은 도구">
+      <span class="lp-side-t">Related tools</span>
+      <h2 class="lp-h2">함께 쓰면 좋은 도구</h2>
+      <div class="lp-rel-grid"><a class="lp-rel" href="/tools/subscription-radar/" style="--r-bg:#0b1740;--r-ink:#f3f7ff;--r-sub:#a9b8dd;--r-shadow:#4df2c4;--r-border:#0b1740"><span class="no">01 · 돈</span><h3>구독료 레이더</h3><p>정기결제·구독을 한눈에 정리하고 절약액을 계산.</p><span class="go">도구 보기 →</span></a><a class="lp-rel" href="/tools/life-receipt/" style="--r-bg:#e4d0ad;--r-ink:#2b1e10;--r-sub:#6a563c;--r-shadow:#2b1e10;--r-border:#2b1e10"><span class="no">03 · 돈</span><h3>내 인생 영수증</h3><p>이번 달의 시간과 돈을 9:16 영수증 한 장으로.</p><span class="go">도구 보기 →</span></a><a class="lp-rel" href="/tools/travel-split/" style="--r-bg:#d3f1e7;--r-ink:#0b3b32;--r-sub:#44706a;--r-shadow:#0e8f78;--r-border:#0b3b32"><span class="no">13 · 돈</span><h3>여행 경비 정산</h3><p>여러 명 여행 경비를 최소 이체 횟수로 정산.</p><span class="go">도구 보기 →</span></a></div>
+    </section>
+
+    <section class="lp-cta">
+      <div>
+        <h2>이 도구는 <em>피클 미니앱</em>에서 지금 쓸 수 있어요.</h2>
+        <p>웹 버전은 순차 공개 중입니다. 지금은 ‘피클 비서로 자동 채우기’로 프롬프트를 복사해 피클 채팅에 붙여넣으면 바로 사용할 수 있어요.</p>
+      </div>
+      <button class="lp-btn" type="button" data-pickle="gifticon-radar">✦ 피클 비서로 채우기</button>
+    </section>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/"><b>harukit</b><span class="brand-dot"></span><span class="brand-kr">하루킷</span></a>
+        <p>하루의 잔머리를 도구로 만듭니다. 돈·일정·일상을 위한 13개의 생활 도구, 가입 없이 브라우저에서 바로.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="/tools/subscription-radar/">숨은 구독료 레이더</a></li>
+          <li><a href="/tools/life-receipt/">내 인생 영수증</a></li>
+          <li><a href="/tools/contract-shield/">독소조항 판독기</a></li>
+          <li><a href="/tools/travel-split/">여행 경비 정산기</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>More Tools</h4>
+        <ul>
+          <li><a href="/tools/ai-roast-report/">AI 팩폭 리포트</a></li>
+          <li><a href="/tools/gifticon-radar/">기프티콘 소멸 레이더</a></li>
+          <li><a href="/tools/travel-radar/">여행 특가 감시 보드</a></li>
+          <li><a href="/tools/meetup-hub/">모임 중간지점</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>harukit</h4>
+        <ul>
+          <li><a href="/about.html">소개</a></li>
+          <li><a href="/contact.html">문의</a></li>
+          <li><a href="/privacy.html">개인정보처리방침</a></li>
+          <li><a href="/terms.html">이용약관</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-giant" aria-hidden="true">harukit<span>.</span></div>
+  <div class="wrap">
+    <div class="footer-legal">
+      <span>© 2026 harukit. All rights reserved.</span>
+      <span>Made for the everyday.</span>
+      <span class="sep">harukit.kr</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/base.js"></script>
+</body>
+</html>

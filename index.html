@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>하루킷 harukit — 돈·일정·일상을 위한 13가지 생활 도구</title>
+<meta name="description" content="숨은 구독료 레이더, 내 인생 영수증, 독소조항 판독기까지. 가입도 설치도 없이 브라우저에서 바로 쓰는 13개의 생활 도구 모음. 무료로 쓰고, 피클 비서로 자동 채우세요.">
+<meta name="keywords" content="생활 도구, 구독료 관리, 내 인생 영수증, 독소조항 판독기, 기프티콘 소멸, 여행 경비 정산, 피클 미니앱, 무료 웹 도구">
+<meta name="author" content="harukit">
+<link rel="canonical" href="https://harukit.kr/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="harukit 하루킷">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="하루킷 — 하루의 잔머리를 도구로 만듭니다">
+<meta property="og:description" content="돈이 새는 곳, 계약서의 함정, 밀린 일정까지. 브라우저에서 바로 쓰는 13개의 생활 도구.">
+<meta property="og:url" content="https://harukit.kr/">
+<meta property="og:image" content="https://harukit.kr/assets/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="하루킷 — 13가지 생활 도구">
+<meta name="twitter:description" content="구독료 레이더부터 계약서 판독기까지, 가입 없이 바로 쓰는 무료 도구 13종.">
+<meta name="twitter:image" content="https://harukit.kr/assets/img/og-cover.png">
+<meta name="theme-color" content="#f2efe8">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('harukit:theme');if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/home.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "하루킷 harukit",
+  "url": "https://harukit.kr/",
+  "inLanguage": "ko-KR",
+  "description": "돈·일정·일상을 위한 13가지 생활 도구 모음",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://harukit.kr/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"정말 무료인가요? 가입이 필요한가요?","acceptedAnswer":{"@type":"Answer","text":"모든 도구를 무료로 쓸 수 있고 회원가입도 필요 없습니다. 운영 비용은 페이지에 붙는 광고 수익으로 충당합니다."}},
+    {"@type":"Question","name":"입력한 정보는 어디에 저장되나요?","acceptedAnswer":{"@type":"Answer","text":"구독 목록, 영수증 항목, 계약서 메모는 서버가 아니라 내 브라우저의 localStorage에만 저장됩니다."}},
+    {"@type":"Question","name":"피클 비서로 자동 채우기는 어떻게 동작하나요?","acceptedAnswer":{"@type":"Answer","text":"도구 카드의 버튼을 누르면 복사할 프롬프트가 뜹니다. 이를 피클(김비서) 채팅에 붙여넣으면 비서가 연결된 메일·캘린더를 읽고 도구를 채워 줍니다."}},
+    {"@type":"Question","name":"LIVE 표시가 없는 도구는 못 쓰나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 해당 도구들은 피클 미니앱에서 먼저 제공 중이며, 웹 버전은 순차적으로 공개됩니다. 가이드 페이지에서 사용법과 FAQ를 확인할 수 있습니다."}}
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap masthead__in">
+    <a class="brand" href="/" aria-label="하루킷 홈"><b>harukit</b><span class="brand-dot"></span><span class="brand-kr">하루킷</span></a>
+    <nav class="nav-links" aria-label="주요 메뉴">
+      <a href="#tools" aria-current="page">도구 13</a>
+      <a href="#trust">왜 무료인가</a>
+      <a href="#pickle">피클 비서</a>
+      <a href="/about.html">소개</a>
+    </nav>
+    <div class="masthead__right">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="다크 모드로 보기">
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a1 1 0 0 0-1.2-1.2A9.5 9.5 0 1 0 21.7 15.7a1 1 0 0 0-1.2-1.2Z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
+      </button>
+      <a class="btn btn--ink btn--sm" href="#pickle">피클 미니앱 <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <nav class="subnav" aria-label="간편 메뉴">
+    <a href="#tools">도구 13</a>
+    <a href="#trust">왜 무료인가</a>
+    <a href="#pickle">피클 비서</a>
+    <a href="/about.html">소개</a>
+    <a href="/contact.html">문의</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ══════════ HERO ══════════ -->
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <div class="hero__meta">
+          <span class="eyebrow">Issue 01 — Everyday Toolkit</span>
+          <span class="hero__date">2026. 12 · SEOUL</span>
+        </div>
+        <h1>하루의 잔머리를,<br><span class="hero__em">도구</span>로 만듭니다.</h1>
+        <p class="hero__serif">Tools for the everyday — thirteen of them.</p>
+        <p class="hero__lede">돈이 새는 곳, 계약서의 함정, 밀린 일정까지.<br>가입도 설치도 없이 브라우저에서 바로 쓰는 13개의 생활 도구.</p>
+
+        <form class="search" role="search" onsubmit="return false;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+          <input id="toolSearch" type="search" placeholder="어떤 도구가 필요하세요? 예) 구독료, 영수증, 계약서" aria-label="도구 검색" autocomplete="off">
+          <kbd>/</kbd>
+        </form>
+
+        <div class="cats" role="tablist" aria-label="도구 카테고리">
+          <button class="cat is-active" type="button" role="tab" aria-selected="true" data-cat="all">전체 <span>13</span></button>
+          <button class="cat" type="button" role="tab" aria-selected="false" data-cat="money">돈 <span>4</span></button>
+          <button class="cat" type="button" role="tab" aria-selected="false" data-cat="life">일상 <span>4</span></button>
+          <button class="cat" type="button" role="tab" aria-selected="false" data-cat="move">일정·이동 <span>3</span></button>
+          <button class="cat" type="button" role="tab" aria-selected="false" data-cat="read">판독·AI <span>2</span></button>
+        </div>
+      </div>
+
+      <aside class="hero__pick" aria-label="이번 호의 커버 스토리">
+        <article class="pick-card">
+          <div class="pick-card__top"><span>EDITOR'S PICK</span><span>01 / 13</span></div>
+          <div class="pick-card__art">
+            <div class="pick-donut">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle cx="60" cy="60" r="46" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="13"/>
+                <circle cx="60" cy="60" r="46" fill="none" stroke="#4DF2C4" stroke-width="13" stroke-dasharray="95.6 193.4" stroke-dashoffset="0" transform="rotate(-90 60 60)"/>
+                <circle cx="60" cy="60" r="46" fill="none" stroke="#63C8FF" stroke-width="13" stroke-dasharray="97.7 191.3" stroke-dashoffset="-97.6" transform="rotate(-90 60 60)"/>
+                <circle cx="60" cy="60" r="46" fill="none" stroke="#FFD84D" stroke-width="13" stroke-dasharray="55.7 233.3" stroke-dashoffset="-197.3" transform="rotate(-90 60 60)"/>
+                <circle cx="60" cy="60" r="46" fill="none" stroke="#B49BFF" stroke-width="13" stroke-dasharray="32 257" stroke-dashoffset="-255" transform="rotate(-90 60 60)"/>
+              </svg>
+              <div class="pick-donut__c"><small>이번 달</small><b>₩84,090</b></div>
+            </div>
+            <div class="pick-nums">
+              <div class="k">SAVE / YEAR</div>
+              <div class="v">₩213,480</div>
+              <div class="s">해지 검토만 정리해도 이만큼 아껴요</div>
+              <span class="pill">✦ LIVE · 바로 쓰기</span>
+            </div>
+          </div>
+          <div class="pick-card__bottom">
+            <h2>숨은 구독료 레이더</h2>
+            <p>매달 조용히 빠져나가는 정기결제, 한 장의 대시보드로 한눈에.</p>
+            <a class="pick-card__link" href="/tools/subscription-radar/">지금 바로 써보기 <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <div class="hero__stats">
+          <div><b>13</b><span>TOOLS</span></div>
+          <div><b>03</b><span>LIVE NOW</span></div>
+          <div><b>0</b><span>SIGN-UP</span></div>
+          <div><b>100%</b><span>LOCAL</span></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ══════════ TICKER ══════════ -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+      <div class="ticker__group">
+        <span>숨은 구독료 레이더</span><i>✦</i><span>독소조항 판독기</span><i>✦</i><span>내 인생 영수증</span><i>✦</i><span>AI 팩폭 리포트</span><i>✦</i><span>기프티콘 소멸 레이더</span><i>✦</i><span>출발 브리핑</span><i>✦</i><span>택배 추적 보드</span><i>✦</i><span>점심 룰렛</span><i>✦</i><span>여행 특가 감시</span><i>✦</i><span>모임 중간지점</span><i>✦</i><span>오늘은 어디갈까</span><i>✦</i><span>혜택 체크리스트</span><i>✦</i><span>여행 경비 정산</span><i>✦</i>
+      </div>
+      <div class="ticker__group">
+        <span>숨은 구독료 레이더</span><i>✦</i><span>독소조항 판독기</span><i>✦</i><span>내 인생 영수증</span><i>✦</i><span>AI 팩폭 리포트</span><i>✦</i><span>기프티콘 소멸 레이더</span><i>✦</i><span>출발 브리핑</span><i>✦</i><span>택배 추적 보드</span><i>✦</i><span>점심 룰렛</span><i>✦</i><span>여행 특가 감시</span><i>✦</i><span>모임 중간지점</span><i>✦</i><span>오늘은 어디갈까</span><i>✦</i><span>혜택 체크리스트</span><i>✦</i><span>여행 경비 정산</span><i>✦</i>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ AD 1 ══════════ -->
+  <div class="wrap ad-row">
+    <!-- Google AdSense 슬롯: 출시 시 아래 .ad-slot 박스를 <ins class="adsbygoogle"> 코드로 교체 (높이 110px 고정) -->
+    <div class="ad-slot ad-slot--leader" data-ad-slot="home-top" role="complementary" aria-label="광고">
+      <span class="ad-tag">AD</span> Advertisement · Google AdSense 반응형 리더보드 (970×90 / 728×90)
+    </div>
+  </div>
+
+  <!-- ══════════ TOOLS BENTO ══════════ -->
+  <section class="tools" id="tools">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">The Collection</span>
+          <h2 class="sec-title">도구 13종 <span class="sec-count" id="toolCount">13 / 13</span></h2>
+        </div>
+        <p class="sec-note"><span class="live-dot"></span><b>LIVE</b>는 지금 웹에서 바로 작동하는 도구예요. 나머지 도구는 가이드를 열어 두었고, 웹 버전은 순차 공개합니다. <span id="noResult" hidden> · 검색 결과가 없어요. 다른 말로 찾아보세요.</span></p>
+      </div>
+
+      <div class="bento" id="bento">
+
+        <!-- 01 subscription-radar -->
+        <article class="tool-card card--sub sp-7 tool-card--lg" data-cat="money" data-slug="subscription-radar" data-name="숨은 구독료·새는 돈 레이더" data-keys="구독 구독료 정기결제 해지 넷플릭스 유튜브 챗gpt 쿠팡 절약 새는돈 돈 레이더">
+          <header class="tc__top">
+            <span class="tc__no">01</span>
+            <span class="tc__tag">돈</span>
+            <span class="tc__live"><i></i>LIVE</span>
+          </header>
+          <h3 class="tc__title">숨은 구독료<br>레이더</h3>
+          <p class="tc__desc">새고 있는 정기결제를 한눈에. 이번 달 구독료, 카테고리별 지출, 해지했을 때 아낄 돈까지 한 장으로 계산합니다.</p>
+          <div class="tc__art">
+            <div class="art-sub">
+              <div class="art-sub__panel">
+                <div class="art-sub__donut">
+                  <svg viewBox="0 0 120 120" aria-hidden="true">
+                    <circle cx="60" cy="60" r="46" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="13"/>
+                    <circle cx="60" cy="60" r="46" fill="none" stroke="#4DF2C4" stroke-width="13" stroke-dasharray="95.6 193.4" stroke-dashoffset="0" transform="rotate(-90 60 60)"/>
+                    <circle cx="60" cy="60" r="46" fill="none" stroke="#63C8FF" stroke-width="13" stroke-dasharray="97.7 191.3" stroke-dashoffset="-97.6" transform="rotate(-90 60 60)"/>
+                    <circle cx="60" cy="60" r="46" fill="none" stroke="#FFD84D" stroke-width="13" stroke-dasharray="55.7 233.3" stroke-dashoffset="-197.3" transform="rotate(-90 60 60)"/>
+                    <circle cx="60" cy="60" r="46" fill="none" stroke="#B49BFF" stroke-width="13" stroke-dasharray="32 257" stroke-dashoffset="-255" transform="rotate(-90 60 60)"/>
+                  </svg>
+                  <div class="art-sub__center"><small>이번 달</small><b>₩84,090</b></div>
+                </div>
+                <ul class="art-sub__list">
+                  <li><i class="d-mint"></i>OTT<em>₩28,400</em></li>
+                  <li><i class="d-cyan"></i>AI·툴<em>₩29,000</em></li>
+                  <li><i class="d-yellow"></i>쇼핑·음악<em>₩16,790</em></li>
+                  <li><i class="d-violet"></i>기타<em>₩9,900</em></li>
+                </ul>
+              </div>
+              <div class="art-sub__chip">✦ 해지 추천으로 연 <b>₩213,480</b> 절약</div>
+            </div>
+          </div>
+          <footer class="tc__foot">
+            <a class="tc__cta" href="/tools/subscription-radar/">웹에서 바로 쓰기 <span class="arr" aria-hidden="true">→</span></a>
+            <button class="tc__pk" type="button" data-pickle="subscription-radar">✦ 피클 비서로 채우기</button>
+          </footer>
+        </article>
+
+        <!-- 02 ai-roast-report -->
+        <article class="tool-card card--roast sp-5" data-cat="read" data-slug="ai-roast-report" data-name="AI 비서가 본 내 팩폭 리포트" data-keys="팩폭 리포트 AI 비서 분석 소비 습관 자기계발">
+          <header class="tc__top">
+            <span class="tc__no">02</span>
+            <span class="tc__tag">판독·AI</span>
+          </header>
+          <h3 class="tc__title">AI 비서가 본<br>내 팩폭 리포트</h3>
+          <p class="tc__desc">내 메일·일정·지출 기록을 비서가 읽고, 솔직하지만 미워하지 않는 말투로 써 주는 생활 리포트.</p>
+          <div class="tc__art">
+            <div class="art-roast">
+              <span class="art-roast__quote" aria-hidden="true">“</span>
+              <div class="art-roast__bubble">구독료가 당신보다<br>열심히 일하고 있어요.</div>
+              <div class="art-roast__meter"><span>팩폭 지수</span><div class="bar"><i style="width:87%"></i></div><b>87</b></div>
+            </div>
+          </div>
+          <footer class="tc__foot">
+            <a class="tc__cta" href="/tools/ai-roast-report/">가이드 보기 <span class="arr" aria-hidden="true">→</span></a>
+            <button class="tc__pk" type="button" data-pickle="ai-roast-report">✦ 피클 비서로 채우기</button>
+          </footer>
+        </article>
+
+        <!-- 03 life-receipt -->
+        <article class="tool-card card--receipt sp-5 tool-card--lg" data-cat="money" data-slug="life-receipt" data-name="내 인생 영수증" data-keys="영수증 인생 영수증 결산 월간 연간 감성 영수증 카드 SNS 공유">
+          <header class="tc__top">
+            <span class="tc__no">03</span>
+            <span class="tc__tag">돈</span>
+            <span class="tc__live"><i></i>LIVE</span>
+          </header>
+          <h3 class="tc__title">내 인생<br>영수증</h3>
+          <p class="tc__desc">이번 달 내가 어디에 시간과 돈을 썼는지, 9:16 영수증 한 장으로. 이미지로 저장해 SNS에 올릴 수도 있어요.</p>
+          <div class="tc__art">
+            <div class="art-receipt">
+              <div class="art-receipt__paper">
+                <div class="ar-head"><span>HARUKIT LIFE RECEIPT</span><span>12/2026</span></div>
+                <div class="ar-line"></div>
+                <div class="ar-row"><span>카페·베이커리</span><span>14회</span><b>96,000</b></div>
+                <div class="ar-row"><span>배달·외식</span><span>9회</span><b>214,000</b></div>
+                <div class="ar-row"><span>여행 준비</span><span>3회</span><b>132,000</b></div>
+                <div class="ar-solid"></div>
+                <div class="ar-total"><span>TOTAL</span><b>₩442,000</b></div>
+                <div class="ar-barcode" aria-hidden="true"></div>
+              </div>
+              <div class="art-receipt__stamp">12월<br>결산</div>
+            </div>
+          </div>
+          <footer class="tc__foot">
+            <a class="tc__cta" href="/tools/life-receipt/">웹에서 바로 쓰기 <span class="arr" aria-hidden="true">→</span></a>
+            <button class="tc__pk" type="button" data-pickle="life-receipt">✦ 피클 비서로 채우기</button>
+          </footer>
+        </article>
+
+        <!-- 04 gifticon-radar -->
+        <article class="tool-card card--gifticon sp-3" data-cat="money" data-slug="gifticon-radar" data-name="기프티콘·포인트 소멸 레이더" data-keys="기프티콘 포인트 상품권 유효기간 소멸 쿠폰">
+          <header class="tc__top">
+            <span class="tc__no">04</span>
+            <span class="tc__tag">돈</span>
+          </header>
+          <h3 class="tc__title">기프티콘·포인트<br>소멸 레이더</h3>
+          <p class="tc__desc">잊고 있던 기프티콘과 포인트, 소멸 임박 순으로.</p>
+          <div class="tc__art">
+            <div class="art-gift">
+              <div class="art-gift__ticket"><span>아메리카노</span><b>D-3</b></div>
+              <div class="art-gift__ticket art-gift__ticket--2"><span>영화 관람권</span><b>D-12</b></div>
+              <div class="art-gift__ticket art-gift__ticket--3"><span>CU 5천원권</span><b>D-34</b></div>
+            </div>
+          </div>
+          <footer class="tc__foot">
+            <a class="tc__cta" href="/tools/gifticon-radar/">가이드 보기 <span class="arr" aria-hidden="true">→</span></a>
+            <button class="tc__pk" type="button" data-pickle="gifticon-radar">✦ 피클로 채우기</button>
+          </footer>
+        </article>
+
+        <!-- 05 contract-shield -->
+        <article class="tool-card card--shield sp-4" data-cat="read" data-slug="contract-shield" data-name="독소조항·환불 방어 판독기" data-keys="계약서 독소조항 환불 위약금 소비자 분쟁 판독 판독기">
+          <header class="tc__top">
+            <span class="tc__no">05</span>
+            <span class="tc__tag">판독·AI</span>
+            <span class="tc__live"><i></i>LIVE</span>
+          </header>
+          <h3 class="tc__title">독소조항·환불<br>방어 판독기</h3>
+          <p class="tc__desc">약관·계약 문구를 붙여 넣으면 위험 조항을 짚고, 보낼 요청 초안까지.</p>
+          <div class="tc__art">
+            <div class="art-shield">
+              <div class="art-shield__doc">
+                <span class="as-badge">독소 3 · 주의 2</span>
+                <p class="as-text">중도 해지 시 잔여 요금의 <mark class="as-toxic">30%를 위약금</mark>으로 공제하며, <del class="as-del">결제 후 7일이 지나면 환불은 불가</del>하다.
+                <span class="as-note">↳ 위약금 과다 · 환불 거부</span></p>
+              </div>
+              <div class="art-shield__draft"><span>요청 초안</span>“위약금 조항의 근거를 안내해 주세요.”</div>
+            </div>
+          </div>
+          <footer class="tc__foot">
+            <a class="tc__cta" href="/tools/contract-shield/">웹에서 바로 쓰기 <span class="arr" aria-hidden="true">→</span></a>
+            <button class="tc__pk" type="button" data-pickle="contract-shield">✦ 피클로 채우기</button>
+          </footer>
+        </article>
+
+        <!-- 06 morning-outfit-board -->
+        <article class="tool-card card--outfit sp-4" data-cat="life" data-slug="morning-outfit-board" data-name="오늘 뭐 입지·출발 브리핑" data-keys="옷차림 날씨 출발 브리핑 우산 챙김 체크 아침">
+          <header class="tc__top">
+            <span class="tc__no">06</span>
+            <span class="tc__tag">일상</span>
+          </header>
+          <h3 class="tc__title">오늘 뭐 입지·<br>출발 브리핑</h3>
+          <p class="tc__desc">날씨와 첫 일정을 보고 옷차림·챙길 것·출발 시각을 정리.</p>
+          <div class="tc__art">
+            <div class="art-outfit">
+              <div class="art-outfit__weather"><b>4°</b><span>흐림 · 바람</span></div>
+              <ul>
+                <li><i></i>패딩 + 목도리</li>
+                <li><i></i>우산 챙기기</li>
+                <li><i></i>08:10 출발</li>
+              </ul>
+            </div>
+          </div>
+          <footer class="tc__foot">
+            <a class="tc__cta" href="/tools/morning-outfit-board/">가이드 보기 <span class="arr" aria-hidden="true">→</span></a>
+            <button class="tc__pk" type="button" data-pickle="morning-outfit-board">✦ 피클로 채우기</button>
+          </footer>
+        </article>
+
+        <!-- 07 auto-parcel-board -->
+        <article class="tool-card card--parcel sp-4" data-cat="move" data-slug="auto-parcel-board" data-name="자동 택배 추적·문의 보드" data-keys="택배 송장 배송 추적 운송장 문의 배달">
+          <header class="tc__top">
+            <span class="tc__no">07</span>
+            <span class="tc__tag">일정·이동</span>
+          </header>
+          <h3 class="tc__title">자동 택배 추적·<br>문의 보드</h3>
+          <p class="tc__desc">메일에서 송장을 모아 배송 현황을 한 판에. 늦으면 문의 문구까지.</p>
+          <div class="tc__art">
+            <div class="art-parcel">
+              <div class="art-parcel__top"><span>운송장 1234-5678-9012</span><b>CJ대한통운</b></div>
+              <div class="art-parcel__track">
+                <span class="dot on"></span><span class="ln on"></span>
+                <span class="dot on"></span><span class="ln on"></span>
+                <span class="dot now"></span><span class="ln"></span>
+                <span class="dot"></span>
+              </div>
+              <div class="art-parcel__labels"><span>집하</span><span>배송중</span><b>오늘 도착</b><span>수령</span></div>
+            </div>
+          </div>
+          <footer class="tc__foot">
+            <a class="tc__cta" href="/tools/auto-parcel-board/">가이드 보기 <span class="arr" aria-hidden="true">→</span></a>
+            <button class="tc__pk" type="button" data-pickle="auto-parcel-board">✦ 피클로 채우기</button>
+          </footer>
+        </article>
+
+        <!-- 08 lunch-roulette -->
+        <article class="tool-card card--lunch sp-4" data-cat="life" data-slug="lunch-roulette" data-name="오늘 뭐 먹지? 비서 픽 룰렛" data-keys="점심 저녁 메뉴 추천 룰렛 맛집 뭐먹지">
+          <header class="tc__top">
+            <span class="tc__no">08</span>
+            <span class="tc__tag">일상</span>
+          </header>
+          <h3 class="tc__title">오늘 뭐 먹지?<br>비서 픽 룰렛</h3>
+          <p class="tc__desc">위치·날씨·입맛을 반영한 후보 메뉴 사이에서 오늘의 한 끼를 뽑아요.</p>
+          <div class="tc__art">
+            <div class="art-lunch">
+              <div class="art-lunch__wheel"><div class="wheel"></div></div>
+              <div class="art-lunch__result"><b>김치찌개</b>· ₩9,000<span>TODAY'S PICK</span></div>
+            </div>
+          </div>
+          <footer class="tc__foot">
+            <a class="tc__cta" href="/tools/lunch-roulette/">가이드 보기 <span class="arr" aria-hidden="true">→</span></a>
+            <button class="tc__pk" type="button" data-pickle="lunch-roulette">✦ 피클로 채우기</button>
+          </footer>
+        </article>
+
+        <!-- 09 travel-radar -->
+        <article class="tool-card card--travel sp-5" data-cat="move" data-slug="travel-radar" data-name="여행 특가·일정 감시 보드" data-keys="여행 항공 특가 일정 감시 비행기 예약 여행 레이더">
+          <header class="tc__top">
+            <span class="tc__no">09</span>
+            <span class="tc__tag">일정·이동</span>
+          </header>
+          <h3 class="tc__title">여행 특가·<br>일정 감시 보드</h3>
+          <p class="tc__desc">감시 중인 노선의 항공 특가와 다가오는 내 예약·일정을 함께.</p>
+          <div class="tc__art">
+            <div class="art-travel">
+              <div class="art-travel__route"><span>ICN</span><i class="dash"></i><span class="plane" aria-hidden="true">✈</span><i class="dash"></i><span>NRT</span></div>
+              <div class="art-travel__price"><span>도쿄 왕복</span><b>₩189,000</b><em>▼ 12%</em></div>
+            </div>
+          </div>
+          <footer class="tc__foot">
+            <a class="tc__cta" href="/tools/travel-radar/">가이드 보기 <span class="arr" aria-hidden="true">→</span></a>
+            <button class="tc__pk" type="button" data-pickle="travel-radar">✦ 피클로 채우기</button>
+          </footer>
+        </article>
+
+        <!-- 10 meetup-hub -->
+        <article class="tool-card card--meetup sp-4" data-cat="move" data-slug="meetup-hub" data-name="모임 중간지점·약속 올인원" data-keys="모임 중간지점 약속 모임 날짜 안내문 친구들">
+          <header class="tc__top">
+            <span class="tc__no">10</span>
+            <span class="tc__tag">일정·이동</span>
+          </header>
+          <h3 class="tc__title">모임 중간지점·<br>약속 올인원</h3>
+          <p class="tc__desc">출발역과 가능한 날만 넣으면 겹치는 날짜, 중간역, 안내문까지.</p>
+          <div class="tc__art">
+            <div class="art-meetup">
+              <div class="art-meetup__map">
+                <svg viewBox="0 0 260 92" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M30 70 L110 28 L210 52" fill="none" stroke="#d81b76" stroke-width="1.6" stroke-dasharray="4 5"/>
+                  <path d="M40 20 L130 60 L235 30" fill="none" stroke="#5c1036" stroke-width="1.2" stroke-dasharray="2 5" opacity=".55"/>
+                </svg>
+                <span class="art-meetup__pin" style="left:10%; top:68%"></span>
+                <span class="art-meetup__pin" style="left:78%; top:48%"></span>
+                <span class="art-meetup__pin art-meetup__pin--mid" style="left:48%; top:26%"></span>
+                <span class="art-meetup__tag">중간역 · 왕십리</span>
+              </div>
+            </div>
+          </div>
+          <footer class="tc__foot">
+            <a class="tc__cta" href="/tools/meetup-hub/">가이드 보기 <span class="arr" aria-hidden="true">→</span></a>
+            <button class="tc__pk" type="button" data-pickle="meetup-hub">✦ 피클로 채우기</button>
+          </footer>
+        </article>
+
+        <!-- 11 where-to-go -->
+        <article class="tool-card card--where sp-3" data-cat="life" data-slug="where-to-go" data-name="오늘은 어디갈까? 지역 축제·문화" data-keys="축제 문화 행사 나들이 주말 데이트 지역 여행 갈까">
+          <header class="tc__top">
+            <span class="tc__no">11</span>
+            <span class="tc__tag">일상</span>
+          </header>
+          <h3 class="tc__title">오늘은 어디갈까?</h3>
+          <p class="tc__desc">내 주변 축제와 문화 행사를 주말 단위로.</p>
+          <div class="tc__art">
+            <div class="art-where">
+              <div class="art-where__ticket">
+                <span>이번 주말 · 무료</span>
+                <b>겨울 빛 축제</b>
+                <small>12.24 – 1.04 · 시민공원</small>
+              </div>
+            </div>
+          </div>
+          <footer class="tc__foot">
+            <a class="tc__cta" href="/tools/where-to-go/">가이드 보기 <span class="arr" aria-hidden="true">→</span></a>
+            <button class="tc__pk" type="button" data-pickle="where-to-go">✦ 피클로 채우기</button>
+          </footer>
+        </article>
+
+        <!-- 12 ssalmeok-today -->
+        <article class="tool-card card--ssalmeok sp-6" data-cat="life" data-slug="ssalmeok-today" data-name="혜택·일정 체크리스트" data-keys="혜택 경품 체크리스트 일정 포인트 출석 쌀먹 마감">
+          <header class="tc__top">
+            <span class="tc__no">12</span>
+            <span class="tc__tag">일상</span>
+          </header>
+          <h3 class="tc__title">혜택·일정 체크리스트</h3>
+          <p class="tc__desc">오늘 챙길 혜택·경품·포인트 마감을 한 장에. 먼저 챙길 3건을 위로 올려 줍니다.</p>
+          <div class="tc__art">
+            <div class="art-ssal">
+              <div class="art-ssal__row"><i></i><span>오늘의 출석 체크</span><em>완료</em></div>
+              <div class="art-ssal__row"><i></i><span>경품 응모 마감</span><em>D-1</em></div>
+              <div class="art-ssal__row"><i class="off"></i><span>포인트 소멸</span><em>D-5</em></div>
+              <div class="art-ssal__row"><i class="off"></i><span>연말 정산 이벤트</span><em>D-9</em></div>
+            </div>
+          </div>
+          <footer class="tc__foot">
+            <a class="tc__cta" href="/tools/ssalmeok-today/">가이드 보기 <span class="arr" aria-hidden="true">→</span></a>
+            <button class="tc__pk" type="button" data-pickle="ssalmeok-today">✦ 피클로 채우기</button>
+          </footer>
+        </article>
+
+        <!-- 13 travel-split -->
+        <article class="tool-card card--split sp-6" data-cat="money" data-slug="travel-split" data-name="여행 경비 정산기" data-keys="여행 경비 정산 더치페이 정산 N빵 회비 이체">
+          <header class="tc__top">
+            <span class="tc__no">13</span>
+            <span class="tc__tag">돈</span>
+          </header>
+          <h3 class="tc__title">여행 경비 정산기</h3>
+          <p class="tc__desc">여러 명이 쓴 여행 경비를 최소 이체 횟수로 깔끔하게 정산합니다.</p>
+          <div class="tc__art">
+            <div class="art-split">
+              <div class="art-split__transfer"><span>도프로</span><i>→</i><span>민지</span><b>₩24,000</b></div>
+              <div class="art-split__transfer"><span>지훈</span><i>→</i><span>도프로</span><b>₩8,500</b></div>
+              <div class="art-split__foot">3명 · 최소 2회 이체로 정산 끝</div>
+            </div>
+          </div>
+          <footer class="tc__foot">
+            <a class="tc__cta" href="/tools/travel-split/">가이드 보기 <span class="arr" aria-hidden="true">→</span></a>
+            <button class="tc__pk" type="button" data-pickle="travel-split">✦ 피클로 채우기</button>
+          </footer>
+        </article>
+
+      </div>
+
+      <!-- ══════════ AD 2 ══════════ -->
+      <div style="padding-top:26px">
+        <!-- Google AdSense 슬롯: 출시 시 <ins class="adsbygoogle"> 코드로 교체 (높이 110px 고정) -->
+        <div class="ad-slot ad-slot--leader" data-ad-slot="home-bottom" role="complementary" aria-label="광고">
+          <span class="ad-tag">AD</span> Advertisement · Google AdSense 반응형 리더보드 (970×90 / 728×90)
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ TRUST ══════════ -->
+  <section class="trust" id="trust">
+    <div class="wrap trust__grid">
+      <div class="trust__side">
+        <span class="eyebrow">Why it's free</span>
+        <h2 class="trust__title">왜 무료냐고요?<em>광고가 운영비를 냅니다.</em></h2>
+        <p>하루킷은 회원가입도, 구독 요금제도 받지 않아요. 서버와 도메인 비용은 화면에 붙는 구글 애드센스 광고로 충당하고, 도구의 기능은 광고와 상관없이 그대로 무료입니다.</p>
+        <span class="mini-stamp">NO PAYWALL · NO SIGN-UP</span>
+      </div>
+      <div class="trust__items">
+        <div class="trust__item">
+          <span class="trust__num">01</span>
+          <div>
+            <h3>도구는 무료, 운영은 광고로</h3>
+            <p>광고는 기사 사이 자연스러운 자리에만 들어가고, 처음부터 <b>고정 높이 슬롯</b>으로 자리를 잡아 둡니다. 광고가 늦게 뜨거나 차단돼도 화면이 밀리지 않아요.</p>
+          </div>
+        </div>
+        <div class="trust__item">
+          <span class="trust__num">02</span>
+          <div>
+            <h3>입력한 내용은 내 브라우저에만</h3>
+            <p>구독 목록, 영수증 항목, 계약서 메모는 서버로 보내지 않고 <b>내 브라우저의 localStorage</b>에만 저장합니다. 기기나 브라우저를 바꾸면 데이터는 따라가지 않아요.</p>
+          </div>
+        </div>
+        <div class="trust__item">
+          <span class="trust__num">03</span>
+          <div>
+            <h3>피클 AI와 연결하면 더 빨라져요</h3>
+            <p>직접 적기 귀찮다면 각 카드의 <b>‘피클 비서로 채우기’</b>를 누르세요. 복사한 프롬프트를 피클(김비서) 채팅에 붙여넣으면, 비서가 연결된 메일·캘린더를 읽고 도구를 채워 줍니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ HOW / PICKLE ══════════ -->
+  <section class="how" id="pickle">
+    <div class="wrap how__in">
+      <div class="how__head">
+        <div>
+          <span class="eyebrow">How it works — 3 steps</span>
+          <h2 class="how__title">고르고, 바로 쓰고,<br><em>귀찮은 입력은 비서에게.</em></h2>
+        </div>
+        <div class="how__cta">
+          <a class="btn btn--fire" href="/about.html#pickle">피클 미니앱에서 보기 <span aria-hidden="true">↗</span></a>
+          <a class="btn btn--lite" href="#tools">도구 둘러보기</a>
+        </div>
+      </div>
+      <div class="how__steps">
+        <div class="how__step">
+          <div class="n">01</div>
+          <h3>도구 고르기</h3>
+          <p>돈이 새는지, 일정이 밀렸는지, 계약서가 수상한지. 지금 내 하루에서 막힌 곳을 고르면 됩니다.</p>
+        </div>
+        <div class="how__step">
+          <div class="n">02</div>
+          <h3>브라우저에서 바로 쓰기</h3>
+          <p>LIVE 표시가 붙은 도구는 가입·설치 없이 바로 작동합니다. 입력한 내용은 내 브라우저에만 남아요.</p>
+        </div>
+        <div class="how__step">
+          <div class="n">03</div>
+          <h3>피클 비서로 자동 채우기</h3>
+          <p>‘피클 비서로 채우기’를 누르고 문구를 복사해 채팅에 붙여넣으면, 비서가 메일·일정을 훑어 도구를 채워 줍니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ FAQ ══════════ -->
+  <section class="faq" id="faq">
+    <div class="wrap faq__grid">
+      <div class="faq__side">
+        <span class="eyebrow">FAQ</span>
+        <h2 class="faq__title">자주 묻는<br>질문들</h2>
+        <p>더 궁금한 점은 <a href="/contact.html" style="border-bottom:2px solid var(--accent);font-weight:700">문의 페이지</a>로 알려 주세요.</p>
+      </div>
+      <div>
+        <details open>
+          <summary>정말 무료인가요? 가입이 필요한가요?</summary>
+          <p>네, 모든 도구가 무료이고 회원가입·앱 설치도 필요 없습니다. 운영 비용은 페이지의 구글 애드센스 광고 수익으로 충당합니다. 광고를 차단해도 도구 기능은 그대로 동작해요.</p>
+        </details>
+        <details>
+          <summary>입력한 정보는 어디에 저장되나요?</summary>
+          <p>구독 목록, 영수증 항목, 계약서 메모 같은 입력값은 서버가 아니라 지금 쓰고 있는 브라우저의 localStorage에만 저장됩니다. 서버로 전송하지 않으며, 브라우저 데이터를 지우거나 다른 기기로 옮기면 사라집니다.</p>
+        </details>
+        <details>
+          <summary>‘피클 비서로 채우기’는 어떻게 동작하나요?</summary>
+          <p>버튼을 누르면 도구에 맞는 요청 문구가 나오고, ‘프롬프트 복사’로 클립보드에 담깁니다. 그 문구를 피클(AI 비서 김비서) 채팅에 붙여넣어 보내면, 비서가 연결된 메일·캘린더를 읽고 도구 내용을 채워 줍니다. 보내는 내용은 직접 확인한 뒤 전송해요.</p>
+        </details>
+        <details>
+          <summary>LIVE 표시가 없는 도구는 아직 못 쓰나요?</summary>
+          <p>아니요. 해당 도구들은 피클 미니앱 안에서 먼저 제공 중이고, 웹 버전은 순차적으로 공개하고 있습니다. 각 도구의 가이드 페이지에서 무엇을 해 주는 도구인지, 어떻게 쓰는지, 자주 묻는 질문을 확인할 수 있어요.</p>
+        </details>
+        <details>
+          <summary>광고가 화면을 가리거나 밀어내지 않을까요?</summary>
+          <p>아니요. 광고 슬롯은 처음부터 고정 높이로 자리를 예약해 두기 때문에, 광고가 늦게 로드되거나 표시되지 않아도 레이아웃이 밀리지 않습니다(Cumulative Layout Shift 0).</p>
+        </details>
+        <details>
+          <summary>모바일에서도 제대로 보이나요?</summary>
+          <p>네. 390px 폭의 스마트폰부터 1280px 이상의 데스크톱까지 반응형으로 동작하며, 라이트·다크 모드를 모두 지원합니다. 우측 상단 버튼으로 언제든 전환할 수 있어요.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/"><b>harukit</b><span class="brand-dot"></span><span class="brand-kr">하루킷</span></a>
+        <p>하루의 잔머리를 도구로 만듭니다. 돈·일정·일상을 위한 13개의 생활 도구, 가입 없이 브라우저에서 바로.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="/tools/subscription-radar/">숨은 구독료 레이더</a></li>
+          <li><a href="/tools/life-receipt/">내 인생 영수증</a></li>
+          <li><a href="/tools/contract-shield/">독소조항 판독기</a></li>
+          <li><a href="/tools/travel-split/">여행 경비 정산기</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>More Tools</h4>
+        <ul>
+          <li><a href="/tools/ai-roast-report/">AI 팩폭 리포트</a></li>
+          <li><a href="/tools/gifticon-radar/">기프티콘 소멸 레이더</a></li>
+          <li><a href="/tools/travel-radar/">여행 특가 감시 보드</a></li>
+          <li><a href="/tools/meetup-hub/">모임 중간지점</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>harukit</h4>
+        <ul>
+          <li><a href="/about.html">소개</a></li>
+          <li><a href="/contact.html">문의</a></li>
+          <li><a href="/privacy.html">개인정보처리방침</a></li>
+          <li><a href="/terms.html">이용약관</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-giant" aria-hidden="true">harukit<span>.</span></div>
+  <div class="wrap">
+    <div class="footer-legal">
+      <span>© 2026 harukit. All rights reserved.</span>
+      <span>Made for the everyday.</span>
+      <span class="sep">harukit.kr</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/js/base.js"></script>
+<script>
+(function () {
+  "use strict";
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".tool-card"));
+  var search = document.getElementById("toolSearch");
+  var cats = Array.prototype.slice.call(document.querySelectorAll(".cat"));
+  var countEl = document.getElementById("toolCount");
+  var noResult = document.getElementById("noResult");
+  var state = { cat: "all", q: "" };
+
+  function normalize(s) {
+    return String(s || "").toLowerCase().replace(/\s+/g, " ").trim();
+  }
+  function apply() {
+    var q = normalize(state.q);
+    var shown = 0;
+    cards.forEach(function (card) {
+      var inCat = state.cat === "all" || card.getAttribute("data-cat") === state.cat;
+      var hay = normalize(card.getAttribute("data-name") + " " + card.getAttribute("data-keys") + " " + card.getAttribute("data-slug"));
+      var inQ = !q || hay.indexOf(q) !== -1;
+      var show = inCat && inQ;
+      card.classList.toggle("is-hidden", !show);
+      if (show) shown++;
+    });
+    countEl.textContent = shown + " / " + cards.length;
+    noResult.hidden = shown !== 0;
+  }
+  search.addEventListener("input", function () { state.q = this.value; apply(); });
+  cats.forEach(function (c) {
+    c.addEventListener("click", function () {
+      cats.forEach(function (x) { x.classList.remove("is-active"); x.setAttribute("aria-selected", "false"); });
+      c.classList.add("is-active");
+      c.setAttribute("aria-selected", "true");
+      state.cat = c.getAttribute("data-cat");
+      apply();
+    });
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "/" && document.activeElement !== search && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) {
+      e.preventDefault();
+      search.focus();
+    }
+    if (e.key === "Escape" && document.activeElement === search) { search.value = ""; state.q = ""; apply(); search.blur(); }
+  });
+  // ?q= 검색어 지원
+  try {
+    var qs = new URLSearchParams(location.search).get("q");
+    if (qs) { search.value = qs; state.q = qs; apply(); }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ko" data-app="receipt" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내 인생 영수증 — 9:16 감성 영수증 스튜디오 | 하루킷 harukit</title>
+<meta name="description" content="이번 달 내가 어디에 시간과 돈을 썼는지, 9:16 인생 영수증 한 장으로 남기세요. 품목·횟수·시간·지출을 입력하면 실시간으로 영수증이 찍히고, 1080×1920 PNG로 저장해 SNS에 올릴 수 있어요. 무료, 가입 없이 바로.">
+<link rel="canonical" href="https://harukit.kr/tools/life-receipt/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="harukit 하루킷">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="내 인생 영수증 — 9:16 감성 영수증 스튜디오">
+<meta property="og:description" content="이번 달의 시간과 돈을 영수증 한 장으로. 실시간 9:16 프리뷰 + 1080×1920 PNG 저장.">
+<meta property="og:url" content="https://harukit.kr/tools/life-receipt/">
+<meta property="og:image" content="https://harukit.kr/assets/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e6d5b8">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<script>(function(){var t=null;try{t=localStorage.getItem('harukit:theme');}catch(e){}if(!t)t='light';document.documentElement.setAttribute('data-theme',t);})();</script>
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/tools/life-receipt/app.css">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"SoftwareApplication",
+  "name":"내 인생 영수증",
+  "url":"https://harukit.kr/tools/life-receipt/",
+  "applicationCategory":"LifestyleApplication",
+  "operatingSystem":"Web",
+  "inLanguage":"ko-KR",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},
+  "description":"이번 달의 시간과 돈을 9:16 영수증 한 장으로 정리하고 1080×1920 PNG로 저장하는 무료 웹 스튜디오.",
+  "publisher":{"@type":"Organization","name":"harukit 하루킷","url":"https://harukit.kr/"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"저장한 영수증 이미지는 어디로 가나요?","acceptedAnswer":{"@type":"Answer","text":"‘영수증 PNG 저장’을 누르면 1080×1920 PNG 파일이 내 기기로 내려받아집니다. 입력값은 브라우저에만 저장되며 서버로 전송되지 않습니다."}},
+    {"@type":"Question","name":"품목의 ‘시간’ 항목은 몇 시간을 적어야 하나요?","acceptedAnswer":{"@type":"Answer","text":"그 활동에 이번 달 쓰신 대략의 시간을 시간 단위로 적으면 됩니다. 예: 카페에서 보낸 시간 5시간. 합계 시간은 자동으로 더해집니다."}},
+    {"@type":"Question","name":"영수증 내용을 내 데이터로 자동으로 채울 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"‘피클 비서로 자동 채우기’를 누르고 나온 문구를 피클 채팅에 붙여넣으면, 비서가 캘린더·메일 내역을 훑어 이번 달 영수증을 채워 줍니다."}},
+    {"@type":"Question","name":"다른 사람이 내 영수증을 볼 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 모든 입력과 이미지 생성은 내 브라우저 안에서만 이루어지고, 사용자가 저장해 SNS에 올리기 전까지 아무도 볼 수 없습니다."}}
+  ]
+}
+</script>
+</head>
+<body class="receipt">
+
+<header class="k-nav">
+  <div class="k-wrap k-nav__in">
+    <a class="k-back" href="/">← 하루킷</a>
+    <span class="k-nav__sep">/</span>
+    <span class="k-nav__cur">내 인생 영수증</span>
+    <span class="k-live"><i></i>LIVE</span>
+    <div class="k-nav__right">
+      <span class="k-saved" id="savedState" aria-live="polite">자동 저장됨</span>
+      <button class="k-icon" type="button" data-theme-toggle aria-label="다크 모드로 보기" title="테마 전환">
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a1 1 0 0 0-1.2-1.2A9.5 9.5 0 1 0 21.7 15.7a1 1 0 0 0-1.2-1.2Z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="k-wrap">
+
+  <section class="k-head">
+    <div>
+      <div class="k-kicker">LIFE RECEIPT STUDIO — <span id="headMonth">2026. 12</span></div>
+      <h1>내 인생 영수증</h1>
+      <p>이번 달 내가 어디에 시간과 돈을 썼는지, 9:16 영수증 한 장으로. 왼쪽에서 고치면 오른쪽 영수증이 실시간으로 다시 찍혀요.</p>
+    </div>
+    <div class="k-stamp" aria-hidden="true"><span>MONTHLY</span><b>결산</b><span id="stampNo">NO. 12</span></div>
+  </section>
+
+  <section class="k-studio">
+    <!-- EDITOR -->
+    <div class="k-editor">
+      <div class="k-meta-row">
+        <div class="k-field">
+          <label for="monthInput">YEAR · MONTH</label>
+          <input class="k-input" id="monthInput" type="month" value="2026-12" aria-label="결산 연월">
+        </div>
+        <div class="k-field k-field--grow">
+          <label for="nickInput">NAME · 이름</label>
+          <input class="k-input" id="nickInput" type="text" maxlength="12" value="도프로" placeholder="이름 또는 닉네임" autocomplete="off">
+        </div>
+        <button class="k-btn k-btn--ghost" type="button" id="resetBtn" title="예시 영수증으로 되돌리기">예시로 되돌리기</button>
+      </div>
+
+      <div class="k-sec-head">
+        <h2>이번 달의 기록</h2>
+        <span>품목 · 횟수 · 시간 · 지출(원)</span>
+      </div>
+      <ul class="k-items" id="itemList" aria-label="영수증 품목"></ul>
+      <button class="k-addbtn" type="button" id="addItemBtn">+ 품목 추가</button>
+
+      <div class="k-summary-field">
+        <label class="k-flabel" for="summaryInput">이달의 한 줄 총평</label>
+        <textarea id="summaryInput" maxlength="70" placeholder="이번 달의 나를 한 문장으로 적어 보세요" aria-label="이달의 한 줄 총평"></textarea>
+        <span class="k-counter"><span id="summaryCount">0</span> / 70</span>
+      </div>
+
+      <div class="k-editor__foot">
+        <div class="k-totalpreview">합계 <b id="editorTotal">₩0</b> · <span id="editorMeta">0품목 · 0회 · 0시간</span></div>
+        <div class="k-actions">
+          <button class="k-btn k-btn--ink" type="button" id="downloadBtn">↓ 영수증 PNG 저장 <span style="font-weight:600;opacity:.75">1080×1920</span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STAGE -->
+    <aside class="k-stage" aria-label="영수증 미리보기">
+      <div class="k-stage__bar"><span>9:16 LIVE PREVIEW</span><span>1080 × 1920</span></div>
+      <div class="k-frame">
+        <div class="k-receipt" id="receipt">
+          <div class="kr-top">
+            <span class="kr-brand">HARUKIT <span>✦</span> LIFE RECEIPT</span>
+            <span class="kr-edition" id="rEdition">2026. 12 · 12월 결산</span>
+          </div>
+          <div class="kr-rule"></div>
+          <div class="kr-title" id="rTitle">12월 결산 영수증</div>
+          <div class="kr-meta"><span>NAME</span><b id="rNick">도프로</b></div>
+          <div class="kr-meta"><span>PERIOD</span><b id="rPeriod">2026.12.01 – 12.31</b></div>
+          <div class="kr-rule"></div>
+          <ul class="kr-items" id="rItems"></ul>
+          <div class="kr-rule kr-rule--solid"></div>
+          <div class="kr-total"><span>TOTAL</span><b id="rTotal">₩0</b></div>
+          <div class="kr-metasum" id="rMeta">0품목 · 0회 · 0시간</div>
+          <div class="kr-rule"></div>
+          <div class="kr-quote" id="rQuote"><span id="rSummary">이달의 한 줄 총평을 적어 주세요.</span></div>
+          <div class="kr-foot">
+            <div class="kr-barcode" id="rBarcode"></div>
+            <div class="kr-code" id="rCode">HK-2612-000000</div>
+            <div class="kr-thanks">THANK YOU FOR LIVING</div>
+          </div>
+        </div>
+      </div>
+      <p class="k-stage__hint">입력하는 즉시 이 프레임이 다시 인쇄돼요. ‘영수증 PNG 저장’을 누르면 이 9:16 구도를 그대로 <b>1080×1920</b> PNG로 내려받아요.</p>
+    </aside>
+  </section>
+
+  <!-- CTA -->
+  <section class="k-cta">
+    <div>
+      <div class="k-kicker">PICKLE AUTO-FILL</div>
+      <h2>이번 달 기록 모으는 건, 피클 비서에게 맡기세요.</h2>
+      <p>‘피클 비서로 자동 채우기’를 누르고 문구를 복사해 피클 채팅에 붙여넣으면, 비서가 캘린더 일정과 메일 결제 내역을 훑어 이번 달 영수증을 대신 채워 줍니다.</p>
+    </div>
+    <button class="k-btn k-btn--paper" type="button" data-pickle="life-receipt">✦ 피클 비서로 자동 채우기</button>
+  </section>
+
+  <!-- Google AdSense 슬롯: 출시 시 .ad-slot 박스를 <ins class="adsbygoogle"> 코드로 교체 (높이 90px 고정) -->
+  <div class="ad-slot" data-ad-slot="receipt-mid" role="complementary" aria-label="광고">
+    <span class="ad-tag">AD</span> Advertisement · Google AdSense 반응형 (728×90 / 320×100)
+  </div>
+
+  <section class="k-info">
+    <div>
+      <div class="k-kicker">HOW TO USE</div>
+      <h2>이렇게 씁니다</h2>
+      <p class="k-info__lede">가계부는 쓰다 지쳐도, 영수증 한 장은 끝까지 남아요. 한 달에 딱 한 번, 5분이면 충분합니다.</p>
+    </div>
+    <div class="k-steps">
+      <div class="k-step"><b>01</b><div><h3>연월과 이름을 정하기</h3><p>정산할 달을 고르고 영수증에 찍힐 이름(닉네임)을 적어요.</p></div></div>
+      <div class="k-step"><b>02</b><div><h3>이번 달의 기록을 품목으로 넣기</h3><p>카페, 배달, 운동, 공부처럼 시간과 돈을 쓴 항목을 이름·횟수·시간·지출로 적어요. ‘+ 품목 추가’로 얼마든지 늘릴 수 있어요.</p></div></div>
+      <div class="k-step"><b>03</b><div><h3>한 줄 총평 쓰고, 실시간 영수증 확인</h3><p>합계·품목 수·시간이 자동으로 더해지고 오른쪽 9:16 영수증에 바로 찍힙니다.</p></div></div>
+      <div class="k-step"><b>04</b><div><h3>1080×1920 PNG로 저장</h3><p>‘영수증 PNG 저장’을 누르면 SNS 스토리·피드에 그대로 올릴 수 있는 PNG 파일이 내려받아집니다.</p></div></div>
+    </div>
+  </section>
+
+  <div class="k-uses">
+    <div class="k-use"><span>01 — SHARE</span><h3>SNS 결산 인증</h3><p>“12월의 나”를 영수증 한 장으로. 스토리·피드에 올리기 좋은 9:16 비율이에요.</p></div>
+    <div class="k-use"><span>02 — REFLECT</span><h3>한 달 회고</h3><p>돈만 보면 안 보이는 시간의 지출까지 함께 보여서, 다음 달 우선순위가 보여요.</p></div>
+    <div class="k-use"><span>03 — COMPARE</span><h3>월별 비교</h3><p>매달 영수증을 저장해 두고 지난달과 나란히 놓고 보면 소비·생활 패턴이 한눈에 들어와요.</p></div>
+  </div>
+
+  <section class="k-faq">
+    <h2>자주 묻는 질문</h2>
+    <details open>
+      <summary>저장한 영수증 이미지는 어디로 가나요?</summary>
+      <p>‘영수증 PNG 저장’을 누르면 1080×1920 PNG 파일이 지금 쓰는 기기로 내려받아집니다. 입력값은 이 브라우저의 localStorage에만 저장되고 서버로는 전송되지 않아요.</p>
+    </details>
+    <details>
+      <summary>품목의 ‘시간’에는 무엇을 적나요?</summary>
+      <p>그 활동에 이번 달 대략 쓰신 시간을 시간 단위로 적으면 됩니다. 예를 들어 카페에서 보낸 시간이 5시간이면 5를 적어요. 합계 시간은 자동으로 더해집니다.</p>
+    </details>
+    <details>
+      <summary>영수증 내용을 내 데이터로 자동으로 채울 수 있나요?</summary>
+      <p>네. ‘피클 비서로 자동 채우기’를 누르고 나온 문구를 복사해 피클 채팅에 붙여넣으세요. 비서가 캘린더 일정과 메일 결제·활동 내역을 훑어 이번 달 영수증과 한 줄 총평을 채워 줍니다.</p>
+    </details>
+    <details>
+      <summary>다른 사람이 내 영수증을 볼 수 있나요?</summary>
+      <p>아니요. 모든 입력과 이미지 생성은 내 브라우저 안에서만 이루어집니다. 사용자가 직접 저장해서 SNS에 올리기 전까지 아무도 볼 수 없어요.</p>
+    </details>
+  </section>
+
+</main>
+
+<footer class="k-foot">
+  <div class="k-wrap k-foot__in">
+    <span>© 2026 harukit 하루킷</span>
+    <a href="/about.html">소개</a>
+    <a href="/privacy.html">개인정보처리방침</a>
+    <a href="/terms.html">이용약관</a>
+    <a href="/contact.html">문의</a>
+    <span class="sp">입력값은 이 브라우저에만 저장됩니다 · <a href="/#tools">도구 전체 보기</a></span>
+  </div>
+</footer>
+
+<script src="/assets/js/base.js"></script>
+<script src="/tools/life-receipt/app.js"></script>
+</body>
+</html>
