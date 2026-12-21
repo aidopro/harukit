@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>전쟁히어로 — 하루킷 harukit</title>
+<meta name="description" content="브라우저만 있으면 오프라인에서도 즐기는 전략 게임, 전쟁히어로. 4개 전장, 유닛 업그레이드, 24명의 라이벌과 난이도별 순위표까지.">
+<link rel="canonical" href="https://harukit.kr/tools/war-hero/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="harukit 하루킷">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="전쟁히어로 — 하루킷 harukit">
+<meta property="og:description" content="브라우저만 있으면 오프라인에서도 즐기는 전략 게임, 전쟁히어로. 4개 전장, 유닛 업그레이드, 24명의 라이벌과 난이도별 순위표까지.">
+<meta property="og:url" content="https://harukit.kr/tools/war-hero/">
+<meta property="og:image" content="https://harukit.kr/assets/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="전쟁히어로 — 하루킷 harukit">
+<meta name="twitter:description" content="브라우저만 있으면 오프라인에서도 즐기는 전략 게임, 전쟁히어로. 4개 전장, 유닛 업그레이드, 24명의 라이벌과 난이도별 순위표까지.">
+<meta name="twitter:image" content="https://harukit.kr/assets/img/og-cover.png">
+<meta name="theme-color" content="#f2efe8">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('harukit:theme');if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/landing.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "전쟁히어로", "url": "https://harukit.kr/tools/war-hero/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ko-KR", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "브라우저만 있으면 오프라인에서도 즐기는 전략 게임, 전쟁히어로. 4개 전장, 유닛 업그레이드, 24명의 라이벌과 난이도별 순위표까지.", "publisher": {"@type": "Organization", "name": "harukit 하루킷", "url": "https://harukit.kr/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "어떻게 실행하나요?", "acceptedAnswer": {"@type": "Answer", "text": "피클 미니앱(피클 스토어)에서 ‘전쟁히어로’를 열면 브라우저에서 바로 실행됩니다. 웹 버전은 이 페이지에서 순차 공개할 예정이에요."}}, {"@type": "Question", "name": "오프라인에서도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 게임에 필요한 지도·그래픽·소리를 모두 페이지 안에 담아 두어, 한 번 열어 둔 상태라면 인터넷 없이도 플레이할 수 있어요."}}, {"@type": "Question", "name": "기록은 어디에 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "진행 상황과 최고 기록은 내 기기·브라우저에 저장되며, 서버로 보내지 않습니다. 브라우저 데이터를 지우면 기록도 사라져요."}}, {"@type": "Question", "name": "유료 결제가 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 무료로 플레이할 수 있고, 결제·가입이 없습니다."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "하루킷", "item": "https://harukit.kr/"}, {"@type": "ListItem", "position": 2, "name": "도구", "item": "https://harukit.kr/#tools"}, {"@type": "ListItem", "position": 3, "name": "전쟁히어로", "item": "https://harukit.kr/tools/war-hero/"}]}</script>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap masthead__in">
+    <a class="brand" href="/" aria-label="하루킷 홈"><b>harukit</b><span class="brand-dot"></span><span class="brand-kr">하루킷</span></a>
+    <nav class="nav-links" aria-label="주요 메뉴">
+      <a href="/#tools" aria-current="page">도구 24</a>
+      <a href="/#games">게임·대전</a>
+      <a href="/ideas/">아이디어 Lab</a>
+      <a href="/#trust">왜 무료인가</a>
+      <a href="/#pickle">피클 비서</a>
+      <a href="/about.html">소개</a>
+    </nav>
+    <div class="masthead__right">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="다크 모드로 보기">
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a1 1 0 0 0-1.2-1.2A9.5 9.5 0 1 0 21.7 15.7a1 1 0 0 0-1.2-1.2Z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
+      </button>
+      <a class="btn btn--ink btn--sm" href="/#pickle">피클 미니앱 <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <nav class="subnav" aria-label="간편 메뉴">
+    <a href="/#tools">도구 24</a>
+    <a href="/#games">게임·대전</a>
+    <a href="/ideas/">아이디어 Lab</a>
+    <a href="/#trust">왜 무료인가</a>
+    <a href="/#pickle">피클 비서</a>
+    <a href="/about.html">소개</a>
+    <a href="/contact.html">문의</a>
+  </nav>
+</header>
+<main>
+  <div class="wrap">
+    <nav class="crumb" aria-label="위치"> <a href="/">하루킷</a> <span>/</span> <a href="/#tools">도구 24</a> <span>/</span> <b>전쟁히어로</b></nav>
+
+    <section class="lp-hero" style="--t-bg:#232b18;--t-ink:#f2f4dc;--t-sub:#b9c39b;--t-accent:#ff9a3c;--t-shadow:#ff9a3c;--t-chip:#ff9a3c;--t-chip-ink:#1c1503">
+      <div class="lp-hero__in">
+        <div class="lp-hero__copy">
+          <div class="lp-badges">
+            <span class="lp-badge">14 · 게임·대전</span>
+            <span class="lp-status">GUIDE · 웹 버전 준비 중</span>
+            <span class="lp-credit" data-credit="제작 · @dopro"><b>제작</b> @dopro</span>
+          </div>
+          <h1>전쟁히어로</h1>
+          <p class="lp-tag">4개 전장을 뚫고 유닛을 키우며 24명의 라이벌과 겨루는 오프라인 전략 게임.</p>
+          <div class="lp-hero__btns">
+            <button class="lp-btn lp-btn--solid" type="button" data-pickle="war-hero">✦ 피클 비서로 자동 채우기</button><a class="lp-btn" href="/#pickle">피클 미니앱에서 먼저 쓰기</a>
+          </div>
+        </div>
+        <div class="lp-art" aria-hidden="true">
+          <span class="lp-art__no">14</span>
+          <div class="lp-art__tile"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 8l20 8v14c0 12-8 20-20 26-12-6-20-14-20-26V16z"/><path d="M32 19l3.6 7.3 8 .9-5.8 5.6 1.4 8-7.2-3.8-7.2 3.8 1.4-8-5.8-5.6 8-.9z"/></svg></div>
+          <span class="lp-art__chip lp-art__chip--a">4개 전장 · 오프라인</span>
+          <span class="lp-art__chip lp-art__chip--b">라이벌 24명 · 명예의 전당</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="lp-intro">
+      <span class="lp-side-t">Why this tool</span>
+      <p>인터넷이 끊겨도 한 판은 돌아가요. <b>전쟁히어로</b>는 4개의 전장을 차례로 뚫으며 유닛을 모으고 업그레이드해, 난이도별 24명의 라이벌과 겨루는 <b>오프라인 전략 게임</b>이에요. 플레이 기록은 내 브라우저에 저장되고, 명예의 전당에서 최고 기록을 확인할 수 있어요.</p>
+    </section>
+
+    <section aria-label="주요 기능">
+      <div class="lp-features"><div class="lp-feature"><span class="no">01</span><h3>4개 전장, 단계별 미션</h3><p>서로 다른 지형의 전장을 차례로 열고, 각 전장의 미션을 깨며 다음 지역으로 넘어가요.</p></div><div class="lp-feature"><span class="no">02</span><h3>유닛 수집·업그레이드</h3><p>플레이로 모은 자원으로 유닛을 뽑고 강화해, 다음 전장에 맞는 조합을 만들어요. 같은 전장도 조합에 따라 난이도가 달라져요.</p></div><div class="lp-feature"><span class="no">03</span><h3>난이도별 24명 라이벌·명예의 전당</h3><p>쉬움·보통·어려움 세 난이도마다 24명의 라이벌 순위표가 있고, 내 최고 기록은 명예의 전당에 남아요.</p></div></div>
+    </section>
+
+    <section class="lp-how">
+      <div>
+        <span class="lp-side-t">How to use</span>
+        <h2 class="lp-h2">이렇게 씁니다</h2>
+        <div class="lp-steps"><div class="lp-step"><span class="n">01</span><div><h3>피클 미니앱에서 시작하기</h3><p>‘피클 미니앱에서 먼저 쓰기’ 또는 피클 채팅에서 ‘전쟁히어로 켜 줘’라고 말해 게임을 열어요. 설치 없이 브라우저에서 바로 돌아가고, 한 번 열면 오프라인에서도 즐길 수 있어요.</p></div></div><div class="lp-step"><span class="n">02</span><div><h3>난이도 고르기</h3><p>처음에는 ‘쉬움’으로 전장과 유닛을 익히고, 익숙해지면 ‘보통’·‘어려움’으로 올려 라이벌 순위표에 도전하세요.</p></div></div><div class="lp-step"><span class="n">03</span><div><h3>유닛 모으고 업그레이드</h3><p>전장에서 얻은 자원으로 유닛을 뽑고 강화해요. 다음 웨이브를 보기 전에 어떤 유닛을 남길지 정하는 게 핵심이에요.</p></div></div><div class="lp-step"><span class="n">04</span><div><h3>기록 저장하고 처음부터</h3><p>진행 상황은 ‘저장’으로 남고, ‘처음으로’를 누르면 새 판을 시작해요. 최고 기록은 명예의 전당에서 다시 볼 수 있어요.</p></div></div></div>
+      </div>
+      <aside class="lp-aside">
+        <div class="lp-box">
+          <h3>이런 분께 좋아요</h3>
+          <ul><li>인터넷 없이 한 판 즐기고 싶을 때</li><li>짧게 집중해서 머리 쓰는 게임을 찾을 때</li><li>난이도별 순위표를 올려 보고 싶을 때</li><li>친구와 최고 기록을 겨루고 싶을 때</li></ul>
+        </div>
+        <div class="lp-box lp-box--tone" style="--t-bg:#232b18;--t-ink:#f2f4dc;--t-sub:#b9c39b;--t-accent:#ff9a3c;--t-shadow:#ff9a3c;--t-chip:#ff9a3c;--t-chip-ink:#1c1503"><h3>피클 비서로 자동 채우기</h3><p>‘피클 비서로 자동 채우기’를 누르고 나온 문구를 복사해 피클(김비서) 채팅에 붙여넣으면, 비서가 연결된 메일·캘린더를 읽고 이 도구를 대신 채워 줍니다.</p><button class="lp-btn lp-btn--solid" type="button" data-pickle="war-hero">✦ 프롬프트 복사하기</button></div>
+      </aside>
+    </section>
+
+    <div class="lp-ad-row">
+      <!-- Google AdSense 슬롯: 출시 시 .ad-slot 박스를 <ins class="adsbygoogle"> 코드로 교체 (높이 110px 고정) -->
+      <div class="ad-slot ad-slot--leader" data-ad-slot="guide-war-hero" role="complementary" aria-label="광고">
+        <span class="ad-tag">AD</span> Advertisement · Google AdSense 반응형 (728×90 / 320×100)
+      </div>
+    </div>
+
+    <section class="lp-faq" aria-label="자주 묻는 질문">
+      <span class="lp-side-t">FAQ</span>
+      <h2 class="lp-h2">자주 묻는 질문</h2>
+      <div class="lp-faq__grid">
+        <p class="section-note">더 궁금한 점은 <a href="/contact.html" style="border-bottom:2px solid var(--accent);font-weight:700">문의 페이지</a>로 알려 주세요.</p>
+        <div><details open><summary>어떻게 실행하나요?</summary><p>피클 미니앱(피클 스토어)에서 ‘전쟁히어로’를 열면 브라우저에서 바로 실행됩니다. 웹 버전은 이 페이지에서 순차 공개할 예정이에요.</p></details><details><summary>오프라인에서도 되나요?</summary><p>네. 게임에 필요한 지도·그래픽·소리를 모두 페이지 안에 담아 두어, 한 번 열어 둔 상태라면 인터넷 없이도 플레이할 수 있어요.</p></details><details><summary>기록은 어디에 저장되나요?</summary><p>진행 상황과 최고 기록은 내 기기·브라우저에 저장되며, 서버로 보내지 않습니다. 브라우저 데이터를 지우면 기록도 사라져요.</p></details><details><summary>유료 결제가 있나요?</summary><p>아니요. 무료로 플레이할 수 있고, 결제·가입이 없습니다.</p></details></div>
+      </div>
+    </section>
+
+    <section class="lp-related" aria-label="함께 쓰면 좋은 도구">
+      <span class="lp-side-t">Related tools</span>
+      <h2 class="lp-h2">함께 쓰면 좋은 도구</h2>
+      <div class="lp-rel-grid"><a class="lp-rel" href="/tools/pickle-arena/" style="--r-bg:#1c0f3a;--r-ink:#f6efff;--r-sub:#b9a8e8;--r-shadow:#ffe14d;--r-border:#1c0f3a"><span class="no">15 · 게임·대전</span><h3>피클 비서 아레나</h3><p>오목·빙고·가위바위보·사다리타기, 피클 비서와 1:1 미니게임 대전.</p><span class="go">도구 보기 →</span></a><a class="lp-rel" href="/tools/omok/" style="--r-bg:#d9a441;--r-ink:#231300;--r-sub:#6e4a10;--r-shadow:#111214;--r-border:#231300"><span class="no">21 · 게임·대전</span><h3>오목 대전</h3><p>피클 비서와 1:1 오목 대전, 승률·연승 랭킹 — 오픈 준비 중.</p><span class="go">도구 보기 →</span></a><a class="lp-rel" href="/tools/chess/" style="--r-bg:#4a5a78;--r-ink:#f3f7ff;--r-sub:#b9c6de;--r-shadow:#ffe14d;--r-border:#4a5a78"><span class="no">23 · 게임·대전</span><h3>체스 대전</h3><p>피클 비서와 1:1 체스 대전, 레이팅·랭킹 — 오픈 준비 중.</p><span class="go">도구 보기 →</span></a></div>
+    </section>
+
+    <section class="lp-lab" aria-label="아이디어 Lab">
+      <div>
+        <span class="lp-side-t">Idea Lab — 같이 만드는 하루킷</span>
+        <h2 class="lp-h2">이런 도구의 아이디어, 누구나 낼 수 있어요.</h2>
+        <p>티켓도 코딩도 필요 없어요. 채택된 아이디어는 도구로 만들고 카드·상세 페이지에 <b>‘아이디어 제공: @피클이름’</b>을 영구 표기합니다. 수익화 포인트 리워드는 운영 정책에 따라 적립되는 커뮤니티 리워드로, <b>현재 준비 중</b>입니다.</p>
+      </div>
+      <a class="lp-btn" href="/ideas/">아이디어 Lab 가기 <span aria-hidden="true">→</span></a>
+    </section>
+
+    <section class="lp-cta">
+      <div>
+        <h2>이 도구는 <em>피클 미니앱</em>에서 지금 쓸 수 있어요.</h2>
+        <p>웹 버전은 순차 공개 중입니다. 지금은 ‘피클 비서로 자동 채우기’로 프롬프트를 복사해 피클 채팅에 붙여넣으면 바로 사용할 수 있어요.</p>
+      </div>
+      <button class="lp-btn" type="button" data-pickle="war-hero">✦ 피클 비서로 채우기</button>
+    </section>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/"><b>harukit</b><span class="brand-dot"></span><span class="brand-kr">하루킷</span></a>
+        <p>하루의 잔머리를 도구로 만듭니다. 돈·일정·일상·게임까지 24가지 도구를 가입 없이 브라우저에서 바로. 아이디어를 나누고 함께 키우는 커뮤니티 공간.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="/tools/subscription-radar/">숨은 구독료 레이더</a></li>
+          <li><a href="/tools/life-receipt/">내 인생 영수증</a></li>
+          <li><a href="/tools/contract-shield/">독소조항 판독기</a></li>
+          <li><a href="/tools/travel-split/">여행 경비 정산기</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>More Tools</h4>
+        <ul>
+          <li><a href="/tools/pickle-arena/">피클 비서 아레나</a></li>
+          <li><a href="/tools/war-hero/">전쟁히어로</a></li>
+          <li><a href="/tools/pickle-language-school/">피클 전화어학당</a></li>
+          <li><a href="/tools/tour-board/">투어 일정·안내 보드</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>harukit</h4>
+        <ul>
+          <li><a href="/ideas/">아이디어 Lab</a></li>
+          <li><a href="/#games">게임·대전 아레나</a></li>
+          <li><a href="/about.html">소개</a></li>
+          <li><a href="/contact.html">문의</a></li>
+          <li><a href="/privacy.html">개인정보처리방침</a></li>
+          <li><a href="/terms.html">이용약관</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-giant" aria-hidden="true">harukit<span>.</span></div>
+  <div class="wrap">
+    <div class="footer-legal">
+      <span>© 2026 harukit. All rights reserved.</span>
+      <span>Made for the everyday.</span>
+      <span class="sep">harukit.kr</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/base.js"></script>
+</body>
+</html>

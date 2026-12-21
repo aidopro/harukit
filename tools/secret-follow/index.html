@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시크릿 맞팔 알리미 — 하루킷 harukit</title>
+<meta name="description" content="인스타그램·스레드·X 공개 팔로잉 변화를 조용히 확인하는 시크릿 맞팔 알리미. 누가 언팔했는지, 맞팔이 유지되는지 한눈에.">
+<link rel="canonical" href="https://harukit.kr/tools/secret-follow/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="harukit 하루킷">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="시크릿 맞팔 알리미 — 하루킷 harukit">
+<meta property="og:description" content="인스타그램·스레드·X 공개 팔로잉 변화를 조용히 확인하는 시크릿 맞팔 알리미. 누가 언팔했는지, 맞팔이 유지되는지 한눈에.">
+<meta property="og:url" content="https://harukit.kr/tools/secret-follow/">
+<meta property="og:image" content="https://harukit.kr/assets/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="시크릿 맞팔 알리미 — 하루킷 harukit">
+<meta name="twitter:description" content="인스타그램·스레드·X 공개 팔로잉 변화를 조용히 확인하는 시크릿 맞팔 알리미. 누가 언팔했는지, 맞팔이 유지되는지 한눈에.">
+<meta name="twitter:image" content="https://harukit.kr/assets/img/og-cover.png">
+<meta name="theme-color" content="#f2efe8">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('harukit:theme');if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/landing.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "시크릿 맞팔 알리미", "url": "https://harukit.kr/tools/secret-follow/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ko-KR", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "인스타그램·스레드·X 공개 팔로잉 변화를 조용히 확인하는 시크릿 맞팔 알리미. 누가 언팔했는지, 맞팔이 유지되는지 한눈에.", "publisher": {"@type": "Organization", "name": "harukit 하루킷", "url": "https://harukit.kr/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "비공개 계정도 확인할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 공개되어 보이는 팔로잉 정보만 비교합니다. 비공개 계정은 볼 수 없어요."}}, {"@type": "Question", "name": "상대방에게 알림이 가나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 상대방에게 알림이나 흔적을 남기지 않으며, 내가 열었을 때만 결과를 보여 줍니다."}}, {"@type": "Question", "name": "어떤 SNS를 지원하나요?", "acceptedAnswer": {"@type": "Answer", "text": "인스타그램, 스레드, X의 공개 팔로잉 변화를 지원합니다. 플랫폼 정책에 따라 확인할 수 있는 범위가 달라질 수 있어요."}}, {"@type": "Question", "name": "웹에서도 쓸 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "웹 버전은 준비 중입니다. 지금은 피클 미니앱에서 먼저 사용할 수 있어요."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "하루킷", "item": "https://harukit.kr/"}, {"@type": "ListItem", "position": 2, "name": "도구", "item": "https://harukit.kr/#tools"}, {"@type": "ListItem", "position": 3, "name": "시크릿 맞팔 알리미", "item": "https://harukit.kr/tools/secret-follow/"}]}</script>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap masthead__in">
+    <a class="brand" href="/" aria-label="하루킷 홈"><b>harukit</b><span class="brand-dot"></span><span class="brand-kr">하루킷</span></a>
+    <nav class="nav-links" aria-label="주요 메뉴">
+      <a href="/#tools" aria-current="page">도구 24</a>
+      <a href="/#games">게임·대전</a>
+      <a href="/ideas/">아이디어 Lab</a>
+      <a href="/#trust">왜 무료인가</a>
+      <a href="/#pickle">피클 비서</a>
+      <a href="/about.html">소개</a>
+    </nav>
+    <div class="masthead__right">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="다크 모드로 보기">
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a1 1 0 0 0-1.2-1.2A9.5 9.5 0 1 0 21.7 15.7a1 1 0 0 0-1.2-1.2Z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
+      </button>
+      <a class="btn btn--ink btn--sm" href="/#pickle">피클 미니앱 <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <nav class="subnav" aria-label="간편 메뉴">
+    <a href="/#tools">도구 24</a>
+    <a href="/#games">게임·대전</a>
+    <a href="/ideas/">아이디어 Lab</a>
+    <a href="/#trust">왜 무료인가</a>
+    <a href="/#pickle">피클 비서</a>
+    <a href="/about.html">소개</a>
+    <a href="/contact.html">문의</a>
+  </nav>
+</header>
+<main>
+  <div class="wrap">
+    <nav class="crumb" aria-label="위치"> <a href="/">하루킷</a> <span>/</span> <a href="/#tools">도구 24</a> <span>/</span> <b>시크릿 맞팔 알리미</b></nav>
+
+    <section class="lp-hero" style="--t-bg:#5a0f2c;--t-ink:#ffe9f0;--t-sub:#e3a7bd;--t-accent:#ff5c8a;--t-shadow:#ff5c8a;--t-chip:#ff5c8a;--t-chip-ink:#3a0519">
+      <div class="lp-hero__in">
+        <div class="lp-hero__copy">
+          <div class="lp-badges">
+            <span class="lp-badge">18 · 성장·학습</span>
+            <span class="lp-status">GUIDE · 웹 버전 준비 중</span>
+            <span class="lp-credit" data-credit="제작 · @dopro"><b>제작</b> @dopro</span>
+          </div>
+          <h1>시크릿 맞팔 알리미</h1>
+          <p class="lp-tag">인스타·스레드·X 공개 팔로잉의 변화와 언팔, 맞팔 상태를 조용히 체크.</p>
+          <div class="lp-hero__btns">
+            <button class="lp-btn lp-btn--solid" type="button" data-pickle="secret-follow">✦ 피클 비서로 자동 채우기</button><a class="lp-btn" href="/#pickle">피클 미니앱에서 먼저 쓰기</a>
+          </div>
+        </div>
+        <div class="lp-art" aria-hidden="true">
+          <span class="lp-art__no">18</span>
+          <div class="lp-art__tile"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="21" cy="45" r="10"/><circle cx="44" cy="46" r="9"/><path d="M21 35c2-12 10-21 23-25M44 37c-2-9-6-15-13-20"/><path d="M44 10c6 2 10 6 12 12"/></svg></div>
+          <span class="lp-art__chip lp-art__chip--a">맞팔 · 언팔 체크</span>
+          <span class="lp-art__chip lp-art__chip--b">인스타 · 스레드 · X</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="lp-intro">
+      <span class="lp-side-t">Why this tool</span>
+      <p>맞팔이 끊긴 걸 한참 뒤에 아는 건 아까워요. <b>시크릿 맞팔 알리미</b>는 인스타그램·스레드·X의 <b>공개 팔로잉 변화</b>를 기록해, 새로 팔로우한 사람과 언팔한 사람, 맞팔이 유지되는 사람을 <b>카톡 알림 없이 피클 안에서</b> 조용히 알려 드려요.</p>
+    </section>
+
+    <section aria-label="주요 기능">
+      <div class="lp-features"><div class="lp-feature"><span class="no">01</span><h3>팔로잉 변화 비교</h3><p>어제와 오늘의 공개 팔로잉 목록을 비교해 새 팔로우·언팔을 표시해요.</p></div><div class="lp-feature"><span class="no">02</span><h3>맞팔 현황 한눈에</h3><p>나를 팔로우하는 사람과 내가 팔로우하는 사람을 맞춰 맞팔·맞언팔 상태를 정리해요.</p></div><div class="lp-feature"><span class="no">03</span><h3>조용한 체크</h3><p>카카오톡 알림이나 공개 게시 없이, 내가 열었을 때만 변화를 보여 줘요.</p></div></div>
+    </section>
+
+    <section class="lp-how">
+      <div>
+        <span class="lp-side-t">How to use</span>
+        <h2 class="lp-h2">이렇게 씁니다</h2>
+        <div class="lp-steps"><div class="lp-step"><span class="n">01</span><div><h3>내 계정 연결하기</h3><p>인스타그램·스레드·X 중 확인할 계정을 알려 주면, 피클이 공개 팔로잉 목록을 기준으로 정리해요.</p></div></div><div class="lp-step"><span class="n">02</span><div><h3>첫 스냅샷 저장</h3><p>오늘 기준 팔로잉 목록을 저장해 두면, 다음부터 변화가 비교돼요.</p></div></div><div class="lp-step"><span class="n">03</span><div><h3>변화 확인</h3><p>새 팔로우·언팔·맞팔 변동을 목록으로 보고, 신경 쓰이는 계정은 메모를 남겨요.</p></div></div><div class="lp-step"><span class="n">04</span><div><h3>주기적으로 다시 체크</h3><p>일주일에 한 번 정도 다시 열어 변화만 확인하면 충분해요.</p></div></div></div>
+      </div>
+      <aside class="lp-aside">
+        <div class="lp-box">
+          <h3>이런 분께 좋아요</h3>
+          <ul><li>맞팔과 언팔을 조용히 확인하고 싶은 분</li><li>SNS 계정을 여러 개 운영하는 분</li><li>SNS 성장을 기록해 두고 싶은 분</li><li>알림 없이 조용히 보고 싶은 분</li></ul>
+        </div>
+        <div class="lp-box lp-box--tone" style="--t-bg:#5a0f2c;--t-ink:#ffe9f0;--t-sub:#e3a7bd;--t-accent:#ff5c8a;--t-shadow:#ff5c8a;--t-chip:#ff5c8a;--t-chip-ink:#3a0519"><h3>피클 비서로 자동 채우기</h3><p>‘피클 비서로 자동 채우기’를 누르고 나온 문구를 복사해 피클(김비서) 채팅에 붙여넣으면, 비서가 연결된 메일·캘린더를 읽고 이 도구를 대신 채워 줍니다.</p><button class="lp-btn lp-btn--solid" type="button" data-pickle="secret-follow">✦ 프롬프트 복사하기</button></div>
+      </aside>
+    </section>
+
+    <div class="lp-ad-row">
+      <!-- Google AdSense 슬롯: 출시 시 .ad-slot 박스를 <ins class="adsbygoogle"> 코드로 교체 (높이 110px 고정) -->
+      <div class="ad-slot ad-slot--leader" data-ad-slot="guide-secret-follow" role="complementary" aria-label="광고">
+        <span class="ad-tag">AD</span> Advertisement · Google AdSense 반응형 (728×90 / 320×100)
+      </div>
+    </div>
+
+    <section class="lp-faq" aria-label="자주 묻는 질문">
+      <span class="lp-side-t">FAQ</span>
+      <h2 class="lp-h2">자주 묻는 질문</h2>
+      <div class="lp-faq__grid">
+        <p class="section-note">더 궁금한 점은 <a href="/contact.html" style="border-bottom:2px solid var(--accent);font-weight:700">문의 페이지</a>로 알려 주세요.</p>
+        <div><details open><summary>비공개 계정도 확인할 수 있나요?</summary><p>아니요. 공개되어 보이는 팔로잉 정보만 비교합니다. 비공개 계정은 볼 수 없어요.</p></details><details><summary>상대방에게 알림이 가나요?</summary><p>아니요. 상대방에게 알림이나 흔적을 남기지 않으며, 내가 열었을 때만 결과를 보여 줍니다.</p></details><details><summary>어떤 SNS를 지원하나요?</summary><p>인스타그램, 스레드, X의 공개 팔로잉 변화를 지원합니다. 플랫폼 정책에 따라 확인할 수 있는 범위가 달라질 수 있어요.</p></details><details><summary>웹에서도 쓸 수 있나요?</summary><p>웹 버전은 준비 중입니다. 지금은 피클 미니앱에서 먼저 사용할 수 있어요.</p></details></div>
+      </div>
+    </section>
+
+    <section class="lp-related" aria-label="함께 쓰면 좋은 도구">
+      <span class="lp-side-t">Related tools</span>
+      <h2 class="lp-h2">함께 쓰면 좋은 도구</h2>
+      <div class="lp-rel-grid"><a class="lp-rel" href="/tools/pickle-language-school/" style="--r-bg:#fff1bd;--r-ink:#3a2a00;--r-sub:#7a6420;--r-shadow:#e0481f;--r-border:#3a2a00"><span class="no">16 · 성장·학습</span><h3>피클 전화어학당</h3><p>매일 지정 시간, 피클이 전화를 걸어 함께하는 5개국어 회화 수업.</p><span class="go">도구 보기 →</span></a><a class="lp-rel" href="/tools/where-to-go/" style="--r-bg:#e2f0be;--r-ink:#203a0f;--r-sub:#52683c;--r-shadow:#2e6b12;--r-border:#203a0f"><span class="no">11 · 일상</span><h3>어디갈까</h3><p>주말마다 내 주변 축제·문화 행사를 한눈에.</p><span class="go">도구 보기 →</span></a><a class="lp-rel" href="/tools/travel-split/" style="--r-bg:#d3f1e7;--r-ink:#0b3b32;--r-sub:#44706a;--r-shadow:#0e8f78;--r-border:#0b3b32"><span class="no">13 · 돈</span><h3>여행 경비 정산</h3><p>여러 명 여행 경비를 최소 이체 횟수로 정산.</p><span class="go">도구 보기 →</span></a></div>
+    </section>
+
+    <section class="lp-lab" aria-label="아이디어 Lab">
+      <div>
+        <span class="lp-side-t">Idea Lab — 같이 만드는 하루킷</span>
+        <h2 class="lp-h2">이런 도구의 아이디어, 누구나 낼 수 있어요.</h2>
+        <p>티켓도 코딩도 필요 없어요. 채택된 아이디어는 도구로 만들고 카드·상세 페이지에 <b>‘아이디어 제공: @피클이름’</b>을 영구 표기합니다. 수익화 포인트 리워드는 운영 정책에 따라 적립되는 커뮤니티 리워드로, <b>현재 준비 중</b>입니다.</p>
+      </div>
+      <a class="lp-btn" href="/ideas/">아이디어 Lab 가기 <span aria-hidden="true">→</span></a>
+    </section>
+
+    <section class="lp-cta">
+      <div>
+        <h2>이 도구는 <em>피클 미니앱</em>에서 지금 쓸 수 있어요.</h2>
+        <p>웹 버전은 순차 공개 중입니다. 지금은 ‘피클 비서로 자동 채우기’로 프롬프트를 복사해 피클 채팅에 붙여넣으면 바로 사용할 수 있어요.</p>
+      </div>
+      <button class="lp-btn" type="button" data-pickle="secret-follow">✦ 피클 비서로 채우기</button>
+    </section>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/"><b>harukit</b><span class="brand-dot"></span><span class="brand-kr">하루킷</span></a>
+        <p>하루의 잔머리를 도구로 만듭니다. 돈·일정·일상·게임까지 24가지 도구를 가입 없이 브라우저에서 바로. 아이디어를 나누고 함께 키우는 커뮤니티 공간.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="/tools/subscription-radar/">숨은 구독료 레이더</a></li>
+          <li><a href="/tools/life-receipt/">내 인생 영수증</a></li>
+          <li><a href="/tools/contract-shield/">독소조항 판독기</a></li>
+          <li><a href="/tools/travel-split/">여행 경비 정산기</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>More Tools</h4>
+        <ul>
+          <li><a href="/tools/pickle-arena/">피클 비서 아레나</a></li>
+          <li><a href="/tools/war-hero/">전쟁히어로</a></li>
+          <li><a href="/tools/pickle-language-school/">피클 전화어학당</a></li>
+          <li><a href="/tools/tour-board/">투어 일정·안내 보드</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>harukit</h4>
+        <ul>
+          <li><a href="/ideas/">아이디어 Lab</a></li>
+          <li><a href="/#games">게임·대전 아레나</a></li>
+          <li><a href="/about.html">소개</a></li>
+          <li><a href="/contact.html">문의</a></li>
+          <li><a href="/privacy.html">개인정보처리방침</a></li>
+          <li><a href="/terms.html">이용약관</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-giant" aria-hidden="true">harukit<span>.</span></div>
+  <div class="wrap">
+    <div class="footer-legal">
+      <span>© 2026 harukit. All rights reserved.</span>
+      <span>Made for the everyday.</span>
+      <span class="sep">harukit.kr</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/base.js"></script>
+</body>
+</html>
