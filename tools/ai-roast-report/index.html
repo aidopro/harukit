@@ -1,200 +1,949 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI 비서가 본 내 팩폭 리포트 — 하루킷 harukit</title>
-<meta name="description" content="AI 비서가 내 메일·일정·지출 기록을 읽고 솔직하지만 미워하지 않는 말투로 써 주는 ‘팩폭 리포트’. 팩폭 지수와 개선 한 줄까지. 피클 미니앱에서 먼저 만나보세요.">
+<meta name="description" content="소비·수면·작업 습관을 체크하거나 기록을 붙여넣으면 순한맛·보통맛·불닭맛 3단계 팩폭 리포트와 능력치 바를 즉시 만들어 주는 매거진 스타일 도구.">
 <link rel="canonical" href="https://harukit.kr/tools/ai-roast-report/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="harukit 하루킷">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="AI 비서가 본 내 팩폭 리포트 — 하루킷 harukit">
-<meta property="og:description" content="AI 비서가 내 메일·일정·지출 기록을 읽고 솔직하지만 미워하지 않는 말투로 써 주는 ‘팩폭 리포트’. 팩폭 지수와 개선 한 줄까지. 피클 미니앱에서 먼저 만나보세요.">
+<meta property="og:description" content="체크리스트 한 장으로 오늘의 나를 표지로 뽑아 보세요. 순한맛·보통맛·불닭맛 3단계 팩폭 리포트.">
 <meta property="og:url" content="https://harukit.kr/tools/ai-roast-report/">
-<meta property="og:image" content="https://harukit.kr/assets/img/og-cover.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="AI 비서가 본 내 팩폭 리포트 — 하루킷 harukit">
-<meta name="twitter:description" content="AI 비서가 내 메일·일정·지출 기록을 읽고 솔직하지만 미워하지 않는 말투로 써 주는 ‘팩폭 리포트’. 팩폭 지수와 개선 한 줄까지. 피클 미니앱에서 먼저 만나보세요.">
-<meta name="twitter:image" content="https://harukit.kr/assets/img/og-cover.png">
-<meta name="theme-color" content="#f2efe8">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<script>(function(){try{var t=localStorage.getItem('harukit:theme');if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
-<link rel="stylesheet" href="/assets/css/base.css">
-<link rel="stylesheet" href="/assets/css/landing.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "AI 비서가 본 내 팩폭 리포트", "url": "https://harukit.kr/tools/ai-roast-report/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ko-KR", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "AI 비서가 내 메일·일정·지출 기록을 읽고 솔직하지만 미워하지 않는 말투로 써 주는 ‘팩폭 리포트’. 팩폭 지수와 개선 한 줄까지. 피클 미니앱에서 먼저 만나보세요.", "publisher": {"@type": "Organization", "name": "harukit 하루킷", "url": "https://harukit.kr/"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "어떤 자료를 보고 리포트를 쓰나요?", "acceptedAnswer": {"@type": "Answer", "text": "피클 비서가 연결된 메일·캘린더·결제 알림 등 내가 허용한 기록을 바탕으로 요약합니다. 복사한 요청 문구를 채팅에 보내기 전·후로 내용을 직접 확인할 수 있어요."}}, {"@type": "Question", "name": "리포트는 어디에 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "피클 미니앱 안의 내 공간에 저장되며, 다른 사람에게 자동으로 공개되지 않습니다."}}, {"@type": "Question", "name": "공유용 이미지로 저장할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 리포트 카드를 이미지로 저장해 SNS 스토리나 친구에게 공유할 수 있어요."}}, {"@type": "Question", "name": "웹에서도 바로 쓸 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "이 도구의 웹 버전은 준비 중입니다. 지금은 피클 미니앱에서 ‘피클 비서로 자동 채우기’로 먼저 사용할 수 있어요."}}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "하루킷", "item": "https://harukit.kr/"}, {"@type": "ListItem", "position": 2, "name": "도구", "item": "https://harukit.kr/#tools"}, {"@type": "ListItem", "position": 3, "name": "AI 비서가 본 내 팩폭 리포트", "item": "https://harukit.kr/tools/ai-roast-report/"}]}</script>
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#fbf5ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#100d12" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111014'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Georgia,serif' font-weight='900' text-anchor='middle' fill='%23ff2e63'%3ER%3C/text%3E%3C/svg%3E">
+<script>(function(){var t=null;try{t=localStorage.getItem('harukit:theme');}catch(e){}if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);})();</script>
+<style>
+:root{
+  --paper:#fbf5ea; --paper-2:#f4ead9; --card:#fffdf8; --card-2:#f8f1e4;
+  --ink:#111014; --ink-2:#4c4753; --ink-3:#8b8491;
+  --line:#e3d7c5; --line-2:#c9b9a2;
+  --pink:#ff2e63; --pink-deep:#d6134a; --pink-soft:#ffdbe4; --pink-ink:#fff;
+  --yellow:#ffe14d; --yellow-soft:#fff3b0;
+  --ok:#16845b; --ok-soft:#dcf3e8;
+  --track:#eadfce;
+  --c-focus:#ff2e63; --c-sleep:#6a4bd8; --c-spend:#e08a00; --c-routine:#0f9d78;
+  --shadow:0 18px 44px rgba(40,22,10,.12);
+  --shadow-sm:0 5px 16px rgba(40,22,10,.08);
+  --mono:"SFMono-Regular",ui-monospace,Menlo,Consolas,"Liberation Mono",monospace;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Noto Serif CJK KR","Batang",serif;
+  --sans:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+[data-theme="dark"]{
+  --paper:#100d12; --paper-2:#17131b; --card:#1b1621; --card-2:#221b29;
+  --ink:#fbf2f6; --ink-2:#c9bcc8; --ink-3:#8d7f8f;
+  --line:#352c3d; --line-2:#4c4056;
+  --pink:#ff4d7d; --pink-deep:#ff86a5; --pink-soft:#3d1727; --pink-ink:#1a0710;
+  --yellow:#ffe14d; --yellow-soft:#3a3215;
+  --ok:#43b98a; --ok-soft:#143326;
+  --track:#332a3c;
+  --c-focus:#ff5c88; --c-sleep:#a08aff; --c-spend:#ffb84d; --c-routine:#4cc9a4;
+  --shadow:0 18px 44px rgba(0,0,0,.45);
+  --shadow-sm:0 5px 16px rgba(0,0,0,.35);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);color:var(--ink);font-size:15px;line-height:1.58;min-height:100vh;background:var(--paper);background-image:radial-gradient(color-mix(in srgb,var(--ink) 6%,transparent) .8px,transparent .9px);background-size:5px 5px;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none !important}
+a{color:inherit}
+h1,h2,h3,h4,p{margin:0}
+ul,ol{list-style:none;margin:0;padding:0}
+::selection{background:var(--pink);color:var(--pink-ink)}
+.skipl{position:absolute;left:16px;top:-60px;background:var(--pink);color:var(--pink-ink);padding:8px 14px;border-radius:8px;z-index:100;font-weight:800;text-decoration:none}
+.skipl:focus{top:10px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 22px 44px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(10px);border-bottom:2px solid var(--ink)}
+.nav__in{max-width:1200px;margin:0 auto;padding:0 22px;height:56px;display:flex;align-items:center;gap:10px;min-width:0}
+.nav__back{font-weight:800;text-decoration:none;font-size:14px;white-space:nowrap;letter-spacing:-.01em}
+.nav__back:hover{color:var(--pink)}
+.nav__sep{color:var(--ink-3)}
+.nav__cur{font-size:13.5px;font-weight:700;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.live{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:9.5px;font-weight:800;letter-spacing:.14em;padding:3px 7px 3px 6px;border-radius:99px;background:var(--pink);color:var(--pink-ink);white-space:nowrap;flex:none}
+.live i{width:6px;height:6px;border-radius:50%;background:currentColor;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+.nav__right{margin-left:auto;display:flex;align-items:center;gap:10px;flex:none}
+.saved{font-size:11.5px;color:var(--ink-3);font-family:var(--mono);white-space:nowrap}
+.iconbtn{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line-2);background:var(--card);display:grid;place-items:center;color:var(--ink);transition:.15s}
+.iconbtn:hover{border-color:var(--ink);transform:rotate(-8deg)}
+.iconbtn svg{width:17px;height:17px}
+[data-theme="light"] .i-sun{display:none}
+[data-theme="dark"] .i-moon{display:none}
+
+/* masthead */
+.mast{position:relative;padding:26px 0 6px;text-align:center}
+.mast__strip{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 2px;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--ink-2);text-transform:uppercase}
+.mast__title{font-family:var(--serif);font-weight:900;letter-spacing:-.04em;line-height:.9;font-size:clamp(50px,10.2vw,112px);margin:14px 0 4px;color:var(--ink);text-transform:uppercase;position:relative;display:inline-block}
+.mast__title em{font-style:italic;color:var(--pink);position:relative}
+.mast__title .dot{display:inline-block;width:.16em;height:.16em;background:var(--pink);border-radius:50%;margin-left:.04em;vertical-align:baseline}
+.mast__sub{font-size:14px;color:var(--ink-2);max-width:640px;margin:8px auto 0;word-break:keep-all}
+.mast__sub b{color:var(--ink);background:linear-gradient(transparent 58%,var(--yellow) 58%);padding:0 2px}
+.sticker{position:absolute;right:6%;top:62px;width:92px;height:92px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;text-align:center;font-family:var(--mono);font-size:9px;font-weight:800;letter-spacing:.1em;line-height:1.35;transform:rotate(11deg);box-shadow:var(--shadow-sm);border:2px solid var(--ink)}
+.sticker::before{content:"";position:absolute;inset:6px;border:1.5px dashed color-mix(in srgb,var(--paper) 60%,transparent);border-radius:50%}
+.sticker b{display:block;font-family:var(--serif);font-size:19px;letter-spacing:-.02em;color:var(--yellow)}
+@media (max-width:900px){.sticker{display:none}}
+
+/* toolbar */
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 20px;padding:10px 12px;background:var(--card);border:1.5px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink)}
+.toolbar__note{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--ink-2);min-width:0}
+.toolbar__note svg{width:15px;height:15px;flex:none}
+.toolbar__actions{display:flex;flex-wrap:wrap;gap:7px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 13px;font-size:12.5px;font-weight:700;line-height:1.2;transition:.14s;white-space:nowrap}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:2px 2px 0 var(--ink)}
+.btn:active{transform:translate(0,0);box-shadow:none}
+.btn--primary{background:var(--pink);color:var(--pink-ink);border-color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.btn--primary:hover{box-shadow:4px 4px 0 var(--ink);background:var(--pink-deep);color:#fff}
+[data-theme="dark"] .btn--primary:hover{color:var(--pink-ink)}
+.btn--pickle{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn--pickle:hover{background:var(--pink);color:var(--pink-ink)}
+.btn--wide{width:100%;padding:12px 16px;font-size:14px;border-radius:12px}
+.btn--sm{padding:6px 10px;font-size:11.5px;border-radius:8px}
+.btn--ghost{border-style:dashed;border-color:var(--line-2);box-shadow:none}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+
+/* layout */
+.layout{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:980px){.layout{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1.5px solid var(--ink);border-radius:18px;box-shadow:var(--shadow-sm);overflow:hidden}
+.card__head{display:flex;align-items:center;gap:9px;padding:14px 16px;border-bottom:1.5px solid var(--ink);background:var(--card-2)}
+.card__head .no{font-family:var(--mono);font-size:10px;font-weight:800;background:var(--ink);color:var(--paper);border-radius:5px;padding:2px 6px;letter-spacing:.06em}
+.card__head h2{font-size:15px;font-weight:800;letter-spacing:-.02em}
+.card__body{padding:16px}
+
+/* mode tabs */
+.mode-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.mode-tab{border:1.5px solid var(--ink);background:var(--card);border-radius:11px;padding:9px 8px;font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px;transition:.14s}
+.mode-tab small{font-family:var(--mono);font-size:9px;font-weight:700;color:var(--ink-3);letter-spacing:.04em}
+.mode-tab.on{background:var(--ink);color:var(--paper)}
+.mode-tab.on small{color:var(--yellow)}
+
+/* checklist */
+.q{padding:11px 0;border-bottom:1px dashed var(--line)}
+.q:first-child{padding-top:2px}
+.q:last-of-type{border-bottom:0}
+.q__lab{display:flex;gap:7px;align-items:baseline;font-size:13px;font-weight:800;margin-bottom:7px}
+.q__lab i{font-style:normal;font-family:var(--mono);font-size:10px;color:var(--pink);font-weight:800}
+.q__opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.q-opt{border:1.5px solid var(--line-2);background:var(--card);border-radius:9px;padding:7px 8px;font-size:11.5px;font-weight:600;line-height:1.3;color:var(--ink-2);text-align:left;transition:.12s;word-break:keep-all}
+.q-opt:hover{border-color:var(--ink);color:var(--ink)}
+.q-opt.on{background:var(--pink-soft);border-color:var(--pink);color:var(--ink);font-weight:800;box-shadow:inset 0 0 0 1px var(--pink)}
+[data-theme="dark"] .q-opt.on{color:var(--ink)}
+
+/* text panel */
+#textPanel textarea{width:100%;min-height:220px;resize:vertical;border:1.5px solid var(--ink);border-radius:12px;background:var(--paper);padding:12px 13px;font-size:13px;line-height:1.65;outline:none;transition:.12s}
+#textPanel textarea:focus{border-color:var(--pink);box-shadow:0 0 0 3px var(--pink-soft)}
+.text-meta{display:flex;justify-content:space-between;gap:10px;margin-top:7px;font-size:11px;color:var(--ink-3)}
+.kw-hint{margin-top:10px;display:flex;flex-wrap:wrap;gap:5px}
+.kw-hint span{font-family:var(--mono);font-size:10px;padding:3px 7px;border-radius:6px;background:var(--card-2);border:1px solid var(--line);color:var(--ink-2)}
+.gen-row{margin-top:14px}
+.gen-hint{margin-top:8px;font-size:11px;color:var(--ink-3);text-align:center}
+.mini-actions{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+
+/* right column */
+.report-col{min-width:0;display:flex;flex-direction:column;gap:14px}
+.spice-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;background:var(--card);border:1.5px solid var(--ink);border-radius:14px;box-shadow:var(--shadow-sm)}
+.spice-row__lab{font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:.12em;color:var(--ink-2);text-transform:uppercase}
+.spice-seg{display:flex;gap:6px;padding:3px;background:var(--paper-2);border-radius:11px;border:1.5px solid var(--line-2)}
+.spice-btn{border:1.5px solid transparent;background:transparent;border-radius:8px;padding:6px 11px;font-size:12px;font-weight:800;color:var(--ink-2);display:inline-flex;align-items:center;gap:4px;transition:.12s;white-space:nowrap}
+.spice-btn .fire{font-size:11px;letter-spacing:-1px}
+.spice-btn.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.spice-btn[data-spice="hot"].on{background:var(--pink);color:var(--pink-ink)}
+[data-theme="light"] .spice-btn[data-spice="hot"].on{color:#fff}
+
+/* cover */
+.cover-wrap{position:relative}
+.cover{position:relative;background:var(--card);border:2px solid var(--ink);border-radius:4px;box-shadow:10px 10px 0 var(--ink);padding:22px 24px 20px;overflow:hidden}
+.cover::before{content:"";position:absolute;inset:8px;border:1px solid var(--line-2);pointer-events:none;border-radius:1px}
+.cover > *{position:relative}
+.cover__top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.cover__top b{font-family:var(--serif);font-weight:900;font-size:13px;letter-spacing:.02em;color:var(--ink)}
+.cover__kicker{display:inline-flex;align-items:center;gap:6px;margin-top:16px;background:var(--pink);color:var(--pink-ink);font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:.1em;padding:4px 8px;border-radius:4px;transform:rotate(-1.5deg)}
+.cover__nick{font-family:var(--serif);font-weight:900;font-size:clamp(30px,4.4vw,50px);line-height:1.1;letter-spacing:-.035em;margin:10px 0 4px;word-break:keep-all;overflow-wrap:anywhere}
+.cover__nick mark{background:linear-gradient(transparent 50%,var(--yellow) 50%);color:inherit;padding:0 2px}
+.cover__band{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-top:14px;padding:14px 0;border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2)}
+.cover__score{display:flex;align-items:flex-end;gap:6px;flex:none}
+.cover__score b{font-family:var(--serif);font-weight:900;font-size:clamp(58px,9vw,88px);line-height:.82;letter-spacing:-.05em;color:var(--pink)}
+.cover__score span{font-size:11px;font-weight:700;color:var(--ink-2);padding-bottom:5px;line-height:1.25}
+.cover__score span em{display:block;font-style:normal;font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--ink-3)}
+.cover__meter{flex:1;min-width:170px;display:flex;flex-direction:column;gap:5px;padding-bottom:5px}
+.meter{height:9px;border-radius:99px;background:var(--track);border:1px solid var(--ink);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:repeating-linear-gradient(-45deg,var(--pink) 0 6px,var(--pink-deep) 6px 12px);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.meter-lab{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.06em;color:var(--ink-2)}
+.cover__summary{font-size:14.5px;line-height:1.72;font-weight:600;margin:14px 0 6px;word-break:keep-all}
+.cover__kw{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.cover__kw span{font-family:var(--mono);font-size:10px;padding:3px 7px;border:1px solid var(--ink);border-radius:99px;background:var(--yellow-soft);color:var(--ink)}
+.cover__cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,240px);gap:20px;margin-top:16px}
+@media (max-width:640px){.cover__cols{grid-template-columns:minmax(0,1fr)}}
+.sec-lab{display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:.14em;color:var(--ink-2);text-transform:uppercase;margin-bottom:8px}
+.sec-lab::before{content:"";width:16px;height:3px;background:var(--pink)}
+.points{display:flex;flex-direction:column;gap:10px}
+.points li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;font-size:13px;line-height:1.55}
+.points li b{font-family:var(--mono);font-size:10px;font-weight:800;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--paper);flex:none}
+.points li p{color:var(--ink-2);word-break:keep-all}
+.points li p strong{display:block;color:var(--ink);font-size:12.5px;font-weight:800;margin-bottom:1px}
+.ability-box{border:1.5px solid var(--ink);border-radius:10px;padding:10px 11px 6px;background:var(--paper)}
+.ability-box svg{width:100%;height:auto;display:block}
+.advice{position:relative;margin-top:16px;padding:13px 15px 13px 46px;background:var(--yellow);color:#1a1408;border:1.5px solid var(--ink);border-radius:10px;font-size:13.5px;font-weight:800;line-height:1.5;word-break:keep-all;box-shadow:4px 4px 0 var(--ink)}
+.advice::before{content:"✓";position:absolute;left:13px;top:12px;width:23px;height:23px;border-radius:50%;background:#1a1408;color:var(--yellow);display:grid;place-items:center;font-size:13px;font-weight:900}
+.advice small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.12em;font-weight:800;opacity:.65;margin-bottom:2px}
+.cover__close{margin-top:14px;font-family:var(--serif);font-style:italic;font-size:14.5px;color:var(--ink-2);text-align:center;word-break:keep-all}
+.cover__foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding-top:10px;border-top:2px solid var(--ink)}
+.cover__by{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--ink-3);line-height:1.5}
+.cover__by b{color:var(--ink)}
+.barcode{flex:none;width:96px;height:30px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 8px,var(--ink) 8px 11px,transparent 11px 13px);border:3px solid var(--card);outline:1px solid var(--ink)}
+.cover__actions{display:flex;flex-wrap:wrap;gap:8px}
+.empty-cover{background:var(--card);border:2px dashed var(--line-2);border-radius:16px;padding:46px 22px;text-align:center;color:var(--ink-2)}
+.empty-cover svg{width:54px;height:54px;margin-bottom:10px;color:var(--ink-3)}
+.empty-cover h3{font-family:var(--serif);font-size:22px;color:var(--ink);letter-spacing:-.02em;margin-bottom:5px}
+.empty-cover p{font-size:13px;max-width:340px;margin:0 auto 14px;word-break:keep-all}
+
+/* ad + footer */
+.ad-slot{height:110px;margin:26px 0 4px;display:flex;align-items:center;justify-content:center;gap:10px;border:1.5px dashed var(--line-2);border-radius:16px;background:repeating-linear-gradient(-45deg,transparent 0 10px,color-mix(in srgb,var(--ink) 4%,transparent) 10px 11px),var(--card-2);color:var(--ink-3);font-family:var(--mono);font-size:11px;letter-spacing:.08em;overflow:hidden}
+.ad-tag{font-weight:800;font-size:9.5px;border:1px solid currentColor;border-radius:4px;padding:2px 6px;letter-spacing:.12em;flex:none}
+.foot{padding:16px 4px 0;text-align:center;font-size:11.5px;color:var(--ink-3);line-height:1.8}
+.foot a{font-weight:700;text-decoration:none;border-bottom:1px solid var(--line-2)}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:99px;font-size:12.5px;font-weight:700;opacity:0;pointer-events:none;transition:.22s;z-index:80;box-shadow:var(--shadow);max-width:calc(100vw - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* pickle dialog */
+dialog.pk{border:none;padding:0;background:transparent;max-width:min(560px,calc(100vw - 24px));width:100%;margin:auto}
+dialog.pk::backdrop{background:rgba(10,6,14,.62);backdrop-filter:blur(3px)}
+.pk__in{background:var(--card);border:2px solid var(--ink);border-radius:18px;box-shadow:8px 8px 0 var(--ink);overflow:hidden;color:var(--ink)}
+.pk__head{display:flex;justify-content:space-between;gap:12px;padding:16px 18px 12px;border-bottom:1.5px solid var(--line)}
+.pk__head h3{font-size:16px;font-weight:800;letter-spacing:-.02em;margin-bottom:4px}
+.pk__head p{font-size:12px;color:var(--ink-2);line-height:1.6;word-break:keep-all}
+.pk__x{border:none;background:transparent;font-size:24px;line-height:1;color:var(--ink-3);width:32px;height:32px;border-radius:50%;flex:none}
+.pk__x:hover{background:var(--paper-2);color:var(--ink)}
+.pk__body{padding:14px 18px 18px}
+.pk textarea{width:100%;min-height:190px;border:1.5px solid var(--ink);border-radius:11px;background:var(--paper);padding:11px 12px;font-size:12px;line-height:1.62;resize:vertical;outline:none;font-family:var(--mono)}
+.pk__actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.pk__link{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:10px 13px;border:1.5px solid var(--ink);border-radius:11px;text-decoration:none;font-size:12px;background:var(--paper-2)}
+.pk__link:hover{background:var(--pink-soft)}
+.pk__link b{font-weight:800}
+
+@media (max-width:600px){
+  .wrap{padding:0 14px 36px}
+  .nav__in{padding:0 14px}
+  .saved{display:none}
+  .cover{padding:18px 15px 15px;box-shadow:6px 6px 0 var(--ink)}
+  .toolbar{padding:9px 10px}
+  .card__body{padding:13px}
+  .mast__sub{font-size:13px;padding:0 6px}
+  .toolbar__actions{width:100%}
+  .toolbar__actions .btn{flex:1 1 auto}
+}
+</style>
 </head>
 <body>
-<header class="masthead">
-  <div class="wrap masthead__in">
-    <a class="brand" href="/" aria-label="하루킷 홈"><b>harukit</b><span class="brand-dot"></span><span class="brand-kr">하루킷</span></a>
-    <nav class="nav-links" aria-label="주요 메뉴">
-      <a href="/#tools" aria-current="page">도구 24</a>
-      <a href="/#games">게임·대전</a>
-      <a href="/ideas/">아이디어 Lab</a>
-      <a href="/#trust">왜 무료인가</a>
-      <a href="/#pickle">피클 비서</a>
-      <a href="/about.html">소개</a>
-    </nav>
-    <div class="masthead__right">
-      <button class="icon-btn" type="button" data-theme-toggle aria-label="다크 모드로 보기">
+<a class="skipl" href="#main">본문으로 건너뛰기</a>
+
+<header class="nav">
+  <div class="nav__in">
+    <a class="nav__back back" href="../../">← 하루킷</a>
+    <span class="nav__sep" aria-hidden="true">/</span>
+    <span class="nav__cur">AI 비서가 본 내 팩폭 리포트</span>
+    <span class="live"><i></i>LIVE</span>
+    <div class="nav__right">
+      <span class="saved" id="savedState" aria-live="polite">자동 저장됨</span>
+      <button class="iconbtn" type="button" data-theme-toggle aria-label="다크 모드로 보기" title="테마 전환">
         <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a1 1 0 0 0-1.2-1.2A9.5 9.5 0 1 0 21.7 15.7a1 1 0 0 0-1.2-1.2Z"/></svg>
         <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
       </button>
-      <a class="btn btn--ink btn--sm" href="https://pickle.com/i/NQ3TF485" target="_blank" rel="noopener noreferrer">피클 시작하기 <span aria-hidden="true">↗</span></a>
     </div>
   </div>
-  <nav class="subnav" aria-label="간편 메뉴">
-    <a href="/#tools">도구 24</a>
-    <a href="/#games">게임·대전</a>
-    <a href="/ideas/">아이디어 Lab</a>
-    <a href="/#trust">왜 무료인가</a>
-    <a href="/#pickle">피클 비서</a>
-    <a href="/about.html">소개</a>
-    <a href="/contact.html">문의</a>
-  </nav>
 </header>
-<main>
-  <div class="wrap">
-    <nav class="crumb" aria-label="위치"> <a href="/">하루킷</a> <span>/</span> <a href="/#tools">도구 24</a> <span>/</span> <b>AI 비서가 본 내 팩폭 리포트</b></nav>
 
-    <section class="lp-hero" style="--t-bg:#ebe3ff;--t-ink:#1f1347;--t-sub:#5f4f8d;--t-accent:#6a3dff;--t-shadow:#6a3dff;--t-chip:#1f1347;--t-chip-ink:#efe9ff">
-      <div class="lp-hero__in">
-        <div class="lp-hero__copy">
-          <div class="lp-badges">
-            <span class="lp-badge">02 · 판독·AI</span>
-            <span class="lp-status">GUIDE · 웹 버전 준비 중</span>
-            <span class="lp-credit" data-credit="제작 · @dopro"><b>제작</b> @dopro</span>
-          </div>
-          <h1>AI 비서가 본 내 팩폭 리포트</h1>
-          <p class="lp-tag">내 메일·일정·지출 기록을 비서가 읽고, 솔직하지만 미워하지 않는 말투로 써 주는 한 달 생활 리포트.</p>
-          <div class="lp-hero__btns">
-            <button class="lp-btn lp-btn--solid" type="button" data-pickle="ai-roast-report">✦ 피클 비서로 자동 채우기</button><a class="lp-btn" href="https://pickle.com/i/NQ3TF485" target="_blank" rel="noopener noreferrer">피클 미니앱에서 먼저 쓰기</a>
-          </div>
-        </div>
-        <div class="lp-art" aria-hidden="true">
-          <span class="lp-art__no">02</span>
-          <div class="lp-art__tile"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 10h46v30H33l-11 10V40H9z"/><path d="M21 24c2-5 8-5 10 0 2-5 8-5 10 0"/><path d="M50 4l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="currentColor" stroke="none"/></svg></div>
-          <span class="lp-art__chip lp-art__chip--a">팩폭 지수 87</span>
-          <span class="lp-art__chip lp-art__chip--b">“구독료가 열심히 일해요”</span>
-        </div>
-      </div>
-    </section>
+<main id="main" class="wrap">
+  <section class="mast" aria-labelledby="mastTitle">
+    <div class="mast__strip"><span>하루킷 특집 · Issue No.04</span><span id="mastDate">2026.12.22</span></div>
+    <h1 class="mast__title" id="mastTitle">Roast <em>Weekly</em><span class="dot"></span></h1>
+    <p class="mast__sub">AI 비서가 본 내 팩폭 리포트 — <b>체크리스트 8문항</b>이면 오늘의 내가 표지 모델이 됩니다.</p>
+    <div class="sticker" aria-hidden="true"><span><b>팩폭</b>SOLID<br>TRUTH<br>ONLY</span></div>
+  </section>
 
-    <section class="lp-intro">
-      <span class="lp-side-t">Why this tool</span>
-      <p>가계부를 써도 왜 돈이 새는지 모를 때가 있죠. 팩폭 리포트는 내가 쌓아 둔 메일·일정·결제 기록을 <b>피클 비서가 한 달 치로 묶어 읽고</b>, ‘이번 달의 나’를 팩트로 짚어 주는 리포트예요. 비난이 아니라 회고에 가까운 잔소리라 읽고 나면 오히려 개운해집니다.</p>
-    </section>
-
-    <section aria-label="주요 기능">
-      <div class="lp-features"><div class="lp-feature"><span class="no">01</span><h3>팩폭 지수로 한눈에</h3><p>지출·일정·생활 패턴을 0~100 사이의 팩폭 지수와 키워드로 요약해, 이번 달 내가 어디서 새는지 바로 보여 줘요.</p></div><div class="lp-feature"><span class="no">02</span><h3>미워하지 않는 말투</h3><p>팩트는 그대로 두되 표현은 단호하고 다정하게. 읽고 기분이 나빠지지 않는 ‘쓴소리’를 지향해요.</p></div><div class="lp-feature"><span class="no">03</span><h3>개선 한 줄까지</h3><p>비판에서 끝나지 않고, 다음 달에 딱 하나 바꿀 수 있는 행동을 제안합니다. 리포트에는 공유용 카드도 함께 담겨요.</p></div></div>
-    </section>
-
-    <section class="lp-how">
-      <div>
-        <span class="lp-side-t">How to use</span>
-        <h2 class="lp-h2">이렇게 씁니다</h2>
-        <div class="lp-steps"><div class="lp-step"><span class="n">01</span><div><h3>피클 비서로 자동 채우기</h3><p>카드의 ‘피클 비서로 채우기’를 눌러 나온 문구를 복사해 피클 채팅에 붙여넣으면, 비서가 최근 한 달 기록을 정리해 리포트를 채워요.</p></div></div><div class="lp-step"><span class="n">02</span><div><h3>범위와 자료 확인하기</h3><p>메일·일정·지출 중 어떤 자료를 읽었는지 리포트에서 확인하고, 빼고 싶은 내용은 말로 정리해 달라고 요청하세요.</p></div></div><div class="lp-step"><span class="n">03</span><div><h3>팩폭 지수와 키워드 읽기</h3><p>이번 달의 소비 습관, 미룬 일, 시간 쓰는 패턴을 점수와 키워드로 보고 가장 아픈 한 대목을 골라요.</p></div></div><div class="lp-step"><span class="n">04</span><div><h3>개선 한 줄을 다음 달로</h3><p>마지막에 제안한 행동 하나를 다음 달 목표로 적어 두고, 다음 리포트에서 바뀐 점을 확인하세요.</p></div></div></div>
-      </div>
-      <aside class="lp-aside">
-        <div class="lp-box">
-          <h3>이런 분께 좋아요</h3>
-          <ul><li>한 달을 객관적으로 돌아보고 싶을 때</li><li>돈은 썼는데 어디에 썼는지 모르겠을 때</li><li>친구에게 웃프게 공유할 리포트가 필요할 때</li><li>읽으면 한 대 맞는 잔소리가 필요할 때</li></ul>
-        </div>
-        <div class="lp-box lp-box--tone" style="--t-bg:#ebe3ff;--t-ink:#1f1347;--t-sub:#5f4f8d;--t-accent:#6a3dff;--t-shadow:#6a3dff;--t-chip:#1f1347;--t-chip-ink:#efe9ff"><h3>피클 비서로 자동 채우기</h3><p>‘피클 비서로 자동 채우기’를 누르고 나온 문구를 복사해 피클(김비서) 채팅에 붙여넣으면, 비서가 연결된 메일·캘린더를 읽고 이 도구를 대신 채워 줍니다.</p><button class="lp-btn lp-btn--solid" type="button" data-pickle="ai-roast-report">✦ 프롬프트 복사하기</button></div>
-      </aside>
-    </section>
-
-    <div class="lp-ad-row">
-      <!-- Google AdSense 슬롯: 출시 시 .ad-slot 박스를 <ins class="adsbygoogle"> 코드로 교체 (높이 110px 고정) -->
-      <div class="ad-slot ad-slot--leader" data-ad-slot="guide-ai-roast-report" role="complementary" aria-label="광고">
-        <span class="ad-tag">AD</span> Advertisement · Google AdSense 반응형 (728×90 / 320×100)
-      </div>
+  <div class="toolbar">
+    <p class="toolbar__note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      입력한 내용은 이 브라우저(localStorage)에만 저장돼요.
+    </p>
+    <div class="toolbar__actions">
+      <button class="btn" type="button" id="sampleBtn">샘플 불러오기</button>
+      <button class="btn" type="button" id="clearBtn">비우기</button>
+      <button class="btn btn--pickle" type="button" id="pickleBtn">✦ 피클 비서로 채우기</button>
     </div>
+  </div>
 
-    <section class="lp-faq" aria-label="자주 묻는 질문">
-      <span class="lp-side-t">FAQ</span>
-      <h2 class="lp-h2">자주 묻는 질문</h2>
-      <div class="lp-faq__grid">
-        <p class="section-note">더 궁금한 점은 <a href="/contact.html" style="border-bottom:2px solid var(--accent);font-weight:700">문의 페이지</a>로 알려 주세요.</p>
-        <div><details open><summary>어떤 자료를 보고 리포트를 쓰나요?</summary><p>피클 비서가 연결된 메일·캘린더·결제 알림 등 내가 허용한 기록을 바탕으로 요약합니다. 복사한 요청 문구를 채팅에 보내기 전·후로 내용을 직접 확인할 수 있어요.</p></details><details><summary>리포트는 어디에 저장되나요?</summary><p>피클 미니앱 안의 내 공간에 저장되며, 다른 사람에게 자동으로 공개되지 않습니다.</p></details><details><summary>공유용 이미지로 저장할 수 있나요?</summary><p>네. 리포트 카드를 이미지로 저장해 SNS 스토리나 친구에게 공유할 수 있어요.</p></details><details><summary>웹에서도 바로 쓸 수 있나요?</summary><p>이 도구의 웹 버전은 준비 중입니다. 지금은 피클 미니앱에서 ‘피클 비서로 자동 채우기’로 먼저 사용할 수 있어요.</p></details></div>
+  <div class="layout">
+    <section class="card" aria-labelledby="inputTitle">
+      <div class="card__head"><span class="no">01</span><h2 id="inputTitle">진단 입력</h2></div>
+      <div class="card__body">
+        <div class="mode-tabs" role="tablist" aria-label="진단 방식">
+          <button class="mode-tab on" type="button" role="tab" id="modeCheck" aria-selected="true" data-mode="check">빠른 체크리스트 <small>8문항</small></button>
+          <button class="mode-tab" type="button" role="tab" id="modeText" aria-selected="false" data-mode="text">기록 붙여넣기 <small>TEXT</small></button>
+        </div>
+
+        <div id="checkPanel" role="tabpanel" aria-labelledby="modeCheck">
+          <div id="questionList"></div>
+        </div>
+
+        <div id="textPanel" role="tabpanel" aria-labelledby="modeText" hidden>
+          <textarea id="textInput" placeholder="예) 요즘 새벽 3시에 잠들고 아침 알람을 5개씩 맞춰요. 구독 서비스가 6개라 매달 빠져나가고, 장바구니에 담아둔 건 12개… 할 일은 많은데 시작을 못 하고 릴스만 보고 있어요. 커피로 아침을 시작하고 야식으로 하루를 마무리합니다." aria-label="최근 습관 기록 붙여넣기"></textarea>
+          <div class="text-meta"><span>자유롭게 적을수록 분석이 정확해져요</span><span id="textCount">0자</span></div>
+          <div class="kw-hint" aria-hidden="true">
+            <span>#수면</span><span>#구독</span><span>#결제</span><span>#새벽</span><span>#집중</span><span>#릴스</span><span>#야식</span><span>#커피</span>
+          </div>
+        </div>
+
+        <div class="gen-row">
+          <button class="btn btn--primary btn--wide" type="button" id="genBtn">팩폭 리포트 뽑기 →</button>
+          <p class="gen-hint" id="genHint">체크리스트에 답하면 표지가 바로 완성돼요.</p>
+        </div>
       </div>
     </section>
 
-    <section class="lp-related" aria-label="함께 쓰면 좋은 도구">
-      <span class="lp-side-t">Related tools</span>
-      <h2 class="lp-h2">함께 쓰면 좋은 도구</h2>
-      <div class="lp-rel-grid"><a class="lp-rel" href="/tools/subscription-radar/" style="--r-bg:#0b1740;--r-ink:#f3f7ff;--r-sub:#a9b8dd;--r-shadow:#4df2c4;--r-border:#0b1740"><span class="no">01 · 돈</span><h3>구독료 레이더</h3><p>정기결제·구독을 한눈에 정리하고 절약액을 계산.</p><span class="go">도구 보기 →</span></a><a class="lp-rel" href="/tools/life-receipt/" style="--r-bg:#e4d0ad;--r-ink:#2b1e10;--r-sub:#6a563c;--r-shadow:#2b1e10;--r-border:#2b1e10"><span class="no">03 · 돈</span><h3>내 인생 영수증</h3><p>이번 달의 시간과 돈을 9:16 영수증 한 장으로.</p><span class="go">도구 보기 →</span></a><a class="lp-rel" href="/tools/contract-shield/" style="--r-bg:#101113;--r-ink:#f7f3ea;--r-sub:#a5a198;--r-shadow:#ff4438;--r-border:#101113"><span class="no">05 · 판독·AI</span><h3>독소조항 판독기</h3><p>위험 조항 레드라인과 요청 초안까지.</p><span class="go">도구 보기 →</span></a></div>
-    </section>
-
-    <section class="lp-lab" aria-label="아이디어 Lab">
-      <div>
-        <span class="lp-side-t">Idea Lab — 같이 만드는 하루킷</span>
-        <h2 class="lp-h2">이런 도구의 아이디어, 누구나 낼 수 있어요.</h2>
-        <p>티켓도 코딩도 필요 없어요. 채택된 아이디어는 도구로 만들고 카드·상세 페이지에 <b>‘아이디어 제공: @피클이름’</b>을 영구 표기합니다. 수익화 포인트 리워드는 운영 정책에 따라 적립되는 커뮤니티 리워드로, <b>현재 준비 중</b>입니다.</p>
+    <section class="report-col" aria-label="팩폭 리포트 표지">
+      <div class="spice-row">
+        <span class="spice-row__lab">매운맛 강도</span>
+        <div class="spice-seg" role="radiogroup" aria-label="맛 강도 선택">
+          <button class="spice-btn on" type="button" role="radio" aria-checked="true" data-spice="mild"><span class="fire">🌶</span>순한맛</button>
+          <button class="spice-btn" type="button" role="radio" aria-checked="false" data-spice="medium"><span class="fire">🌶🌶</span>보통맛</button>
+          <button class="spice-btn" type="button" role="radio" aria-checked="false" data-spice="hot"><span class="fire">🌶🌶🌶</span>불닭맛</button>
+        </div>
       </div>
-      <a class="lp-btn" href="/ideas/">아이디어 Lab 가기 <span aria-hidden="true">→</span></a>
-    </section>
 
-    <section class="lp-cta">
-      <div>
-        <h2>이 도구는 <em>피클 미니앱</em>에서 지금 쓸 수 있어요.</h2>
-        <p>웹 버전은 순차 공개 중입니다. 지금은 ‘피클 비서로 자동 채우기’로 프롬프트를 복사해 피클 채팅에 붙여넣으면 바로 사용할 수 있어요.</p>
+      <div class="empty-cover" id="coverEmpty">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="8" width="44" height="48" rx="4"/><path d="M18 18h28M18 26h20M18 34h28M18 42h14"/><circle cx="43" cy="44" r="6"/></svg>
+        <h3>아직 표지가 비었어요</h3>
+        <p>왼쪽 체크리스트에 답하거나 기록을 붙여넣고 <b>‘팩폭 리포트 뽑기’</b>를 눌러 보세요. 샘플로 먼저 구경해도 좋아요.</p>
+        <button class="btn btn--primary" type="button" id="emptySampleBtn">샘플로 표지 만들기</button>
       </div>
-      <button class="lp-btn" type="button" data-pickle="ai-roast-report">✦ 피클 비서로 채우기</button>
+
+      <div id="coverWrap" hidden>
+        <article class="cover" id="cover" aria-labelledby="coverNick">
+          <div class="cover__top">
+            <b>THE ROAST WEEKLY</b>
+            <span id="coverIssue">NO.04 · <span id="coverDate">2026.12.22</span></span>
+          </div>
+          <span class="cover__kicker">AI 비서가 본 내 팩폭 리포트</span>
+          <h2 class="cover__nick" id="coverNick">—</h2>
+
+          <div class="cover__band">
+            <div class="cover__score">
+              <b id="coverIndex">0</b>
+              <span><em>ROAST INDEX / 100</em>팩폭 지수<br><span id="coverBandTxt">한 줄 평</span></span>
+            </div>
+            <div class="cover__meter">
+              <div class="meter-lab"><span>순한맛</span><span>불닭맛</span></div>
+              <div class="meter" role="img" aria-label="팩폭 지수 게이지"><i id="coverMeter"></i></div>
+            </div>
+          </div>
+
+          <p class="cover__summary" id="coverSummary"></p>
+          <div class="cover__kw" id="coverKeywordRow" hidden></div>
+
+          <div class="cover__cols">
+            <div>
+              <div class="sec-lab">Fact Check · 팩폭 4줄</div>
+              <ul class="points" id="coverPoints"></ul>
+            </div>
+            <div>
+              <div class="sec-lab">Ability · 능력치</div>
+              <div class="ability-box" id="abilityBox"><svg id="abilitySvg" viewBox="0 0 300 176" role="img" aria-label="능력치 바"></svg></div>
+            </div>
+          </div>
+
+          <div class="advice"><small>이번 주 개선 한 줄</small><span id="coverAdvice"></span></div>
+          <p class="cover__close" id="coverClose"></p>
+
+          <div class="cover__foot">
+            <div class="cover__by">REPORT BY <b>김비서</b> · 하루킷 LAB<br>입력 내용은 이 브라우저에만 저장됩니다</div>
+            <div class="barcode" aria-hidden="true"></div>
+          </div>
+        </article>
+
+        <div class="cover__actions" style="margin-top:16px">
+          <button class="btn btn--primary" type="button" id="copyTextBtn">리포트 텍스트 복사</button>
+          <button class="btn" type="button" id="copyCardBtn">공유 카드 문구 복사</button>
+          <button class="btn" type="button" id="savePngBtn">표지 카드 PNG 저장</button>
+        </div>
+      </div>
+
+      <section class="ad-slot" data-ad-slot="live-ai-roast-report" role="complementary" aria-label="광고">
+        <span class="ad-tag">AD</span>
+        <span>광고 슬롯 · 110px</span>
+      </section>
+
+      <footer class="foot">
+        <p>입력한 내용은 서버로 전송되지 않고 이 브라우저에만 저장됩니다.</p>
+        <p><a href="../../">← 하루킷 도구 모음으로 돌아가기</a></p>
+      </footer>
     </section>
   </div>
 </main>
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <a class="brand" href="/"><b>harukit</b><span class="brand-dot"></span><span class="brand-kr">하루킷</span></a>
-        <p>하루의 잔머리를 도구로 만듭니다. 돈·일정·일상·게임까지 24가지 도구를 가입 없이 브라우저에서 바로. 아이디어를 나누고 함께 키우는 커뮤니티 공간.</p>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<dialog class="pk" id="pickleDialog" aria-labelledby="pkTitle">
+  <div class="pk__in">
+    <div class="pk__head">
+      <div>
+        <h3 id="pkTitle">팩폭 리포트를 피클 비서로 채우기</h3>
+        <p>아래 문구를 복사해 피클(김비서) 채팅에 붙여넣으면, 비서가 최근 한 달 기록을 훑어 팩폭 리포트 재료를 정리해 줘요. 복사한 내용은 내가 확인한 뒤에 보내요.</p>
       </div>
-      <div class="footer-col">
-        <h4>Tools</h4>
-        <ul>
-          <li><a href="/tools/subscription-radar/">숨은 구독료 레이더</a></li>
-          <li><a href="/tools/life-receipt/">내 인생 영수증</a></li>
-          <li><a href="/tools/contract-shield/">독소조항 판독기</a></li>
-          <li><a href="/tools/travel-split/">여행 경비 정산기</a></li>
-        </ul>
+      <button class="pk__x" type="button" id="pkCloseBtn" aria-label="닫기">×</button>
+    </div>
+    <div class="pk__body">
+      <textarea id="pkText" readonly aria-label="피클 비서 프롬프트"></textarea>
+      <div class="pk__actions">
+        <button class="btn btn--primary" type="button" id="pkCopyBtn">프롬프트 복사</button>
+        <button class="btn" type="button" id="pkCloseBtn2">닫기</button>
       </div>
-      <div class="footer-col">
-        <h4>More Tools</h4>
-        <ul>
-          <li><a href="/tools/pickle-arena/">피클 비서 아레나</a></li>
-          <li><a href="/tools/war-hero/">전쟁히어로</a></li>
-          <li><a href="/tools/pickle-language-school/">피클 전화어학당</a></li>
-          <li><a href="/tools/tour-board/">투어 일정·안내 보드</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>harukit</h4>
-        <ul>
-          <li><a href="/ideas/">아이디어 Lab</a></li>
-          <li><a href="/#games">게임·대전 아레나</a></li>
-          <li><a href="/about.html">소개</a></li>
-          <li><a href="/contact.html">문의</a></li>
-          <li><a href="/privacy.html">개인정보처리방침</a></li>
-          <li><a href="/terms.html">이용약관</a></li>
-          <li><a href="https://pickle.com/i/NQ3TF485" target="_blank" rel="noopener noreferrer">피클 무료 가입 ↗</a></li>
-        </ul>
-      </div>
+      <a class="pk__link" href="https://pickle.com/i/NQ3TF485" target="_blank" rel="noopener noreferrer">
+        <span><b>피클이 처음이에요?</b> 가입 링크로 시작하기</span>
+        <span aria-hidden="true">↗</span>
+      </a>
     </div>
   </div>
-  <div class="footer-giant" aria-hidden="true">harukit<span>.</span></div>
-  <div class="wrap">
-    <div class="footer-legal">
-      <span>© 2026 harukit. All rights reserved.</span>
-      <span>Made for the everyday.</span>
-      <span class="sep">harukit.kr</span>
-    </div>
-  </div>
-</footer>
-<script src="/assets/js/base.js"></script>
+</dialog>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(s,r){ return (r||document).querySelector(s); };
+  var $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+  var KEY = 'harukit:ai-roast-report:v1';
+
+  function load(){ try{ var raw = localStorage.getItem(KEY); return raw ? JSON.parse(raw) : null; }catch(e){ return null; } }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); flashSaved(); }catch(e){} }
+  var savedTimer = null;
+  function flashSaved(){
+    var el = $('#savedState'); if(!el) return;
+    el.textContent = '저장됨 ✓';
+    clearTimeout(savedTimer);
+    savedTimer = setTimeout(function(){ el.textContent = '자동 저장됨'; }, 1400);
+  }
+  var toastTimer = null;
+  function toast(msg){
+    var el = $('#toast'); el.textContent = msg; el.classList.add('on');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function(){ el.classList.remove('on'); }, 2300);
+  }
+  function copyText(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text).then(function(){ return true; }).catch(function(){ return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  function legacyCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    var ok = false; try{ ok = document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta); return ok;
+  }
+
+  /* ── theme ── */
+  function initTheme(){
+    $$('[data-theme-toggle]').forEach(function(btn){
+      btn.setAttribute('aria-label', document.documentElement.getAttribute('data-theme') === 'dark' ? '라이트 모드로 보기' : '다크 모드로 보기');
+      btn.addEventListener('click', function(){
+        var cur = document.documentElement.getAttribute('data-theme');
+        var nxt = cur === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', nxt);
+        try{ localStorage.setItem('harukit:theme', nxt); }catch(e){}
+        btn.setAttribute('aria-label', nxt === 'dark' ? '라이트 모드로 보기' : '다크 모드로 보기');
+      });
+    });
+  }
+
+  /* ── date ── */
+  function todayISO(){ var d = new Date(); return d.getFullYear() + '.' + String(d.getMonth()+1).padStart(2,'0') + '.' + String(d.getDate()).padStart(2,'0'); }
+  function todayKOR(){ var d = new Date(); var w = ['일','월','화','수','목','금','토'][d.getDay()]; return d.getFullYear() + '년 ' + (d.getMonth()+1) + '월 ' + d.getDate() + '일 (' + w + ')'; }
+
+  /* ── questions ── */
+  var QUESTIONS = [
+    { cat:'sleep', q:'잠드는 시각', opts:['밤 11시 전', '12시~1시', '새벽 2~3시', '해 뜰 때쯤'] },
+    { cat:'sleep', q:'아침 알람', opts:['한 번에 기상', '스누즈 1~2번', '알람 5개 이상', '알람 소리를 못 들어요'] },
+    { cat:'spend', q:'충동구매', opts:['거의 안 해요', '가끔', '장바구니에 10개 쌓아둠', '결제 후 후회·취소 반복'] },
+    { cat:'spend', q:'구독 서비스', opts:['0~1개', '2~3개', '4~6개', '뭐가 있는지 안 셈'] },
+    { cat:'focus', q:'하루 집중 시간', opts:['4시간 이상', '2~3시간', '1시간도 버거움', '시작을 못 해요'] },
+    { cat:'focus', q:'스마트폰 사용', opts:['2시간 이하', '3~4시간', '5~6시간', '손에 들고 잠듦'] },
+    { cat:'routine', q:'할 일 처리', opts:['오늘 할 일 오늘 끝', '조금씩 밀림', '메모만 하고 안 함', '마감 전날 몰아서'] },
+    { cat:'routine', q:'식사·커피', opts:['규칙적으로 챙김', '커피로 시작', '끼니 거르곤 함', '편의점 야식이 한 끼'] }
+  ];
+  var CAT_LABEL = { sleep:'수면', spend:'소비', focus:'집중', routine:'루틴' };
+  var CAT_FULL = { sleep:'수면', spend:'소비 절제력', focus:'집중력', routine:'생활 루틴' };
+  var CAT_COLOR = { sleep:'var(--c-sleep)', spend:'var(--c-spend)', focus:'var(--c-focus)', routine:'var(--c-routine)' };
+
+  /* ── copy deck: [low, mid, high] ── */
+  var COPY = {
+    mild: {
+      nick: ['아침형 자기관리 모범생', '느긋한 균형 잡힌 생활인', '일단 해보는 열정 러너'],
+      summary: [
+        '스스로를 잘 돌보고 있어요. 굳이 팩폭할 게 없어서 오늘은 칭찬으로 대신할게요.',
+        '잘하고 있는데 가끔 페이스가 흔들려요. 그 ‘가끔’만 잡으면 충분해요.',
+        '하고 싶은 건 많은데 몸이 따라가는 속도가 조금 느린 타입이에요. 하나만 골라도 충분히 잘해요.'
+      ],
+      sleep: [
+        '잠드는 시간이 일정해요. 이 리듬이 최고의 피부 관리예요.',
+        '조금만 더 일찍 눕자고 스스로에게 다정하게 말해 주세요.',
+        '밤의 당신은 너무 바빠요. 잠도 할 일 목록에 넣어 주세요.'
+      ],
+      spend: [
+        '지출 흐름이 깔끔해요. 현명한 소비 습관 그대로 가요.',
+        '작은 지출이 모이는 시기예요. 하루 한 번만 확인해도 좋아요.',
+        '오늘 산 것들이 다 필요해 보이나요? 장바구니와 하루만 이별해 봐요.'
+      ],
+      focus: [
+        '집중 시간이 넉넉해요. 지금의 작업 리듬을 기록해 두면 좋아요.',
+        '집중이 살짝 흐트러질 땐 스마트폰을 잠시 멀리 둬 보세요.',
+        '할 일이 많아서 시작을 못 하는 거예요. 가장 작은 것 하나만 골라 보세요.'
+      ],
+      routine: [
+        '식사와 할 일 리듬이 안정적이에요. 이대로만 가도 좋아요.',
+        '커피 대신 물 한 잔, 야식 대신 일찍 잠. 딱 이 두 가지만요.',
+        '몸이 보내는 신호를 조금만 들어 주세요. 오늘은 제때 밥 한 끼 꼭 챙겨요.'
+      ],
+      advice: ['주 1회 ‘아무것도 안 한 시간’을 일정에 적어 두기', '자기 전 30분만 화면 끄기', '오늘 우선순위 딱 1개만 정하고 나머지는 내일로 넘기기'],
+      close: ['이번 주도 아주 잘하고 있어요. 그대로만 가요!', '작은 습관 하나만 바꿔도 다음 주 표지가 달라져요.', '당신의 열정은 이미 만점이에요. 이제 쉼을 조금 더해요.']
+    },
+    medium: {
+      nick: ['계획표대로 사는 안정형', '밤도 길고 장바구니도 긴 편안남', '새벽 4시 ‘다 만들자’ 폭주 기관차'],
+      summary: [
+        '큰 구멍 없이 잘 굴러가요. 나사 하나만 조이면 끝이에요.',
+        '본인도 아는 그 습관, 비서도 압니다. 오늘 한 번만 이겨 보세요.',
+        '배터리는 10%인데 하려는 건 110%. 당신은 ‘멈추기’가 제일 어려운 사람이에요.'
+      ],
+      sleep: [
+        '수면 시간은 합격점. 다만 주말에 몰아자지는 건 함정이에요.',
+        '새벽 1시 이후의 당신은 오늘보다 내일을 더 피곤하게 만들어요.',
+        '‘조금만 더’ 하다가 해가 뜨는 패턴, 수면 부채가 이미 카드값만큼 쌓였어요.'
+      ],
+      spend: [
+        '소비는 얌전한 편. 구독 하나 정도가 조용히 밥값을 먹을 뿐이에요.',
+        '필요한 건 맞는데 ‘오늘 안 사면 손해’라는 문구에 약해요.',
+        '장바구니에 담아 둔 건 위시리스트가 아니라 유령 목록이에요. 구독료는 당신보다 열심히 일해요.'
+      ],
+      focus: [
+        '집중 시간은 있는데, 책상 정리로 그 시간을 다 써 버려요.',
+        '할 일 목록은 12개, 오늘 시작한 건 2개. 나머지 10개가 서로 얼굴만 봐요.',
+        '프로젝트를 동시에 5개씩 여는 편이죠. 시작은 빠르고 마무리는 늘 ‘다음 주’예요.'
+      ],
+      routine: [
+        '식사는 챙기지만 커피는 물처럼 마시는 편이에요.',
+        '야식과 아침 알람의 전쟁은 매일 반복돼요.',
+        '끼니는 커피로 대신, 잠은 알람으로 대신. 몸은 이미 항의서를 썼어요.'
+      ],
+      advice: ['구독 서비스 1개 정리하기', '자정이 지나면 장바구니 열지 않기', '이번 주 새 프로젝트는 동결, 진행 중인 것 하나만 끝내기'],
+      close: ['이 정도면 상위 10%. 딱 하나만 다듬어요.', '팩트는 어른스럽게 받아들이고, 오늘 하나만 바꿔요.', '미워서 하는 말 아니에요. 당신이 웃으면 저도 웃어요.']
+    },
+    hot: {
+      nick: ['꼰대 소리 듣기 전에 완벽한 모범생', '알람 없으면 세상이 멈추는 프로크래스티네이터', '오타는 5개, 프로젝트는 11개 동시에 굴리는 불도저'],
+      summary: [
+        '팩폭을 부탁했는데 할 말이 없어서 억지로 찾았어요. 습관이 너무 성실해서 미안할 정도예요.',
+        '‘내일의 나’에게 지금 일을 다 넘기고 있죠? 내일의 당신이 다 받아 줄 거라고 믿어요?',
+        '당신은 아이디어 발전소, 실행은 외주. 새벽 4시에 ‘다 만들자’고 하고 아침 9시에 ‘왜 만들었지’라고 묻죠.'
+      ],
+      sleep: [
+        '밤 11시에 자는 분께 불닭은 과해요. 매운맛 대신 칭찬으로 대신합니다.',
+        '‘딱 10분만’ 유튜브가 3시간이 되는 건 시간 감각이 아니라 의지력 문제예요.',
+        '알람 5개는 너를 깨우지 못해. 알람이 너보다 먼저 지쳐서 꺼질 뻔했어요.'
+      ],
+      spend: [
+        '지출 기록이 성실해서 팩폭할 거리가 없네요. 다음엔 좀 흥청망청하고 오세요.',
+        '‘필요한 거야’라고 스스로를 세뇌하는 재주가 있어요. 영수증이 증인입니다.',
+        '구독 현황을 세어본 적이 없다고요? 지갑이 대신 세고 있어요. 매달 조용히 빠져나가는 금액이 커피 10잔은 우습죠.'
+      ],
+      focus: [
+        '집중 못 한다고 했는데 오늘 한 일을 보니 그저 과로였네요.',
+        '해야 할 일은 많은데 ‘책상부터 정리하고’로 오전을 시작했죠? 책상은 정리됐고 할 일은 그대로예요.',
+        '할 일을 10개 주면 10개를 시작하고 0개를 끝내는 재주. 완료율은 늘 ‘다음 주’에 업데이트돼요.'
+      ],
+      routine: [
+        '규칙적인 식사·수면이라니… 이 정도면 불닭이 아니라 생강차 드세요.',
+        '야식은 위로가 아니라 관세예요. 아침에는 그 관세를 내고 있죠.',
+        '커피는 혈액 성분, 편의점 야식은 주식. 몸이 아직 퇴사하지 않았으니 다행이에요.'
+      ],
+      advice: ['오늘 한 가지 ‘기분 전환’ 지출 해보기', '자정 지나면 폰은 충전기 옆에 두기', '오늘 새로 시작하지 말고, 굴러가는 것 중 하나만 ‘완료’ 버튼 누르기'],
+      close: ['너무 모범적이면 팩폭이 안 된대요. 오늘은 맛있는 거 드세요.', '매운 소리였지만 근거는 팩트예요. 오늘 밤 1시 전에 자면 제가 이 글을 지워요.', '매웠죠? 그 손으로 앉아서 잠을 자면 내일의 당신이 조금 다를 거예요.']
+    }
+  };
+  var BAND_TXT = ['순한 편이에요', '중간은 가요', '매운 편이에요'];
+  var SPICE_LABEL = { mild:'순한맛', medium:'보통맛', hot:'불닭맛' };
+
+  var KEYWORDS = {
+    sleep: ['잠','수면','새벽','밤샘','불면','알람','졸','늦잠','카페인','침대'],
+    spend: ['구독','결제','지출','쇼핑','장바구니','할인','쿠팡','배달','커피','지름','카드값','환불','취소','무료배송'],
+    focus: ['작업','프로젝트','집중','딴짓','유튜브','릴스','스레드','폰','핸드폰','휴대폰','미루','시작','할 일','메모'],
+    routine: ['야식','식사','끼니','운동','아침','출근','마감','계획','편의점','물','밥']
+  };
+
+  function freshState(){
+    return { mode:'check', answers:[null,null,null,null,null,null,null,null], text:'', spice:'mild', report:null };
+  }
+  var state = load() || freshState();
+  if(!state.answers || state.answers.length !== QUESTIONS.length) state.answers = [null,null,null,null,null,null,null,null];
+
+  /* ── build questions ── */
+  function buildQuestions(){
+    var wrap = $('#questionList'); wrap.innerHTML = '';
+    QUESTIONS.forEach(function(item, qi){
+      var div = document.createElement('div'); div.className = 'q';
+      var lab = document.createElement('div'); lab.className = 'q__lab';
+      lab.innerHTML = '<i>Q' + (qi+1) + '</i><span>' + item.q + '</span>';
+      var opts = document.createElement('div'); opts.className = 'q__opts';
+      item.opts.forEach(function(txt, oi){
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'q-opt'; b.dataset.q = qi; b.dataset.opt = oi;
+        b.textContent = txt;
+        if(state.answers[qi] === oi) b.classList.add('on');
+        b.addEventListener('click', function(){
+          state.answers[qi] = oi;
+          $$('.q-opt[data-q="' + qi + '"]').forEach(function(x){ x.classList.toggle('on', x === b); });
+          state.report = null; save();
+          var done = state.answers.filter(function(a){ return a !== null; }).length;
+          $('#genHint').textContent = done === QUESTIONS.length ? '8문항 완료! ‘팩폭 리포트 뽑기’를 눌러 주세요.' : (done + '/8 문항 답변 완료');
+        });
+        opts.appendChild(b);
+      });
+      div.appendChild(lab); div.appendChild(opts); wrap.appendChild(div);
+    });
+  }
+
+  function optionScore(oi){ return [0, 4, 7, 10][oi]; }
+
+  function analyzeChecklist(){
+    if(state.answers.some(function(a){ return a === null; })) return null;
+    var sums = { sleep:0, spend:0, focus:0, routine:0 }, cnt = { sleep:0, spend:0, focus:0, routine:0 };
+    QUESTIONS.forEach(function(item, qi){
+      var s = optionScore(state.answers[qi]);
+      sums[item.cat] += s; cnt[item.cat]++;
+    });
+    var scores = {};
+    Object.keys(sums).forEach(function(k){ scores[k] = Math.round(sums[k] / cnt[k] * 10); });
+    var roster = Math.round((scores.sleep + scores.spend + scores.focus + scores.routine) / 4);
+    return { index: clamp(roster, 0, 100), metrics: scores, mode:'check', keywords: [] };
+  }
+
+  function analyzeText(){
+    var text = (state.text || '').trim();
+    if(text.length < 12) return null;
+    var scores = {}, keywords = [];
+    Object.keys(KEYWORDS).forEach(function(cat){
+      var words = KEYWORDS[cat], hits = 0;
+      words.forEach(function(w){
+        var re = new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g');
+        var m = text.match(re);
+        if(m){ hits += m.length; keywords.push({ word:w, count:m.length, cat:cat }); }
+      });
+      scores[cat] = hits === 0 ? 40 : clamp(20 + hits * 11, 20, 96);
+    });
+    keywords.sort(function(a,b){ return b.count - a.count; });
+    keywords = keywords.slice(0, 7);
+    var roster = Math.round((scores.sleep + scores.spend + scores.focus + scores.routine) / 4);
+    // 글 분량 보정: 너무 짧으면 약간 보수적으로
+    if(text.length < 60) roster = Math.round(roster * 0.9);
+    return { index: clamp(roster, 0, 100), metrics: scores, mode:'text', keywords: keywords };
+  }
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  function bandOf(index){ return index <= 33 ? 0 : (index <= 66 ? 1 : 2); }
+
+  /* ── render ── */
+  function render(){
+    document.documentElement.setAttribute('data-theme', document.documentElement.getAttribute('data-theme') || 'light');
+    $('#mastDate').textContent = todayISO();
+    $('#coverDate').textContent = todayISO();
+
+    // mode tabs
+    $$('.mode-tab').forEach(function(t){ var on = t.dataset.mode === state.mode; t.classList.toggle('on', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); });
+    $('#checkPanel').hidden = state.mode !== 'check';
+    $('#textPanel').hidden = state.mode !== 'text';
+    $('#textInput').value = state.text || '';
+    $('#textCount').textContent = (state.text || '').length + '자';
+
+    // spice
+    $$('.spice-btn').forEach(function(b){ var on = b.dataset.spice === state.spice; b.classList.toggle('on', on); b.setAttribute('aria-checked', on ? 'true' : 'false'); });
+
+    var hasReport = !!state.report;
+    $('#coverEmpty').hidden = hasReport;
+    $('#coverWrap').hidden = !hasReport;
+    if(!hasReport){ $('#genHint').textContent = state.mode === 'check' ? '체크리스트 8문항에 답하면 표지가 완성돼요.' : '기록을 붙여넣고 버튼을 누르면 표지가 완성돼요.'; return; }
+
+    var r = state.report;
+    var band = bandOf(r.index);
+    var spice = state.spice;
+    var c = COPY[spice];
+    var nick = c.nick[band];
+    $('#coverNick').textContent = nick;
+    $('#coverIndex').textContent = r.index;
+    $('#coverBandTxt').textContent = BAND_TXT[band] + ' · ' + SPICE_LABEL[spice];
+    $('#coverMeter').style.width = Math.max(4, r.index) + '%';
+    $('#coverSummary').textContent = c.summary[band];
+
+    // keywords
+    var kwRow = $('#coverKeywordRow');
+    if(r.mode === 'text' && r.keywords && r.keywords.length){
+      kwRow.hidden = false; kwRow.innerHTML = '';
+      r.keywords.slice(0, 6).forEach(function(k){
+        var s = document.createElement('span'); s.textContent = '#' + k.word + ' ×' + k.count; kwRow.appendChild(s);
+      });
+    } else if(r.mode === 'text'){
+      kwRow.hidden = false; kwRow.innerHTML = '<span>#특별한 키워드가 안 잡혔어요 — 조금 더 자세히 적어보세요</span>';
+    } else { kwRow.hidden = true; kwRow.innerHTML = ''; }
+
+    // points
+    var points = $('#coverPoints'); points.innerHTML = '';
+    ['sleep','spend','focus','routine'].forEach(function(cat, i){
+      var li = document.createElement('li');
+      var txt = c[cat][band];
+      li.innerHTML = '<b>' + String(i+1).padStart(2,'0') + '</b><p><strong>' + CAT_LABEL[cat] + '</strong>' + esc(txt) + '</p>';
+      points.appendChild(li);
+    });
+
+    // advice & close
+    $('#coverAdvice').textContent = c.advice[band];
+    $('#coverClose').textContent = '“' + c.close[band] + '”';
+
+    renderAbility(r.metrics);
+  }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(ch){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[ch]; }); }
+
+  function ability(m){
+    // m: roast score 0..100 (높을수록 팩폭감) → ability = 100 - score
+    return {
+      sleep: clamp(100 - m.sleep, 4, 100),
+      spend: clamp(100 - m.spend, 4, 100),
+      focus: clamp(100 - m.focus, 4, 100),
+      routine: clamp(100 - m.routine, 4, 100)
+    };
+  }
+
+  function renderAbility(metrics){
+    var ab = ability(metrics);
+    var svg = $('#abilitySvg');
+    var keys = ['focus','sleep','spend','routine'];
+    var W = 300, rowH = 42, top = 8, barX = 0, barW = 300;
+    var parts = ['<rect x="0" y="0" width="300" height="176" fill="none"/>'];
+    keys.forEach(function(k, i){
+      var y = top + i * rowH;
+      var v = ab[k];
+      var fillW = Math.max(8, Math.round(barW * v / 100));
+      parts.push(
+        '<g class="ability-bar" data-key="' + k + '">' +
+          '<text x="0" y="' + (y + 11) + '" font-size="11" font-weight="800" fill="var(--ink)" font-family="Pretendard, Noto Sans KR, sans-serif">' + CAT_FULL[k] + '</text>' +
+          '<text x="300" y="' + (y + 11) + '" text-anchor="end" font-size="11" font-weight="800" fill="' + CAT_COLOR[k] + '" font-family="ui-monospace, Menlo, monospace">' + v + '</text>' +
+          '<rect x="0" y="' + (y + 18) + '" width="300" height="12" rx="6" fill="var(--track)" stroke="var(--line-2)" stroke-width="1"/>' +
+          '<rect class="bar-fill" x="0" y="' + (y + 18) + '" width="' + fillW + '" height="12" rx="6" fill="' + CAT_COLOR[k] + '"/>' +
+          '<circle cx="' + Math.min(294, Math.max(6, fillW)) + '" cy="' + (y + 24) + '" r="4.5" fill="var(--card)" stroke="var(--ink)" stroke-width="1.6"/>' +
+        '</g>'
+      );
+    });
+    svg.innerHTML = parts.join('');
+    svg.setAttribute('aria-label', '능력치 바 — 집중력 ' + ab.focus + ', 수면 ' + ab.sleep + ', 소비 절제력 ' + ab.spend + ', 생활 루틴 ' + ab.routine);
+  }
+
+  /* ── report text ── */
+  function buildReportText(){
+    var r = state.report; if(!r) return '';
+    var band = bandOf(r.index), c = COPY[state.spice];
+    var ab = ability(r.metrics);
+    function bar(v){ var n = Math.round(v / 10); return '■'.repeat(n) + '□'.repeat(10 - n); }
+    var lines = [];
+    lines.push('━━ THE ROAST WEEKLY · NO.04 · ' + todayISO() + ' ━━');
+    lines.push('AI 비서가 본 내 팩폭 리포트 [' + SPICE_LABEL[state.spice] + ']');
+    lines.push('');
+    lines.push('“' + c.nick[band] + '”');
+    lines.push('팩폭 지수 ' + r.index + '/100 — ' + BAND_TXT[band]);
+    lines.push('');
+    lines.push('◆ 능력치');
+    lines.push('집중력 ' + ab.focus + ' ' + bar(ab.focus));
+    lines.push('수면 ' + ab.sleep + ' ' + bar(ab.sleep));
+    lines.push('소비 절제력 ' + ab.spend + ' ' + bar(ab.spend));
+    lines.push('생활 루틴 ' + ab.routine + ' ' + bar(ab.routine));
+    lines.push('');
+    lines.push('◆ 팩폭 4줄');
+    lines.push('1. [수면] ' + c.sleep[band]);
+    lines.push('2. [소비] ' + c.spend[band]);
+    lines.push('3. [집중] ' + c.focus[band]);
+    lines.push('4. [루틴] ' + c.routine[band]);
+    lines.push('');
+    lines.push('◆ 이번 주 개선 한 줄');
+    lines.push(c.advice[band]);
+    lines.push('');
+    lines.push('“' + c.close[band] + '”');
+    lines.push('— 하루킷 · THE ROAST WEEKLY');
+    return lines.join('\n');
+  }
+  function buildCardText(){
+    var r = state.report; if(!r) return '';
+    var band = bandOf(r.index), c = COPY[state.spice];
+    return '팩폭 지수 ' + r.index + '/100 [' + SPICE_LABEL[state.spice] + ']\n“' + c.nick[band] + '”\n' + c.summary[band] + '\n— 하루킷 · AI 비서가 본 내 팩폭 리포트';
+  }
+
+  /* ── PNG cover card ── */
+  function downloadCoverPNG(){
+    var r = state.report; if(!r) return;
+    try{
+      var band = bandOf(r.index), c = COPY[state.spice], ab = ability(r.metrics);
+      var W = 1080, H = 1350, cv = document.createElement('canvas');
+      cv.width = W; cv.height = H;
+      var x = cv.getContext('2d');
+      x.fillStyle = '#fbf5ea'; x.fillRect(0,0,W,H);
+      x.fillStyle = '#111014'; x.fillRect(0,0,W,112);
+      x.fillStyle = '#ffe14d'; x.font = '900 50px Georgia, "Noto Serif CJK KR", serif'; x.textBaseline = 'middle';
+      x.fillText('ROAST', 52, 60);
+      x.fillStyle = '#ff2e63'; x.fillText('WEEKLY', 250, 60);
+      x.fillStyle = '#fbf5ea'; x.font = '700 20px ui-monospace, Menlo, monospace'; x.textAlign = 'right';
+      x.fillText('NO.04 · ' + todayISO(), W - 52, 60); x.textAlign = 'left';
+      x.fillStyle = '#ff2e63'; x.fillRect(52, 152, 330, 46);
+      x.fillStyle = '#fff'; x.font = '800 20px "Noto Sans CJK KR", sans-serif'; x.fillText('AI 비서가 본 내 팩폭 리포트 · ' + SPICE_LABEL[state.spice], 66, 176);
+      // nickname (wrap)
+      x.fillStyle = '#111014'; x.font = '900 64px "Noto Serif CJK KR", Georgia, serif';
+      var words = c.nick[band].split(' '), line = '', ly = 268, maxW = W - 104;
+      words.forEach(function(w){
+        var test = line ? line + ' ' + w : w;
+        if(x.measureText(test).width > maxW && line){ x.fillText(line, 52, ly); ly += 76; line = w; } else { line = test; }
+      });
+      if(line) x.fillText(line, 52, ly);
+      // score
+      x.fillStyle = '#ff2e63'; x.font = '900 190px Georgia, serif'; x.fillText(String(r.index), 52, ly + 150);
+      x.fillStyle = '#111014'; x.font = '800 30px "Noto Sans CJK KR", sans-serif';
+      x.fillText('팩폭 지수 / 100', 52 + x.measureText(String(r.index)).width * 0 + 300, ly + 120);
+      x.fillStyle = '#4c4753'; x.font = '600 24px "Noto Sans CJK KR", sans-serif';
+      x.fillText(BAND_TXT[band], 352, ly + 160);
+      // summary
+      x.fillStyle = '#111014'; x.font = '700 30px "Noto Sans CJK KR", sans-serif';
+      wrapCanvas(x, c.summary[band], 52, ly + 268, maxW, 42);
+      // points
+      var py = ly + 380;
+      x.fillStyle = '#111014'; x.fillRect(52, py - 30, 28, 5);
+      x.font = '800 22px ui-monospace, Menlo, monospace'; x.fillText('FACT CHECK', 92, py - 28);
+      py += 34;
+      ['sleep','spend','focus','routine'].forEach(function(k, i){
+        x.fillStyle = '#111014'; x.font = '800 26px "Noto Sans CJK KR", sans-serif';
+        x.fillText((i+1) + '. [' + CAT_LABEL[k] + ']', 52, py);
+        x.fillStyle = '#4c4753'; x.font = '600 24px "Noto Sans CJK KR", sans-serif';
+        var y2 = wrapCanvas(x, c[k][band], 200, py, W - 252, 34);
+        py = Math.max(py + 44, y2 + 14);
+      });
+      // advice
+      x.fillStyle = '#ffe14d'; x.fillRect(52, H - 190, W - 104, 96);
+      x.strokeStyle = '#111014'; x.lineWidth = 3; x.strokeRect(52, H - 190, W - 104, 96);
+      x.fillStyle = '#1a1408'; x.font = '800 26px "Noto Sans CJK KR", sans-serif';
+      x.fillText('이번 주 개선 한 줄', 76, H - 158);
+      x.font = '700 24px "Noto Sans CJK KR", sans-serif';
+      x.fillText(c.advice[band], 76, H - 120);
+      x.fillStyle = '#8b8491'; x.font = '600 20px ui-monospace, Menlo, monospace';
+      x.fillText('하루킷 · THE ROAST WEEKLY · 입력 내용은 브라우저에만 저장', 52, H - 50);
+      var a = document.createElement('a');
+      a.download = 'roast-cover-' + todayISO().replace(/\./g,'') + '.png';
+      a.href = cv.toDataURL('image/png');
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      toast('표지 카드 PNG를 저장했어요');
+    }catch(e){ toast('이미지 저장을 지원하지 않는 브라우저예요'); }
+  }
+  function wrapCanvas(ctx, text, x0, y0, maxW, lh){
+    var words = String(text).split(' '), line = '', y = y0;
+    words.forEach(function(w){
+      var test = line ? line + ' ' + w : w;
+      if(ctx.measureText(test).width > maxW && line){ ctx.fillText(line, x0, y); y += lh; line = w; } else { line = test; }
+    });
+    if(line) ctx.fillText(line, x0, y);
+    return y + lh;
+  }
+
+  /* ── actions ── */
+  function generate(){
+    var rep = state.mode === 'check' ? analyzeChecklist() : analyzeText();
+    if(!rep){
+      toast(state.mode === 'check' ? '8문항을 모두 선택해 주세요' : '기록을 조금 더 길게(12자 이상) 적어 주세요');
+      return;
+    }
+    state.report = rep; save(); render();
+    $('#coverWrap').scrollIntoView({ behavior:'smooth', block:'start' });
+    toast('팩폭 리포트 표지가 완성됐어요');
+  }
+
+  function applySample(){
+    state.mode = 'check';
+    state.answers = [2, 2, 2, 3, 2, 2, 2, 1];
+    state.text = '요즘 새벽 3시에 잠들고 아침 알람을 5개씩 맞춰요. 구독 서비스가 6개라 매달 조용히 빠져나가고, 장바구니에 담아둔 건 12개. 할 일은 많은데 시작을 못 하고 릴스만 보고 있어요. 프로젝트는 동시에 5개를 벌였고, 커피로 아침을 시작해 편의점 야식으로 하루를 마무리합니다.';
+    state.spice = state.spice || 'medium';
+    state.report = analyzeChecklist();
+    save(); buildQuestions(); render();
+    toast('샘플 진단으로 표지를 만들었어요');
+  }
+  function clearAll(){
+    var spice = state.spice;
+    state = freshState(); state.spice = spice;
+    save(); buildQuestions(); render();
+    $('#textInput').value = '';
+    toast('입력 내용을 비웠어요');
+  }
+
+  function bind(){
+    initTheme(); buildQuestions(); render();
+    $('#savedState').textContent = '자동 저장됨';
+
+    $$('.mode-tab').forEach(function(t){
+      t.addEventListener('click', function(){
+        state.mode = t.dataset.mode; save(); render();
+      });
+    });
+    $('#textInput').addEventListener('input', function(){
+      state.text = this.value; $('#textCount').textContent = this.value.length + '자'; state.report = null; save();
+    });
+    $$('.spice-btn').forEach(function(b){
+      b.addEventListener('click', function(){
+        state.spice = b.dataset.spice; save(); render();
+        if(state.report) toast(SPICE_LABEL[state.spice] + '으로 표지를 다시 썼어요');
+      });
+    });
+    $('#genBtn').addEventListener('click', generate);
+    $('#sampleBtn').addEventListener('click', applySample);
+    $('#emptySampleBtn').addEventListener('click', applySample);
+    $('#clearBtn').addEventListener('click', clearAll);
+    $('#copyTextBtn').addEventListener('click', function(){
+      copyText(buildReportText()).then(function(ok){ toast(ok ? '리포트 텍스트를 복사했어요' : '복사에 실패했어요'); });
+    });
+    $('#copyCardBtn').addEventListener('click', function(){
+      copyText(buildCardText()).then(function(ok){ toast(ok ? '공유 카드 문구를 복사했어요' : '복사에 실패했어요'); });
+    });
+    $('#savePngBtn').addEventListener('click', downloadCoverPNG);
+
+    // pickle dialog
+    var dlg = $('#pickleDialog');
+    var PK_PROMPT = [
+      '피클아, 내 최근 한 달 메일·캘린더·결제 기록을 훑어서 ‘팩폭 리포트’ 재료를 정리해 줘.',
+      '솔직하지만 미워하지 않는 말투로, 아래 형식에 맞춰 써 줘:',
+      '1) 소비 — 반복 결제·구독·충동구매로 보이는 항목 (금액 포함)',
+      '2) 수면 — 늦은 밤 메일·일정으로 보이는 취침·기상 패턴',
+      '3) 작업 — 진행 중인 프로젝트와 미완료가 많은 항목',
+      '4) 루틴 — 식사·운동·커피 등 생활 패턴',
+      '5) 한 달 요약 3줄',
+      '',
+      '정리한 내용은 하루킷 ‘AI 비서가 본 내 팩폭 리포트’(https://harukit.kr/tools/ai-roast-report/)의 ‘기록 붙여넣기’ 칸에 그대로 붙여넣을 수 있게 한 덩어리로 써 줘.'
+    ].join('\n');
+    $('#pkText').value = PK_PROMPT;
+    $('#pickleBtn').addEventListener('click', function(){ if(typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open',''); });
+    $('#pkCloseBtn').addEventListener('click', function(){ dlg.close(); });
+    $('#pkCloseBtn2').addEventListener('click', function(){ dlg.close(); });
+    $('#pkCopyBtn').addEventListener('click', function(){
+      copyText(PK_PROMPT).then(function(ok){ toast(ok ? '피클 프롬프트를 복사했어요' : '복사에 실패했어요'); });
+    });
+    dlg.addEventListener('click', function(e){ if(e.target === dlg) dlg.close(); });
+  }
+
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind); else bind();
+})();
+</script>
 </body>
 </html>

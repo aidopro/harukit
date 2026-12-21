@@ -1,200 +1,840 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>여행 특가·일정 감시 보드 — 하루킷 harukit</title>
-<meta name="description" content="감시 중인 노선의 항공 특가와 다가오는 내 예약·일정을 함께 보는 여행 레이더. 특가 감시 노선을 등록하고 가격 변동을 놓치지 마세요.">
+<meta name="description" content="관심 항공 노선의 목표가와 현재가를 넣으면 목표가 달성 배지와 절감액을 자동 계산하고, 항공·숙소·비자·eSIM·보험 예약 체크리스트 진행률까지 한 보드에 정리하는 여행 레이더.">
 <link rel="canonical" href="https://harukit.kr/tools/travel-radar/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="harukit 하루킷">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="여행 특가·일정 감시 보드 — 하루킷 harukit">
-<meta property="og:description" content="감시 중인 노선의 항공 특가와 다가오는 내 예약·일정을 함께 보는 여행 레이더. 특가 감시 노선을 등록하고 가격 변동을 놓치지 마세요.">
+<meta property="og:description" content="항공권 목표가 달성 여부와 절감액을 자동 계산, 예약 체크리스트 진행률까지. 패스포트 감성 여행 레이더.">
 <meta property="og:url" content="https://harukit.kr/tools/travel-radar/">
-<meta property="og:image" content="https://harukit.kr/assets/img/og-cover.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="여행 특가·일정 감시 보드 — 하루킷 harukit">
-<meta name="twitter:description" content="감시 중인 노선의 항공 특가와 다가오는 내 예약·일정을 함께 보는 여행 레이더. 특가 감시 노선을 등록하고 가격 변동을 놓치지 마세요.">
-<meta name="twitter:image" content="https://harukit.kr/assets/img/og-cover.png">
-<meta name="theme-color" content="#f2efe8">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<script>(function(){try{var t=localStorage.getItem('harukit:theme');if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
-<link rel="stylesheet" href="/assets/css/base.css">
-<link rel="stylesheet" href="/assets/css/landing.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "여행 특가·일정 감시 보드", "url": "https://harukit.kr/tools/travel-radar/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ko-KR", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "감시 중인 노선의 항공 특가와 다가오는 내 예약·일정을 함께 보는 여행 레이더. 특가 감시 노선을 등록하고 가격 변동을 놓치지 마세요.", "publisher": {"@type": "Organization", "name": "harukit 하루킷", "url": "https://harukit.kr/"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "항공권 가격은 실시간인가요?", "acceptedAnswer": {"@type": "Answer", "text": "표시되는 특가는 비서가 확인한 시점의 참고 가격입니다. 결제 직전에는 항공사·예약 사이트에서 실제 가격과 좌석을 꼭 확인하세요."}}, {"@type": "Question", "name": "예약까지 대신 해 주나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 이 도구는 특가와 일정을 정리만 합니다. 예약·결제는 직접 진행하세요."}}, {"@type": "Question", "name": "어떤 노선을 감시할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "국내선과 해외 주요 노선 모두 가능합니다. 출발지·도착지·희망 날짜를 적으면 비서가 특가 후보를 찾아 줍니다."}}, {"@type": "Question", "name": "웹에서도 쓸 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "웹 버전은 준비 중입니다. 지금은 피클 미니앱에서 ‘피클 비서로 자동 채우기’로 사용할 수 있어요."}}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "하루킷", "item": "https://harukit.kr/"}, {"@type": "ListItem", "position": 2, "name": "도구", "item": "https://harukit.kr/#tools"}, {"@type": "ListItem", "position": 3, "name": "여행 특가·일정 감시 보드", "item": "https://harukit.kr/tools/travel-radar/"}]}</script>
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#f5f2e9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a1326" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1f44'/%3E%3Cpath d='M14 36l36-16-8 26-10-8-5 8-2-9-11-1Z' fill='%23e2b04a'/%3E%3C/svg%3E">
+<script>(function(){var t=null;try{t=localStorage.getItem('harukit:theme');}catch(e){}if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);})();</script>
+<style>
+:root{
+  --bg:#f5f2e9; --bg-2:#ede8d9; --surface:#fffdf7; --surface-2:#f9f5ea; --surface-3:#f0e9d8;
+  --ink:#101c36; --ink-2:#4a5670; --ink-3:#8a918f;
+  --line:#e4dcc8; --line-2:#c9bfa6;
+  --navy:#0f1f44; --navy-2:#172b5c; --navy-soft:#e3e9f7; --navy-ink:#f6f2e6;
+  --gold:#c28f2c; --gold-2:#e2b04a; --gold-soft:#f8ecc9; --gold-ink:#3a2a05;
+  --ok:#178a62; --ok-soft:#dcf3e8;
+  --danger:#c54a44; --danger-soft:#fbe3e1;
+  --warn:#a86e08; --warn-soft:#fbeccf;
+  --shadow:0 18px 44px rgba(24,30,56,.13);
+  --shadow-sm:0 5px 16px rgba(24,30,56,.08);
+  --mono:"SFMono-Regular",ui-monospace,Menlo,Consolas,"Liberation Mono",monospace;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Noto Serif CJK KR","Batang",serif;
+  --sans:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+[data-theme="dark"]{
+  --bg:#0a1326; --bg-2:#0c1830; --surface:#101d3a; --surface-2:#13244a; --surface-3:#182c57;
+  --ink:#f0f4ff; --ink-2:#b3c1de; --ink-3:#7b8bab;
+  --line:#1e3159; --line-2:#30497c;
+  --navy:#0b1730; --navy-2:#14264f; --navy-soft:#1b2d5a; --navy-ink:#f0f4ff;
+  --gold:#f0bd52; --gold-2:#ffd67a; --gold-soft:#33280f; --gold-ink:#241a04;
+  --ok:#45cf9c; --ok-soft:#103428;
+  --danger:#ff7f78; --danger-soft:#3a1a1a;
+  --warn:#f0b84a; --warn-soft:#3a2c10;
+  --shadow:0 18px 44px rgba(0,0,0,.5);
+  --shadow-sm:0 5px 16px rgba(0,0,0,.35);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);color:var(--ink);font-size:15px;line-height:1.56;min-height:100vh;-webkit-font-smoothing:antialiased;background:var(--bg);background-image:linear-gradient(rgba(15,31,68,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(15,31,68,.035) 1px,transparent 1px);background-size:32px 32px}
+[data-theme="dark"] body{background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px)}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none !important}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+ul{list-style:none;margin:0;padding:0}
+::selection{background:var(--gold-2);color:var(--gold-ink)}
+.skipl{position:absolute;left:16px;top:-60px;background:var(--gold-2);color:var(--gold-ink);padding:8px 14px;border-radius:10px;z-index:100;font-weight:800;text-decoration:none}
+.skipl:focus{top:10px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 22px 44px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line-2)}
+.nav__in{max-width:1200px;margin:0 auto;padding:0 22px;height:56px;display:flex;align-items:center;gap:10px;min-width:0}
+.nav__back{font-weight:800;text-decoration:none;font-size:14px;white-space:nowrap}
+.nav__back:hover{color:var(--gold)}
+.nav__sep{color:var(--ink-3)}
+.nav__cur{font-size:13.5px;font-weight:700;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.live{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:9.5px;font-weight:800;letter-spacing:.14em;padding:3px 8px;border-radius:99px;background:var(--gold-2);color:var(--gold-ink);white-space:nowrap;flex:none}
+.live i{width:6px;height:6px;border-radius:50%;background:currentColor;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+.nav__right{margin-left:auto;display:flex;align-items:center;gap:10px;flex:none}
+.saved{font-size:11.5px;color:var(--ink-3);font-family:var(--mono);white-space:nowrap}
+.iconbtn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line-2);background:var(--surface);display:grid;place-items:center;color:var(--ink);transition:.15s}
+.iconbtn:hover{border-color:var(--gold);color:var(--gold)}
+.iconbtn svg{width:17px;height:17px}
+[data-theme="light"] .i-sun{display:none}
+[data-theme="dark"] .i-moon{display:none}
+
+/* hero passport */
+.hero{position:relative;margin-top:20px;border-radius:20px;background:linear-gradient(120deg,var(--navy) 0%,var(--navy-2) 62%,#213a72 100%);color:var(--navy-ink);padding:34px 36px 32px;overflow:hidden;box-shadow:var(--shadow)}
+[data-theme="dark"] .hero{background:linear-gradient(120deg,#0b1730 0%,#12244a 62%,#19305e 100%);border:1px solid var(--line-2)}
+.hero::before{content:"";position:absolute;inset:12px;border:1px dashed rgba(226,176,74,.45);border-radius:12px;pointer-events:none}
+.hero::after{content:"";position:absolute;right:-60px;top:-70px;width:300px;height:300px;border-radius:50%;border:1px solid rgba(226,176,74,.25);box-shadow:0 0 0 28px rgba(226,176,74,.06),0 0 0 56px rgba(226,176,74,.04);pointer-events:none}
+.hero > *{position:relative;z-index:1}
+.hero__kicker{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:.16em;color:var(--gold-2)}
+.hero__kicker::before{content:"";width:22px;height:1px;background:var(--gold-2)}
+.hero h1{font-size:clamp(30px,5.4vw,52px);line-height:1.08;letter-spacing:-.045em;font-weight:900;margin:12px 0 8px;word-break:keep-all}
+.hero h1 em{font-style:normal;color:var(--gold-2)}
+.hero p{max-width:600px;font-size:14px;line-height:1.72;color:#c5d0e8;word-break:keep-all}
+[data-theme="dark"] .hero p{color:#aebcda}
+.hero p b{color:#fff;font-weight:800}
+.hero__stamps{position:absolute;right:46px;top:50%;transform:translateY(-50%);width:190px;height:150px;pointer-events:none}
+[data-theme="dark"] .hero__stamps{display:none}
+.stamp-c{position:absolute;width:104px;height:104px;border-radius:50%;border:2px dashed var(--gold-2);display:grid;place-items:center;text-align:center;font-family:var(--mono);font-size:8.5px;font-weight:800;letter-spacing:.12em;color:var(--gold-2);line-height:1.45;opacity:.88}
+.stamp-c::before{content:"";position:absolute;inset:6px;border:1px solid var(--gold-2);border-radius:50%;opacity:.6}
+.stamp-c b{display:block;font-size:17px;letter-spacing:.02em}
+.stamp-c:nth-child(1){left:0;top:8px;transform:rotate(-13deg)}
+.stamp-c:nth-child(2){right:0;bottom:0;transform:rotate(11deg);border-color:#7fb3ff;color:#9fc6ff}
+.stamp-c:nth-child(2)::before{border-color:#7fb3ff}
+@media (max-width:900px){.hero__stamps{display:none}}
+@media (max-width:600px){.hero{padding:24px 20px 22px}.hero p{font-size:13px}.hero::before{inset:8px}}
+
+/* toolbar */
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:16px 0 18px}
+.toolbar__note{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--ink-2)}
+.toolbar__note svg{width:15px;height:15px;flex:none;color:var(--gold)}
+.toolbar__actions{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);border-radius:11px;padding:9px 13px;font-size:12.5px;font-weight:700;line-height:1.2;transition:.14s;white-space:nowrap}
+.btn:hover{border-color:var(--navy);transform:translateY(-1px);box-shadow:var(--shadow-sm)}
+[data-theme="dark"] .btn:hover{border-color:var(--gold)}
+.btn--primary{background:var(--navy);color:var(--navy-ink);border-color:var(--navy);box-shadow:0 6px 16px rgba(15,31,68,.26)}
+.btn--primary:hover{background:var(--gold-2);border-color:var(--gold-2);color:var(--gold-ink);box-shadow:0 8px 20px rgba(194,143,44,.32)}
+.btn--gold{background:var(--gold-2);color:var(--gold-ink);border-color:var(--gold-2)}
+.btn--gold:hover{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn--pickle{background:var(--navy);color:var(--navy-ink);border-color:var(--navy)}
+[data-theme="dark"] .btn--pickle{background:var(--surface-3);border-color:var(--line-2)}
+.btn--pickle:hover{background:var(--gold-2);border-color:var(--gold-2);color:var(--gold-ink)}
+.btn--wide{width:100%;padding:12px 16px;font-size:14px;border-radius:12px}
+.btn--sm{padding:6px 10px;font-size:11.5px;border-radius:8px}
+.btn--ghost{background:transparent}
+.btn[disabled]{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+
+/* layout */
+.layout{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:980px){.layout{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-sm);overflow:hidden}
+.card__head{display:flex;align-items:center;gap:9px;padding:14px 17px;border-bottom:1px solid var(--line)}
+.card__head .no{font-family:var(--mono);font-size:10px;font-weight:800;background:var(--gold-2);color:var(--gold-ink);border-radius:5px;padding:2px 6px;letter-spacing:.04em}
+.card__head h2{font-size:15px;font-weight:800;letter-spacing:-.02em}
+.card__head .spacer{margin-left:auto}
+.card__head .hint{font-size:11px;color:var(--ink-3);font-family:var(--mono)}
+.card__body{padding:15px 17px}
+
+/* form */
+.field{margin-bottom:11px}
+.field label{display:block;font-size:11.5px;font-weight:800;color:var(--ink-2);margin-bottom:5px}
+.field input,.field select{width:100%;border:1px solid var(--line-2);background:var(--surface-2);border-radius:10px;padding:9px 11px;font-size:13px;outline:none;transition:.14s}
+.field input:focus,.field select:focus{border-color:var(--navy);box-shadow:0 0 0 3px var(--navy-soft);background:var(--surface)}
+[data-theme="dark"] .field input:focus,[data-theme="dark"] .field select:focus{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-soft);background:var(--surface-2)}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.field .won{position:relative}
+.field .won input{padding-right:24px}
+.field .won span{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:11px;color:var(--ink-3);pointer-events:none}
+.form-actions{display:flex;gap:7px;margin-top:12px}
+.form-actions .btn{flex:1}
+.edit-banner{display:none;margin-bottom:10px;padding:7px 10px;border-radius:9px;background:var(--gold-soft);color:var(--gold-ink);font-size:11.5px;font-weight:700;border:1px dashed var(--gold)}
+.edit-banner.on{display:block}
+.form-hint{margin-top:8px;font-size:10.5px;color:var(--ink-3);line-height:1.55}
+
+/* left bookings */
+.book-prog{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:7px}
+.book-prog b{font-family:var(--mono);font-size:30px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.book-prog span{font-size:11.5px;color:var(--ink-2);font-weight:700;text-align:right}
+.book-bar{height:8px;border-radius:99px;background:var(--surface-3);overflow:hidden;margin-bottom:9px;border:1px solid var(--line)}
+.book-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--navy),#3d63b8);border-radius:99px;transition:width .4s}
+[data-theme="dark"] .book-bar i{background:linear-gradient(90deg,var(--gold),var(--gold-2))}
+.book-cats{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:11px}
+.cat-pill{font-size:10.5px;font-weight:700;padding:3px 7px;border-radius:99px;background:var(--surface-3);color:var(--ink-2);border:1px solid var(--line);white-space:nowrap}
+.cat-pill.done{background:var(--ok-soft);color:var(--ok);border-color:transparent}
+.book-list{display:flex;flex-direction:column;gap:6px}
+.book-item{display:flex;align-items:center;gap:9px;padding:8px 9px;border:1px solid var(--line);border-radius:11px;background:var(--surface-2);min-width:0}
+.book-item.done{opacity:.72}
+.book-item.done .book-item__lab{text-decoration:line-through;color:var(--ink-3)}
+.book-check{position:relative;flex:none;width:20px;height:20px}
+.book-check input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:2}
+.book-check span{position:absolute;inset:0;border:2px solid var(--line-2);border-radius:6px;background:var(--surface);display:grid;place-items:center}
+.book-check span::after{content:"";width:9px;height:5px;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:rotate(-45deg) translate(1px,-1px) scale(0);transition:.12s}
+.book-check input:checked + span{background:var(--navy);border-color:var(--navy)}
+[data-theme="dark"] .book-check input:checked + span{background:var(--gold);border-color:var(--gold)}
+[data-theme="dark"] .book-check input:checked + span::after{border-color:var(--gold-ink)}
+.book-check input:checked + span::after{transform:rotate(-45deg) translate(1px,-1px) scale(1)}
+.book-item__main{flex:1;min-width:0}
+.book-item__lab{font-size:12.5px;font-weight:700;line-height:1.4;word-break:keep-all}
+.book-item__cat{font-family:var(--mono);font-size:9px;font-weight:800;letter-spacing:.06em;color:var(--gold);background:var(--gold-soft);padding:2px 6px;border-radius:5px;flex:none;white-space:nowrap}
+[data-theme="dark"] .book-item__cat{color:var(--gold-2)}
+.book-del{border:none;background:transparent;color:var(--ink-3);font-size:16px;line-height:1;width:24px;height:24px;border-radius:6px;flex:none}
+.book-del:hover{background:var(--danger-soft);color:var(--danger)}
+.book-add{display:grid;grid-template-columns:1fr auto;gap:6px;margin-top:10px}
+.book-add input{min-width:0;border:1px solid var(--line-2);background:var(--surface-2);border-radius:10px;padding:8px 10px;font-size:12.5px;outline:none;transition:.14s}
+.book-add input:focus{border-color:var(--navy);box-shadow:0 0 0 3px var(--navy-soft)}
+.book-add select{border:1px solid var(--line-2);background:var(--surface);border-radius:10px;padding:8px 6px;font-size:12px;font-weight:700;outline:none}
+.book-add-row2{display:grid;grid-template-columns:auto 1fr;gap:6px;margin-top:6px}
+.book-empty{padding:14px;text-align:center;font-size:12px;color:var(--ink-3);border:1px dashed var(--line-2);border-radius:11px}
+
+/* right stats */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+@media (max-width:640px){.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:span 2}}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:13px 15px;box-shadow:var(--shadow-sm);min-width:0;position:relative;overflow:hidden}
+.stat::after{content:"";position:absolute;right:-16px;top:-16px;width:52px;height:52px;border-radius:50%;background:var(--tint,var(--surface-3));opacity:.8}
+.stat__lab{font-family:var(--mono);font-size:9.5px;font-weight:800;letter-spacing:.1em;color:var(--ink-3);position:relative;z-index:1;white-space:nowrap}
+.stat__val{font-size:clamp(22px,2.8vw,30px);font-weight:900;letter-spacing:-.04em;line-height:1.2;margin-top:2px;color:var(--tone,var(--ink));font-variant-numeric:tabular-nums;position:relative;z-index:1}
+.stat__val small{font-size:12px;font-weight:700;color:var(--ink-3);margin-left:2px}
+.stat__sub{font-size:10.5px;color:var(--ink-3);margin-top:1px;position:relative;z-index:1}
+.stat--routes{--tone:var(--ink);--tint:var(--navy-soft)}
+.stat--met{--tone:var(--gold);--tint:var(--gold-soft)}
+.stat--saved{--tone:var(--ok);--tint:var(--ok-soft)}
+[data-theme="dark"] .stat--met{--tone:var(--gold-2)}
+
+.radar-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 2px 10px}
+.radar-head h2{font-size:16px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.radar-head h2::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold-2);box-shadow:0 0 0 4px var(--gold-soft)}
+.radar-head .sort-note{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--ink-3);white-space:nowrap}
+
+.pass-list{display:flex;flex-direction:column;gap:12px}
+.pass{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-sm);overflow:hidden;transition:.15s}
+.pass:hover{box-shadow:var(--shadow)}
+.pass.is-met{border-color:color-mix(in srgb,var(--gold) 55%,var(--line))}
+.pass__top{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--navy);color:var(--navy-ink);padding:8px 16px;font-family:var(--mono);font-size:9.5px;font-weight:800;letter-spacing:.12em}
+.pass__top .l{display:flex;align-items:center;gap:7px;min-width:0}
+.pass__top .l b{color:var(--gold-2);font-weight:800}
+.pass__top .r{white-space:nowrap;opacity:.9}
+.pass__body{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 16px 10px}
+.pass__route{display:flex;align-items:center;gap:10px;min-width:0}
+.port{min-width:0}
+.port b{display:block;font-family:var(--mono);font-size:clamp(26px,3vw,36px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.port span{display:block;font-size:11px;color:var(--ink-2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:90px}
+.port--right{text-align:right}
+.route-line{flex:1;min-width:34px;display:flex;align-items:center;gap:0;color:var(--gold)}
+.route-line i{flex:1;height:1.5px;background:repeating-linear-gradient(90deg,var(--gold) 0 5px,transparent 5px 9px)}
+.route-line svg{width:19px;height:19px;flex:none;transform:rotate(0deg)}
+.pass__price{text-align:right;flex:none}
+.price-lab{font-family:var(--mono);font-size:9px;font-weight:800;letter-spacing:.1em;color:var(--ink-3)}
+.price-now{font-family:var(--mono);font-size:clamp(20px,2.4vw,26px);font-weight:800;letter-spacing:-.03em;line-height:1.15;font-variant-numeric:tabular-nums}
+.price-now small{font-size:11px;font-weight:700;color:var(--ink-3);margin-left:1px}
+.price-target{font-size:11px;color:var(--ink-2);font-weight:700}
+.pass__statusrow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:0 16px 7px}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:99px;white-space:nowrap}
+.badge--met{background:var(--gold-2);color:var(--gold-ink)}
+.badge--wait{background:var(--warn-soft);color:var(--warn)}
+.pass__pct{font-family:var(--mono);font-size:10px;font-weight:700;color:var(--ink-3);white-space:nowrap}
+.pass__bar{height:6px;margin:0 16px;border-radius:99px;background:var(--surface-3);overflow:hidden}
+.pass__bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--navy),#3d63b8)}
+[data-theme="dark"] .pass__bar i{background:linear-gradient(90deg,var(--gold),var(--gold-2))}
+.pass.is-met .pass__bar i{background:linear-gradient(90deg,var(--gold),var(--gold-2))}
+.pass__foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px 11px;margin-top:10px;border-top:1px dashed var(--line-2)}
+.pass__memo{font-size:11px;color:var(--ink-3);font-family:var(--mono);letter-spacing:.02em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pass__actions{display:flex;gap:6px;flex:none}
+.act{border:1px solid var(--line-2);background:var(--surface);border-radius:8px;padding:5px 9px;font-size:11px;font-weight:700;color:var(--ink-2);white-space:nowrap}
+.act:hover{border-color:var(--navy);color:var(--ink)}
+.act--del:hover{border-color:var(--danger);color:var(--danger);background:var(--danger-soft)}
+.pass__stamp{width:44px;height:44px;border-radius:50%;border:1.5px dashed var(--gold);color:var(--gold);display:grid;place-items:center;text-align:center;font-family:var(--mono);font-size:6px;font-weight:800;letter-spacing:.06em;line-height:1.3;transform:rotate(-10deg);opacity:.9;pointer-events:none;flex:none}
+[data-theme="dark"] .pass__stamp{color:var(--gold-2);border-color:var(--gold-2)}
+.pass__stamp b{display:block;font-size:9px;letter-spacing:.02em}
+@media (max-width:560px){.pass__stamp{display:none}}
+.empty-box{background:var(--surface);border:1.5px dashed var(--line-2);border-radius:18px;padding:38px 20px;text-align:center;color:var(--ink-2)}
+.empty-box svg{width:54px;height:54px;color:var(--ink-3);margin-bottom:8px}
+.empty-box h3{font-size:16px;font-weight:800;color:var(--ink);margin-bottom:4px}
+.empty-box p{font-size:12.5px;max-width:340px;margin:0 auto 13px;word-break:keep-all}
+
+.cmd-card{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:13px 15px;box-shadow:var(--shadow-sm);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.cmd-card__txt{min-width:0}
+.cmd-card__txt b{display:block;font-size:13px;font-weight:800;letter-spacing:-.01em}
+.cmd-card__txt span{font-size:11.5px;color:var(--ink-3);word-break:keep-all}
+.cmd-card__btns{display:flex;gap:7px;flex-wrap:wrap}
+
+/* ad + footer */
+.ad-slot{height:110px;margin:26px 0 4px;display:flex;align-items:center;justify-content:center;gap:10px;border:1.5px dashed var(--line-2);border-radius:16px;background:repeating-linear-gradient(-45deg,transparent 0 10px,color-mix(in srgb,var(--ink) 4%,transparent) 10px 11px),var(--surface-2);color:var(--ink-3);font-family:var(--mono);font-size:11px;letter-spacing:.08em;overflow:hidden}
+.ad-tag{font-weight:800;font-size:9.5px;border:1px solid currentColor;border-radius:4px;padding:2px 6px;letter-spacing:.12em;flex:none}
+.foot{padding:16px 4px 0;text-align:center;font-size:11.5px;color:var(--ink-3);line-height:1.8}
+.foot a{font-weight:700;text-decoration:none;border-bottom:1px solid var(--line-2)}
+
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--navy);color:var(--navy-ink);padding:10px 16px;border-radius:99px;font-size:12.5px;font-weight:700;opacity:0;pointer-events:none;transition:.22s;z-index:80;box-shadow:var(--shadow);max-width:calc(100vw - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+dialog.pk{border:none;padding:0;background:transparent;max-width:min(560px,calc(100vw - 24px));width:100%;margin:auto}
+dialog.pk::backdrop{background:rgba(6,12,28,.66);backdrop-filter:blur(3px)}
+.pk__in{background:var(--surface);border:1px solid var(--line-2);border-radius:20px;box-shadow:var(--shadow);overflow:hidden;color:var(--ink)}
+.pk__head{display:flex;justify-content:space-between;gap:12px;padding:17px 18px 12px;border-bottom:1px solid var(--line)}
+.pk__head h3{font-size:16px;font-weight:800;letter-spacing:-.02em;margin-bottom:4px}
+.pk__head p{font-size:12px;color:var(--ink-2);line-height:1.6;word-break:keep-all}
+.pk__x{border:none;background:transparent;font-size:24px;line-height:1;color:var(--ink-3);width:32px;height:32px;border-radius:50%;flex:none}
+.pk__x:hover{background:var(--surface-3);color:var(--ink)}
+.pk__body{padding:14px 18px 18px}
+.pk textarea{width:100%;min-height:180px;border:1px solid var(--line-2);border-radius:11px;background:var(--surface-2);padding:11px 12px;font-size:12px;line-height:1.62;resize:vertical;outline:none;font-family:var(--mono)}
+.pk__actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.pk__link{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:10px 13px;border:1px solid var(--line-2);border-radius:11px;text-decoration:none;font-size:12px;background:var(--surface-2)}
+.pk__link:hover{border-color:var(--gold);background:var(--gold-soft)}
+.pk__link b{font-weight:800}
+
+@media (max-width:600px){
+  .wrap{padding:0 14px 36px}
+  .nav__in{padding:0 14px}
+  .saved{display:none}
+  .toolbar__actions{width:100%}
+  .toolbar__actions .btn{flex:1 1 auto}
+  .card__body{padding:13px 14px}
+  .pass__body{padding:12px 13px 8px;gap:8px}
+  .pass__statusrow,.pass__foot{padding-left:13px;padding-right:13px}
+  .pass__bar{margin:0 13px}
+  .pass__top{padding:8px 13px}
+  .port span{max-width:64px}
+}
+</style>
 </head>
 <body>
-<header class="masthead">
-  <div class="wrap masthead__in">
-    <a class="brand" href="/" aria-label="하루킷 홈"><b>harukit</b><span class="brand-dot"></span><span class="brand-kr">하루킷</span></a>
-    <nav class="nav-links" aria-label="주요 메뉴">
-      <a href="/#tools" aria-current="page">도구 24</a>
-      <a href="/#games">게임·대전</a>
-      <a href="/ideas/">아이디어 Lab</a>
-      <a href="/#trust">왜 무료인가</a>
-      <a href="/#pickle">피클 비서</a>
-      <a href="/about.html">소개</a>
-    </nav>
-    <div class="masthead__right">
-      <button class="icon-btn" type="button" data-theme-toggle aria-label="다크 모드로 보기">
+<a class="skipl" href="#main">본문으로 건너뛰기</a>
+
+<header class="nav">
+  <div class="nav__in">
+    <a class="nav__back back" href="../../">← 하루킷</a>
+    <span class="nav__sep" aria-hidden="true">/</span>
+    <span class="nav__cur">여행 특가·일정 감시 보드</span>
+    <span class="live"><i></i>LIVE</span>
+    <div class="nav__right">
+      <span class="saved" id="savedState" aria-live="polite">자동 저장됨</span>
+      <button class="iconbtn" type="button" data-theme-toggle aria-label="다크 모드로 보기" title="테마 전환">
         <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a1 1 0 0 0-1.2-1.2A9.5 9.5 0 1 0 21.7 15.7a1 1 0 0 0-1.2-1.2Z"/></svg>
         <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
       </button>
-      <a class="btn btn--ink btn--sm" href="https://pickle.com/i/NQ3TF485" target="_blank" rel="noopener noreferrer">피클 시작하기 <span aria-hidden="true">↗</span></a>
     </div>
   </div>
-  <nav class="subnav" aria-label="간편 메뉴">
-    <a href="/#tools">도구 24</a>
-    <a href="/#games">게임·대전</a>
-    <a href="/ideas/">아이디어 Lab</a>
-    <a href="/#trust">왜 무료인가</a>
-    <a href="/#pickle">피클 비서</a>
-    <a href="/about.html">소개</a>
-    <a href="/contact.html">문의</a>
-  </nav>
 </header>
-<main>
-  <div class="wrap">
-    <nav class="crumb" aria-label="위치"> <a href="/">하루킷</a> <span>/</span> <a href="/#tools">도구 24</a> <span>/</span> <b>여행 특가·일정 감시 보드</b></nav>
 
-    <section class="lp-hero" style="--t-bg:#d4eef5;--t-ink:#093b57;--t-sub:#43708a;--t-accent:#0b78a8;--t-shadow:#0b78a8;--t-chip:#093b57;--t-chip-ink:#e2f4fa">
-      <div class="lp-hero__in">
-        <div class="lp-hero__copy">
-          <div class="lp-badges">
-            <span class="lp-badge">09 · 일정·이동</span>
-            <span class="lp-status">GUIDE · 웹 버전 준비 중</span>
-            <span class="lp-credit" data-credit="제작 · @dopro"><b>제작</b> @dopro</span>
+<main id="main" class="wrap">
+  <section class="hero" aria-labelledby="heroTitle">
+    <span class="hero__kicker">TRAVEL RADAR · PASSPORT CONTROL</span>
+    <h1 id="heroTitle">여행 특가·<em>일정 감시</em> 보드</h1>
+    <p>관심 노선의 <b>목표가</b>와 <b>현재가</b>를 넣으면 달성 배지와 절감액을 자동으로 계산하고, 항공·숙소·비자·eSIM·보험 <b>예약 체크리스트 진행률</b>까지 한 보드에 정리해요.</p>
+    <div class="hero__stamps" aria-hidden="true">
+      <span class="stamp-c"><span><b>ICN</b>ROUTE<br>WATCH</span></span>
+      <span class="stamp-c"><span><b>MET</b>TARGET<br>PRICE</span></span>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <p class="toolbar__note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      입력한 내용은 이 브라우저(localStorage)에만 저장돼요.
+    </p>
+    <div class="toolbar__actions">
+      <button class="btn" type="button" id="sampleBtn">샘플 불러오기</button>
+      <button class="btn" type="button" id="clearBtn">비우기</button>
+      <button class="btn btn--pickle" type="button" id="pickleBtn">✦ 피클 비서로 채우기</button>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div class="left-col">
+      <section class="card" aria-labelledby="routeFormTitle">
+        <div class="card__head"><span class="no">01</span><h2 id="routeFormTitle">감시 노선 추가</h2></div>
+        <div class="card__body">
+          <div class="edit-banner" id="editBanner">✎ 노선을 수정하고 있어요</div>
+          <form id="routeForm" novalidate autocomplete="off">
+            <div class="field-row">
+              <div class="field">
+                <label for="routeFrom">출발</label>
+                <input id="routeFrom" type="text" maxlength="24" placeholder="ICN 서울" enterkeyhint="next">
+              </div>
+              <div class="field">
+                <label for="routeTo">도착</label>
+                <input id="routeTo" type="text" maxlength="24" placeholder="KIX 오사카" enterkeyhint="next">
+              </div>
+            </div>
+            <div class="field">
+              <label for="routeDate">희망 날짜</label>
+              <input id="routeDate" type="date">
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="routeTarget">목표가</label>
+                <div class="won"><input id="routeTarget" type="number" min="0" step="1000" inputmode="numeric" placeholder="220000"><span>원</span></div>
+              </div>
+              <div class="field">
+                <label for="routeNow">현재가</label>
+                <div class="won"><input id="routeNow" type="number" min="0" step="1000" inputmode="numeric" placeholder="198000"><span>원</span></div>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn--primary" type="submit" id="routeSubmitBtn">+ 노선 등록</button>
+              <button class="btn btn--ghost" type="button" id="routeCancelBtn" hidden>취소</button>
+            </div>
+          </form>
+          <p class="form-hint">현재가가 목표가 이하로 내려오면 ‘목표가 달성’ 배지와 절감액이 자동으로 붙어요. 가격은 비서가 확인한 시점의 참고가예요.</p>
+        </div>
+      </section>
+
+      <section class="card" style="margin-top:16px" aria-labelledby="bookTitle">
+        <div class="card__head">
+          <span class="no">02</span><h2 id="bookTitle">내 예약 체크리스트</h2>
+          <span class="spacer"></span>
+          <span class="hint" id="bookHeadHint">항공·숙소·비자·eSIM·보험</span>
+        </div>
+        <div class="card__body">
+          <div class="book-prog">
+            <b id="bookProgressVal">0%</b>
+            <span id="bookProgressText">0 / 0 완료</span>
           </div>
-          <h1>여행 특가·일정 감시 보드</h1>
-          <p class="lp-tag">감시 중인 노선의 항공 특가와 다가오는 내 예약·일정을 함께 보는 여행 레이더.</p>
-          <div class="lp-hero__btns">
-            <button class="lp-btn lp-btn--solid" type="button" data-pickle="travel-radar">✦ 피클 비서로 자동 채우기</button><a class="lp-btn" href="https://pickle.com/i/NQ3TF485" target="_blank" rel="noopener noreferrer">피클 미니앱에서 먼저 쓰기</a>
+          <div class="book-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bookProgressWrap"><i id="bookProgressBar"></i></div>
+          <div class="book-cats" id="bookCatStats"></div>
+          <ul class="book-list" id="bookList"></ul>
+          <div class="book-empty" id="bookEmpty" hidden>예약 체크리스트가 비어 있어요.</div>
+          <div class="book-add">
+            <input id="bookInput" type="text" maxlength="40" placeholder="예: 공항철도 예약" aria-label="예약 체크리스트 항목" autocomplete="off">
+            <select id="bookCat" aria-label="카테고리">
+              <option value="항공">항공</option>
+              <option value="숙소">숙소</option>
+              <option value="비자">비자</option>
+              <option value="eSIM">eSIM</option>
+              <option value="보험">보험</option>
+            </select>
           </div>
+          <button class="btn btn--sm" type="button" id="bookAddBtn" style="width:100%;margin-top:6px">+ 체크리스트에 추가</button>
         </div>
-        <div class="lp-art" aria-hidden="true">
-          <span class="lp-art__no">09</span>
-          <div class="lp-art__tile"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 35l50-19-15 42-12-15-10 6V37z"/><path d="M20 37l22-14"/></svg></div>
-          <span class="lp-art__chip lp-art__chip--a">도쿄 왕복 ₩189,000</span>
-          <span class="lp-art__chip lp-art__chip--b">▼ 12%</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="lp-intro">
-      <span class="lp-side-t">Why this tool</span>
-      <p>항공권은 하루 사이에도 가격이 달라지죠. 여행 레이더는 <b>내가 감시 중인 노선의 특가</b>와 <b>다가오는 내 예약·일정</b>을 한 보드에 묶어, 언제 사야 할지와 언제 떠나는지를 같이 보여 주는 여행 도우미예요.</p>
-    </section>
-
-    <section aria-label="주요 기능">
-      <div class="lp-features"><div class="lp-feature"><span class="no">01</span><h3>노선별 특가 감시</h3><p>도쿄·오사카·다낭처럼 자주 가는 노선을 등록해 두면 그 노선의 특가 후보를 모아 보여 줘요.</p></div><div class="lp-feature"><span class="no">02</span><h3>내 예약·일정 정리</h3><p>이미 잡아 둔 항공·숙소·투어 일정을 가까운 순으로 정리해, 특가와 헷갈리지 않게 해 줘요.</p></div><div class="lp-feature"><span class="no">03</span><h3>가격 변동 표시</h3><p>이전에 본 가격과 비교해 내려갔는지 올라갔는지 표시해 줍니다.</p></div></div>
-    </section>
-
-    <section class="lp-how">
-      <div>
-        <span class="lp-side-t">How to use</span>
-        <h2 class="lp-h2">이렇게 씁니다</h2>
-        <div class="lp-steps"><div class="lp-step"><span class="n">01</span><div><h3>감시 노선 추가</h3><p>특가 노선 추가에서 출발지·도착지와 희망 날짜를 넣어요.</p></div></div><div class="lp-step"><span class="n">02</span><div><h3>피클 비서로 채우기</h3><p>프롬프트를 복사해 피클 채팅에 보내면, 비서가 감시 노선의 특가와 내 예약·일정을 정리해 줘요.</p></div></div><div class="lp-step"><span class="n">03</span><div><h3>특가와 내 일정 비교</h3><p>특가 후보의 날짜가 내 일정과 겹치는지 확인하고, 예약 전 총액을 비교하세요.</p></div></div><div class="lp-step"><span class="n">04</span><div><h3>예약 성공하면 일정으로 옮기기</h3><p>예약한 항공은 ‘내 예약·일정’에 넣어 가까운 순으로 관리해요.</p></div></div></div>
-      </div>
-      <aside class="lp-aside">
-        <div class="lp-box">
-          <h3>이런 분께 좋아요</h3>
-          <ul><li>항공권 특가를 자주 찾아보는 분</li><li>여행 일정이 여러 개 겹쳐 있는 분</li><li>출장·여행 날짜가 자주 바뀌는 분</li><li>예약과 특가를 한눈에 보고 싶은 분</li></ul>
-        </div>
-        <div class="lp-box lp-box--tone" style="--t-bg:#d4eef5;--t-ink:#093b57;--t-sub:#43708a;--t-accent:#0b78a8;--t-shadow:#0b78a8;--t-chip:#093b57;--t-chip-ink:#e2f4fa"><h3>피클 비서로 자동 채우기</h3><p>‘피클 비서로 자동 채우기’를 누르고 나온 문구를 복사해 피클(김비서) 채팅에 붙여넣으면, 비서가 연결된 메일·캘린더를 읽고 이 도구를 대신 채워 줍니다.</p><button class="lp-btn lp-btn--solid" type="button" data-pickle="travel-radar">✦ 프롬프트 복사하기</button></div>
-      </aside>
-    </section>
-
-    <div class="lp-ad-row">
-      <!-- Google AdSense 슬롯: 출시 시 .ad-slot 박스를 <ins class="adsbygoogle"> 코드로 교체 (높이 110px 고정) -->
-      <div class="ad-slot ad-slot--leader" data-ad-slot="guide-travel-radar" role="complementary" aria-label="광고">
-        <span class="ad-tag">AD</span> Advertisement · Google AdSense 반응형 (728×90 / 320×100)
-      </div>
+      </section>
     </div>
 
-    <section class="lp-faq" aria-label="자주 묻는 질문">
-      <span class="lp-side-t">FAQ</span>
-      <h2 class="lp-h2">자주 묻는 질문</h2>
-      <div class="lp-faq__grid">
-        <p class="section-note">더 궁금한 점은 <a href="/contact.html" style="border-bottom:2px solid var(--accent);font-weight:700">문의 페이지</a>로 알려 주세요.</p>
-        <div><details open><summary>항공권 가격은 실시간인가요?</summary><p>표시되는 특가는 비서가 확인한 시점의 참고 가격입니다. 결제 직전에는 항공사·예약 사이트에서 실제 가격과 좌석을 꼭 확인하세요.</p></details><details><summary>예약까지 대신 해 주나요?</summary><p>아니요. 이 도구는 특가와 일정을 정리만 합니다. 예약·결제는 직접 진행하세요.</p></details><details><summary>어떤 노선을 감시할 수 있나요?</summary><p>국내선과 해외 주요 노선 모두 가능합니다. 출발지·도착지·희망 날짜를 적으면 비서가 특가 후보를 찾아 줍니다.</p></details><details><summary>웹에서도 쓸 수 있나요?</summary><p>웹 버전은 준비 중입니다. 지금은 피클 미니앱에서 ‘피클 비서로 자동 채우기’로 사용할 수 있어요.</p></details></div>
+    <section class="right-col" aria-label="감시 노선과 특가">
+      <div class="stats">
+        <div class="stat stat--routes">
+          <div class="stat__lab">WATCHING · 감시 노선</div>
+          <div class="stat__val"><span id="statRoutes">0</span><small>개</small></div>
+          <div class="stat__sub">목표가를 지켜보는 중</div>
+        </div>
+        <div class="stat stat--met">
+          <div class="stat__lab">TARGET MET · 목표 달성</div>
+          <div class="stat__val"><span id="statMet">0</span><small>개</small></div>
+          <div class="stat__sub" id="statMetSub">아직 달성한 노선이 없어요</div>
+        </div>
+        <div class="stat stat--saved">
+          <div class="stat__lab">SAVED · 절감 가능액</div>
+          <div class="stat__val"><span id="statSaved">0</span><small>원</small></div>
+          <div class="stat__sub">목표가 대비 현재가 기준</div>
+        </div>
       </div>
-    </section>
 
-    <section class="lp-related" aria-label="함께 쓰면 좋은 도구">
-      <span class="lp-side-t">Related tools</span>
-      <h2 class="lp-h2">함께 쓰면 좋은 도구</h2>
-      <div class="lp-rel-grid"><a class="lp-rel" href="/tools/travel-split/" style="--r-bg:#d3f1e7;--r-ink:#0b3b32;--r-sub:#44706a;--r-shadow:#0e8f78;--r-border:#0b3b32"><span class="no">13 · 돈</span><h3>여행 경비 정산</h3><p>여러 명 여행 경비를 최소 이체 횟수로 정산.</p><span class="go">도구 보기 →</span></a><a class="lp-rel" href="/tools/meetup-hub/" style="--r-bg:#ffd6e5;--r-ink:#5c1036;--r-sub:#8d456a;--r-shadow:#d81b76;--r-border:#5c1036"><span class="no">10 · 일정·이동</span><h3>모임 중간지점</h3><p>겹치는 날짜, 중간 만남역, 모임 안내문까지.</p><span class="go">도구 보기 →</span></a><a class="lp-rel" href="/tools/where-to-go/" style="--r-bg:#e2f0be;--r-ink:#203a0f;--r-sub:#52683c;--r-shadow:#2e6b12;--r-border:#203a0f"><span class="no">11 · 일상</span><h3>어디갈까</h3><p>주말마다 내 주변 축제·문화 행사를 한눈에.</p><span class="go">도구 보기 →</span></a></div>
-    </section>
-
-    <section class="lp-lab" aria-label="아이디어 Lab">
-      <div>
-        <span class="lp-side-t">Idea Lab — 같이 만드는 하루킷</span>
-        <h2 class="lp-h2">이런 도구의 아이디어, 누구나 낼 수 있어요.</h2>
-        <p>티켓도 코딩도 필요 없어요. 채택된 아이디어는 도구로 만들고 카드·상세 페이지에 <b>‘아이디어 제공: @피클이름’</b>을 영구 표기합니다. 수익화 포인트 리워드는 운영 정책에 따라 적립되는 커뮤니티 리워드로, <b>현재 준비 중</b>입니다.</p>
+      <div class="radar-head">
+        <h2>감시 중인 노선</h2>
+        <span class="sort-note" id="routeSortNote">달성 → 목표 근접 순</span>
       </div>
-      <a class="lp-btn" href="/ideas/">아이디어 Lab 가기 <span aria-hidden="true">→</span></a>
-    </section>
-
-    <section class="lp-cta">
-      <div>
-        <h2>이 도구는 <em>피클 미니앱</em>에서 지금 쓸 수 있어요.</h2>
-        <p>웹 버전은 순차 공개 중입니다. 지금은 ‘피클 비서로 자동 채우기’로 프롬프트를 복사해 피클 채팅에 붙여넣으면 바로 사용할 수 있어요.</p>
+      <div class="pass-list" id="routeList" aria-live="polite"></div>
+      <div class="empty-box" id="routeEmpty">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 38l44-20-10 34-12-10-6 10-4-13-12-1Z"/><path d="M32 42l22-24"/></svg>
+        <h3>아직 감시 중인 노선이 없어요</h3>
+        <p>왼쪽 ‘감시 노선 추가’에서 출발·도착·날짜·목표가·현재가를 넣어 보세요. 샘플로 먼저 구경해도 좋아요.</p>
+        <button class="btn btn--gold" type="button" id="emptySampleBtn">샘플 노선 불러오기</button>
       </div>
-      <button class="lp-btn" type="button" data-pickle="travel-radar">✦ 피클 비서로 채우기</button>
+
+      <div class="cmd-card">
+        <div class="cmd-card__txt">
+          <b>특가 감시를 피클 비서에게 맡기기</b>
+          <span>노선 목록과 체크리스트 진행률이 담긴 감시 명령을 복사해 피클 채팅에 붙여넣어요.</span>
+        </div>
+        <div class="cmd-card__btns">
+          <button class="btn btn--primary" type="button" id="copyWatchCmd">✦ 특가 감시 명령 복사</button>
+          <button class="btn" type="button" id="copyRoutesBtn">노선 목록 복사</button>
+        </div>
+      </div>
+
+      <section class="ad-slot" data-ad-slot="live-travel-radar" role="complementary" aria-label="광고">
+        <span class="ad-tag">AD</span>
+        <span>광고 슬롯 · 110px</span>
+      </section>
+
+      <footer class="foot">
+        <p>입력한 내용은 서버로 전송되지 않고 이 브라우저에만 저장됩니다. 표시되는 특가는 참고 가격이며, 결제 전 항공사·예약 사이트에서 실제 가격과 좌석을 확인하세요.</p>
+        <p><a href="../../">← 하루킷 도구 모음으로 돌아가기</a></p>
+      </footer>
     </section>
   </div>
 </main>
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <a class="brand" href="/"><b>harukit</b><span class="brand-dot"></span><span class="brand-kr">하루킷</span></a>
-        <p>하루의 잔머리를 도구로 만듭니다. 돈·일정·일상·게임까지 24가지 도구를 가입 없이 브라우저에서 바로. 아이디어를 나누고 함께 키우는 커뮤니티 공간.</p>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<dialog class="pk" id="pickleDialog" aria-labelledby="pkTitle">
+  <div class="pk__in">
+    <div class="pk__head">
+      <div>
+        <h3 id="pkTitle">여행 특가 보드를 피클 비서로 채우기</h3>
+        <p>아래 문구를 복사해 피클(김비서) 채팅에 붙여넣으면, 비서가 관심 노선의 항공권 특가와 내 예약·일정을 찾아 이 보드에 넣을 값으로 정리해 줘요. 복사한 내용은 내가 확인한 뒤에 보내요.</p>
       </div>
-      <div class="footer-col">
-        <h4>Tools</h4>
-        <ul>
-          <li><a href="/tools/subscription-radar/">숨은 구독료 레이더</a></li>
-          <li><a href="/tools/life-receipt/">내 인생 영수증</a></li>
-          <li><a href="/tools/contract-shield/">독소조항 판독기</a></li>
-          <li><a href="/tools/travel-split/">여행 경비 정산기</a></li>
-        </ul>
+      <button class="pk__x" type="button" id="pkCloseBtn" aria-label="닫기">×</button>
+    </div>
+    <div class="pk__body">
+      <textarea id="pkText" readonly aria-label="피클 비서 프롬프트"></textarea>
+      <div class="pk__actions">
+        <button class="btn btn--primary" type="button" id="pkCopyBtn">프롬프트 복사</button>
+        <button class="btn" type="button" id="pkCloseBtn2">닫기</button>
       </div>
-      <div class="footer-col">
-        <h4>More Tools</h4>
-        <ul>
-          <li><a href="/tools/pickle-arena/">피클 비서 아레나</a></li>
-          <li><a href="/tools/war-hero/">전쟁히어로</a></li>
-          <li><a href="/tools/pickle-language-school/">피클 전화어학당</a></li>
-          <li><a href="/tools/tour-board/">투어 일정·안내 보드</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>harukit</h4>
-        <ul>
-          <li><a href="/ideas/">아이디어 Lab</a></li>
-          <li><a href="/#games">게임·대전 아레나</a></li>
-          <li><a href="/about.html">소개</a></li>
-          <li><a href="/contact.html">문의</a></li>
-          <li><a href="/privacy.html">개인정보처리방침</a></li>
-          <li><a href="/terms.html">이용약관</a></li>
-          <li><a href="https://pickle.com/i/NQ3TF485" target="_blank" rel="noopener noreferrer">피클 무료 가입 ↗</a></li>
-        </ul>
-      </div>
+      <a class="pk__link" href="https://pickle.com/i/NQ3TF485" target="_blank" rel="noopener noreferrer">
+        <span><b>피클이 처음이에요?</b> 가입 링크로 시작하기</span>
+        <span aria-hidden="true">↗</span>
+      </a>
     </div>
   </div>
-  <div class="footer-giant" aria-hidden="true">harukit<span>.</span></div>
-  <div class="wrap">
-    <div class="footer-legal">
-      <span>© 2026 harukit. All rights reserved.</span>
-      <span>Made for the everyday.</span>
-      <span class="sep">harukit.kr</span>
-    </div>
-  </div>
-</footer>
-<script src="/assets/js/base.js"></script>
+</dialog>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(s,r){ return (r||document).querySelector(s); };
+  var $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+  var KEY = 'harukit:travel-radar:v1';
+  var CATS = ['항공','숙소','비자','eSIM','보험'];
+
+  function load(){ try{ var raw = localStorage.getItem(KEY); return raw ? JSON.parse(raw) : null; }catch(e){ return null; } }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); flashSaved(); }catch(e){} }
+  var savedTimer = null;
+  function flashSaved(){
+    var el = $('#savedState'); if(!el) return;
+    el.textContent = '저장됨 ✓'; clearTimeout(savedTimer);
+    savedTimer = setTimeout(function(){ el.textContent = '자동 저장됨'; }, 1400);
+  }
+  var toastTimer = null;
+  function toast(msg){
+    var el = $('#toast'); el.textContent = msg; el.classList.add('on');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function(){ el.classList.remove('on'); }, 2300);
+  }
+  function copyText(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text).then(function(){ return true; }).catch(function(){ return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  function legacyCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    var ok = false; try{ ok = document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta); return ok;
+  }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(ch){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[ch]; }); }
+  function pad2(n){ return String(n).padStart(2, '0'); }
+  function fmtNum(n){ return Math.round(Number(n) || 0).toLocaleString('ko-KR'); }
+  function todayISO(){ var d = new Date(); return d.getFullYear() + '.' + pad2(d.getMonth()+1) + '.' + pad2(d.getDate()); }
+  function dispDate(iso){ return iso ? String(iso).replace(/-/g, '.') : '날짜 미정'; }
+  function dday(iso){
+    if(!iso) return '';
+    var p = String(iso).split('-'); if(p.length !== 3) return '';
+    var d = new Date(Number(p[0]), Number(p[1])-1, Number(p[2]));
+    if(isNaN(d.getTime())) return '';
+    var now = new Date(); var t = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var diff = Math.round((d - t) / 86400000);
+    if(diff === 0) return 'D-DAY';
+    return diff > 0 ? 'D-' + diff : 'D+' + Math.abs(diff);
+  }
+
+  function initTheme(){
+    $$('[data-theme-toggle]').forEach(function(btn){
+      btn.setAttribute('aria-label', document.documentElement.getAttribute('data-theme') === 'dark' ? '라이트 모드로 보기' : '다크 모드로 보기');
+      btn.addEventListener('click', function(){
+        var cur = document.documentElement.getAttribute('data-theme');
+        var nxt = cur === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', nxt);
+        try{ localStorage.setItem('harukit:theme', nxt); }catch(e){}
+        btn.setAttribute('aria-label', nxt === 'dark' ? '라이트 모드로 보기' : '다크 모드로 보기');
+      });
+    });
+  }
+
+  function freshState(){ return { routes:[], bookings:[], editingId:null }; }
+  var state = load() || freshState();
+  if(!Array.isArray(state.routes)) state.routes = [];
+  if(!Array.isArray(state.bookings)) state.bookings = [];
+  if(!state.editingId) state.editingId = null;
+
+  function parsePlace(v){
+    v = (v || '').trim();
+    if(!v) return { code:'—', city:'—' };
+    var m = v.match(/^([A-Za-z]{3})\b[\s,./-]*(.*)$/);
+    if(m){ return { code:m[1].toUpperCase(), city:(m[2] || '').trim() || m[1].toUpperCase() }; }
+    // "서울(ICN)" 형태
+    var m2 = v.match(/\(([A-Za-z]{3})\)/);
+    if(m2){ return { code:m2[1].toUpperCase(), city:v.replace(/\([^)]*\)/g, '').trim() || m2[1].toUpperCase() }; }
+    if(/^[가-힣]{2,4}$/.test(v)) return { code:v.slice(0,2), city:v };
+    return { code:(v.slice(0,3) || '—').toUpperCase(), city:v };
+  }
+  function routeCalc(r){
+    var target = Number(r.target) || 0, now = Number(r.now) || 0;
+    var met = now <= target;
+    var saved = Math.max(0, target - now);
+    var gap = Math.max(0, now - target);
+    var pct = target > 0 ? (met ? 100 : Math.min(99, Math.round(target / now * 100))) : 0;
+    return { met:met, saved:saved, gap:gap, pct:pct };
+  }
+  function sortedRoutes(){
+    return state.routes.slice().sort(function(a,b){
+      var ca = routeCalc(a), cb = routeCalc(b);
+      if(ca.met !== cb.met) return ca.met ? -1 : 1;
+      if(ca.met && cb.met) return cb.saved - ca.saved;
+      if(ca.pct !== cb.pct) return cb.pct - ca.pct;
+      return (a.date || '9999') < (b.date || '9999') ? -1 : 1;
+    });
+  }
+
+  function render(){
+    renderRoutes();
+    renderBookings();
+    if(state.editingId){
+      var ed = state.routes.filter(function(r){ return r.id === state.editingId; })[0];
+      $('#editBanner').classList.toggle('on', !!ed);
+      $('#routeSubmitBtn').textContent = ed ? '✓ 수정 저장' : '+ 노선 등록';
+      $('#routeCancelBtn').hidden = !ed;
+    } else {
+      $('#editBanner').classList.remove('on');
+      $('#routeSubmitBtn').textContent = '+ 노선 등록';
+      $('#routeCancelBtn').hidden = true;
+    }
+  }
+
+  function renderRoutes(){
+    var list = $('#routeList');
+    var routes = sortedRoutes();
+    var metCount = 0, totalSaved = 0;
+    routes.forEach(function(r){ var c = routeCalc(r); if(c.met){ metCount++; totalSaved += c.saved; } });
+    $('#statRoutes').textContent = routes.length;
+    $('#statMet').textContent = metCount;
+    $('#statSaved').textContent = fmtNum(totalSaved);
+    $('#statMetSub').textContent = routes.length ? (metCount ? metCount + '개 노선이 목표가 이하예요' : '아직 달성한 노선이 없어요') : '아직 감시 중인 노선이 없어요';
+    $('#routeSortNote').textContent = routes.length ? '달성 → 목표 근접 순' : 'ROUTE WATCH';
+    $('#routeEmpty').hidden = routes.length !== 0;
+
+    list.innerHTML = routes.map(function(r){
+      var from = parsePlace(r.from), to = parsePlace(r.to);
+      var c = routeCalc(r);
+      var diffPct = Number(r.target) > 0 ? Math.round((Number(r.now) - Number(r.target)) / Number(r.target) * 100) : 0;
+      var memo = c.met
+        ? (diffPct <= -1 ? '목표가보다 ' + Math.abs(diffPct) + '% 저렴' : '목표가와 동일한 가격') + ' · ' + (r.date ? dday(r.date) : '날짜 미정')
+        : '목표가까지 ' + fmtNum(c.gap) + '원 · ' + (r.date ? dday(r.date) : '날짜 미정');
+      return '<article class="pass' + (c.met ? ' is-met' : '') + '" data-id="' + esc(r.id) + '">' +
+        '<div class="pass__top"><span class="l"><b>ROUTE</b> WATCH · BOARDING PASS</span><span class="r">' + esc(dispDate(r.date)) + (r.date ? ' · ' + esc(dday(r.date)) : '') + '</span></div>' +
+        '<div class="pass__body">' +
+          '<div class="pass__route">' +
+            '<div class="port"><b>' + esc(from.code) + '</b><span>' + esc(from.city) + '</span></div>' +
+            '<div class="route-line" aria-hidden="true"><i></i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5Z"/></svg><i></i></div>' +
+            '<div class="port port--right"><b>' + esc(to.code) + '</b><span>' + esc(to.city) + '</span></div>' +
+          '</div>' +
+          '<div class="pass__price"><div class="price-lab">NOW 현재가</div><div class="price-now">' + fmtNum(r.now) + '<small>원</small></div><div class="price-target">목표 ' + fmtNum(r.target) + '원</div></div>' +
+        '</div>' +
+        '<div class="pass__statusrow">' +
+          (c.met
+            ? '<span class="badge badge--met">✓ 목표가 달성 · ' + fmtNum(c.saved) + '원 절감</span>'
+            : '<span class="badge badge--wait">목표까지 ' + fmtNum(c.gap) + '원</span>') +
+          (c.met ? '<div class="pass__stamp" aria-hidden="true"><span><b>MET</b>TARGET<br>PRICE</span></div>' : '') +
+          '<span class="pass__pct">목표 근접도 ' + c.pct + '%</span>' +
+        '</div>' +
+        '<div class="pass__bar"><i style="width:' + c.pct + '%"></i></div>' +
+        '<div class="pass__foot"><span class="pass__memo">' + esc(memo) + '</span>' +
+          '<div class="pass__actions"><button class="act" type="button" data-edit="' + esc(r.id) + '">수정</button><button class="act act--del" type="button" data-del="' + esc(r.id) + '">삭제</button></div>' +
+        '</div>' +
+      '</article>';
+    }).join('');
+  }
+
+  function renderBookings(){
+    var list = $('#bookList');
+    var items = state.bookings;
+    list.innerHTML = items.map(function(it, idx){
+      return '<li class="book-item' + (it.checked ? ' done' : '') + '" data-cat="' + esc(it.cat) + '">' +
+        '<label class="book-check"><input type="checkbox" data-book-check="' + idx + '"' + (it.checked ? ' checked' : '') + ' aria-label="' + esc(it.label) + ' 완료"><span></span></label>' +
+        '<div class="book-item__main"><div class="book-item__lab">' + esc(it.label) + '</div></div>' +
+        '<span class="book-item__cat">' + esc(it.cat) + '</span>' +
+        '<button class="book-del" type="button" data-book-del="' + idx + '" aria-label="' + esc(it.label) + ' 삭제">×</button>' +
+      '</li>';
+    }).join('');
+    $('#bookEmpty').hidden = items.length !== 0;
+    var done = items.filter(function(it){ return it.checked; }).length;
+    var total = items.length;
+    var pct = total ? Math.round(done / total * 100) : 0;
+    $('#bookProgressVal').textContent = pct + '%';
+    $('#bookProgressText').textContent = done + ' / ' + total + ' 완료';
+    $('#bookProgressBar').style.width = pct + '%';
+    $('#bookProgressWrap').setAttribute('aria-valuenow', pct);
+    $('#bookCatStats').innerHTML = CATS.map(function(cat){
+      var arr = items.filter(function(it){ return it.cat === cat; });
+      var d = arr.filter(function(it){ return it.checked; }).length;
+      var complete = arr.length > 0 && d === arr.length;
+      return '<span class="cat-pill' + (complete ? ' done' : '') + '" data-cat-pill="' + cat + '">' + cat + ' ' + d + '/' + arr.length + '</span>';
+    }).join('');
+    $('#bookHeadHint').textContent = total ? done + ' / ' + total + ' 단계 완료' : '항공·숙소·비자·eSIM·보험';
+  }
+
+  /* ── route crud ── */
+  function resetForm(){ $('#routeForm').reset(); state.editingId = null; save(); render(); }
+  function submitRoute(e){
+    if(e) e.preventDefault();
+    var from = $('#routeFrom').value.trim(), to = $('#routeTo').value.trim();
+    var date = $('#routeDate').value;
+    var target = Number($('#routeTarget').value), now = Number($('#routeNow').value);
+    if(!from || !to){ toast('출발지와 도착지를 입력해 주세요'); return; }
+    if(!date){ toast('희망 날짜를 골라 주세요'); return; }
+    if(!(target > 0) || !(now > 0)){ toast('목표가와 현재가를 0보다 크게 입력해 주세요'); return; }
+    if(state.editingId){
+      var found = false;
+      state.routes.forEach(function(r){
+        if(r.id === state.editingId){ r.from = from; r.to = to; r.date = date; r.target = target; r.now = now; found = true; }
+      });
+      state.editingId = null;
+      if(found) toast('노선을 수정했어요');
+    } else {
+      state.routes.push({ id:'r' + Date.now() + Math.floor(Math.random() * 1000), from:from, to:to, date:date, target:target, now:now });
+      toast('감시 노선을 추가했어요');
+    }
+    $('#routeForm').reset();
+    save(); render();
+  }
+  function startEdit(id){
+    var r = state.routes.filter(function(x){ return x.id === id; })[0]; if(!r) return;
+    state.editingId = id;
+    $('#routeFrom').value = r.from; $('#routeTo').value = r.to; $('#routeDate').value = r.date || '';
+    $('#routeTarget').value = r.target; $('#routeNow').value = r.now;
+    save(); render();
+    $('#routeForm').scrollIntoView({ behavior:'smooth', block:'center' });
+    toast('수정할 내용을 고쳐 주세요');
+  }
+  function deleteRoute(id){
+    state.routes = state.routes.filter(function(r){ return r.id !== id; });
+    if(state.editingId === id){ state.editingId = null; $('#routeForm').reset(); }
+    save(); render();
+    toast('노선을 삭제했어요');
+  }
+
+  /* ── bookings ── */
+  function defaultBookings(checkedFirstN){
+    var defaults = [
+      ['항공', '항공권 예약 확인 (탑승객 영문명 일치)'],
+      ['숙소', '숙소 예약 확인 (체크인·체크아웃 날짜)'],
+      ['비자', '비자·eTA·ESTA 신청 및 승인 확인'],
+      ['eSIM', 'eSIM·로밍 요금제 준비'],
+      ['보험', '여행자보험 가입']
+    ];
+    return defaults.map(function(d, i){ return { id:'b' + i, cat:d[0], label:d[1], checked: i < (checkedFirstN || 0) }; });
+  }
+  function addBooking(){
+    var inp = $('#bookInput'); var val = inp.value.trim();
+    if(!val){ toast('추가할 항목을 적어 주세요'); return; }
+    state.bookings.push({ id:'b' + Date.now(), cat:$('#bookCat').value || '항공', label:val, checked:false });
+    inp.value = ''; save(); renderBookings();
+    toast('체크리스트에 추가했어요');
+  }
+
+  /* ── text outputs ── */
+  function buildRoutesText(){
+    if(!state.routes.length) return '감시 중인 노선이 없어요.';
+    var lines = ['━━ 감시 중인 여행 노선 ━━'];
+    sortedRoutes().forEach(function(r, i){
+      var f = parsePlace(r.from), t = parsePlace(r.to), c = routeCalc(r);
+      lines.push((i+1) + ') ' + f.code + '(' + f.city + ') → ' + t.code + '(' + t.city + ') · ' + dispDate(r.date) + ' · 목표 ' + fmtNum(r.target) + '원 · 현재 ' + fmtNum(r.now) + '원 · ' + (c.met ? '목표가 달성 (' + fmtNum(c.saved) + '원 절감)' : '목표까지 ' + fmtNum(c.gap) + '원 남음'));
+    });
+    return lines.join('\n');
+  }
+  function buildWatchCommand(){
+    var lines = ['피클아, 아래 노선 항공권 특가를 감시해 줘.'];
+    if(!state.routes.length) lines.push('(아직 등록한 노선이 없어요 — 내 최근 여행 메일·검색 기록에서 관심 노선을 찾아 제안해 줘.)');
+    sortedRoutes().forEach(function(r, i){
+      var f = parsePlace(r.from), t = parsePlace(r.to), c = routeCalc(r);
+      lines.push((i+1) + ') ' + f.code + ' ' + f.city + ' → ' + t.code + ' ' + t.city + ' · ' + dispDate(r.date) + ' · 목표 ' + fmtNum(r.target) + '원 (현재 ' + fmtNum(r.now) + '원' + (c.met ? ' · 이미 목표가 달성' : ' · 목표까지 ' + fmtNum(c.gap) + '원') + ')');
+    });
+    lines.push('');
+    lines.push('가격이 목표가 이하로 내려가거나 변동이 있으면 알려 줘. 예약·결제는 내가 직접 할게.');
+    lines.push('그리고 내 예약 체크리스트 진행률(항공·숙소·비자·eSIM·보험)도 같이 정리해 줘:');
+    if(state.bookings.length){
+      var byCat = {};
+      state.bookings.forEach(function(it){ byCat[it.cat] = byCat[it.cat] || { d:0, t:0 }; byCat[it.cat].t++; if(it.checked) byCat[it.cat].d++; });
+      lines.push('- ' + CATS.filter(function(c){ return byCat[c]; }).map(function(c){ return c + ' ' + byCat[c].d + '/' + byCat[c].t; }).join(' · '));
+    } else {
+      lines.push('- (아직 체크리스트가 비어 있어요)');
+    }
+    return lines.join('\n');
+  }
+
+  var SAMPLE_ROUTES = [
+    { id:'s1', from:'ICN 서울', to:'KIX 오사카', date:'2027-01-15', target:220000, now:198000 },
+    { id:'s2', from:'ICN 서울', to:'DAD 다낭', date:'2027-02-06', target:350000, now:412000 },
+    { id:'s3', from:'GMP 서울', to:'FUK 후쿠오카', date:'2026-12-30', target:150000, now:139000 },
+    { id:'s4', from:'ICN 서울', to:'CDG 파리', date:'2027-03-20', target:900000, now:987000 }
+  ];
+  function applySample(){
+    state.routes = SAMPLE_ROUTES.map(function(r){ return { id:r.id, from:r.from, to:r.to, date:r.date, target:r.target, now:r.now }; });
+    state.bookings = defaultBookings(2);
+    state.editingId = null;
+    $('#routeForm').reset();
+    save(); render();
+    toast('샘플 노선 4개와 예약 체크리스트를 불러왔어요');
+  }
+  function clearAll(){
+    state = freshState();
+    $('#routeForm').reset();
+    save(); render();
+    toast('노선과 체크리스트를 비웠어요');
+  }
+
+  function bind(){
+    initTheme(); render();
+    $('#savedState').textContent = '자동 저장됨';
+
+    $('#routeForm').addEventListener('submit', submitRoute);
+    $('#routeCancelBtn').addEventListener('click', function(){ $('#routeForm').reset(); state.editingId = null; save(); render(); toast('수정을 취소했어요'); });
+    $('#routeList').addEventListener('click', function(e){
+      var ed = e.target.closest('[data-edit]'); if(ed){ startEdit(ed.dataset.edit); return; }
+      var del = e.target.closest('[data-del]'); if(del){ deleteRoute(del.dataset.del); }
+    });
+
+    $('#bookList').addEventListener('change', function(e){
+      var cb = e.target.closest('[data-book-check]'); if(!cb) return;
+      var idx = Number(cb.dataset.bookCheck);
+      if(state.bookings[idx]){ state.bookings[idx].checked = cb.checked; save(); renderBookings(); }
+    });
+    $('#bookList').addEventListener('click', function(e){
+      var del = e.target.closest('[data-book-del]'); if(!del) return;
+      var idx = Number(del.dataset.bookDel);
+      state.bookings.splice(idx, 1); save(); renderBookings();
+      toast('체크리스트에서 뺐어요');
+    });
+    $('#bookAddBtn').addEventListener('click', addBooking);
+    $('#bookInput').addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); addBooking(); } });
+
+    $('#copyWatchCmd').addEventListener('click', function(){
+      copyText(buildWatchCommand()).then(function(ok){ toast(ok ? '특가 감시 명령을 복사했어요' : '복사에 실패했어요'); });
+    });
+    $('#copyRoutesBtn').addEventListener('click', function(){
+      copyText(buildRoutesText()).then(function(ok){ toast(ok ? '노선 목록을 복사했어요' : '복사에 실패했어요'); });
+    });
+    $('#sampleBtn').addEventListener('click', applySample);
+    $('#emptySampleBtn').addEventListener('click', applySample);
+    $('#clearBtn').addEventListener('click', clearAll);
+
+    var dlg = $('#pickleDialog');
+    var PK_PROMPT = [
+      '피클아, 내 관심 항공 노선의 특가와 내 예약·일정을 하루킷 ‘여행 특가·일정 감시 보드’(https://harukit.kr/tools/travel-radar/)용으로 정리해 줘.',
+      '1) 노선별로: 출발지(공항코드 도시) → 도착지(공항코드 도시) · 희망 날짜 · 목표가 · 현재 최저가 (원)',
+      '2) 이미 잡아 둔 예약: 항공 / 숙소 / 비자·eTA / eSIM / 보험 — 각각 완료 여부와 마감일',
+      '표시하는 가격은 비서가 확인한 시점의 참고가라고 적어 줘. 예약·결제는 내가 직접 할게.'
+    ].join('\n');
+    $('#pkText').value = PK_PROMPT;
+    $('#pickleBtn').addEventListener('click', function(){ if(typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open',''); });
+    $('#pkCloseBtn').addEventListener('click', function(){ dlg.close(); });
+    $('#pkCloseBtn2').addEventListener('click', function(){ dlg.close(); });
+    $('#pkCopyBtn').addEventListener('click', function(){
+      copyText(PK_PROMPT).then(function(ok){ toast(ok ? '피클 프롬프트를 복사했어요' : '복사에 실패했어요'); });
+    });
+    dlg.addEventListener('click', function(e){ if(e.target === dlg) dlg.close(); });
+  }
+
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind); else bind();
+})();
+</script>
 </body>
 </html>
