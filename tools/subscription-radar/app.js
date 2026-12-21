@@ -369,4 +369,9 @@
   $("#periodLabel").textContent = Y + "." + pad2(M + 1);
   $("#calLabel").textContent = MONTHS[M] + " " + Y;
   renderAll();
+  window.HARUKIT_TOOL_REFRESH = function () {
+    try { items = load(); } catch (e) {}
+    try { renderAll(); } catch (e) {}
+  };
+
 })();

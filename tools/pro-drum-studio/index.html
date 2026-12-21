@@ -924,6 +924,8 @@ dialog.pk-dialog::backdrop{background:rgba(5,3,12,.66);-webkit-backdrop-filter:b
   renderPrompt();
   paintTimer();
   syncThemeBtn();
+  window.HARUKIT_TOOL_REFRESH = function () { try { load(); syncBpm(); syncMetro(); renderSessions(); renderPrompt(); paintTimer(); } catch (e) {} };
+
 })();
 </script>
 <script src="../../assets/js/harukit-config.js"></script>

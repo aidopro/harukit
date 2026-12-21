@@ -998,6 +998,8 @@ a{color:inherit}
     idleReel(pool0.pool.length ? pool0.pool[0] : null);
   }
   renderAll();
+  window.HARUKIT_TOOL_REFRESH = function () { try { state = load(); } catch (e) {} try { renderAll(); } catch (e) {} };
+
 })();
 </script>
 <script src="../../assets/js/harukit-config.js"></script>

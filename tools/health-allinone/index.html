@@ -1025,6 +1025,8 @@ dialog.pk-dialog::backdrop{background:rgba(8,22,16,.55);-webkit-backdrop-filter:
   renderWeights();
   renderAll();
   syncThemeBtn();
+  window.HARUKIT_TOOL_REFRESH = function () { try { load(); getLog(currentDate); buildWater(); syncGoalsInputs(); renderWeights(); renderAll(); } catch (e) {} };
+
 })();
 </script>
 <script src="../../assets/js/harukit-config.js"></script>

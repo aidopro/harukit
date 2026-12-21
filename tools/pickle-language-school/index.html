@@ -1136,6 +1136,8 @@ html[data-theme="dark"] .pk-actions a{color:var(--coral)}
   renderAll();
   syncThemeBtn();
   if(state.mode === "quiz") newQuiz();
+  window.HARUKIT_TOOL_REFRESH = function () { try { load(); buildLangTabs(); buildCatChips(); renderAll(); } catch (e) {} };
+
 })();
 </script>
 <script src="../../assets/js/harukit-config.js"></script>

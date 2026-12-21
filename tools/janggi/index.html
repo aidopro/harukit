@@ -1299,6 +1299,8 @@ window.HARUKIT_JANGGI = {
   setupBoard: function(){ setupJanggi(); undoStackJ.length = 0; return Array.prototype.slice.call(board); },
   pieces: { K: K, A: A, R: R, C: C, H: H, E: E, S: S, CHU: CHU, HAN: HAN }
 };
+window.HARUKIT_TOOL_REFRESH = function () { try { var raw = localStorage.getItem(REC_KEY); if (raw) { var o = JSON.parse(raw); if (o && typeof o === 'object') { for (var k in rec) if (o[k] !== undefined) rec[k] = o[k]; } } } catch (e) {} try { renderRec(); } catch (e) {} };
+
 })();
 </script>
 <script src="../../assets/js/harukit-config.js"></script>

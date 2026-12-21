@@ -911,6 +911,8 @@ input[type="date"].text-input{font-family:var(--mono);font-size:13.5px}
   /* ── init ── */
   $("#itemExpiry").min = "2000-01-01";
   render();
+  window.HARUKIT_TOOL_REFRESH = function () { try { state = load(); } catch (e) {} try { render(); } catch (e) {} };
+
 })();
 </script>
 <script src="../../assets/js/harukit-config.js"></script>

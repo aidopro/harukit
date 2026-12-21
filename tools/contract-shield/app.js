@@ -438,4 +438,25 @@
   $("#charCount").textContent = String(textarea.value.length);
   if (textarea.value.trim()) analyze();
   else renderReport();
+  window.HARUKIT_TOOL_REFRESH = function () {
+    try {
+      var s = JSON.parse(localStorage.getItem(KEY) || "null");
+      if (!s || typeof s !== "object") return;
+      state.cat = CATS[s.cat] ? s.cat : "gym";
+      state.tone = s.tone === "firm" ? "firm" : "polite";
+      textarea.value = String(s.text == null ? "" : s.text);
+      Array.prototype.forEach.call(document.querySelectorAll(".s-cat"), function (c) {
+        var on = c.getAttribute("data-cat") === state.cat;
+        c.classList.toggle("is-on", on);
+        c.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      Array.prototype.forEach.call(document.querySelectorAll(".s-seg button"), function (b) {
+        b.classList.toggle("is-on", b.getAttribute("data-tone") === state.tone);
+      });
+      var sb = $("#sampleBtn"); if (sb) sb.textContent = "예시 불러오기 · " + CATS[state.cat];
+      var cc = $("#charCount"); if (cc) cc.textContent = String(textarea.value.length);
+      if (textarea.value.trim()) analyze(); else renderReport();
+    } catch (e) {}
+  };
+
 })();

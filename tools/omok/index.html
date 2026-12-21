@@ -927,6 +927,8 @@ window.HARUKIT_OMOK = {
   setRenju: function(v){ renjuOn = !!v; }, setBoard: function(arr, t){ for(var k = 0; k < board.length; k++) board[k] = arr[k] || 0; turn = t || BLACK; moves = []; gameOver = false; winner = 0; winCells = null; render(); },
   coord: coord, undo: undo, newGame: newGame
 };
+window.HARUKIT_TOOL_REFRESH = function () { try { var raw = localStorage.getItem(REC_KEY); if (raw) { var o = JSON.parse(raw); if (o && typeof o === 'object') { for (var k in rec) if (o[k] !== undefined) rec[k] = o[k]; } } } catch (e) {} try { renderRec(); } catch (e) {} };
+
 })();
 </script>
 <script src="../../assets/js/harukit-config.js"></script>

@@ -931,6 +931,8 @@ dialog.pk::backdrop{background:rgba(6,22,40,.6);backdrop-filter:blur(3px)}
   }
 
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind); else bind();
+  window.HARUKIT_TOOL_REFRESH = function () { try { state = load() || freshState(); render(); } catch (e) {} };
+
 })();
 </script>
 <script src="../../assets/js/harukit-config.js"></script>

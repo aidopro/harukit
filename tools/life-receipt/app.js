@@ -430,4 +430,9 @@
   });
 
   renderAll();
+  window.HARUKIT_TOOL_REFRESH = function () {
+    try { var raw = localStorage.getItem(KEY); if (raw !== null) data = normalize(JSON.parse(raw)); } catch (e) {}
+    try { renderAll(); } catch (e) {}
+  };
+
 })();

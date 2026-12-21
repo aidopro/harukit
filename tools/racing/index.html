@@ -2069,6 +2069,8 @@ window.__HR__ = {
   store(){ return JSON.parse(JSON.stringify(store)); }
 };
 
+window.HARUKIT_TOOL_REFRESH = function () { try { const raw = localStorage.getItem(STORE_KEY); if (raw) { const parsed = JSON.parse(raw); if (parsed && typeof parsed === 'object') store = Object.assign(defaultStore(), parsed); } } catch (e) {} try { renderTrackCards(); renderBoard(); } catch (e) {} };
+
 })();
 </script>
 <script src="../../assets/js/harukit-config.js"></script>

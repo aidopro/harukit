@@ -1272,6 +1272,8 @@ a{color:inherit}
   $("#rateField").style.display = "none";
   $("#amtRateRow").classList.add("is-single");
   renderAll();
+  window.HARUKIT_TOOL_REFRESH = function () { try { state = load(); } catch (e) {} try { renderAll(); } catch (e) {} };
+
 })();
 </script>
 <script src="../../assets/js/harukit-config.js"></script>
