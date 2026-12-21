@@ -2,199 +2,2074 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>레이싱 대전 — 하루킷 harukit</title>
-<meta name="description" content="피클 비서와 1:1 레이싱 대전, 랩 타임·트랙 랭킹 — 오픈 준비 중인 하루킷 게임·대전 아레나 라인업. 트랙·차량 아이디어는 아이디어 Lab에서 함께 만들어요.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>네온 선셋 드리프트 — 아케이드 레이싱 | 하루킷 harukit</title>
+<meta name="description" content="AI 라이벌 3대와 3랩 스프린트! 드리프트로 부스트를 모아 1위를 가져가는 아케이드 드리프트 레이싱. 서울 시티 서킷·해안 드리프트·나이트 하이웨이 3개 트랙, 트랙별 최고 랩·1위 횟수 랭킹 보드까지 — 가입 없이 브라우저에서 바로.">
+<meta name="keywords" content="레이싱 게임, 아케이드 레이싱, 드리프트 게임, 브라우저 게임, 하루킷, harukit, 무료 웹게임, 랩 타임, 랭킹">
+<meta name="author" content="harukit">
 <link rel="canonical" href="https://harukit.kr/tools/racing/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="harukit 하루킷">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="레이싱 대전 — 하루킷 harukit">
-<meta property="og:description" content="피클 비서와 1:1 레이싱 대전, 랩 타임·트랙 랭킹 — 오픈 준비 중인 하루킷 게임·대전 아레나 라인업. 트랙·차량 아이디어는 아이디어 Lab에서 함께 만들어요.">
+<meta property="og:title" content="네온 선셋 드리프트 — 아케이드 레이싱 | 하루킷 harukit">
+<meta property="og:description" content="AI 라이벌 3대와 3랩 스프린트, 드리프트 → 부스트, 3개 트랙 랭킹 보드. 브라우저에서 바로 달리는 아케이드 드리프트 레이싱.">
 <meta property="og:url" content="https://harukit.kr/tools/racing/">
 <meta property="og:image" content="https://harukit.kr/assets/img/og-cover.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="레이싱 대전 — 하루킷 harukit">
-<meta name="twitter:description" content="피클 비서와 1:1 레이싱 대전, 랩 타임·트랙 랭킹 — 오픈 준비 중인 하루킷 게임·대전 아레나 라인업. 트랙·차량 아이디어는 아이디어 Lab에서 함께 만들어요.">
+<meta name="twitter:title" content="네온 선셋 드리프트 — 하루킷 아케이드 레이싱">
+<meta name="twitter:description" content="AI 라이벌 3대와 3랩 스프린트! 드리프트로 부스트를 모아 1위를 노려요. 서울 시티 서킷·해안 드리프트·나이트 하이웨이.">
 <meta name="twitter:image" content="https://harukit.kr/assets/img/og-cover.png">
-<meta name="theme-color" content="#f2efe8">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<script>(function(){try{var t=localStorage.getItem('harukit:theme');if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
-<link rel="stylesheet" href="/assets/css/base.css">
-<link rel="stylesheet" href="/assets/css/landing.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "레이싱 대전", "url": "https://harukit.kr/tools/racing/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ko-KR", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "피클 비서와 1:1 레이싱 대전, 랩 타임·트랙 랭킹 — 오픈 준비 중인 하루킷 게임·대전 아레나 라인업. 트랙·차량 아이디어는 아이디어 Lab에서 함께 만들어요.", "publisher": {"@type": "Organization", "name": "harukit 하루킷", "url": "https://harukit.kr/"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "언제 오픈하나요?", "acceptedAnswer": {"@type": "Answer", "text": "준비가 끝나는 대로 이 페이지와 홈에서 공지합니다. 정해진 날짜는 아직 없어요."}}, {"@type": "Question", "name": "조작은 어떻게 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "오픈 준비 단계에서 터치·방향키·자이로 중 누구나 쉽게 할 수 있는 방식을 다듬고 있어요."}}, {"@type": "Question", "name": "규칙에 내 아이디어가 채택되면?", "acceptedAnswer": {"@type": "Answer", "text": "채택된 제안은 도구 카드와 상세 페이지에 ‘아이디어 제공: @피클이름’이 표기됩니다."}}, {"@type": "Question", "name": "랭킹은 공개되나요?", "acceptedAnswer": {"@type": "Answer", "text": "랭킹은 내 기록을 바탕으로 보여 주며, 공개 범위는 오픈 시점에 안내합니다."}}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "하루킷", "item": "https://harukit.kr/"}, {"@type": "ListItem", "position": 2, "name": "도구", "item": "https://harukit.kr/#tools"}, {"@type": "ListItem", "position": 3, "name": "레이싱 대전", "item": "https://harukit.kr/tools/racing/"}]}</script>
+<meta name="theme-color" content="#07041a">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"네온 선셋 드리프트 — 레이싱 대전","url":"https://harukit.kr/tools/racing/","applicationCategory":"GameApplication","operatingSystem":"Web","inLanguage":"ko-KR","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"description":"AI 리이벌 3대와 3랩 스프린트 아케이드 드리프트 레이싱. 3개 트랙, 드리프트 부스트, 트랙별 랭킹 보드.","publisher":{"@type":"Organization","name":"harukit 하루킷","url":"https://harukit.kr/"}}</script>
+<style>
+/* ============ base ============ */
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:#07041a; color:#f4f1ff; overflow-x:hidden; min-height:100vh;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sans-serif;
+  -webkit-font-smoothing:antialiased; line-height:1.5;
+  background-image:
+    radial-gradient(900px 500px at 12% -5%, rgba(255,45,143,.22), transparent 62%),
+    radial-gradient(900px 520px at 92% 4%, rgba(34,231,255,.16), transparent 60%),
+    radial-gradient(760px 520px at 50% 108%, rgba(139,92,255,.20), transparent 62%);
+  background-attachment:fixed;
+}
+[hidden]{display:none !important}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;color:inherit;border:0;background:none}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
+:root{
+  --pink:#ff2d8f; --cyan:#22e7ff; --yellow:#ffe14d; --violet:#8b5cff; --orange:#ff8a3d;
+  --ink:#f4f1ff; --muted:#a7a3c9; --line:rgba(255,255,255,.12);
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+}
+.wrap{width:min(1240px, 100% - 24px); margin:0 auto}
+kbd{font-family:var(--mono); font-size:11px; font-weight:700; padding:2px 7px; border-radius:6px; background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.22); border-bottom-width:2px; color:#fff; white-space:nowrap}
+
+/* ============ topbar ============ */
+.topbar{
+  position:sticky; top:0; z-index:40; display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:10px 14px; background:rgba(7,4,26,.78); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.back{
+  display:inline-flex; align-items:center; gap:4px; min-height:40px; padding:0 14px; border-radius:999px;
+  background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.2); font-weight:800; font-size:14px; white-space:nowrap;
+  transition:background .15s, border-color .15s, transform .15s;
+}
+.back:hover{background:rgba(255,45,143,.22); border-color:rgba(255,45,143,.6); transform:translateY(-1px)}
+.topbar .brand{display:inline-flex; align-items:baseline; gap:6px; font-weight:900; letter-spacing:.02em; font-size:16px}
+.topbar .brand b{font-size:20px; letter-spacing:-.02em; background:linear-gradient(90deg,#ff2d8f,#ff8a3d 50%,#ffe14d); -webkit-background-clip:text; background-clip:text; color:transparent}
+.topbar .brand .dot{width:7px; height:7px; border-radius:50%; background:var(--cyan); box-shadow:0 0 10px var(--cyan); align-self:center}
+.topbar .brand span:last-child{font-size:11px; letter-spacing:.22em; color:var(--muted); font-weight:800}
+.topbar .tag{font-size:11px; font-weight:800; letter-spacing:.14em; color:var(--cyan); padding:6px 10px; border:1px solid rgba(34,231,255,.35); border-radius:999px; white-space:nowrap}
+
+/* ============ menu ============ */
+.menu{padding:26px 0 8px}
+.hero{text-align:center; margin-bottom:22px}
+.eyebrow{font-size:12px; font-weight:800; letter-spacing:.24em; color:var(--cyan); margin-bottom:10px; text-transform:uppercase}
+.hero h1{
+  font-size:clamp(38px, 7.2vw, 86px); font-weight:900; font-style:italic; line-height:.95; letter-spacing:-.03em;
+  text-transform:uppercase; margin:0 0 14px;
+}
+.hero h1 .np{color:#fff; text-shadow:0 0 18px rgba(255,45,143,.9), 0 0 48px rgba(255,45,143,.55), 0 3px 0 #5a0b33; display:inline-block}
+.hero h1 .nc{color:#fff; text-shadow:0 0 18px rgba(34,231,255,.9), 0 0 48px rgba(34,231,255,.5), 0 3px 0 #0a3a4a; display:inline-block}
+.hero h1 .sub{display:block; font-size:.44em; letter-spacing:.34em; font-weight:800; font-style:normal; margin-top:10px;
+  background:linear-gradient(90deg,#ffe14d,#ff8a3d 45%,#ff2d8f); -webkit-background-clip:text; background-clip:text; color:transparent}
+.lead{color:var(--muted); font-size:clamp(13px,1.6vw,16px); max-width:640px; margin:0 auto; word-break:keep-all}
+.menu-grid{display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,.9fr); gap:18px; align-items:start}
+.menu-main, .menu-side{min-width:0}
+.sec-h{display:flex; align-items:center; gap:8px; font-size:15px; font-weight:900; letter-spacing:.04em; margin-bottom:10px; color:#fff}
+.sec-h span{font-family:var(--mono); font-size:11px; color:#07041a; background:var(--cyan); padding:2px 6px; border-radius:5px; font-weight:900}
+
+.tracks{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; margin-bottom:14px}
+.track-card{
+  display:block; text-align:left; width:100%; padding:0; border-radius:16px; overflow:hidden; position:relative;
+  background:rgba(255,255,255,.045); border:1.5px solid rgba(255,255,255,.13);
+  transition:transform .16s, border-color .16s, box-shadow .16s, background .16s;
+}
+.track-card:hover{transform:translateY(-3px); border-color:rgba(255,255,255,.35)}
+.track-card.is-sel{
+  border-color:var(--pink); background:linear-gradient(180deg, rgba(255,45,143,.20), rgba(255,45,143,.05));
+  box-shadow:0 0 0 1px rgba(255,45,143,.6), 0 10px 34px rgba(255,45,143,.28);
+}
+.track-card.is-sel::after{
+  content:'✓ 선택됨'; position:absolute; top:8px; right:8px; font-size:10px; font-weight:900; letter-spacing:.06em;
+  background:var(--pink); color:#fff; padding:3px 8px; border-radius:999px; box-shadow:0 0 14px rgba(255,45,143,.7);
+}
+.tc-prev{display:block; width:100%; height:auto; aspect-ratio:300/118; background:#100a2e}
+.tc-body{padding:10px 12px 12px}
+.tc-en{font-family:var(--mono); font-size:9.5px; letter-spacing:.16em; color:var(--cyan); font-weight:800}
+.tc-body h3{font-size:17px; font-weight:900; letter-spacing:-.01em; margin:2px 0 4px}
+.tc-body p{font-size:12px; color:var(--muted); word-break:keep-all; min-height:2.8em}
+.tc-meta{display:flex; align-items:center; justify-content:space-between; gap:6px; margin-top:8px; font-size:11px; flex-wrap:wrap}
+.tc-diff{color:var(--yellow); letter-spacing:.08em; font-size:10px}
+.tc-rec{color:#d9d5f5; font-family:var(--mono); font-size:10.5px; font-weight:700}
+
+.btn-start{
+  width:100%; min-height:66px; border-radius:18px; display:flex; align-items:center; justify-content:center; gap:12px;
+  background:linear-gradient(100deg,#ff2d8f 0%,#ff8a3d 55%,#ffe14d 100%); color:#16041a; font-weight:900;
+  box-shadow:0 12px 34px rgba(255,45,143,.42), inset 0 -3px 0 rgba(0,0,0,.18);
+  transition:transform .12s, box-shadow .2s, filter .2s;
+  font-size:20px; letter-spacing:.03em; position:relative; overflow:hidden;
+  animation:startPulse 2.2s ease-in-out infinite;
+}
+.btn-start small{font-size:11px; font-weight:800; letter-spacing:.14em; opacity:.72; margin-left:2px}
+.btn-start:hover{filter:brightness(1.06); transform:translateY(-1px)}
+.btn-start:active{transform:translateY(1px) scale(.995)}
+@keyframes startPulse{0%,100%{box-shadow:0 12px 34px rgba(255,45,143,.38), inset 0 -3px 0 rgba(0,0,0,.18)} 50%{box-shadow:0 12px 46px rgba(255,138,61,.6), inset 0 -3px 0 rgba(0,0,0,.18)}}
+
+.howto{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px}
+.howto-col{background:rgba(255,255,255,.035); border:1px solid var(--line); border-radius:14px; padding:11px 13px}
+.howto-col h3{font-size:12.5px; font-weight:800; margin-bottom:6px; color:#fff}
+.howto-col li{font-size:12px; color:var(--muted); padding:3px 0; word-break:keep-all}
+.howto-col li b{color:#fff}
+
+/* ============ board ============ */
+.board{background:rgba(255,255,255,.04); border:1px solid var(--line); border-radius:18px; padding:14px 14px 12px; position:relative; overflow:hidden}
+.board::before{content:''; position:absolute; inset:0 0 auto 0; height:3px; background:linear-gradient(90deg,var(--pink),var(--orange),var(--yellow),var(--cyan))}
+.board-track{font-family:var(--mono); font-size:11px; letter-spacing:.08em; color:var(--yellow); font-weight:800; margin-bottom:8px}
+.board-stats{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px}
+.board-stats>div{background:rgba(0,0,0,.28); border:1px solid rgba(255,255,255,.07); border-radius:10px; padding:7px 9px}
+.board-stats em{display:block; font-style:normal; font-size:10px; color:var(--muted); letter-spacing:.06em; margin-bottom:1px}
+.board-stats b{font-family:var(--mono); font-size:15px; font-weight:800; color:#fff; white-space:nowrap}
+.board-list{margin-bottom:10px}
+.board-list li{display:flex; align-items:center; gap:8px; padding:7px 6px; border-bottom:1px dashed rgba(255,255,255,.09); font-size:13px}
+.board-list li:last-child{border-bottom:0}
+.board-list li.empty{display:block; color:var(--muted); font-size:12px; text-align:center; padding:14px 4px; border:1px dashed rgba(255,255,255,.14); border-radius:10px}
+.board-list .rk{width:22px; text-align:center; font-weight:800; font-size:14px}
+.board-list b{font-family:var(--mono); font-weight:800; color:#fff; flex:1}
+.board-list em{font-style:normal; font-family:var(--mono); font-size:10px; color:var(--muted)}
+.btn-ghost{width:100%; min-height:36px; border-radius:10px; border:1px solid rgba(255,255,255,.16); font-size:11.5px; font-weight:700; color:var(--muted); background:rgba(255,255,255,.03); transition:all .15s}
+.btn-ghost:hover{color:#fff; border-color:rgba(255,255,255,.4)}
+.btn-ghost.arm{color:#fff; border-color:#ff5a6e; background:rgba(255,90,110,.18)}
+.tipbox{margin-top:12px; background:linear-gradient(180deg, rgba(34,231,255,.08), rgba(139,92,255,.06)); border:1px solid rgba(34,231,255,.2); border-radius:16px; padding:12px 14px}
+.tipbox h3{font-size:12.5px; font-weight:800; margin-bottom:6px}
+.tipbox li{font-size:11.5px; color:#c7c3e6; padding:3px 0; word-break:keep-all}
+.tipbox li b{color:var(--yellow)}
+
+/* ============ stage ============ */
+.stage-wrap{margin-top:6px}
+.stage{
+  position:relative; width:100%; height:clamp(500px, 72vh, 690px); border-radius:20px; overflow:hidden;
+  background:#07041a; border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 24px 70px rgba(0,0,0,.55), 0 0 0 1px rgba(255,45,143,.14), 0 0 60px rgba(255,45,143,.14);
+  touch-action:none; user-select:none; -webkit-user-select:none;
+}
+#game{position:absolute; inset:0; width:100%; height:100%; display:block}
+
+/* HUD */
+.hud{position:absolute; inset:0; z-index:3; pointer-events:none; display:flex; justify-content:space-between; align-items:flex-start; gap:8px; padding:10px 12px; font-family:inherit}
+.hud::before{content:''; position:absolute; inset:0 0 auto 0; height:120px; background:linear-gradient(180deg, rgba(5,2,16,.6), rgba(5,2,16,.22) 55%, rgba(5,2,16,0)); pointer-events:none}
+.hud-left{display:flex; flex-direction:column; gap:6px; min-width:0}
+.pos-row{display:flex; align-items:baseline; gap:2px; line-height:1}
+.pos-lbl{font-size:9px; font-weight:800; letter-spacing:.2em; color:var(--cyan); align-self:flex-start; margin-right:5px; padding-top:4px}
+#posNow{font-size:clamp(30px,3.4vw,44px); font-weight:900; font-style:italic; color:var(--yellow); text-shadow:0 0 18px rgba(255,225,77,.7), 0 2px 0 rgba(0,0,0,.5)}
+.pos-row i{font-style:normal; font-family:var(--mono); font-size:15px; font-weight:800; color:rgba(255,255,255,.65)}
+.lap-box{align-self:flex-start; font-family:var(--mono); font-size:12px; font-weight:800; letter-spacing:.06em; padding:4px 9px; border-radius:8px; background:rgba(7,4,24,.6); border:1px solid rgba(255,255,255,.18); color:#fff}
+.lap-box b{color:var(--cyan); font-size:14px}
+.lap-box i{font-style:normal; color:var(--muted)}
+.drift-box{display:flex; align-items:center; gap:5px; padding:4px 7px; border-radius:8px; background:rgba(7,4,24,.55); border:1px solid rgba(255,255,255,.14); width:max-content; transition:border-color .15s, box-shadow .15s}
+.drift-box span{font-size:8.5px; font-weight:900; letter-spacing:.1em; color:var(--muted)}
+.drift-bar{width:clamp(64px, 9vw, 104px); height:7px; border-radius:99px; background:rgba(255,255,255,.14); overflow:hidden}
+.drift-bar b{display:block; height:100%; width:0%; border-radius:99px; background:linear-gradient(90deg,#22e7ff,#ffe14d 70%,#ff2d8f); box-shadow:0 0 10px rgba(255,225,77,.7); transition:width .06s linear}
+.drift-box em{font-style:normal; font-family:var(--mono); font-size:9.5px; font-weight:800; color:#fff; min-width:30px; text-align:right}
+.drift-box.on{border-color:var(--yellow); box-shadow:0 0 16px rgba(255,225,77,.45)}
+.drift-box.on span{color:var(--yellow)}
+.drift-box.full{border-color:var(--pink); box-shadow:0 0 20px rgba(255,45,143,.6); animation:fullBlink .55s steps(2) infinite}
+@keyframes fullBlink{50%{border-color:var(--yellow)}}
+
+.hud-center{text-align:center; flex-shrink:0; padding-top:1px}
+.laptime{font-family:var(--mono); font-size:clamp(21px,2.9vw,34px); font-weight:800; letter-spacing:-.01em; color:#fff; text-shadow:0 0 18px rgba(34,231,255,.6), 0 2px 0 rgba(0,0,0,.4); line-height:1.1; white-space:nowrap}
+.lapsub{font-family:var(--mono); font-size:clamp(9px,1vw,11px); font-weight:700; color:var(--muted); white-space:nowrap; margin-top:2px}
+.lapsub span{color:#e9e5ff}
+.quit-inline{pointer-events:auto; margin-top:6px; min-height:30px; padding:3px 12px; border-radius:999px; font-size:10.5px; font-weight:800; letter-spacing:.04em; color:#fff; background:rgba(7,4,24,.62); border:1px solid rgba(255,255,255,.24); backdrop-filter:blur(4px)}
+.quit-inline:hover{border-color:var(--pink); background:rgba(255,45,143,.25)}
+
+.hud-right{display:flex; flex-direction:column; align-items:flex-end; gap:3px; flex-shrink:0}
+#minimap{width:92px; height:92px; display:block; border-radius:12px; background:rgba(6,3,20,.62); border:1px solid rgba(255,255,255,.18); box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.hud-track{font-family:var(--mono); font-size:9.5px; font-weight:800; letter-spacing:.08em; color:var(--cyan); text-shadow:0 1px 2px #000}
+@media (min-width:820px){ #minimap{width:124px; height:124px} .hud-track{font-size:11px} }
+
+/* countdown */
+.countdown{position:absolute; inset:0; z-index:4; display:flex; align-items:center; justify-content:center; pointer-events:none; font-weight:900; font-style:italic; font-size:clamp(96px, 21vw, 200px); color:#fff; opacity:0; line-height:1; letter-spacing:-.04em;
+  text-shadow:0 0 26px rgba(255,45,143,.95), 0 0 80px rgba(255,45,143,.65), 0 6px 0 rgba(0,0,0,.45);}
+.countdown.pop{animation:cdPop .94s cubic-bezier(.16,.86,.3,1) both}
+.countdown.go{color:var(--yellow); text-shadow:0 0 26px rgba(255,225,77,.95), 0 0 90px rgba(34,231,255,.7), 0 6px 0 rgba(0,0,0,.45)}
+@keyframes cdPop{0%{opacity:0; transform:scale(2.3) rotate(-4deg)} 16%{opacity:1; transform:scale(1) rotate(0)} 72%{opacity:1; transform:scale(.94)} 100%{opacity:0; transform:scale(.72)}}
+
+/* toast */
+.toast{position:absolute; z-index:4; top:19%; left:50%; transform:translate(-50%, -8px); padding:7px 18px; border-radius:999px; font-weight:900; font-style:italic; font-size:clamp(14px,2.2vw,22px); letter-spacing:.02em; white-space:nowrap; pointer-events:none; opacity:0; transition:opacity .18s, transform .18s;
+  background:rgba(7,4,24,.78); border:1px solid rgba(255,225,77,.65); color:var(--yellow); text-shadow:0 0 14px rgba(255,225,77,.6); box-shadow:0 0 26px rgba(255,225,77,.25)}
+.toast.show{opacity:1; transform:translate(-50%, 0)}
+.toast.pink{border-color:var(--pink); color:#ffd6ea; text-shadow:0 0 14px rgba(255,45,143,.7); box-shadow:0 0 26px rgba(255,45,143,.3)}
+.toast.cyan{border-color:var(--cyan); color:#d8fbff; text-shadow:0 0 14px rgba(34,231,255,.7); box-shadow:0 0 26px rgba(34,231,255,.3)}
+
+/* touch controls */
+.touch{position:absolute; inset:auto 0 0 0; z-index:5; display:none; justify-content:space-between; align-items:flex-end; padding:10px 10px 12px; pointer-events:none}
+body.touch-ui .touch{display:flex}
+.touch-lr{display:flex; gap:6px; align-items:flex-end}
+.touch-rb{display:flex; flex-direction:column; align-items:center; gap:8px}
+.pad{
+  pointer-events:auto; width:56px; height:56px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  font-weight:900; font-size:19px; color:#fff; background:rgba(14,8,40,.58); border:1.5px solid rgba(255,255,255,.32);
+  backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); touch-action:none; user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent;
+  transition:transform .06s, background .08s, border-color .08s;
+}
+.pad.active{background:rgba(34,231,255,.42); border-color:var(--cyan); transform:scale(.93); box-shadow:0 0 18px rgba(34,231,255,.5)}
+.pad--boost{width:70px; height:70px; font-size:12px; letter-spacing:.06em; background:linear-gradient(135deg, rgba(255,45,143,.88), rgba(255,122,45,.88)); border-color:rgba(255,255,255,.65); box-shadow:0 0 20px rgba(255,45,143,.55)}
+.pad--boost.active{background:linear-gradient(135deg, rgba(255,225,77,.95), rgba(255,138,61,.95)); color:#1a0620; border-color:#fff}
+.pad--brake{width:50px; height:50px; border-radius:16px; font-size:9.5px; letter-spacing:.06em}
+@media (min-width:821px) and (hover:hover) and (pointer:fine){ body.touch-ui .touch{display:none} }
+
+/* result */
+.result{position:absolute; inset:0; z-index:8; display:flex; align-items:center; justify-content:center; padding:12px; background:rgba(5,2,16,.74); backdrop-filter:blur(7px); -webkit-backdrop-filter:blur(7px); overflow:auto}
+.result-card{width:min(430px, 100%); max-height:100%; overflow:auto; background:linear-gradient(180deg,#1e123f 0%,#0d0824 100%); border:1px solid rgba(255,255,255,.18); border-radius:20px; padding:20px 18px 16px; position:relative; box-shadow:0 24px 70px rgba(0,0,0,.65), 0 0 46px rgba(255,45,143,.28); animation:resIn .38s cubic-bezier(.16,.86,.3,1) both}
+@keyframes resIn{from{opacity:0; transform:translateY(18px) scale(.96)} to{opacity:1; transform:none}}
+.result-card::before{content:''; position:absolute; inset:0 0 auto 0; height:10px; background:repeating-conic-gradient(#fff 0 25%, #0c0a18 0 50%) 0 0 / 20px 20px; opacity:.92}
+.res-top{display:flex; align-items:center; justify-content:center; gap:6px; font-family:var(--mono); font-size:12px; font-weight:900; letter-spacing:.3em; color:var(--cyan); margin:6px 0 2px}
+.res-pos{display:flex; align-items:baseline; justify-content:center; gap:8px; line-height:1; margin:2px 0 4px}
+.res-pos b{font-size:clamp(56px, 12vw, 82px); font-weight:900; font-style:italic; letter-spacing:-.04em; color:var(--yellow); text-shadow:0 0 26px rgba(255,225,77,.75), 0 4px 0 rgba(0,0,0,.4)}
+.res-pos span{font-size:clamp(24px,5vw,34px); font-weight:900; font-style:italic; color:#fff}
+.res-pos em{font-style:normal; font-size:34px; filter:drop-shadow(0 0 10px rgba(255,225,77,.6))}
+.res-msg{text-align:center; font-size:13px; color:#d9d5f5; word-break:keep-all; margin-bottom:10px}
+.res-badges{display:flex; justify-content:center; flex-wrap:wrap; gap:6px; margin-bottom:10px}
+.res-badge{font-size:10.5px; font-weight:900; letter-spacing:.04em; padding:4px 10px; border-radius:999px; background:rgba(34,231,255,.14); border:1px solid rgba(34,231,255,.55); color:#d8fbff}
+.res-badge.win{background:rgba(255,225,77,.16); border-color:rgba(255,225,77,.7); color:#fff3b0}
+.res-times{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px}
+.res-times>div{background:rgba(0,0,0,.3); border:1px solid rgba(255,255,255,.09); border-radius:12px; padding:8px 10px; text-align:center}
+.res-times em{display:block; font-style:normal; font-size:9.5px; letter-spacing:.14em; color:var(--muted); font-weight:800; margin-bottom:2px}
+.res-times b{font-family:var(--mono); font-size:17px; font-weight:800; color:#fff}
+.res-laps{display:flex; gap:6px; margin-bottom:10px}
+.res-laps li{flex:1; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.09); border-radius:10px; padding:6px 4px; text-align:center; min-width:0}
+.res-laps span{display:block; font-size:9px; letter-spacing:.1em; color:var(--muted); font-weight:800}
+.res-laps b{font-family:var(--mono); font-size:12px; font-weight:800; color:#e9e5ff; white-space:nowrap}
+.res-laps b.hot{color:var(--yellow)}
+.res-stand{margin-bottom:4px}
+.res-stand li{display:flex; align-items:center; gap:7px; padding:5px 8px; border-radius:8px; font-size:12px}
+.res-stand li.me{background:rgba(255,45,143,.16); border:1px solid rgba(255,45,143,.45)}
+.res-stand .p{width:16px; font-family:var(--mono); font-weight:800; color:var(--muted)}
+.res-stand li.me .p{color:var(--yellow)}
+.res-stand i{width:9px; height:9px; border-radius:50%; flex-shrink:0; box-shadow:0 0 8px currentColor}
+.res-stand .n{flex:1; font-weight:800; font-size:11.5px; letter-spacing:.02em; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.res-stand b{font-family:var(--mono); font-size:11.5px; color:#fff; white-space:nowrap}
+.res-btns{display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:12px}
+.res-btns button{min-height:50px; border-radius:14px; font-weight:900; font-size:14px; letter-spacing:.02em; transition:transform .12s, filter .15s}
+.res-btns button:active{transform:scale(.98)}
+.res-retry{background:linear-gradient(100deg,#ff2d8f,#ff8a3d); color:#170416; box-shadow:0 8px 24px rgba(255,45,143,.4)}
+.res-menu{background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.24); color:#fff}
+.res-menu:hover{background:rgba(255,255,255,.13)}
+
+.stage-hint{text-align:center; font-size:11.5px; color:var(--muted); margin-top:8px; letter-spacing:.02em}
+.stage-hint b{color:#fff}
+
+/* ============ ad ============ */
+.ad-row{margin:22px 0 10px}
+.ad-slot{
+  height:110px; min-height:110px; max-height:110px; display:flex; align-items:center; justify-content:center; gap:8px;
+  border:1px dashed rgba(255,255,255,.22); border-radius:14px; background:rgba(255,255,255,.028);
+  color:#8b87ad; font-size:11.5px; letter-spacing:.02em; text-align:center; padding:0 12px; overflow:hidden;
+}
+.ad-tag{font-weight:900; font-size:9.5px; letter-spacing:.12em; padding:2px 6px; border-radius:4px; background:rgba(255,255,255,.15); color:#fff}
+
+/* ============ info ============ */
+.info{margin:26px 0 18px}
+.info h2{font-size:clamp(19px,2.6vw,26px); font-weight:900; letter-spacing:-.01em; margin-bottom:12px}
+.info-grid{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; margin-bottom:14px}
+.info-grid article{background:rgba(255,255,255,.04); border:1px solid var(--line); border-radius:16px; padding:14px 15px}
+.info-grid h3{font-size:14px; font-weight:900; margin-bottom:6px}
+.info-grid p{font-size:12.5px; color:var(--muted); word-break:keep-all}
+.info details{background:rgba(255,255,255,.035); border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin-top:8px}
+.info summary{font-weight:800; font-size:13px; cursor:pointer}
+.info details p{font-size:12.5px; color:var(--muted); margin-top:6px; word-break:keep-all}
+.info .links{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px}
+.info .links a{font-size:12px; font-weight:800; padding:8px 13px; border-radius:999px; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.04)}
+.info .links a:hover{border-color:var(--cyan); color:var(--cyan)}
+
+footer.site-foot{border-top:1px solid var(--line); padding:18px 0 30px; margin-top:10px; color:var(--muted); font-size:11.5px}
+footer.site-foot .in{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px}
+footer.site-foot b{color:#fff; font-weight:900; letter-spacing:-.02em; font-size:14px}
+
+/* ============ responsive ============ */
+@media (max-width: 1020px){
+  .menu-grid{grid-template-columns:minmax(0,1fr)}
+  .info-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width: 820px){
+  .topbar .tag{display:none}
+  .menu{padding:18px 0 4px}
+  .hero{margin-bottom:16px}
+  .tracks{grid-template-columns:minmax(0,1fr); gap:10px}
+  .track-card{display:flex; align-items:center}
+  .tc-prev{width:132px; height:auto; aspect-ratio:300/118; flex-shrink:0; align-self:center; margin:8px 0 8px 8px; border-radius:10px}
+  .tc-body{padding:9px 11px 10px; flex:1; min-width:0}
+  .tc-body h3{font-size:15.5px}
+  .tc-body p{min-height:0; font-size:11px}
+  .howto{grid-template-columns:minmax(0,1fr)}
+  .btn-start{min-height:60px; font-size:18px}
+  .stage{height:clamp(500px, 66vh, 640px); border-radius:16px}
+  .hud{padding:8px 9px}
+  #posNow{font-size:30px}
+  .laptime{font-size:20px}
+  .hud-center{padding-top:0}
+  .quit-inline{min-height:28px; font-size:10px; padding:2px 10px}
+  #minimap{width:88px; height:88px}
+  .res-laps b{font-size:11px}
+  .info-grid{gap:10px}
+}
+@media (max-width: 380px){
+  .laptime{font-size:18px}
+  .hud-track{font-size:8.5px}
+  #minimap{width:80px; height:80px}
+}
+@media (prefers-reduced-motion: reduce){
+  .btn-start{animation:none}
+  .countdown.pop{animation-duration:.6s}
+}
+</style>
 </head>
 <body>
-<header class="masthead">
-  <div class="wrap masthead__in">
-    <a class="brand" href="/" aria-label="하루킷 홈"><b>harukit</b><span class="brand-dot"></span><span class="brand-kr">하루킷</span></a>
-    <nav class="nav-links" aria-label="주요 메뉴">
-      <a href="/#tools" aria-current="page">도구 24</a>
-      <a href="/#games">게임·대전</a>
-      <a href="/ideas/">아이디어 Lab</a>
-      <a href="/#trust">왜 무료인가</a>
-      <a href="/#pickle">피클 비서</a>
-      <a href="/about.html">소개</a>
-    </nav>
-    <div class="masthead__right">
-      <button class="icon-btn" type="button" data-theme-toggle aria-label="다크 모드로 보기">
-        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a1 1 0 0 0-1.2-1.2A9.5 9.5 0 1 0 21.7 15.7a1 1 0 0 0-1.2-1.2Z"/></svg>
-        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
-      </button>
-      <a class="btn btn--ink btn--sm" href="https://pickle.com/i/NQ3TF485" target="_blank" rel="noopener noreferrer">피클 시작하기 <span aria-hidden="true">↗</span></a>
-    </div>
-  </div>
-  <nav class="subnav" aria-label="간편 메뉴">
-    <a href="/#tools">도구 24</a>
-    <a href="/#games">게임·대전</a>
-    <a href="/ideas/">아이디어 Lab</a>
-    <a href="/#trust">왜 무료인가</a>
-    <a href="/#pickle">피클 비서</a>
-    <a href="/about.html">소개</a>
-    <a href="/contact.html">문의</a>
-  </nav>
+
+<header class="topbar">
+  <a class="back" href="../../" aria-label="하루킷으로 돌아가기">← 하루킷</a>
+  <a class="brand" href="../../" aria-label="하루킷 홈"><b>harukit</b><span class="dot"></span><span>ARCADE</span></a>
+  <span class="tag">🏎️ NEON SUNSET DRIFT</span>
 </header>
-<main>
-  <div class="wrap">
-    <nav class="crumb" aria-label="위치"> <a href="/">하루킷</a> <span>/</span> <a href="/#tools">도구 24</a> <span>/</span> <b>레이싱 대전</b></nav>
 
-    <section class="lp-hero" style="--t-bg:#ff2d55;--t-ink:#fff6f8;--t-sub:#ffd0da;--t-accent:#111214;--t-shadow:#111214;--t-chip:#111214;--t-chip-ink:#ff2d55">
-      <div class="lp-hero__in">
-        <div class="lp-hero__copy">
-          <div class="lp-badges">
-            <span class="lp-badge">24 · 게임·대전</span>
-            <span class="lp-status lp-status--soon">OPENING SOON · 오픈 준비 중</span>
-            <span class="lp-credit" data-credit="아이디어 · 모집 중"><b>아이디어</b> 모집 중</span>
+<main class="wrap">
+
+  <!-- ===== 메뉴 / 로비 ===== -->
+  <section id="menuPanel" class="menu" aria-label="레이싱 메뉴">
+    <div class="hero">
+      <p class="eyebrow">HARUKIT ARCADE · 게임·대전 아레나</p>
+      <h1><span class="np">NEON</span> <span class="nc">SUNSET</span><span class="sub">DRIFT RACING</span></h1>
+      <p class="lead">AI 라이벌 3대와 벌이는 3랩 스프린트. 드리프트로 부스트 게이지를 모아 1위를 가져가세요. 기록은 이 브라우저에 자동 저장됩니다.</p>
+    </div>
+
+    <div class="menu-grid">
+      <div class="menu-main">
+        <h2 class="sec-h"><span>01</span> 트랙 선택</h2>
+        <div class="tracks" id="trackCards" role="group" aria-label="트랙 선택"></div>
+        <button id="startBtn" class="btn-start" type="button">🏁 <b>RACE START</b> <small>3 · 2 · 1 · GO!</small></button>
+
+        <div class="howto">
+          <div class="howto-col">
+            <h3>🖥️ 데스크톱 조작</h3>
+            <ul>
+              <li><kbd>W</kbd> / <kbd>↑</kbd> 가속 · <kbd>S</kbd> / <kbd>↓</kbd> 브레이크·후진</li>
+              <li><kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd> 조향 — 고속에서 길게 꺾으면 <b>드리프트</b></li>
+              <li><kbd>Space</kbd> 부스트 (드리프트 게이지 소모)</li>
+              <li><kbd>R</kbd> 즉시 재시작 · <kbd>Esc</kbd> 메뉴로</li>
+            </ul>
           </div>
-          <h1>레이싱 대전</h1>
-          <p class="lp-tag">피클 비서와 1:1 레이싱 대전, 랩 타임·트랙 랭킹 — 지금 오픈 준비 중(OPENING SOON).</p>
-          <div class="lp-hero__btns">
-            <a class="lp-btn lp-btn--solid" href="/ideas/?from=racing">✦ 아이디어 Lab에서 함께 만들기</a><a class="lp-btn" href="/#games">게임·대전 아레나 보기</a>
+          <div class="howto-col">
+            <h3>📱 모바일 조작</h3>
+            <ul>
+              <li><b>자동 가속</b> — 손가락만 올려두면 달려요</li>
+              <li>하단 <b>◀ ▶</b> 패드로 조향, 길게 꺾으면 드리프트</li>
+              <li><b>BOOST</b> 버튼으로 부스트 · <b>BRAKE</b>로 감속·후진</li>
+              <li>세로 화면에 맞춘 회전 카메라 · <b>미니맵</b>으로 코스 확인</li>
+            </ul>
           </div>
-        </div>
-        <div class="lp-art" aria-hidden="true">
-          <span class="lp-art__no">24</span>
-          <div class="lp-art__tile"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 10v46"/><path d="M14 12h36v24H14z"/><path d="M26 12v24M38 12v24M14 24h36"/><path d="M6 50h20M10 57h12"/></svg></div>
-          <span class="lp-art__chip lp-art__chip--a">레이싱 · 1:1 대결 예고</span>
-          <span class="lp-art__chip lp-art__chip--b">OPENING SOON</span>
         </div>
       </div>
-    </section>
 
-    <section class="lp-intro">
-      <span class="lp-side-t">Why this tool</span>
-      <p>한 판 30초, 트랙 위의 승부. <b>레이싱 대전</b>은 피클 비서의 기록과 나란히 달리며 최고 랩 타임을 겨루는 <b>게임·대전 아레나</b>의 다음 라인업이에요. 지금은 오픈 준비 중(OPENING SOON)이고, 트랙·차량 아이디어는 <b>아이디어 Lab</b>에서 함께 받아요.</p>
-    </section>
-
-    <section aria-label="주요 기능">
-      <div class="lp-features"><div class="lp-feature"><span class="no">01</span><h3>피클 비서와 1:1 레이싱</h3><p>같은 트랙에서 피클 비서의 기록과 나란히 달리며 한 판 승부를 겨뤄요.</p></div><div class="lp-feature"><span class="no">02</span><h3>랩 타임·트랙 랭킹</h3><p>트랙별 최고 랩 타임을 기록하고, 랭킹에서 내 기록의 자리를 확인해요.</p></div><div class="lp-feature"><span class="no">03</span><h3>트랙·차량 아이디어 제안</h3><p>새 트랙 이름, 장애물, 차량 아이디어를 아이디어 Lab에서 제안할 수 있어요.</p></div></div>
-    </section>
-
-    <section class="lp-how">
-      <div>
-        <span class="lp-side-t">How to use</span>
-        <h2 class="lp-h2">이렇게 씁니다</h2>
-        <div class="lp-steps"><div class="lp-step"><span class="n">01</span><div><h3>오픈 준비 중</h3><p>레이싱 대전은 지금 만드는 중이에요. 오픈 소식은 이 페이지에서 가장 먼저 알려 드려요.</p></div></div><div class="lp-step"><span class="n">02</span><div><h3>오픈하면 바로 레이스</h3><p>피클 미니앱에서 피클 비서와 1:1로 같은 트랙을 달려요.</p></div></div><div class="lp-step"><span class="n">03</span><div><h3>기록 단축하기</h3><p>랩 타임이 쌓이면 내 최고 기록이 트랙 랭킹에 올라가요.</p></div></div><div class="lp-step"><span class="n">04</span><div><h3>트랙 아이디어 제안하기</h3><p>‘아이디어 Lab’에서 내가 달리고 싶은 트랙을 제안해 보세요.</p></div></div></div>
-      </div>
-      <aside class="lp-aside">
-        <div class="lp-box">
-          <h3>이런 분께 좋아요</h3>
-          <ul><li>짧고 빠른 아케이드 경쟁을 좋아하는 분</li><li>랩 타임 단축에 집중하는 분</li><li>친구와 최고 기록을 겨루고 싶은 분</li><li>트랙·캐릭터 아이디어를 내고 싶은 분</li></ul>
+      <aside class="menu-side">
+        <div class="board" id="boardPanel">
+          <h2 class="sec-h"><span>02</span> 랭킹 보드</h2>
+          <div class="board-track" id="boardTrackName">SEOUL CITY CIRCUIT</div>
+          <div class="board-stats">
+            <div><em>최고 랩</em><b id="stBestLap">-:--.---</b></div>
+            <div><em>최고 완주</em><b id="stBestTotal">-:--.---</b></div>
+            <div><em>1위 횟수</em><b id="stWins">0회</b></div>
+            <div><em>완주</em><b id="stRaces">0회</b></div>
+          </div>
+          <ol class="board-list" id="boardList"></ol>
+          <button class="btn-ghost" id="resetBtn" type="button">기록 초기화</button>
         </div>
-        <div class="lp-box lp-box--tone" style="--t-bg:#ff2d55;--t-ink:#fff6f8;--t-sub:#ffd0da;--t-accent:#111214;--t-shadow:#111214;--t-chip:#111214;--t-chip-ink:#ff2d55"><h3>이 게임의 아이디어를 기다려요</h3><p>오픈 준비 중인 게임이에요. 규칙·기물·트랙·기능 아이디어를 아이디어 Lab에서 제안하면, 채택된 제안은 카드와 상세 페이지에 ‘아이디어 제공: @피클이름’으로 영구 표기됩니다.</p><a class="lp-btn lp-btn--solid" href="/ideas/?from=racing">아이디어 Lab 가기 →</a></div>
+        <div class="tipbox">
+          <h3>💡 드리프트 팁</h3>
+          <ul>
+            <li>고속에서 좌우로 길게 꺾으면 타이어가 미끄러지며 <b>드리프트 게이지</b>가 찹니다.</li>
+            <li>게이지가 차면 <b>BOOST</b>로 순간 가속! 게이지가 빛나면 풀충전 신호예요.</li>
+            <li>트랙 위 <b>발광 부스터 패드</b>를 밟으면 게이지 없이도 즉시 부스트!</li>
+            <li>벽에 부딪히면 크게 감속합니다. 인코스를 노려 최단 라인으로 달리세요.</li>
+          </ul>
+        </div>
       </aside>
-    </section>
-
-    <div class="lp-ad-row">
-      <!-- Google AdSense 슬롯: 출시 시 .ad-slot 박스를 <ins class="adsbygoogle"> 코드로 교체 (높이 110px 고정) -->
-      <div class="ad-slot ad-slot--leader" data-ad-slot="guide-racing" role="complementary" aria-label="광고">
-        <span class="ad-tag">AD</span> Advertisement · Google AdSense 반응형 (728×90 / 320×100)
-      </div>
     </div>
+  </section>
 
-    <section class="lp-faq" aria-label="자주 묻는 질문">
-      <span class="lp-side-t">FAQ</span>
-      <h2 class="lp-h2">자주 묻는 질문</h2>
-      <div class="lp-faq__grid">
-        <p class="section-note">더 궁금한 점은 <a href="/contact.html" style="border-bottom:2px solid var(--accent);font-weight:700">문의 페이지</a>로 알려 주세요.</p>
-        <div><details open><summary>언제 오픈하나요?</summary><p>준비가 끝나는 대로 이 페이지와 홈에서 공지합니다. 정해진 날짜는 아직 없어요.</p></details><details><summary>조작은 어떻게 하나요?</summary><p>오픈 준비 단계에서 터치·방향키·자이로 중 누구나 쉽게 할 수 있는 방식을 다듬고 있어요.</p></details><details><summary>규칙에 내 아이디어가 채택되면?</summary><p>채택된 제안은 도구 카드와 상세 페이지에 ‘아이디어 제공: @피클이름’이 표기됩니다.</p></details><details><summary>랭킹은 공개되나요?</summary><p>랭킹은 내 기록을 바탕으로 보여 주며, 공개 범위는 오픈 시점에 안내합니다.</p></details></div>
+  <!-- ===== 게임 스테이지 ===== -->
+  <section id="stageWrap" class="stage-wrap" hidden aria-label="레이싱 게임">
+    <div class="stage" id="stage">
+      <canvas id="game" aria-label="네온 선셋 드리프트 레이싱 게임 화면"></canvas>
+
+      <div class="hud" aria-hidden="false">
+        <div class="hud-left">
+          <div class="pos-row"><span class="pos-lbl">POS</span><b id="posNow">4</b><i>/4</i></div>
+          <div class="lap-box">LAP <b id="lapNow">1</b><i id="lapTotal">/3</i></div>
+          <div class="drift-box"><span>DRIFT</span><div class="drift-bar"><b id="driftFill"></b></div><em id="driftPct">0%</em></div>
+        </div>
+        <div class="hud-center">
+          <div class="laptime" id="lapTime">0:00.000</div>
+          <div class="lapsub">BEST <span id="bestLapHud">-:--.---</span> · TOTAL <span id="totalHud">0:00.000</span></div>
+          <button id="quitBtn" class="quit-inline" type="button" aria-label="레이스를 그만두고 메뉴로">✕ 그만두기</button>
+        </div>
+        <div class="hud-right">
+          <canvas id="minimap" width="264" height="264" aria-label="미니맵"></canvas>
+          <div class="hud-track" id="hudTrackName">-</div>
+        </div>
       </div>
-    </section>
 
-    <section class="lp-related" aria-label="함께 쓰면 좋은 도구">
-      <span class="lp-side-t">Related tools</span>
-      <h2 class="lp-h2">함께 쓰면 좋은 도구</h2>
-      <div class="lp-rel-grid"><a class="lp-rel" href="/tools/pickle-arena/" style="--r-bg:#1c0f3a;--r-ink:#f6efff;--r-sub:#b9a8e8;--r-shadow:#ffe14d;--r-border:#1c0f3a"><span class="no">15 · 게임·대전</span><h3>피클 비서 아레나</h3><p>오목·빙고·가위바위보·사다리타기, 피클 비서와 1:1 미니게임 대전.</p><span class="go">도구 보기 →</span></a><a class="lp-rel" href="/tools/war-hero/" style="--r-bg:#232b18;--r-ink:#f2f4dc;--r-sub:#b9c39b;--r-shadow:#ff9a3c;--r-border:#232b18"><span class="no">14 · 게임·대전</span><h3>전쟁히어로</h3><p>4개 전장을 뚫는 오프라인 전략 게임. 유닛을 키워 24명의 라이벌과 겨룹니다.</p><span class="go">도구 보기 →</span></a><a class="lp-rel" href="/tools/omok/" style="--r-bg:#d9a441;--r-ink:#231300;--r-sub:#6e4a10;--r-shadow:#111214;--r-border:#231300"><span class="no">21 · 게임·대전</span><h3>오목 대전</h3><p>피클 비서와 1:1 오목 대전, 승률·연승 랭킹 — 오픈 준비 중.</p><span class="go">도구 보기 →</span></a></div>
-    </section>
+      <div id="countdown" class="countdown" aria-live="assertive"></div>
+      <div id="toast" class="toast" role="status"></div>
 
-    <section class="lp-lab" aria-label="아이디어 Lab">
-      <div>
-        <span class="lp-side-t">Idea Lab — 같이 만드는 하루킷</span>
-        <h2 class="lp-h2">이런 도구의 아이디어, 누구나 낼 수 있어요.</h2>
-        <p>티켓도 코딩도 필요 없어요. 채택된 아이디어는 도구로 만들고 카드·상세 페이지에 <b>‘아이디어 제공: @피클이름’</b>을 영구 표기합니다. 수익화 포인트 리워드는 운영 정책에 따라 적립되는 커뮤니티 리워드로, <b>현재 준비 중</b>입니다.</p>
+      <div class="touch" id="touchUI">
+        <div class="touch-lr">
+          <button id="padLeft" class="pad" type="button" aria-label="왼쪽으로 조향">◀</button>
+          <button id="padRight" class="pad" type="button" aria-label="오른쪽으로 조향">▶</button>
+        </div>
+        <div class="touch-rb">
+          <button id="padBrake" class="pad pad--brake" type="button" aria-label="브레이크·후진">BRAKE</button>
+          <button id="padBoost" class="pad pad--boost" type="button" aria-label="부스트">BOOST</button>
+        </div>
       </div>
-      <a class="lp-btn" href="/ideas/">아이디어 Lab 가기 <span aria-hidden="true">→</span></a>
-    </section>
 
-    <section class="lp-cta">
-      <div>
-        <h2>이 게임은 지금 <em>오픈 준비 중</em>이에요.</h2>
-        <p>피클 비서와 1:1 대전, 그리고 랭킹을 준비하고 있습니다. 만들고 싶은 규칙·트랙·기능이 있다면 아이디어 Lab에서 제안해 주세요.</p>
-      </div>
-      <a class="lp-btn" href="/ideas/?from=racing">✦ 아이디어 제안하기</a>
-    </section>
+      <div id="resultCard" class="result" hidden></div>
+    </div>
+    <p class="stage-hint" id="stageHint">W/↑ 가속 · A/D 조향 · Space 부스트</p>
+  </section>
+
+  <!-- ===== 광고 슬롯 (고정 높이) ===== -->
+  <div class="ad-row">
+    <!-- Google AdSense 슬롯: 출시 시 .ad-slot 박스를 <ins class="adsbygoogle"> 코드로 교체 (높이 110px 고정) -->
+    <div class="ad-slot" data-ad-slot="guide-racing" role="complementary" aria-label="광고">
+      <span class="ad-tag">AD</span> Advertisement · Google AdSense 반응형 (728×90 / 320×100)
+    </div>
   </div>
+
+  <!-- ===== 게임 소개 ===== -->
+  <section class="info" aria-label="게임 소개">
+    <h2>네온 선셋 드리프트, 이렇게 즐겨요</h2>
+    <div class="info-grid">
+      <article>
+        <h3>🏁 3랩 스프린트 · 라이벌 3대</h3>
+        <p>출발 그리드 뒤에서 시작해 AI 라이벌 3대를 추월하며 3바퀴를 달립니다. 실시간 순위(1/4), 랩 카운트, 현재 랩 타임과 베스트 랩이 화면에 표시됩니다.</p>
+      </article>
+      <article>
+        <h3>💨 드리프트 → 부스트</h3>
+        <p>고속 코너에서 스티어링을 길게 유지하면 타이어가 미끄러지며 스키드마크와 함께 드리프트 게이지가 찹니다. 게이지를 써서 부스트!</p>
+      </article>
+      <article>
+        <h3>🏆 트랙별 기록 저장</h3>
+        <p>트랙마다 최고 랩·최고 완주 기록, 1위 횟수, 완주 횟수와 랭킹 보드가 이 브라우저(localStorage)에 저장됩니다. 서버·회원가입 없이도 내 기록이 남아요.</p>
+      </article>
+    </div>
+    <details open>
+      <summary>부스터 패드와 충돌은 어떻게 되나요?</summary>
+      <p>트랙 위 청록색 발광 패드(»»)를 밟으면 게이지와 상관없이 약 1초간 부스트가 켜지고 게이지도 조금 채워집니다. 네온 벽에 부딪히면 속도의 최대 40% 이상이 깎이고 스파크가 튀며 화면이 흔들립니다. 카운트다운 3-2-1-GO! 이후에만 출발할 수 있어요.</p>
+    </details>
+    <details>
+      <summary>기록은 어디에 저장되나요?</summary>
+      <p>모든 기록은 브라우저의 localStorage(키: harukit:racing:v1)에만 저장됩니다. 랭킹 보드의 ‘기록 초기화’ 버튼으로 언제든 지울 수 있고, 시크릿 모드에서는 저장되지 않을 수 있습니다.</p>
+    </details>
+    <div class="links">
+      <a href="../../">← 하루킷 홈</a>
+      <a href="../pickle-arena/">피클 비서 아레나</a>
+      <a href="../war-hero/">전쟁히어로</a>
+      <a href="../chess/">체스 대전</a>
+      <a href="https://pickle.com/i/NQ3TF485" target="_blank" rel="noopener noreferrer">피클 무료 가입 ↗</a>
+    </div>
+  </section>
 </main>
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <a class="brand" href="/"><b>harukit</b><span class="brand-dot"></span><span class="brand-kr">하루킷</span></a>
-        <p>하루의 잔머리를 도구로 만듭니다. 돈·일정·일상·게임까지 24가지 도구를 가입 없이 브라우저에서 바로. 아이디어를 나누고 함께 키우는 커뮤니티 공간.</p>
-      </div>
-      <div class="footer-col">
-        <h4>Tools</h4>
-        <ul>
-          <li><a href="/tools/subscription-radar/">숨은 구독료 레이더</a></li>
-          <li><a href="/tools/life-receipt/">내 인생 영수증</a></li>
-          <li><a href="/tools/contract-shield/">독소조항 판독기</a></li>
-          <li><a href="/tools/travel-split/">여행 경비 정산기</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>More Tools</h4>
-        <ul>
-          <li><a href="/tools/pickle-arena/">피클 비서 아레나</a></li>
-          <li><a href="/tools/war-hero/">전쟁히어로</a></li>
-          <li><a href="/tools/pickle-language-school/">피클 전화어학당</a></li>
-          <li><a href="/tools/tour-board/">투어 일정·안내 보드</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>harukit</h4>
-        <ul>
-          <li><a href="/ideas/">아이디어 Lab</a></li>
-          <li><a href="/#games">게임·대전 아레나</a></li>
-          <li><a href="/about.html">소개</a></li>
-          <li><a href="/contact.html">문의</a></li>
-          <li><a href="/privacy.html">개인정보처리방침</a></li>
-          <li><a href="/terms.html">이용약관</a></li>
-          <li><a href="https://pickle.com/i/NQ3TF485" target="_blank" rel="noopener noreferrer">피클 무료 가입 ↗</a></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-  <div class="footer-giant" aria-hidden="true">harukit<span>.</span></div>
-  <div class="wrap">
-    <div class="footer-legal">
-      <span>© 2026 harukit. All rights reserved.</span>
-      <span>Made for the everyday.</span>
-      <span class="sep">harukit.kr</span>
-    </div>
+
+<footer class="site-foot">
+  <div class="wrap in">
+    <span><b>harukit</b> 하루킷 — 하루의 잔머리를 도구로 만듭니다.</span>
+    <span>© 2026 harukit · 네온 선셋 드리프트</span>
   </div>
 </footer>
-<script src="/assets/js/base.js"></script>
+
+<script>
+(function(){
+'use strict';
+
+/* ============================================================
+  0) helpers
+============================================================ */
+const $ = s => document.querySelector(s);
+const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+const lerp = (a, b, t) => a + (b - a) * t;
+const norm = a => { while (a > Math.PI) a -= Math.PI * 2; while (a < -Math.PI) a += Math.PI * 2; return a; };
+function hexA(hex, a){
+  const h = hex.replace('#', '');
+  const n = h.length === 3 ? h.split('').map(c => c + c).join('') : h;
+  const num = parseInt(n, 16);
+  return 'rgba(' + ((num >> 16) & 255) + ',' + ((num >> 8) & 255) + ',' + (num & 255) + ',' + a + ')';
+}
+function mulberry32(a){
+  return function(){
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function fmtTime(ms){
+  if (ms == null || !isFinite(ms)) return '-:--.---';
+  ms = Math.max(0, Math.round(ms));
+  const m = Math.floor(ms / 60000), s = Math.floor((ms % 60000) / 1000), t = ms % 1000;
+  return m + ':' + String(s).padStart(2, '0') + '.' + String(t).padStart(3, '0');
+}
+function rr(g, x, y, w, h, r){
+  r = Math.min(r, w / 2, h / 2);
+  g.beginPath();
+  g.moveTo(x + r, y);
+  g.arcTo(x + w, y, x + w, y + h, r);
+  g.arcTo(x + w, y + h, x, y + h, r);
+  g.arcTo(x, y + h, x, y, r);
+  g.arcTo(x, y, x + w, y, r);
+  g.closePath();
+}
+
+/* ============================================================
+  1) track definitions
+============================================================ */
+const TRACK_DEFS = [
+  {
+    id: 'seoul', name: '서울 시티 서킷', en: 'SEOUL CITY CIRCUIT', diff: 2, hw: 94, laps: 3,
+    desc: '시케인과 급코너가 이어지는 네온 도심 서킷. 브레이크 포인트가 승부처!',
+    colors: {
+      bg: '#0b0722', grid: 'rgba(120,100,255,.085)', road: '#1a1830', roadLine: 'rgba(255,255,255,.16)',
+      edgeA: '#22e7ff', edgeB: '#ff2d8f', accent: '#ff2d8f', accent2: '#22e7ff',
+      haze1: 'rgba(255,45,143,.20)', haze2: 'rgba(34,231,255,.13)', haze3: 'rgba(255,138,61,.12)'
+    },
+    pts: [[950,1560],[600,1560],[350,1450],[350,1050],[430,640],[760,380],[1150,420],[1400,600],[1650,380],[2020,320],[2380,520],[2420,880],[2180,1100],[1850,1050],[1600,1220],[1350,1480]]
+  },
+  {
+    id: 'coast', name: '해안 드리프트', en: 'COASTAL DRIFT', diff: 1, hw: 120, laps: 3,
+    desc: '넓은 길과 완만한 S 커브가 이어지는 드리프트 연습에 딱 좋은 해안 코스.',
+    colors: {
+      bg: '#0a0820', grid: 'rgba(255,160,90,.075)', road: '#1b1a2e', roadLine: 'rgba(255,255,255,.15)',
+      edgeA: '#ffb347', edgeB: '#ff2d8f', accent: '#ffb347', accent2: '#24d6c4',
+      haze1: 'rgba(255,138,61,.20)', haze2: 'rgba(36,214,196,.12)', haze3: 'rgba(255,45,143,.14)'
+    },
+    pts: [[1000,1560],[660,1480],[420,1180],[360,830],[500,500],[840,340],[1200,400],[1450,620],[1760,760],[2140,640],[2420,760],[2440,1080],[2200,1330],[1860,1370],[1560,1250],[1320,1420]]
+  },
+  {
+    id: 'highway', name: '나이트 하이웨이', en: 'NIGHT HIGHWAY', diff: 3, hw: 108, laps: 3,
+    desc: '긴 직선 고속 구간과 최후반 헤어핀 콤플렉스. 부스트를 아끼지 마세요!',
+    colors: {
+      bg: '#080520', grid: 'rgba(176,107,255,.09)', road: '#18162c', roadLine: 'rgba(255,255,255,.16)',
+      edgeA: '#b06bff', edgeB: '#ffe14d', accent: '#b06bff', accent2: '#ffe14d',
+      haze1: 'rgba(139,92,255,.22)', haze2: 'rgba(255,225,77,.10)', haze3: 'rgba(255,45,143,.14)'
+    },
+    pts: [[1700,260],[2250,330],[2480,700],[2320,1080],[1950,1150],[1620,1280],[1500,1420],[1150,1420],[980,1120],[800,1280],[560,1420],[380,1350],[420,740],[700,330],[1150,250]]
+  }
+];
+
+const RIVAL_DEFS = [
+  { name: 'CYBER RYU',  color: '#22e7ff', skill: 0.985, laneBias: -8, phase: 0.4 },
+  { name: 'SUNSET VEX', color: '#ffe14d', skill: 0.955, laneBias: 10, phase: 2.1 },
+  { name: 'MIDNIGHT K', color: '#9b6bff', skill: 0.93,  laneBias: 0,  phase: 4.3 }
+];
+
+/* ============================================================
+  2) geometry: spline → arc-length resample → track object
+============================================================ */
+function splineClosed(pts, segs){
+  const out = []; const n = pts.length;
+  for (let i = 0; i < n; i++){
+    const p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n];
+    for (let j = 0; j < segs; j++){
+      const t = j / segs, t2 = t * t, t3 = t2 * t;
+      out.push({
+        x: 0.5 * ((2 * p1[0]) + (-p0[0] + p2[0]) * t + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * t2 + (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * t3),
+        y: 0.5 * ((2 * p1[1]) + (-p0[1] + p2[1]) * t + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2 + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3)
+      });
+    }
+  }
+  return out;
+}
+function resampleClosed(dense, spacing){
+  const n = dense.length; const cum = [0];
+  for (let i = 1; i <= n; i++){
+    const a = dense[i - 1], b = dense[i % n];
+    cum[i] = cum[i - 1] + Math.hypot(b.x - a.x, b.y - a.y);
+  }
+  const L = cum[n];
+  const N = Math.max(80, Math.round(L / spacing));
+  const step = L / N;
+  const pts = new Array(N); let j = 0;
+  for (let i = 0; i < N; i++){
+    const d = i * step;
+    while (j < n - 1 && cum[j + 1] < d) j++;
+    const a = dense[j], b = dense[(j + 1) % n];
+    const seg = (cum[j + 1] - cum[j]) || 1;
+    const f = (d - cum[j]) / seg;
+    pts[i] = { x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f };
+  }
+  return { pts, step, L };
+}
+
+function buildTrack(def){
+  const dense = splineClosed(def.pts, 26);
+  const { pts, step, L } = resampleClosed(dense, 10);
+  const N = pts.length;
+  const tan = new Float32Array(N);
+  for (let i = 0; i < N; i++){
+    const a = pts[(i - 1 + N) % N], b = pts[(i + 1) % N];
+    tan[i] = Math.atan2(b.y - a.y, b.x - a.x);
+  }
+  const curvRaw = new Float32Array(N);
+  for (let i = 0; i < N; i++) curvRaw[i] = norm(tan[(i + 1) % N] - tan[(i - 1 + N) % N]) / (2 * step);
+  const curv = new Float32Array(N); const CW = 3;
+  for (let i = 0; i < N; i++){
+    let s = 0; for (let k = -CW; k <= CW; k++) s += curvRaw[(i + k + N) % N];
+    curv[i] = s / (2 * CW + 1);
+  }
+  let minX = 1e9, minY = 1e9, maxX = -1e9, maxY = -1e9;
+  for (const p of pts){ minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x); minY = Math.min(minY, p.y); maxY = Math.max(maxY, p.y); }
+  const pad = 120;
+  const tr = Object.assign({}, def, {
+    pts, step, L, N, tan, curv, minX, minY, maxX, maxY,
+    worldX: minX - pad, worldY: minY - pad, worldW: maxX - minX + pad * 2, worldH: maxY - minY + pad * 2,
+    canvas: null, mm: null, pads: []
+  });
+  // boost pads
+  const padFracs = [0.11, 0.36, 0.59, 0.83];
+  const padLanes = [0.34, -0.36, 0.30, -0.28];
+  tr.pads = padFracs.map((f, i) => {
+    const idx = Math.floor(f * N) % N;
+    const nx = -Math.sin(tan[idx]), ny = Math.cos(tan[idx]);
+    const off = padLanes[i] * (def.hw - 34);
+    return { x: pts[idx].x + nx * off, y: pts[idx].y + ny * off, ang: tan[idx], idx, phase: i * 1.7 };
+  });
+  return tr;
+}
+
+function nearestOnTrack(tr, x, y, hint, win){
+  const N = tr.N, pts = tr.pts;
+  let bestI = 0, bestD = 1e18;
+  if (hint == null){
+    for (let i = 0; i < N; i++){ const dx = x - pts[i].x, dy = y - pts[i].y; const d = dx * dx + dy * dy; if (d < bestD){ bestD = d; bestI = i; } }
+  } else {
+    for (let k = -win; k <= win; k++){
+      const i = ((hint + k) % N + N) % N; const dx = x - pts[i].x, dy = y - pts[i].y; const d = dx * dx + dy * dy;
+      if (d < bestD){ bestD = d; bestI = i; }
+    }
+  }
+  const p = pts[bestI]; const dx = x - p.x, dy = y - p.y; const dist = Math.sqrt(bestD);
+  return { idx: bestI, dist, cx: p.x, cy: p.y, nx: dist > 0.001 ? dx / dist : 0, ny: dist > 0.001 ? dy / dist : 0 };
+}
+
+function gridSlots(tr){
+  const N = tr.N, step = tr.step;
+  const defs = [{ back: 80, lane: -42 }, { back: 80, lane: 42 }, { back: 150, lane: -42 }, { back: 150, lane: 42 }];
+  return defs.map(s => {
+    const i = ((N - Math.round(s.back / step)) % N + N) % N;
+    const nx = -Math.sin(tr.tan[i]), ny = Math.cos(tr.tan[i]);
+    return { x: tr.pts[i].x + nx * s.lane, y: tr.pts[i].y + ny * s.lane, angle: tr.tan[i], idx: i, totalDist: -s.back, back: s.back, lane: s.lane };
+  });
+}
+
+/* ============================================================
+  3) static track render (offscreen canvas, world coords)
+============================================================ */
+function renderTrack(tr){
+  const c = document.createElement('canvas');
+  c.width = Math.ceil(tr.worldW); c.height = Math.ceil(tr.worldH);
+  const g = c.getContext('2d');
+  g.translate(-tr.worldX, -tr.worldY);
+  const col = tr.colors, hw = tr.hw, N = tr.N;
+  // background
+  g.fillStyle = col.bg; g.fillRect(tr.worldX, tr.worldY, tr.worldW, tr.worldH);
+  // sunset haze blobs
+  function haze(cx, cy, r, color){
+    const rg = g.createRadialGradient(cx, cy, 0, cx, cy, r);
+    rg.addColorStop(0, color); rg.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = rg; g.fillRect(cx - r, cy - r, r * 2, r * 2);
+  }
+  const cx0 = (tr.minX + tr.maxX) / 2, cy0 = (tr.minY + tr.maxY) / 2;
+  haze(tr.minX + (tr.maxX - tr.minX) * 0.18, tr.minY + (tr.maxY - tr.minY) * 0.2, 620, col.haze1);
+  haze(tr.maxX - (tr.maxX - tr.minX) * 0.16, tr.minY + (tr.maxY - tr.minY) * 0.25, 560, col.haze2);
+  haze(tr.maxX - (tr.maxX - tr.minX) * 0.2, tr.maxY - (tr.maxY - tr.minY) * 0.15, 600, col.haze3);
+  // grid
+  g.strokeStyle = col.grid; g.lineWidth = 1.2; g.beginPath();
+  const gx0 = Math.floor(tr.worldX / 100) * 100, gy0 = Math.floor(tr.worldY / 100) * 100;
+  for (let x = gx0; x <= tr.worldX + tr.worldW; x += 100){ g.moveTo(x, tr.worldY); g.lineTo(x, tr.worldY + tr.worldH); }
+  for (let y = gy0; y <= tr.worldY + tr.worldH; y += 100){ g.moveTo(tr.worldX, y); g.lineTo(tr.worldX + tr.worldW, y); }
+  g.stroke();
+  // night-city blocks (off-track neon decor)
+  (function drawBlocks(){
+    let seed = 7; for (let i = 0; i < tr.id.length; i++) seed = (seed * 131 + tr.id.charCodeAt(i)) | 0;
+    const rnd = mulberry32(seed);
+    const blds = [];
+    for (let n = 0; n < 240 && blds.length < 80; n++){
+      const w = 44 + rnd() * 84, h = 40 + rnd() * 76;
+      const x = tr.worldX + 24 + rnd() * (tr.worldW - w - 48);
+      const y = tr.worldY + 24 + rnd() * (tr.worldH - h - 48);
+      const cx = x + w / 2, cy = y + h / 2;
+      let ok = true;
+      const need = hw + 78 + Math.max(w, h) * 0.42;
+      for (let i = 0; i < N; i += 3){
+        const p = tr.pts[i]; const dx = cx - p.x, dy = cy - p.y;
+        if (dx * dx + dy * dy < need * need){ ok = false; break; }
+      }
+      if (!ok) continue;
+      if (blds.some(b => x < b.x + b.w + 14 && x + w + 14 > b.x && y < b.y + b.h + 14 && y + h + 14 > b.y)) continue;
+      blds.push({ x, y, w, h });
+    }
+    for (const b of blds){
+      g.fillStyle = 'rgba(15,10,40,.72)';
+      rr(g, b.x, b.y, b.w, b.h, 8); g.fill();
+      g.lineWidth = 1.5; g.strokeStyle = hexA(col.accent2, 0.22); g.stroke();
+      g.fillStyle = 'rgba(255,255,255,.028)'; rr(g, b.x + 6, b.y + 6, b.w - 12, b.h - 12, 5); g.fill();
+      const cols = Math.max(2, Math.floor((b.w - 16) / 14)), rows = Math.max(2, Math.floor((b.h - 16) / 14));
+      for (let r = 0; r < rows; r++){
+        for (let c = 0; c < cols; c++){
+          if (rnd() < 0.42) continue;
+          g.fillStyle = rnd() < 0.6 ? hexA('#ffe9a8', 0.16 + rnd() * 0.28) : hexA(col.accent2, 0.12 + rnd() * 0.2);
+          g.fillRect(b.x + 10 + c * 14, b.y + 10 + r * 14, 6, 5);
+        }
+      }
+    }
+  })();
+
+  // centerline path
+  const path = new Path2D();
+  const tan = tr.tan;
+  for (let i = 0; i < N; i++){ const p = tr.pts[i]; if (i === 0) path.moveTo(p.x, p.y); else path.lineTo(p.x, p.y); }
+  path.closePath();
+  g.lineJoin = 'round'; g.lineCap = 'round';
+  const strokePath = (w, style, dash) => { g.setLineDash(dash || []); g.lineWidth = w; g.strokeStyle = style; g.stroke(path); };
+  // neon glow / curb / asphalt
+  strokePath(2 * hw + 70, hexA(col.edgeA, 0.045));
+  strokePath(2 * hw + 46, hexA(col.edgeA, 0.085));
+  strokePath(2 * hw + 24, hexA(col.edgeB, 0.20));
+  strokePath(2 * hw + 12, col.edgeA);
+  strokePath(2 * hw + 4, '#ffffff');
+  strokePath(2 * hw, col.road);
+  strokePath(4, col.roadLine, [38, 34]);
+  g.setLineDash([]);
+  // inner neon boundary lines (offset from both edges)
+  for (const sgn of [-1, 1]){
+    const off = sgn * (hw - 13);
+    const ep = new Path2D();
+    for (let i = 0; i < N; i++){
+      const p = tr.pts[i], a = tan[i];
+      const x = p.x + (-Math.sin(a)) * off, y = p.y + Math.cos(a) * off;
+      if (i === 0) ep.moveTo(x, y); else ep.lineTo(x, y);
+    }
+    ep.closePath();
+    g.setLineDash([24, 18]); g.lineWidth = 3.2; g.strokeStyle = hexA(col.edgeB, 0.72); g.stroke(ep);
+  }
+  g.setLineDash([]);
+  // subtle track sheen
+  strokePath(2 * hw - 58, hexA('#ffffff', 0.022));
+
+  // direction arrows on the road
+  for (let i = 40; i < N - 30; i += Math.floor(N / 14)){
+    const p = tr.pts[i], a = tr.tan[i];
+    g.save(); g.translate(p.x, p.y); g.rotate(a);
+    g.strokeStyle = hexA('#ffffff', 0.11); g.lineWidth = 5; g.lineCap = 'round'; g.lineJoin = 'round';
+    for (let k = -1; k <= 1; k++){
+      const ox = k * 22;
+      g.beginPath(); g.moveTo(ox - 8, -14); g.lineTo(ox + 6, 0); g.lineTo(ox - 8, 14); g.stroke();
+    }
+    g.restore();
+  }
+
+  // start / finish checker
+  (function drawFinish(){
+    const p = tr.pts[0], a = tr.tan[0];
+    g.save(); g.translate(p.x, p.y); g.rotate(a);
+    const cols = 10, rows = 2, cellW = (2 * hw) / cols, cellH = 13;
+    for (let r = 0; r < rows; r++){
+      for (let k = 0; k < cols; k++){
+        g.fillStyle = ((r + k) % 2 === 0) ? '#ffffff' : '#0d0b1b';
+        g.fillRect(-cellH + r * cellH, -hw + k * cellW, cellH, cellW);
+      }
+    }
+    g.strokeStyle = hexA(col.edgeB, 0.9); g.lineWidth = 3;
+    g.strokeRect(-cellH * 2, -hw, cellH * 4, 2 * hw);
+    g.restore();
+  })();
+
+  // grid slot marks
+  for (const s of gridSlots(tr)){
+    g.save(); g.translate(s.x, s.y); g.rotate(s.angle);
+    g.strokeStyle = hexA('#ffffff', 0.55); g.lineWidth = 3;
+    g.beginPath(); g.moveTo(-2, -20); g.lineTo(26, -20); g.lineTo(26, 20); g.lineTo(-2, 20); g.stroke();
+    g.restore();
+  }
+  return c;
+}
+
+/* ============================================================
+  4) storage
+============================================================ */
+const STORE_KEY = 'harukit:racing:v1';
+function defaultRec(){ return { bestLap: null, bestTotal: null, wins: 0, races: 0, bestPos: null, board: [], totals: [] }; }
+function defaultStore(){ return { tracks: {}, lastTrack: 'seoul' }; }
+let store = defaultStore();
+try {
+  const raw = localStorage.getItem(STORE_KEY);
+  if (raw){ const parsed = JSON.parse(raw); if (parsed && typeof parsed === 'object') store = Object.assign(defaultStore(), parsed); }
+} catch (e) { store = defaultStore(); }
+if (!store.tracks || typeof store.tracks !== 'object') store.tracks = {};
+function getRec(id){
+  if (!store.tracks[id]) store.tracks[id] = defaultRec();
+  const r = store.tracks[id];
+  if (!Array.isArray(r.board)) r.board = [];
+  if (!Array.isArray(r.totals)) r.totals = [];
+  return r;
+}
+function saveStore(){ try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) {} }
+
+/* ============================================================
+  5) DOM refs
+============================================================ */
+const el = {
+  menu: $('#menuPanel'), stageWrap: $('#stageWrap'), stage: $('#stage'), cv: $('#game'),
+  trackCards: $('#trackCards'), startBtn: $('#startBtn'),
+  boardTrackName: $('#boardTrackName'), stBestLap: $('#stBestLap'), stBestTotal: $('#stBestTotal'),
+  stWins: $('#stWins'), stRaces: $('#stRaces'), boardList: $('#boardList'), resetBtn: $('#resetBtn'),
+  posNow: $('#posNow'), lapNow: $('#lapNow'), lapTotal: $('#lapTotal'),
+  driftFill: $('#driftFill'), driftPct: $('#driftPct'), driftBox: document.querySelector('.drift-box'),
+  lapTime: $('#lapTime'), bestLapHud: $('#bestLapHud'), totalHud: $('#totalHud'),
+  minimap: $('#minimap'), hudTrackName: $('#hudTrackName'),
+  countdown: $('#countdown'), toast: $('#toast'), result: $('#resultCard'), quitBtn: $('#quitBtn'),
+  stageHint: $('#stageHint'), padLeft: $('#padLeft'), padRight: $('#padRight'), padBrake: $('#padBrake'), padBoost: $('#padBoost')
+};
+
+/* ============================================================
+  6) tracks built at startup (geometry only)
+============================================================ */
+const tracks = {}; const trackList = TRACK_DEFS.map(d => { const t = buildTrack(d); tracks[t.id] = t; return t; });
+let selectedTrack = (store.lastTrack && tracks[store.lastTrack]) ? store.lastTrack : 'seoul';
+
+/* ============================================================
+  7) menu UI: track cards + ranking board
+============================================================ */
+function drawTrackPreview(cv, tr){
+  const c = cv.getContext('2d'); const W = cv.width, H = cv.height;
+  const bg = c.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, '#170c3c'); bg.addColorStop(1, '#070318');
+  c.fillStyle = bg; c.fillRect(0, 0, W, H);
+  // faint grid
+  c.strokeStyle = 'rgba(255,255,255,.04)'; c.lineWidth = 1; c.beginPath();
+  for (let x = 0; x <= W; x += 25){ c.moveTo(x, 0); c.lineTo(x, H); }
+  for (let y = 0; y <= H; y += 25){ c.moveTo(0, y); c.lineTo(W, y); }
+  c.stroke();
+  const pad = 14;
+  const s = Math.min((W - pad * 2) / (tr.maxX - tr.minX), (H - pad * 2) / (tr.maxY - tr.minY));
+  const ox = (W - (tr.maxX - tr.minX) * s) / 2 - tr.minX * s;
+  const oy = (H - (tr.maxY - tr.minY) * s) / 2 - tr.minY * s;
+  const path = new Path2D();
+  for (let i = 0; i < tr.N; i += 2){ const p = tr.pts[i]; const x = p.x * s + ox, y = p.y * s + oy; if (i === 0) path.moveTo(x, y); else path.lineTo(x, y); }
+  path.closePath();
+  c.lineJoin = 'round'; c.lineCap = 'round';
+  c.strokeStyle = hexA(tr.colors.edgeA, 0.22); c.lineWidth = 13; c.stroke(path);
+  c.strokeStyle = '#0c0a1c'; c.lineWidth = 7.5; c.stroke(path);
+  c.strokeStyle = tr.colors.edgeA; c.lineWidth = 2.2; c.stroke(path);
+  c.strokeStyle = hexA(tr.colors.edgeB, 0.9); c.lineWidth = 1.2; c.setLineDash([4, 4]); c.stroke(path); c.setLineDash([]);
+  const p0 = tr.pts[0];
+  c.fillStyle = '#fff'; c.beginPath(); c.arc(p0.x * s + ox, p0.y * s + oy, 3.4, 0, 6.3); c.fill();
+  // sunset sheen
+  const sh = c.createLinearGradient(0, 0, W, 0);
+  sh.addColorStop(0, 'rgba(255,45,143,.10)'); sh.addColorStop(0.5, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(34,231,255,.10)');
+  c.fillStyle = sh; c.fillRect(0, 0, W, H);
+}
+
+function renderTrackCards(){
+  el.trackCards.innerHTML = '';
+  trackList.forEach(tr => {
+    const rec = getRec(tr.id);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'track-card' + (tr.id === selectedTrack ? ' is-sel' : '');
+    btn.dataset.track = tr.id;
+    btn.setAttribute('aria-pressed', tr.id === selectedTrack ? 'true' : 'false');
+    btn.innerHTML =
+      '<canvas class="tc-prev" width="300" height="118" aria-hidden="true"></canvas>' +
+      '<div class="tc-body">' +
+        '<span class="tc-en">' + tr.en + '</span>' +
+        '<h3>' + tr.name + '</h3>' +
+        '<p>' + tr.desc + '</p>' +
+        '<div class="tc-meta">' +
+          '<span class="tc-diff" aria-label="난이도 ' + tr.diff + '">' + '●'.repeat(tr.diff) + '○'.repeat(3 - tr.diff) + '</span>' +
+          '<span class="tc-rec">' + (rec.bestLap != null ? 'BEST ' + fmtTime(rec.bestLap) : 'BEST -:--.---') + ' · 🏆 ' + rec.wins + '</span>' +
+        '</div>' +
+      '</div>';
+    btn.addEventListener('click', () => {
+      if (selectedTrack === tr.id) return;
+      selectedTrack = tr.id; store.lastTrack = tr.id; saveStore();
+      renderTrackCards(); renderBoard();
+    });
+    el.trackCards.appendChild(btn);
+    drawTrackPreview(btn.querySelector('canvas'), tr);
+  });
+}
+
+function renderBoard(){
+  const tr = tracks[selectedTrack]; const rec = getRec(tr.id);
+  el.boardTrackName.textContent = tr.en + ' · ' + tr.name;
+  el.stBestLap.textContent = rec.bestLap != null ? fmtTime(rec.bestLap) : '-:--.---';
+  el.stBestTotal.textContent = rec.bestTotal != null ? fmtTime(rec.bestTotal) : '-:--.---';
+  el.stWins.textContent = rec.wins + '회';
+  el.stRaces.textContent = rec.races + '회';
+  if (!rec.board.length){
+    el.boardList.innerHTML = '<li class="empty">아직 기록이 없어요.<br>첫 랩을 남겨 랭킹 1위에 올라 보세요! 🏁</li>';
+    return;
+  }
+  el.boardList.innerHTML = rec.board.slice(0, 5).map((r, i) => {
+    const medal = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : String(i + 1);
+    return '<li><span class="rk">' + medal + '</span><b>' + fmtTime(r.lap) + '</b><em>' + (r.date || '') + '</em></li>';
+  }).join('');
+}
+
+let resetArm = 0;
+el.resetBtn.addEventListener('click', () => {
+  if (!resetArm){
+    el.resetBtn.textContent = '한 번 더 누르면 초기화';
+    el.resetBtn.classList.add('arm');
+    resetArm = setTimeout(() => { resetArm = 0; el.resetBtn.textContent = '기록 초기화'; el.resetBtn.classList.remove('arm'); }, 3000);
+    return;
+  }
+  clearTimeout(resetArm); resetArm = 0;
+  el.resetBtn.textContent = '기록 초기화'; el.resetBtn.classList.remove('arm');
+  store.tracks[selectedTrack] = defaultRec(); saveStore();
+  renderTrackCards(); renderBoard();
+});
+
+/* ============================================================
+  8) canvas / view
+============================================================ */
+const cv = el.cv; const g = cv.getContext('2d');
+const mm = el.minimap; const mmCtx = mm.getContext('2d');
+const view = { w: 0, h: 0, dpr: 1, zoom: 0.8, vignette: null, touchMode: false, tacho: { cx: 0, cy: 0, r: 60 } };
+let track = null, cars = [], race = null, particles = [];
+let skid = { canvas: null, ctx: null, W: 0, H: 0 };
+let running = false, rafId = 0, lastT = 0, acc = 0, frames = 0;
+let autopilot = false, timeScale = 1;
+
+function updateTouchClass(){
+  const coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+  const touch = coarse || window.innerWidth <= 820;
+  document.body.classList.toggle('touch-ui', touch);
+  view.touchMode = touch;
+}
+function resize(){
+  if (el.stageWrap.hidden) return;
+  const rect = cv.getBoundingClientRect();
+  const w = Math.round(rect.width), h = Math.round(rect.height);
+  if (w < 10 || h < 10) return;
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  view.w = w; view.h = h; view.dpr = dpr;
+  const cw = Math.round(w * dpr), ch = Math.round(h * dpr);
+  if (cv.width !== cw || cv.height !== ch){ cv.width = cw; cv.height = ch; }
+  view.zoom = clamp(h / 720, 0.5, 1.1);
+  const vg = g.createRadialGradient(w / 2, h * 0.55, Math.min(w, h) * 0.30, w / 2, h * 0.55, Math.hypot(w, h) * 0.62);
+  vg.addColorStop(0, 'rgba(5,2,16,0)');
+  vg.addColorStop(0.72, 'rgba(5,2,16,.16)');
+  vg.addColorStop(1, 'rgba(4,1,12,.72)');
+  view.vignette = vg;
+  view.touchMode = document.body.classList.contains('touch-ui');
+  view.tacho = view.touchMode
+    ? { cx: w / 2, cy: h - 62, r: clamp(w * 0.115, 38, 46) }
+    : { cx: w - 104, cy: h - 100, r: clamp(Math.min(w, h) * 0.13, 68, 88) };
+  setStageHint();
+}
+function setStageHint(){
+  if (el.stageHint && track){
+    if (view.touchMode) el.stageHint.innerHTML = '<b>자동 가속</b> · ◀ ▶ 조향 · <b>BOOST</b> 부스트 · <b>BRAKE</b> 감속';
+    else el.stageHint.innerHTML = '<b>W/↑</b> 가속 · <b>S/↓</b> 브레이크 · <b>A/D</b> 또는 <b>←/→</b> 조향 · <b>Space</b> 부스트 · <b>R</b> 재시작';
+  }
+}
+if (window.ResizeObserver){
+  new ResizeObserver(() => resize()).observe(el.stage);
+}
+window.addEventListener('resize', () => { updateTouchClass(); resize(); });
+
+/* ============================================================
+  9) input
+============================================================ */
+const keys = { up: false, down: false, left: false, right: false, boost: false };
+const touch = { left: false, right: false, brake: false, boost: false };
+
+window.addEventListener('keydown', e => {
+  if (el.stageWrap.hidden) return;
+  const c = e.code;
+  if (c === 'ArrowUp' || c === 'KeyW'){ keys.up = true; e.preventDefault(); }
+  else if (c === 'ArrowDown' || c === 'KeyS'){ keys.down = true; e.preventDefault(); }
+  else if (c === 'ArrowLeft' || c === 'KeyA'){ keys.left = true; e.preventDefault(); }
+  else if (c === 'ArrowRight' || c === 'KeyD'){ keys.right = true; e.preventDefault(); }
+  else if (c === 'Space'){ keys.boost = true; e.preventDefault(); if (race && race.state === 'racing') el.quitBtn.blur(); }
+  else if (c === 'KeyR'){ if (!e.repeat && track){ restartRace(); } }
+  else if (c === 'Escape'){ toMenu(); }
+}, { passive: false });
+window.addEventListener('keyup', e => {
+  const c = e.code;
+  if (c === 'ArrowUp' || c === 'KeyW') keys.up = false;
+  else if (c === 'ArrowDown' || c === 'KeyS') keys.down = false;
+  else if (c === 'ArrowLeft' || c === 'KeyA') keys.left = false;
+  else if (c === 'ArrowRight' || c === 'KeyD') keys.right = false;
+  else if (c === 'Space') keys.boost = false;
+});
+window.addEventListener('blur', () => { keys.up = keys.down = keys.left = keys.right = keys.boost = false; touch.left = touch.right = touch.brake = touch.boost = false; });
+
+function bindPad(btn, key){
+  const on = e => { e.preventDefault(); touch[key] = true; btn.classList.add('active'); try { btn.setPointerCapture && btn.setPointerCapture(e.pointerId); } catch (err) {} };
+  const off = e => { if (e) e.preventDefault(); touch[key] = false; btn.classList.remove('active'); };
+  btn.addEventListener('pointerdown', on);
+  btn.addEventListener('pointerup', off);
+  btn.addEventListener('pointercancel', off);
+  btn.addEventListener('lostpointercapture', off);
+  btn.addEventListener('contextmenu', e => e.preventDefault());
+}
+bindPad(el.padLeft, 'left'); bindPad(el.padRight, 'right'); bindPad(el.padBrake, 'brake'); bindPad(el.padBoost, 'boost');
+
+function playerInput(){
+  const left = keys.left || touch.left, right = keys.right || touch.right;
+  const steer = (right ? 1 : 0) - (left ? 1 : 0);
+  let throttle = keys.up ? 1 : 0;
+  if (view.touchMode && !keys.up) throttle = 1; // auto-gas on touch layout
+  const brake = (keys.down || touch.brake) ? 1 : 0;
+  if (!race || race.state !== 'racing'){ throttle = 0; }
+  const boost = !!(keys.boost || touch.boost);
+  return { steer, throttle, brake, boost };
+}
+
+/* ============================================================
+  10) particles + skid marks
+============================================================ */
+function addParticle(p){
+  if (particles.length >= 460) return;
+  p.max = p.max || p.life;
+  particles.push(p);
+}
+function updateParticles(dt){
+  for (let i = particles.length - 1; i >= 0; i--){
+    const p = particles[i];
+    p.life -= dt;
+    if (p.life <= 0){ particles.splice(i, 1); continue; }
+    p.x += p.vx * dt; p.y += p.vy * dt;
+    const dr = p.type === 'confetti' ? 0.7 : p.type === 'smoke' ? 2.2 : 3.4;
+    p.vx *= Math.exp(-dr * dt); p.vy *= Math.exp(-dr * dt);
+    if (p.type === 'confetti') p.rot = (p.rot || 0) + (p.rv || 0) * dt;
+  }
+}
+function sparks(x, y, nx, ny, n){
+  for (let i = 0; i < n; i++){
+    const a = Math.random() * Math.PI * 2, sp = 60 + Math.random() * 260;
+    const mixx = Math.cos(a) + nx * 0.8, mixy = Math.sin(a) + ny * 0.8;
+    addParticle({ type: 'spark', x, y, vx: mixx * sp, vy: mixy * sp, life: 0.22 + Math.random() * 0.3, max: 0.5,
+      size: 1.6 + Math.random() * 2.2, color: Math.random() < 0.5 ? '#ffe14d' : '#ffffff' });
+  }
+}
+function padBurst(x, y, ang){
+  for (let i = 0; i < 14; i++){
+    const a = ang + (Math.random() - 0.5) * 1.6, sp = 80 + Math.random() * 220;
+    addParticle({ type: 'glow', x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 0.3 + Math.random() * 0.25, max: 0.55,
+      size: 4 + Math.random() * 5, color: Math.random() < 0.5 ? '#22e7ff' : '#ff2d8f' });
+  }
+}
+function ensureSkid(tr){
+  if (!skid.canvas || skid.W !== Math.ceil(tr.worldW) || skid.H !== Math.ceil(tr.worldH)){
+    skid.canvas = document.createElement('canvas');
+    skid.canvas.width = Math.ceil(tr.worldW); skid.canvas.height = Math.ceil(tr.worldH);
+    skid.ctx = skid.canvas.getContext('2d');
+    skid.W = skid.canvas.width; skid.H = skid.canvas.height;
+  }
+  skid.ctx.setTransform(1, 0, 0, 1, 0, 0);
+  skid.ctx.clearRect(0, 0, skid.W, skid.H);
+  skid.ctx.setTransform(1, 0, 0, 1, -tr.worldX, -tr.worldY);
+  skid.ctx.lineCap = 'round';
+}
+function skidSeg(a, b, isPlayer){
+  if (!a || !b || !skid.ctx) return;
+  const ctx = skid.ctx;
+  ctx.strokeStyle = 'rgba(4,2,10,.62)'; ctx.lineWidth = 5.5;
+  ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+  ctx.strokeStyle = isPlayer ? 'rgba(255,45,143,.24)' : 'rgba(160,170,255,.16)'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+}
+
+/* ============================================================
+  11) car model + physics
+============================================================ */
+const CAR_PHYS = { VMAX: 520, VBOOST: 700, ACCEL: 640, BOOST_ACCEL: 1120, BRAKE: 980 };
+const CAR_PALETTE = {};
+
+function makeCar(o){
+  return Object.assign({
+    x: 0, y: 0, angle: 0, vx: 0, vy: 0, speed: 0, vf: 0, vr: 0,
+    idx: 0, totalDist: 0, lapCount: 0, nextFinish: 0, lapTimes: [], bestLap: null,
+    gauge: 0, boostTimer: 0, boosting: false, drifting: false, driftT: 0,
+    lastPadT: -9, hitT: -9, sparkT: -9, smokeT: 0, fxT: 0, stuckT: 0, unstickT: 0,
+    prevL: null, prevR: null, finished: false, finishTime: null, finishPos: null,
+    isPlayer: false, name: 'AI', color: '#22e7ff', skill: 1, laneBias: 0, phase: 0, steerIn: 0
+  }, o);
+}
+
+function buildCars(){
+  cars = [];
+  const tr = track; const slots = gridSlots(tr);
+  const player = makeCar(Object.assign({ isPlayer: true, name: 'YOU', color: '#ff2d8f', skill: 1.0 }, slots[3]));
+  cars.push(player);
+  for (let k = 0; k < 3; k++){
+    cars.push(makeCar(Object.assign({}, RIVAL_DEFS[k], slots[k])));
+  }
+  for (const c of cars) c.nextFinish = tr.L * 1;
+}
+
+function stepCar(car, inp, dt){
+  const tr = track, N = tr.N;
+  const steer = clamp(inp.steer || 0, -1, 1);
+  const throttle = clamp(inp.throttle || 0, 0, 1);
+  const brake = clamp(inp.brake || 0, 0, 1);
+  car.steerIn = steer;
+  let cos = Math.cos(car.angle), sin = Math.sin(car.angle);
+  let vf = car.vx * cos + car.vy * sin;
+  let vr = -car.vx * sin + car.vy * cos;
+  const absVf = Math.abs(vf);
+
+  // boost
+  let boosting = false;
+  if (car.boostTimer > 0){ car.boostTimer -= dt; boosting = true; }
+  if (inp.boost && car.gauge > 0.5){ boosting = true; car.gauge = Math.max(0, car.gauge - 26 * dt); }
+
+  // drift state (full-lock steering at speed slides the car)
+  let drifting = car.drifting;
+  if (!drifting){
+    if (Math.abs(steer) > 0.82 && absVf > 250 && (Math.abs(vr) > 26 || brake > 0.5)) drifting = true;
+  } else {
+    if (Math.abs(steer) < 0.4 || absVf < 140) drifting = false;
+  }
+  car.drifting = drifting;
+
+  // steering
+  const steerEff = clamp(absVf / 150, 0, 1) * (1 - 0.30 * clamp(absVf / CAR_PHYS.VMAX, 0, 1.25));
+  const turn = steer * 2.72 * steerEff * (drifting ? 1.18 : 1) * (vf >= 0 ? 1 : -1);
+  car.angle += turn * dt;
+  cos = Math.cos(car.angle); sin = Math.sin(car.angle);
+  vf = car.vx * cos + car.vy * sin;
+  vr = -car.vx * sin + car.vy * cos;
+
+  // engine / brakes
+  const curMax = boosting ? CAR_PHYS.VBOOST : CAR_PHYS.VMAX;
+  if (throttle > 0 && vf < curMax) vf += (boosting ? CAR_PHYS.BOOST_ACCEL : CAR_PHYS.ACCEL) * throttle * dt;
+  if (brake > 0){
+    if (vf > 12) vf -= CAR_PHYS.BRAKE * brake * dt;
+    else vf = Math.max(vf - 300 * brake * dt, -170);
+  }
+  if (throttle <= 0 && brake <= 0) vf -= vf * 0.55 * dt;
+  else vf -= vf * 0.30 * dt;
+  if (vf > curMax) vf += (curMax - vf) * Math.min(1, 5 * dt);
+
+  // lateral grip
+  const grip = drifting ? 3.6 : 9.5;
+  vr *= Math.exp(-grip * dt);
+  if (vr > 520) vr = 520; else if (vr < -520) vr = -520;
+
+  car.vx = vf * cos - vr * sin;
+  car.vy = vf * sin + vr * cos;
+  car.x += car.vx * dt;
+  car.y += car.vy * dt;
+  car.boosting = boosting;
+  car.vf = vf; car.vr = vr;
+  car.speed = Math.hypot(car.vx, car.vy);
+
+  // drift gauge
+  if (drifting && absVf > 120){
+    car.gauge = Math.min(100, car.gauge + (8 + Math.min(26, Math.abs(vr) * 0.10)) * dt);
+    car.driftT += dt;
+  } else car.driftT = 0;
+
+  // nearest centerline + progress
+  let near = nearestOnTrack(tr, car.x, car.y, car.idx, 22);
+  if (near.dist > tr.hw + 90) near = nearestOnTrack(tr, car.x, car.y, null, 0);
+  let d = near.idx - car.idx;
+  if (d > N / 2) d -= N; if (d < -N / 2) d += N;
+  if (Math.abs(d) <= 26) car.totalDist += d * tr.step;
+  car.idx = near.idx;
+
+  // wall collision → slow down + sparks
+  const lim = tr.hw - 8;
+  if (near.dist > lim){
+    const over = near.dist - lim;
+    car.x -= near.nx * over; car.y -= near.ny * over;
+    const vOut = car.vx * near.nx + car.vy * near.ny;
+    if (vOut > 0){
+      car.vx -= near.nx * vOut * 1.25; car.vy -= near.ny * vOut * 1.25;
+      const impact = clamp(vOut / 320, 0.12, 1);
+      const f = 1 - 0.42 * impact;
+      car.vx *= f; car.vy *= f;
+      car.speed = Math.hypot(car.vx, car.vy);
+      if (race.t - car.hitT > 0.16){
+        car.hitT = race.t;
+        sparks(car.x + near.nx * 8, car.y + near.ny * 8, -near.nx, -near.ny, 8 + Math.round(impact * 14));
+        if (car.isPlayer) race.shake = Math.min(18, 5 + impact * 13);
+      }
+    }
+  }
+
+  // boost pads
+  for (let pi = 0; pi < tr.pads.length; pi++){
+    const pd = tr.pads[pi];
+    if (race.t - car.lastPadT < 0.9) break;
+    const dx = car.x - pd.x, dy = car.y - pd.y;
+    if (dx * dx + dy * dy < 54 * 54){
+      car.lastPadT = race.t;
+      car.boostTimer = Math.max(car.boostTimer, 1.15);
+      car.gauge = Math.min(100, car.gauge + 12);
+      padBurst(pd.x, pd.y, pd.ang);
+      if (car.isPlayer){ toast('BOOST PAD! ⚡', 'cyan'); race.flash = 0.16; }
+      break;
+    }
+  }
+
+  // laps & finish
+  if (!car.finished && car.totalDist >= car.nextFinish){
+    if (car.isPlayer){
+      const lapMs = Math.max(1, Math.round((race.time - race.lapStart) * 1000));
+      race.lapStart = race.time;
+      car.lapTimes.push(lapMs);
+      if (car.bestLap == null || lapMs < car.bestLap) car.bestLap = lapMs;
+      car.lapCount++; car.nextFinish += tr.L;
+      if (car.lapCount >= tr.laps){
+        car.finished = true; car.finishTime = race.time; race.lastLap = lapMs;
+        finishRace();
+      } else {
+        const left = tr.laps - car.lapCount;
+        toast(left === 1 ? 'FINAL LAP! 🔥' : ('LAP ' + (car.lapCount + 1) + '/' + tr.laps + ' · ' + fmtTime(lapMs)), left === 1 ? 'pink' : '');
+        race.flash = 0.10;
+      }
+    } else {
+      car.lapCount++; car.nextFinish += tr.L;
+      if (car.lapCount >= tr.laps){
+        car.finished = true; car.finishTime = race.time;
+        race.finishedAI = (race.finishedAI || 0) + 1; car.finishPos = race.finishedAI;
+      }
+    }
+  }
+
+  // FX: boost flames
+  if (boosting && race.t - car.fxT > 0.022){
+    car.fxT = race.t;
+    const bx = car.x - cos * 25, by = car.y - sin * 25;
+    const cols = ['#ffe14d', '#ff8a3d', '#ff2d8f', '#22e7ff'];
+    for (let k = 0; k < 2; k++){
+      const j = (Math.random() - 0.5) * 12;
+      addParticle({ type: 'glow', x: bx - sin * j * 0.5, y: by + cos * j * 0.5,
+        vx: car.vx * 0.25 - cos * (140 + Math.random() * 120) - sin * j * 4,
+        vy: car.vy * 0.25 - sin * (140 + Math.random() * 120) + cos * j * 4,
+        life: 0.28 + Math.random() * 0.2, max: 0.48, size: 5 + Math.random() * 5,
+        color: cols[(Math.random() * cols.length) | 0] });
+    }
+  }
+
+  // FX: drift skid marks + smoke
+  if (drifting && car.speed > 150){
+    const rlx = -16, rly = 10.5;
+    const wl = { x: car.x + rlx * cos - rly * sin, y: car.y + rlx * sin + rly * cos };
+    const wr = { x: car.x + rlx * cos + rly * sin, y: car.y + rlx * sin - rly * cos };
+    if (car.prevL && Math.hypot(wl.x - car.prevL.x, wl.y - car.prevL.y) < 60){
+      skidSeg(car.prevL, wl, car.isPlayer); skidSeg(car.prevR, wr, car.isPlayer);
+    } else if (!car.prevL){
+      skidSeg(wl, wl, car.isPlayer); skidSeg(wr, wr, car.isPlayer);
+    }
+    car.prevL = wl; car.prevR = wr;
+    if (race.t - car.smokeT > 0.04){
+      car.smokeT = race.t;
+      for (let k = 0; k < 2; k++){
+        const w = k ? wr : wl;
+        addParticle({ type: 'smoke', x: w.x, y: w.y,
+          vx: -cos * 26 + (Math.random() - 0.5) * 44, vy: -sin * 26 + (Math.random() - 0.5) * 44,
+          life: 0.55, max: 0.55, size: 6 + Math.random() * 4, color: '#b9c2ff' });
+      }
+    }
+    if (car.isPlayer && race.t - car.sparkT > 0.055){
+      car.sparkT = race.t;
+      for (let k = 0; k < 2; k++){
+        const w = k ? wr : wl;
+        addParticle({ type: 'spark', x: w.x, y: w.y, vx: -cos * 100 + (Math.random() - 0.5) * 110, vy: -sin * 100 + (Math.random() - 0.5) * 110,
+          life: 0.26, max: 0.26, size: 2.2, color: Math.random() < 0.5 ? '#ffe14d' : '#22e7ff' });
+      }
+    }
+  } else {
+    car.prevL = null; car.prevR = null;
+  }
+}
+
+/* ============================================================
+  12) AI rivals
+============================================================ */
+function rubberFactor(car){
+  const p = cars[0]; if (!p) return 1;
+  const d = car.totalDist - p.totalDist;
+  let f = 1;
+  if (d > 650) f -= Math.min(0.06, (d - 650) / 6000);
+  if (d < -550) f += Math.min(0.06, (-d - 550) / 5000);
+  return f;
+}
+function aiInput(car, dt){
+  const tr = track, N = tr.N, step = tr.step, hw = tr.hw;
+  const v = Math.max(car.speed, 120);
+  const lookDist = 70 + v * 0.36;
+  const lookIdx = (car.idx + Math.round(lookDist / step)) % N;
+  const wander = Math.sin(race.time * 0.55 + car.phase) * 0.16 + (car.laneBias || 0) / hw;
+  const cAhead = tr.curv[(lookIdx + 6) % N];
+  const inside = clamp(cAhead * 900, -1, 1);
+  const off = clamp(inside * 0.44 + wander, -0.72, 0.72) * (hw - 38);
+  const p = tr.pts[lookIdx]; const tn = tr.tan[lookIdx];
+  const nx = -Math.sin(tn), ny = Math.cos(tn);
+  const tx = p.x + nx * off, ty = p.y + ny * off;
+  const desired = Math.atan2(ty - car.y, tx - car.x);
+  const diff = norm(desired - car.angle);
+  let steer = clamp(diff * 2.3, -1, 1);
+
+  // corner speed from curvature ahead
+  let maxC = 0.0001;
+  const scan = Math.round((110 + v * 0.48) / step);
+  for (let k = 4; k <= scan; k += 2){
+    const c = Math.abs(tr.curv[(car.idx + k) % N]);
+    if (c > maxC) maxC = c;
+  }
+  const R = 1 / maxC;
+  const skill = car.skill * rubberFactor(car);
+  const vTarget = Math.max(140, Math.min(CAR_PHYS.VMAX * skill, Math.sqrt(500 * R)));
+
+  let throttle = 1, brake = 0;
+  if (car.speed > vTarget * 1.30) { throttle = 0; brake = 0.85; }
+  else if (car.speed > vTarget * 1.07) { throttle = 0; brake = 0; }
+  else if (car.speed > vTarget) { throttle = 0.3; }
+
+  // boost on straights when gauge is charged
+  let boost = false;
+  if (car.gauge > 42 && maxC < 0.0012 && Math.abs(diff) < 0.22) boost = true;
+  // spend a little less steer so the car stays planted (proportional steering)
+  if (Math.abs(steer) > 0.86) steer = Math.sign(steer) * 0.86;
+
+  // stuck recovery
+  if (car.unstickT > 0){
+    car.unstickT -= dt;
+    return { steer: -(Math.sign(diff) || 1), throttle: 0, brake: 1, boost: false };
+  }
+  if (car.speed < 30 && race.state === 'racing'){
+    car.stuckT += dt;
+    if (car.stuckT > 0.9){ car.stuckT = 0; car.unstickT = 0.65; }
+  } else if (car.stuckT > 0) car.stuckT = 0;
+
+  return { steer, throttle, brake, boost };
+}
+
+function collideCars(){
+  const minD = 36;
+  for (let i = 0; i < cars.length; i++){
+    for (let j = i + 1; j < cars.length; j++){
+      const a = cars[i], b = cars[j];
+      const dx = b.x - a.x, dy = b.y - a.y; const d2 = dx * dx + dy * dy;
+      if (d2 > 0.01 && d2 < minD * minD){
+        const d = Math.sqrt(d2), nx = dx / d, ny = dy / d, ov = (minD - d) / 2;
+        a.x -= nx * ov; a.y -= ny * ov; b.x += nx * ov; b.y += ny * ov;
+        const rvx = b.vx - a.vx, rvy = b.vy - a.vy; const vn = rvx * nx + rvy * ny;
+        if (vn < 0){
+          const imp = vn * 0.55;
+          a.vx += nx * imp; a.vy += ny * imp; b.vx -= nx * imp; b.vy -= ny * imp;
+          if ((a.isPlayer || b.isPlayer) && vn < -60){
+            race.shake = Math.max(race.shake, Math.min(10, -vn * 0.05));
+            sparks((a.x + b.x) / 2, (a.y + b.y) / 2, nx, ny, 5);
+          }
+        }
+      }
+    }
+  }
+}
+
+function standings(){
+  return cars.slice().sort((a, b) => {
+    if (a.finished && b.finished) return (a.finishTime || 1e9) - (b.finishTime || 1e9);
+    if (a.finished) return -1;
+    if (b.finished) return 1;
+    return b.totalDist - a.totalDist;
+  });
+}
+function rankOf(car){
+  const s = standings();
+  return s.indexOf(car) + 1;
+}
+
+/* ============================================================
+  13) race lifecycle
+============================================================ */
+function prepareMinimap(tr){
+  if (tr.mm) return;
+  const size = 132, pad = 12;
+  const s = Math.min((size - pad * 2) / (tr.maxX - tr.minX), (size - pad * 2) / (tr.maxY - tr.minY));
+  const ox = (size - (tr.maxX - tr.minX) * s) / 2 - tr.minX * s;
+  const oy = (size - (tr.maxY - tr.minY) * s) / 2 - tr.minY * s;
+  const path = new Path2D();
+  for (let i = 0; i < tr.N; i += 2){
+    const p = tr.pts[i]; const x = p.x * s + ox, y = p.y * s + oy;
+    if (i === 0) path.moveTo(x, y); else path.lineTo(x, y);
+  }
+  path.closePath();
+  tr.mm = { path, s, ox, oy, map: (x, y) => ({ x: x * s + ox, y: y * s + oy }) };
+}
+
+let cdTimer = 0, toastTO = 0;
+function setCountdown(txt){
+  const c = el.countdown;
+  if (!txt){ c.textContent = ''; c.className = 'countdown'; return; }
+  c.textContent = txt;
+  c.className = 'countdown';
+  void c.offsetWidth;
+  c.classList.add('pop');
+  if (txt === 'GO!') c.classList.add('go');
+}
+function toast(txt, cls){
+  el.toast.textContent = txt;
+  el.toast.className = 'toast show ' + (cls || '');
+  clearTimeout(toastTO);
+  toastTO = setTimeout(() => { el.toast.className = 'toast'; }, 1400);
+}
+
+function startRace(id){
+  selectedTrack = (id && tracks[id]) ? id : selectedTrack;
+  track = tracks[selectedTrack];
+  // static track canvas (keep only the active one to limit memory)
+  for (const t of trackList){ if (t !== track) t.canvas = null; }
+  if (!track.canvas) track.canvas = renderTrack(track);
+  ensureSkid(track);
+  prepareMinimap(track);
+  el.hudTrackName.textContent = track.name;
+  el.lapTotal.textContent = '/' + track.laps;
+  el.lapNow.textContent = '1';
+  el.posNow.textContent = '4';
+  el.lapTime.textContent = '0:00.000';
+  el.bestLapHud.textContent = fmtTime(getRec(track.id).bestLap);
+  el.totalHud.textContent = '0:00.000';
+  el.result.hidden = true; el.result.innerHTML = '';
+  el.driftFill.style.width = '0%'; el.driftPct.textContent = '0%';
+  el.driftBox.classList.remove('on', 'full');
+  particles.length = 0;
+  buildCars();
+  race = { state: 'countdown', t: 0, cdT: 0, cdLabel: '3', time: 0, lapStart: 0, goHide: 0,
+    shake: 0, flash: 0, finishedAI: 0, lastLap: 0 };
+  setCountdown('3');
+  keys.up = keys.down = keys.left = keys.right = keys.boost = false;
+  touch.left = touch.right = touch.brake = touch.boost = false;
+  [el.padLeft, el.padRight, el.padBrake, el.padBoost].forEach(b => b.classList.remove('active'));
+  resize();
+  if (!running){
+    running = true; lastT = performance.now(); acc = 0;
+    rafId = requestAnimationFrame(frame);
+  }
+}
+
+function restartRace(){
+  if (!track) return;
+  startRace(track.id);
+}
+
+function toMenu(){
+  running = false;
+  if (rafId) cancelAnimationFrame(rafId);
+  rafId = 0;
+  el.stageWrap.hidden = true;
+  el.menu.hidden = false;
+  el.result.hidden = true;
+  setCountdown('');
+  renderTrackCards(); renderBoard();
+  window.scrollTo(0, 0);
+}
+
+function beginRace(){
+  el.menu.hidden = true;
+  el.stageWrap.hidden = false;
+  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  window.scrollTo(0, 0);
+  startRace(selectedTrack);
+}
+
+el.startBtn.addEventListener('click', beginRace);
+el.quitBtn.addEventListener('click', toMenu);
+
+/* ============================================================
+  14) race step
+============================================================ */
+function step(dt){
+  race.t += dt;
+  if (race.state === 'countdown'){
+    race.cdT += dt;
+    const lbl = race.cdT < 1 ? '3' : race.cdT < 2 ? '2' : race.cdT < 3 ? '1' : 'GO!';
+    if (lbl !== race.cdLabel){ race.cdLabel = lbl; setCountdown(lbl); }
+    if (race.cdT >= 3){
+      race.state = 'racing'; race.time = 0; race.lapStart = 0; race.goHide = race.t + 0.85;
+    }
+    updateParticles(dt);
+    return;
+  }
+  if (race.goHide && race.t > race.goHide){ race.goHide = 0; setCountdown(''); }
+
+  if (race.state === 'racing'){
+    race.time += dt;
+    const pIn = playerInput();
+    for (const c of cars){
+      const inp = c.isPlayer ? (autopilot ? aiInput(c, dt) : pIn) : aiInput(c, dt);
+      stepCar(c, inp, dt);
+    }
+    collideCars();
+    race.shake *= Math.exp(-7 * dt);
+    race.flash *= Math.exp(-9 * dt);
+    if (race.state === 'racing') updateHud();
+  } else if (race.state === 'finished'){
+    for (const c of cars){
+      stepCar(c, { steer: 0, throttle: 0, brake: c.speed > 25 ? 0.45 : 0, boost: false }, dt);
+    }
+    race.shake *= Math.exp(-7 * dt);
+    race.flash *= Math.exp(-9 * dt);
+  }
+  updateParticles(dt);
+}
+
+function finishRace(){
+  if (!race || race.state !== 'racing') return;
+  race.state = 'finished';
+  const player = cars[0];
+  const stand = standings();
+  const pos = stand.indexOf(player) + 1;
+  player.finishPos = pos;
+  const totalMs = Math.round(race.time * 1000);
+  const lapTimes = player.lapTimes.slice();
+  const bestLap = Math.min.apply(null, lapTimes);
+
+  // persist records
+  const rec = getRec(track.id);
+  let newBestLap = false, newBestTotal = false;
+  if (rec.bestLap == null || bestLap < rec.bestLap){ rec.bestLap = bestLap; newBestLap = true; }
+  if (rec.bestTotal == null || totalMs < rec.bestTotal){ rec.bestTotal = totalMs; newBestTotal = true; }
+  rec.races += 1;
+  if (pos === 1) rec.wins += 1;
+  if (rec.bestPos == null || pos < rec.bestPos) rec.bestPos = pos;
+  const d = new Date();
+  const ds = d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0');
+  for (const lap of lapTimes) rec.board.push({ lap, date: ds });
+  rec.board.sort((a, b) => a.lap - b.lap);
+  rec.board = rec.board.slice(0, 8);
+  rec.totals.push({ total: totalMs, date: ds, pos });
+  rec.totals.sort((a, b) => a.total - b.total);
+  rec.totals = rec.totals.slice(0, 5);
+  saveStore();
+
+  // confetti
+  const confCols = ['#ff2d8f', '#22e7ff', '#ffe14d', '#9b6bff', '#ff8a3d', '#ffffff'];
+  for (let i = 0; i < 90; i++){
+    addParticle({ type: 'confetti', x: player.x + (Math.random() - 0.5) * 340, y: player.y + (Math.random() - 0.5) * 340,
+      vx: (Math.random() - 0.5) * 260, vy: (Math.random() - 0.5) * 260, life: 1.5 + Math.random() * 1.4, max: 2.9,
+      size: 7 + Math.random() * 5, color: confCols[(Math.random() * confCols.length) | 0], rot: Math.random() * 6.3, rv: (Math.random() - 0.5) * 10 });
+  }
+
+  // standings rows
+  const rows = stand.map((c, i) => {
+    let tstr;
+    if (c.finished) tstr = fmtTime(Math.round(c.finishTime * 1000));
+    else {
+      const gap = Math.max(0.1, (player.totalDist - c.totalDist) / Math.max(140, c.speed));
+      tstr = '+' + gap.toFixed(1) + 's';
+    }
+    return { rank: i + 1, name: c.isPlayer ? 'YOU' : c.name, color: c.color, me: c.isPlayer, tstr };
+  });
+
+  showResult({ pos, totalMs, bestLap, lapTimes, rows, newBestLap, newBestTotal });
+  setCountdown('');
+  race.flash = 0.5;
+}
+
+function showResult(r){
+  const medal = ['🥇', '🥈', '🥉', '🏁'][r.pos - 1] || '🏁';
+  const msg = [
+    '우승! 완벽한 드리프트였어요. 트로피를 들어 올려요!',
+    '2위 — 우승까지 한 끗! 부스트 타이밍을 조금만 더 노려 보세요.',
+    '3위 — 포디움 진입! 다음 판은 더 빠르게 달릴 수 있어요.',
+    '4위 — 드리프트로 게이지를 모아 BOOST를 적극적으로 써 보세요.'
+  ][r.pos - 1];
+  const badges = [];
+  if (r.pos === 1) badges.push('<span class="res-badge win">🏆 우승!</span>');
+  if (r.newBestLap) badges.push('<span class="res-badge">⚡ 최고 랩 신기록</span>');
+  if (r.newBestTotal) badges.push('<span class="res-badge">⏱ 최고 완주 신기록</span>');
+  const lapsHtml = r.lapTimes.map((ms, i) =>
+    '<li><span>LAP ' + (i + 1) + '</span><b' + (ms === r.bestLap ? ' class="hot"' : '') + '>' + fmtTime(ms) + '</b></li>'
+  ).join('');
+  const standHtml = r.rows.map(row =>
+    '<li class="' + (row.me ? 'me' : '') + '"><span class="p">' + row.rank + '</span>' +
+    '<i style="background:' + row.color + ';color:' + row.color + '"></i>' +
+    '<span class="n">' + row.name + '</span><b>' + row.tstr + '</b></li>'
+  ).join('');
+  el.result.innerHTML =
+    '<div class="result-card" role="dialog" aria-label="레이스 결과">' +
+      '<div class="res-top">🏁 FINISH! · ' + track.name + '</div>' +
+      '<div class="res-pos"><em>' + medal + '</em><b>' + r.pos + '</b><span>위</span><span style="font-size:.56em;opacity:.6;font-style:normal"> / 4</span></div>' +
+      '<p class="res-msg">' + msg + '</p>' +
+      (badges.length ? '<div class="res-badges">' + badges.join('') + '</div>' : '') +
+      '<div class="res-times">' +
+        '<div><em>TOTAL TIME</em><b>' + fmtTime(r.totalMs) + '</b></div>' +
+        '<div><em>BEST LAP</em><b>' + fmtTime(r.bestLap) + '</b></div>' +
+      '</div>' +
+      '<ol class="res-laps">' + lapsHtml + '</ol>' +
+      '<ol class="res-stand">' + standHtml + '</ol>' +
+      '<div class="res-btns">' +
+        '<button class="res-retry" id="retryBtn" type="button">🔁 다시 달리기</button>' +
+        '<button class="res-menu" id="toMenuBtn" type="button">🏁 트랙 바꾸기</button>' +
+      '</div>' +
+    '</div>';
+  el.result.hidden = false;
+  const retry = $('#retryBtn'), menuBtn = $('#toMenuBtn');
+  if (retry) retry.addEventListener('click', () => { el.result.hidden = true; restartRace(); });
+  if (menuBtn) menuBtn.addEventListener('click', () => { el.result.hidden = true; toMenu(); });
+}
+
+/* ============================================================
+  15) HUD updates
+============================================================ */
+let hudCache = {};
+function updateHud(force){
+  if (!race || !cars.length || !track) return;
+  const p = cars[0];
+  const pos = rankOf(p);
+  if (force || hudCache.pos !== pos){ el.posNow.textContent = pos; hudCache.pos = pos; }
+  const lapShown = Math.min(track.laps, p.lapCount + (p.finished ? 0 : 1));
+  if (force || hudCache.lap !== lapShown){ el.lapNow.textContent = lapShown; hudCache.lap = lapShown; }
+  let lt = 0;
+  if (race.state === 'racing') lt = race.time - race.lapStart;
+  else if (race.state === 'finished') lt = race.lastLap || 0;
+  const ltStr = fmtTime(Math.round(lt * 1000));
+  if (force || hudCache.lt !== ltStr){ el.lapTime.textContent = ltStr; hudCache.lt = ltStr; }
+  const best = p.bestLap != null ? p.bestLap : getRec(track.id).bestLap;
+  const bestStr = best != null ? fmtTime(best) : '-:--.---';
+  if (force || hudCache.best !== bestStr){ el.bestLapHud.textContent = bestStr; hudCache.best = bestStr; }
+  const totStr = fmtTime(Math.round(race.time * 1000));
+  if (force || hudCache.tot !== totStr){ el.totalHud.textContent = totStr; hudCache.tot = totStr; }
+  const gp = Math.round(p.gauge);
+  if (force || hudCache.gp !== gp){
+    el.driftFill.style.width = gp + '%'; el.driftPct.textContent = gp + '%'; hudCache.gp = gp;
+    el.driftBox.classList.toggle('full', gp >= 100);
+  }
+  const dr = !!p.drifting;
+  if (force || hudCache.dr !== dr){ el.driftBox.classList.toggle('on', dr); hudCache.dr = dr; }
+}
+
+/* ============================================================
+  16) rendering
+============================================================ */
+function drawPads(g2, t){
+  for (const pd of track.pads){
+    g2.save(); g2.translate(pd.x, pd.y); g2.rotate(pd.ang);
+    const pulse = 0.62 + 0.38 * Math.sin(t * 5 + pd.phase);
+    // base plate
+    g2.shadowColor = '#22e7ff'; g2.shadowBlur = 22;
+    const gr = g2.createLinearGradient(-38, 0, 38, 0);
+    gr.addColorStop(0, 'rgba(34,231,255,.12)');
+    gr.addColorStop(0.5, 'rgba(34,231,255,' + (0.30 * pulse + 0.12) + ')');
+    gr.addColorStop(1, 'rgba(255,45,143,.45)');
+    rr(g2, -38, -21, 76, 42, 10); g2.fillStyle = gr; g2.fill();
+    g2.lineWidth = 2.4; g2.strokeStyle = 'rgba(160,246,255,.95)'; g2.stroke();
+    g2.shadowBlur = 0;
+    // moving chevrons
+    const ph = (t * 1.6) % 1;
+    for (let k = 0; k < 3; k++){
+      const ox = -26 + k * 18 + ph * 18;
+      g2.globalAlpha = 0.55 + 0.45 * Math.sin(Math.PI * (k / 2)) * pulse;
+      g2.strokeStyle = '#ffffff'; g2.lineWidth = 4; g2.lineCap = 'round'; g2.lineJoin = 'round';
+      g2.beginPath(); g2.moveTo(ox - 5, -10); g2.lineTo(ox + 5, 0); g2.lineTo(ox - 5, 10); g2.stroke();
+    }
+    g2.globalAlpha = 1;
+    g2.restore();
+  }
+}
+
+function drawParticlesLayer(g2, mode){
+  if (mode === 'smoke'){
+    for (const p of particles){
+      if (p.type !== 'smoke') continue;
+      const k = Math.max(0, p.life / p.max);
+      g2.globalAlpha = 0.26 * k;
+      g2.fillStyle = p.color;
+      g2.beginPath(); g2.arc(p.x, p.y, p.size * (1.9 - k * 0.9), 0, 6.3); g2.fill();
+    }
+    g2.globalAlpha = 1;
+    return;
+  }
+  g2.save(); g2.globalCompositeOperation = 'lighter';
+  for (const p of particles){
+    if (p.type === 'glow'){
+      const k = Math.max(0, p.life / p.max);
+      g2.globalAlpha = k; g2.fillStyle = p.color;
+      g2.beginPath(); g2.arc(p.x, p.y, p.size * k + 1.2, 0, 6.3); g2.fill();
+    } else if (p.type === 'spark'){
+      const k = Math.max(0, p.life / p.max);
+      g2.globalAlpha = k; g2.strokeStyle = p.color; g2.lineWidth = p.size;
+      g2.beginPath(); g2.moveTo(p.x, p.y); g2.lineTo(p.x - p.vx * 0.035, p.y - p.vy * 0.035); g2.stroke();
+    }
+  }
+  g2.restore();
+  for (const p of particles){
+    if (p.type !== 'confetti') continue;
+    const k = Math.max(0, p.life / p.max);
+    g2.save(); g2.globalAlpha = Math.min(1, k * 2.2);
+    g2.translate(p.x, p.y); g2.rotate(p.rot || 0);
+    g2.fillStyle = p.color; g2.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+    g2.restore();
+  }
+}
+
+function drawCarLights(g2){
+  g2.save(); g2.globalCompositeOperation = 'lighter';
+  for (const c of cars){
+    g2.save(); g2.translate(c.x, c.y); g2.rotate(c.angle);
+    const lg = g2.createLinearGradient(20, 0, 170, 0);
+    lg.addColorStop(0, 'rgba(255,242,190,.17)'); lg.addColorStop(1, 'rgba(255,242,190,0)');
+    g2.fillStyle = lg;
+    g2.beginPath(); g2.moveTo(20, -8); g2.lineTo(170, -52); g2.lineTo(170, 52); g2.lineTo(20, 8); g2.closePath(); g2.fill();
+    g2.restore();
+  }
+  g2.restore();
+}
+
+function drawCarBody(g2, c, t){
+  g2.save();
+  g2.translate(c.x, c.y);
+  // underglow
+  g2.save(); g2.globalCompositeOperation = 'lighter';
+  const ug = g2.createRadialGradient(0, 0, 2, 0, 0, 40);
+  ug.addColorStop(0, hexA(c.color, 0.5)); ug.addColorStop(1, hexA(c.color, 0));
+  g2.fillStyle = ug; g2.beginPath(); g2.ellipse(0, 0, 44, 28, 0, 0, 6.3); g2.fill();
+  if (c.isPlayer){
+    g2.strokeStyle = hexA(c.color, 0.55 + 0.2 * Math.sin(t * 5)); g2.lineWidth = 2;
+    g2.beginPath(); g2.ellipse(0, 0, 33, 21, 0, 0, 6.3); g2.stroke();
+  }
+  g2.restore();
+
+  g2.rotate(c.angle);
+
+  // wheels
+  g2.fillStyle = '#08060f';
+  const wheelSteer = (c.steerIn || 0) * 0.28;
+  g2.save(); g2.translate(14, -14.5); g2.rotate(wheelSteer); rr(g2, -5, -2.6, 10, 5.2, 2); g2.fill(); g2.restore();
+  g2.save(); g2.translate(14, 14.5); g2.rotate(wheelSteer); rr(g2, -5, -2.6, 10, 5.2, 2); g2.fill(); g2.restore();
+  rr(g2, -19, -15.2, 10, 5.2, 2); g2.fill();
+  rr(g2, -19, 10, 10, 5.2, 2); g2.fill();
+
+  // body
+  const bg = g2.createLinearGradient(-24, 0, 24, 0);
+  bg.addColorStop(0, hexA(c.color, 0.62));
+  bg.addColorStop(0.42, c.color);
+  bg.addColorStop(1, hexA('#ffffff', 0.78));
+  rr(g2, -24, -11.5, 48, 23, 7);
+  g2.fillStyle = bg; g2.fill();
+  g2.lineWidth = 1.6; g2.strokeStyle = 'rgba(255,255,255,.78)'; g2.stroke();
+  // center stripe
+  g2.fillStyle = 'rgba(255,255,255,.85)';
+  g2.fillRect(-21, -1.4, 42, 2.8);
+  // cockpit
+  g2.fillStyle = 'rgba(8,10,26,.94)'; rr(g2, -1, -8.6, 13, 17.2, 4); g2.fill();
+  g2.fillStyle = 'rgba(120,200,255,.28)'; rr(g2, 1, -6.5, 6, 13, 2.5); g2.fill();
+  // spoiler
+  g2.fillStyle = '#0b0916'; rr(g2, -27, -13, 4.5, 26, 2); g2.fill();
+  // headlights / taillights
+  g2.fillStyle = '#fff8d0'; g2.beginPath(); g2.arc(21.5, -7, 2.1, 0, 6.3); g2.arc(21.5, 7, 2.1, 0, 6.3); g2.fill();
+  g2.fillStyle = '#ff3b5c'; g2.fillRect(-24.6, -9, 2, 5); g2.fillRect(-24.6, 4, 2, 5);
+
+  // boost flame cone at rear
+  if (c.boosting){
+    g2.save(); g2.globalCompositeOperation = 'lighter';
+    const fl = 34 + Math.random() * 26;
+    const fg = g2.createLinearGradient(-24, 0, -24 - fl, 0);
+    fg.addColorStop(0, 'rgba(255,240,170,.95)'); fg.addColorStop(0.45, 'rgba(255,122,45,.75)'); fg.addColorStop(1, 'rgba(255,45,143,0)');
+    g2.fillStyle = fg;
+    g2.beginPath(); g2.moveTo(-24, -7.5); g2.quadraticCurveTo(-24 - fl * 0.6, -5, -24 - fl, 0); g2.quadraticCurveTo(-24 - fl * 0.6, 5, -24, 7.5); g2.closePath(); g2.fill();
+    g2.restore();
+  }
+  g2.restore();
+}
+
+function drawCars(g2, t){
+  for (let i = cars.length - 1; i >= 0; i--){
+    if (cars[i].isPlayer) continue;
+    drawCarBody(g2, cars[i], t);
+  }
+  if (cars[0]) drawCarBody(g2, cars[0], t);
+}
+
+function drawSpeedLines(g2, w, h, car){
+  const sp = car ? car.speed : 0;
+  const boosting = car && car.boosting;
+  const k = clamp((sp - 330) / (CAR_PHYS.VBOOST - 330), 0, 1);
+  if (k <= 0.02) return;
+  const cx = w / 2, cy = h * 0.55, R = Math.hypot(w, h) * 0.5;
+  g2.save(); g2.globalCompositeOperation = 'lighter';
+  const n = Math.round(10 + k * 26 + (boosting ? 12 : 0));
+  for (let i = 0; i < n; i++){
+    const a = Math.random() * Math.PI * 2;
+    const r0 = R * (0.42 + Math.random() * 0.44);
+    const len = 26 + Math.random() * 140 * k + (boosting ? 50 : 0);
+    const ca = Math.cos(a), sa = Math.sin(a);
+    g2.beginPath(); g2.moveTo(cx + ca * r0, cy + sa * r0); g2.lineTo(cx + ca * (r0 + len), cy + sa * (r0 + len));
+    g2.lineWidth = 1 + Math.random() * 2.2;
+    g2.strokeStyle = boosting
+      ? 'rgba(120,240,255,' + (0.10 + 0.30 * Math.random() * k).toFixed(3) + ')'
+      : 'rgba(255,255,255,' + (0.05 + 0.22 * Math.random() * k).toFixed(3) + ')';
+    g2.stroke();
+  }
+  g2.restore();
+}
+
+function drawTacho(g2, cx, cy, R, speed, gear, gauge01, drifting, boosting){
+  g2.save();
+  // disc
+  g2.beginPath(); g2.arc(cx, cy, R * 1.1, 0, 6.3);
+  const grd = g2.createRadialGradient(cx, cy, R * 0.2, cx, cy, R * 1.12);
+  grd.addColorStop(0, 'rgba(20,11,46,.94)'); grd.addColorStop(1, 'rgba(7,4,22,.88)');
+  g2.fillStyle = grd; g2.fill();
+  g2.lineWidth = 1.5; g2.strokeStyle = 'rgba(255,255,255,.14)'; g2.stroke();
+  const a0 = Math.PI * 0.75, a1 = Math.PI * 2.25;
+  // gauge ring (drift / boost gauge)
+  g2.lineCap = 'round';
+  g2.beginPath(); g2.arc(cx, cy, R * 0.98, a0, a1); g2.lineWidth = R * 0.105; g2.strokeStyle = 'rgba(255,255,255,.09)'; g2.stroke();
+  if (gauge01 > 0.005){
+    const grad = g2.createLinearGradient(cx - R, cy - R, cx + R, cy + R);
+    grad.addColorStop(0, boosting ? '#ffe14d' : '#22e7ff'); grad.addColorStop(0.6, '#ff2d8f'); grad.addColorStop(1, '#ffe14d');
+    g2.beginPath(); g2.arc(cx, cy, R * 0.98, a0, a0 + (a1 - a0) * clamp(gauge01, 0, 1));
+    g2.lineWidth = R * 0.105; g2.strokeStyle = grad; g2.shadowColor = boosting ? '#ffe14d' : '#22e7ff'; g2.shadowBlur = 12; g2.stroke(); g2.shadowBlur = 0;
+  }
+  // ticks
+  const maxKmh = 360; const kmh = Math.min(maxKmh, Math.max(0, speed * 0.52));
+  for (let i = 0; i <= 9; i++){
+    const f = i / 9, a = a0 + (a1 - a0) * f, major = i % 2 === 0;
+    const r1 = R * 0.80, r2 = R * (major ? 0.68 : 0.74);
+    g2.beginPath(); g2.moveTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1); g2.lineTo(cx + Math.cos(a) * r2, cy + Math.sin(a) * r2);
+    g2.lineWidth = major ? R * 0.035 : R * 0.018;
+    g2.strokeStyle = f > 0.78 ? '#ff4d6d' : 'rgba(230,235,255,.62)'; g2.stroke();
+    if (major){
+      g2.fillStyle = 'rgba(200,210,240,.52)';
+      g2.font = '600 ' + Math.max(7, Math.round(R * 0.125)) + 'px ui-monospace, monospace';
+      g2.textAlign = 'center'; g2.textBaseline = 'middle';
+      g2.fillText(String(Math.round(maxKmh * f)), cx + Math.cos(a) * R * 0.535, cy + Math.sin(a) * R * 0.535);
+    }
+  }
+  // needle
+  const na = a0 + (a1 - a0) * (kmh / maxKmh);
+  g2.beginPath();
+  g2.moveTo(cx - Math.cos(na) * R * 0.10, cy - Math.sin(na) * R * 0.10);
+  g2.lineTo(cx + Math.cos(na) * R * 0.74, cy + Math.sin(na) * R * 0.74);
+  g2.lineWidth = Math.max(2.4, R * 0.05);
+  g2.strokeStyle = boosting ? '#ffe14d' : (drifting ? '#ff2d8f' : '#ff5aa8');
+  g2.shadowColor = boosting ? '#ffe14d' : '#ff2d8f'; g2.shadowBlur = 9; g2.lineCap = 'round'; g2.stroke(); g2.shadowBlur = 0;
+  g2.beginPath(); g2.arc(cx, cy, R * 0.075, 0, 6.3); g2.fillStyle = '#fff'; g2.fill();
+
+  // digital speed & gear (bottom gap of the dial)
+  g2.textAlign = 'center'; g2.textBaseline = 'middle';
+  g2.fillStyle = '#fff';
+  g2.font = '800 ' + Math.round(R * 0.33) + 'px ui-monospace, "SF Mono", monospace';
+  g2.fillText(String(Math.round(kmh)), cx, cy + R * 0.42);
+  g2.font = '700 ' + Math.round(R * 0.12) + 'px ui-monospace, monospace';
+  g2.fillStyle = 'rgba(190,198,232,.85)';
+  g2.fillText('KM/H', cx, cy + R * 0.63);
+  g2.fillStyle = boosting ? '#ffe14d' : (drifting ? '#ff2d8f' : '#22e7ff');
+  g2.font = '800 ' + Math.round(R * 0.145) + 'px ui-monospace, monospace';
+  g2.fillText(boosting ? 'BOOST' : ('G' + gear), cx, cy + R * 0.84);
+  g2.restore();
+}
+
+function project(wx, wy, camX, camY, rot, zoom, ox, oy, shx, shy){
+  const dx = wx - camX, dy = wy - camY;
+  const cr = Math.cos(rot), sr = Math.sin(rot);
+  const rx = dx * cr - dy * sr, ry = dx * sr + dy * cr;
+  return { x: ox + rx * zoom + shx, y: oy + ry * zoom + shy };
+}
+
+function drawLabels(g2, w, h, camX, camY, rot, zoom, ox, oy, shx, shy){
+  if (!cars.length || race.state === 'countdown') return;
+  g2.save();
+  g2.font = '700 9px -apple-system, "Apple SD Gothic Neo", "Noto Sans CJK KR", sans-serif';
+  g2.textBaseline = 'middle';
+  const placed = [];
+  const overlaps = b => placed.some(e => !(b.x + b.w < e.x || b.x > e.x + e.w || b.y + b.h < e.y || b.y > e.y + e.h));
+  // player marker (always drawn first, never hidden)
+  const pl = cars[0];
+  const ps = project(pl.x, pl.y, camX, camY, rot, zoom, ox, oy, shx, shy);
+  if (ps.x > -30 && ps.x < w + 30 && ps.y > -30 && ps.y < h + 30){
+    const bx = ps.x - 20, by = ps.y - 44;
+    g2.fillStyle = 'rgba(7,4,24,.82)'; rr(g2, bx, by, 40, 16, 8); g2.fill();
+    g2.lineWidth = 1.3; g2.strokeStyle = '#ff2d8f'; g2.stroke();
+    g2.fillStyle = '#fff'; g2.font = '800 9px ui-monospace, monospace'; g2.textAlign = 'center';
+    g2.fillText('YOU', ps.x, by + 8.5);
+    g2.beginPath(); g2.moveTo(ps.x - 4, by + 16); g2.lineTo(ps.x, by + 21); g2.lineTo(ps.x + 4, by + 16); g2.closePath();
+    g2.fillStyle = '#ff2d8f'; g2.fill();
+    placed.push({ x: bx - 2, y: by - 2, w: 44, h: 25 });
+  }
+  g2.font = '700 9px -apple-system, "Apple SD Gothic Neo", "Noto Sans CJK KR", sans-serif';
+  for (let i = 1; i < cars.length; i++){
+    const c = cars[i];
+    const s = project(c.x, c.y, camX, camY, rot, zoom, ox, oy, shx, shy);
+    if (s.x < -40 || s.x > w + 40 || s.y < -20 || s.y > h + 20) continue;
+    const tw = g2.measureText(c.name).width;
+    const bw = tw + 19, bh = 15, bx = s.x - bw / 2, by = s.y - 42;
+    const box = { x: bx, y: by, w: bw, h: bh };
+    if (overlaps(box)) continue;
+    placed.push(box);
+    g2.fillStyle = 'rgba(7,4,24,.74)';
+    rr(g2, bx, by, bw, bh, 7); g2.fill();
+    g2.lineWidth = 1; g2.strokeStyle = hexA(c.color, 0.85); g2.stroke();
+    g2.fillStyle = c.color; g2.beginPath(); g2.arc(bx + 7, by + bh / 2, 2.6, 0, 6.3); g2.fill();
+    g2.fillStyle = '#fff'; g2.textAlign = 'left';
+    g2.fillText(c.name, bx + 12, by + bh / 2 + 0.5);
+  }
+  g2.restore();
+}
+
+function drawMinimap(){
+  if (!track || !track.mm) return;
+  const mc = mmCtx;
+  mc.setTransform(2, 0, 0, 2, 0, 0);
+  mc.clearRect(0, 0, 132, 132);
+  mc.lineJoin = 'round'; mc.lineCap = 'round';
+  mc.strokeStyle = 'rgba(8,5,24,.92)'; mc.lineWidth = 10; mc.stroke(track.mm.path);
+  mc.strokeStyle = hexA(track.colors.edgeA, 0.85); mc.lineWidth = 2.1; mc.stroke(track.mm.path);
+  mc.strokeStyle = hexA(track.colors.edgeB, 0.6); mc.lineWidth = 0.8; mc.setLineDash([3, 3]); mc.stroke(track.mm.path); mc.setLineDash([]);
+  const p0 = track.mm.map(track.pts[0].x, track.pts[0].y);
+  mc.fillStyle = '#fff'; mc.fillRect(p0.x - 1.6, p0.y - 1.6, 3.2, 3.2);
+  for (let k = cars.length - 1; k >= 0; k--){
+    const c = cars[k]; if (!c) continue;
+    const m = track.mm.map(c.x, c.y);
+    mc.beginPath(); mc.arc(m.x, m.y, c.isPlayer ? 4.4 : 3, 0, 6.3);
+    mc.fillStyle = c.color; mc.fill();
+    if (c.isPlayer){ mc.lineWidth = 1.5; mc.strokeStyle = '#fff'; mc.stroke(); }
+  }
+}
+
+function draw(){
+  const w = view.w, h = view.h;
+  if (!w || !h || !track || !cars.length || !race) return;
+  const g2 = g;
+  g2.setTransform(view.dpr, 0, 0, view.dpr, 0, 0);
+  g2.globalCompositeOperation = 'source-over';
+  g2.globalAlpha = 1;
+  g2.fillStyle = '#07041a'; g2.fillRect(0, 0, w, h);
+
+  const focus = cars[0];
+  const zoom = view.zoom;
+  const camX = focus.x + Math.cos(focus.angle) * 58, camY = focus.y + Math.sin(focus.angle) * 58;
+  const rot = -focus.angle - Math.PI / 2;
+  const sh = race.state === 'racing' ? race.shake : 0;
+  const shx = (Math.random() - 0.5) * sh, shy = (Math.random() - 0.5) * sh;
+  const ox = w / 2, oy = h * 0.56;
+
+  g2.save();
+  g2.translate(ox + shx, oy + shy);
+  g2.scale(zoom, zoom);
+  g2.rotate(rot);
+  g2.translate(-camX, -camY);
+
+  // world backdrop + static track + skidmarks
+  g2.fillStyle = track.colors.bg;
+  g2.fillRect(track.worldX - 400, track.worldY - 400, track.worldW + 800, track.worldH + 800);
+  g2.drawImage(track.canvas, track.worldX, track.worldY);
+  if (skid.canvas) g2.drawImage(skid.canvas, track.worldX, track.worldY);
+  drawPads(g2, race.t);
+  drawParticlesLayer(g2, 'smoke');
+  drawCarLights(g2);
+  drawCars(g2, race.t);
+  drawParticlesLayer(g2, 'glow');
+  g2.restore();
+
+  // screen space
+  drawSpeedLines(g2, w, h, focus);
+  if (view.vignette){ g2.fillStyle = view.vignette; g2.fillRect(0, 0, w, h); }
+
+  // tachometer
+  const tc = view.tacho;
+  const kmh = focus.speed * 0.52;
+  const gear = clamp(1 + Math.floor(kmh / 58), 1, 6);
+  drawTacho(g2, tc.cx, tc.cy, tc.r, focus.speed, gear, focus.gauge / 100, focus.drifting, focus.boosting);
+
+  drawLabels(g2, w, h, camX, camY, rot, zoom, ox, oy, shx, shy);
+
+  if (race.flash > 0.012){
+    g2.fillStyle = 'rgba(255,255,255,' + Math.min(0.5, race.flash).toFixed(3) + ')';
+    g2.fillRect(0, 0, w, h);
+  }
+  drawMinimap();
+}
+
+/* ============================================================
+  17) main loop
+============================================================ */
+const FIXED = 1 / 120;
+function frame(now){
+  if (!running) return;
+  rafId = requestAnimationFrame(frame);
+  let dt = (now - lastT) / 1000; lastT = now;
+  if (!(dt > 0)) dt = 0;
+  if (dt > 0.08) dt = 0.08;
+  acc += dt * timeScale;
+  let steps = 0;
+  while (acc >= FIXED && steps < 60){ step(FIXED); acc -= FIXED; steps++; }
+  if (steps >= 60) acc = 0;
+  frames++;
+  draw();
+}
+
+/* ============================================================
+  18) init UI
+============================================================ */
+updateTouchClass();
+renderTrackCards();
+renderBoard();
+setStageHint();
+
+// test / debug hook (harmless for players)
+window.__HR__ = {
+  debug(){
+    const p = cars[0];
+    return {
+      state: race ? race.state : 'menu',
+      track: track ? track.id : selectedTrack,
+      frames,
+      time: race ? +race.time.toFixed(2) : 0,
+      lap: p ? p.lapCount : 0,
+      pos: p ? rankOf(p) : 0,
+      speed: p ? +p.speed.toFixed(1) : 0,
+      kmh: p ? Math.round(p.speed * 0.52) : 0,
+      totalDist: p ? +p.totalDist.toFixed(1) : 0,
+      x: p ? +p.x.toFixed(1) : 0,
+      y: p ? +p.y.toFixed(1) : 0,
+      gauge: p ? +p.gauge.toFixed(1) : 0,
+      drifting: p ? p.drifting : false,
+      boosting: p ? p.boosting : false,
+      laps: p ? p.lapTimes.slice() : [],
+      cars: cars.map(c => ({ name: c.isPlayer ? 'YOU' : c.name, lap: c.lapCount, dist: +c.totalDist.toFixed(0), finished: c.finished, speed: +c.speed.toFixed(0) }))
+    };
+  },
+  setTimeScale(v){ timeScale = Math.max(0.25, Math.min(64, +v || 1)); },
+  setAuto(v){ autopilot = !!v; },
+  keyHint(){
+    if (!race || race.state !== 'racing' || !cars.length) return null;
+    const inp = aiInput(cars[0], 0);
+    return { steer: inp.steer > 0.12 ? 1 : inp.steer < -0.12 ? -1 : 0, throttle: inp.throttle > 0.4 ? 1 : 0, brake: inp.brake > 0.3 ? 1 : 0, boost: inp.boost ? 1 : 0 };
+  },
+  exportResultText(){ return el.result.hidden ? '' : el.result.innerText; },
+  store(){ return JSON.parse(JSON.stringify(store)); }
+};
+
+})();
+</script>
 </body>
 </html>

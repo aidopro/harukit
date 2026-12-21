@@ -1,200 +1,1305 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>장기 대전 — 하루킷 harukit</title>
-<meta name="description" content="피클 비서와 1:1 장기 대전, 난이도별 랭킹 — 오픈 준비 중인 하루킷 게임·대전 아레나 라인업. 규칙·기물 아이디어는 아이디어 Lab에서 함께 만들어요.">
+<meta name="description" content="AI 대전(쉬움·보통·어려움)과 친구와 1:1 로컬 대전, 궁성 대각선·포 넘기·멱 막힘까지 정확한 장기 규칙, 한자/한글 표기 토글, 장군·멍군·외통수 표시, 무르기, 대국 타이머, 전적·연승 기록 — 하루킷 게임·대전 아레나 장기 대전.">
 <link rel="canonical" href="https://harukit.kr/tools/janggi/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="harukit 하루킷">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="장기 대전 — 하루킷 harukit">
-<meta property="og:description" content="피클 비서와 1:1 장기 대전, 난이도별 랭킹 — 오픈 준비 중인 하루킷 게임·대전 아레나 라인업. 규칙·기물 아이디어는 아이디어 Lab에서 함께 만들어요.">
+<meta property="og:description" content="호두나무 장기판 위에 놓인 팔각 장기알. 궁성 대각선, 포 넘기, 멱 막힘까지 정확한 규칙으로 AI와 한 판.">
 <meta property="og:url" content="https://harukit.kr/tools/janggi/">
-<meta property="og:image" content="https://harukit.kr/assets/img/og-cover.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="장기 대전 — 하루킷 harukit">
-<meta name="twitter:description" content="피클 비서와 1:1 장기 대전, 난이도별 랭킹 — 오픈 준비 중인 하루킷 게임·대전 아레나 라인업. 규칙·기물 아이디어는 아이디어 Lab에서 함께 만들어요.">
-<meta name="twitter:image" content="https://harukit.kr/assets/img/og-cover.png">
-<meta name="theme-color" content="#f2efe8">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#f5eddc">
 <script>(function(){try{var t=localStorage.getItem('harukit:theme');if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
-<link rel="stylesheet" href="/assets/css/base.css">
-<link rel="stylesheet" href="/assets/css/landing.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "장기 대전", "url": "https://harukit.kr/tools/janggi/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ko-KR", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "피클 비서와 1:1 장기 대전, 난이도별 랭킹 — 오픈 준비 중인 하루킷 게임·대전 아레나 라인업. 규칙·기물 아이디어는 아이디어 Lab에서 함께 만들어요.", "publisher": {"@type": "Organization", "name": "harukit 하루킷", "url": "https://harukit.kr/"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "언제 오픈하나요?", "acceptedAnswer": {"@type": "Answer", "text": "준비가 끝나는 대로 이 페이지와 홈에서 공지합니다. 아직 정해진 날짜는 없어요."}}, {"@type": "Question", "name": "초보도 할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "오픈 준비 단계에서 누구나 익힐 수 있는 기본 규칙과 안내를 함께 다듬고 있어요. 규칙 의견은 아이디어 Lab에서 받습니다."}}, {"@type": "Question", "name": "규칙에 내 아이디어가 채택되면?", "acceptedAnswer": {"@type": "Answer", "text": "채택된 제안은 도구 카드와 상세 페이지에 ‘아이디어 제공: @피클이름’이 표기됩니다."}}, {"@type": "Question", "name": "모바일에서도 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "오픈 후에는 휴대폰 브라우저와 피클 미니앱에서 바로 플레이할 수 있게 준비하고 있어요."}}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "하루킷", "item": "https://harukit.kr/"}, {"@type": "ListItem", "position": 2, "name": "도구", "item": "https://harukit.kr/#tools"}, {"@type": "ListItem", "position": 3, "name": "장기 대전", "item": "https://harukit.kr/tools/janggi/"}]}</script>
+<style>
+:root{
+  --sans:"Pretendard Variable","Pretendard","Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --serif:"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo",Georgia,serif;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --bg:#f5eddc;--bg2:#ebdfc8;--panel:#fdf9ef;--panel2:#f6eede;--ink:#2b1d10;--ink2:#6d573e;--ink3:#9b8769;
+  --line:#e0d1b4;--rule:#2b1d10;--accent:#a92a1c;--accent-ink:#fff7ee;--chu:#15557f;--han:#b1241c;--gold:#d9a441;
+  --jt1:#8a5a2f;--jt2:#6e4320;--jt3:#523018;--jline:rgba(255,236,205,.72);--frame1:#4b2b13;--frame2:#2e1a0a;
+  --ad-bg:#eadfc9;--chip:#efe3cc;--bad:#b3261a;--shadow:rgba(70,40,10,.18);
+}
+[data-theme="dark"]{
+  --bg:#120f0b;--bg2:#18140e;--panel:#1d1811;--panel2:#16120c;--ink:#f3e8d3;--ink2:#c4b294;--ink3:#8e7d63;
+  --line:#352a1c;--rule:#f3e8d3;--accent:#ff7d5e;--accent-ink:#1b0903;--chu:#6db4e0;--han:#ff8a72;--gold:#e2b55a;
+  --jt1:#6e4826;--jt2:#573619;--jt3:#3f2610;--jline:rgba(255,232,190,.56);--frame1:#33200e;--frame2:#1f1207;
+  --ad-bg:#15110c;--chip:#241d14;--bad:#ff6a55;--shadow:rgba(0,0,0,.5);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100vh;
+  background:
+    radial-gradient(110% 70% at 85% -10%, rgba(169,42,28,.10), transparent 58%),
+    radial-gradient(80% 55% at 0% 0%, rgba(217,164,65,.14), transparent 55%),
+    repeating-linear-gradient(0deg, rgba(120,90,40,.028) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, rgba(120,90,40,.022) 0 1px, transparent 1px 6px),
+    var(--bg)}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p{margin:0}
+ol{margin:0;padding:0;list-style:none}
+[hidden]{display:none !important}
+:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px;border-radius:6px}
+::selection{background:var(--accent);color:#fff}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:50;background:color-mix(in srgb, var(--bg) 88%, transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1.5px solid var(--line)}
+.topbar__in{max-width:1180px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:12px;min-height:54px}
+.back{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;padding:7px 12px;border:1.5px solid var(--line);border-radius:999px;background:var(--panel);transition:border-color .15s, transform .15s}
+.back:hover{border-color:var(--ink2);transform:translateX(-2px)}
+.tbar-title{display:flex;align-items:baseline;gap:8px;margin-left:4px;min-width:0}
+.tbar-title b{font-family:var(--serif);font-size:18px;letter-spacing:-.02em;white-space:nowrap}
+.tbar-tag{font-size:11px;letter-spacing:.08em;color:var(--ink3);font-family:var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .spacer{flex:1}
+.iconbtn{width:38px;height:38px;flex:none;border-radius:50%;border:1.5px solid var(--line);background:var(--panel);display:grid;place-items:center;transition:border-color .15s, transform .15s}
+.iconbtn:hover{border-color:var(--ink2);transform:rotate(-12deg)}
+.iconbtn svg{width:18px;height:18px}
+[data-theme="light"] .i-sun{display:none}
+[data-theme="dark"] .i-moon{display:none}
+
+/* layout */
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.hero{padding:22px 0 16px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.eyebrow{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);display:inline-flex;align-items:center;gap:8px}
+.eyebrow::before{content:"";width:8px;height:8px;background:var(--accent);transform:rotate(45deg)}
+.hero h1{font-family:var(--serif);font-size:clamp(26px,3.6vw,38px);line-height:1.15;letter-spacing:-.04em;margin-top:6px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p.lead{color:var(--ink2);font-size:14px;margin-top:6px;max-width:56ch}
+.seal{width:54px;height:54px;flex:none;border-radius:10px;background:var(--accent);color:#fff5ea;display:grid;place-items:center;font-family:var(--serif);font-weight:800;font-size:15px;line-height:1.05;letter-spacing:.02em;text-align:center;transform:rotate(-4deg);box-shadow:0 6px 14px -6px rgba(120,20,10,.55), inset 0 0 0 2px rgba(255,240,225,.55);writing-mode:vertical-rl}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 336px;gap:22px;align-items:start;padding-bottom:8px}
+.boardcard{background:var(--panel);border:1.5px solid var(--line);border-radius:24px;padding:14px;box-shadow:0 18px 40px -28px var(--shadow)}
+.side{display:flex;flex-direction:column;gap:14px;min-width:0}
+
+/* status */
+.statusbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 6px 10px;flex-wrap:wrap}
+.turn{display:flex;align-items:center;gap:9px;min-width:0}
+.turn .dot{width:24px;height:24px;border-radius:6px;flex:none;display:grid;place-items:center;font-family:var(--serif);font-weight:800;font-size:13px;color:#fff}
+.dot.chu{background:linear-gradient(145deg,#2b7fb3,#134d74)}
+.dot.han{background:linear-gradient(145deg,#d5452f,#9c1f12)}
+.turn b{font-size:16px;letter-spacing:-.02em;white-space:nowrap}
+.turn small{color:var(--ink2);font-size:12.5px;white-space:nowrap}
+.chips{display:flex;gap:6px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:5px;background:var(--chip);border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.chip.mono{font-family:var(--mono)}
+.chip.warn{background:var(--bad);color:#fff;animation:checkpulse .9s ease-in-out infinite alternate}
+@keyframes checkpulse{from{box-shadow:0 0 0 0 rgba(179,38,26,.45)}to{box-shadow:0 0 0 6px rgba(179,38,26,0)}}
+
+/* board */
+.boardframe{position:relative;width:100%;max-width:580px;margin:0 auto;padding:11px;border-radius:20px;background:linear-gradient(150deg,var(--frame1),var(--frame2));box-shadow:inset 0 1px 0 rgba(255,235,200,.2), inset 0 0 0 1.5px rgba(217,164,65,.35), 0 20px 30px -16px rgba(30,15,0,.6)}
+.janggi-surface{position:relative;width:100%;aspect-ratio:9/10;border-radius:9px;overflow:hidden;
+  background:
+    radial-gradient(120% 80% at 20% 8%, rgba(255,235,200,.16), transparent 55%),
+    repeating-linear-gradient(91deg, rgba(30,14,2,.16) 0 2px, transparent 2px 9px, rgba(20,8,0,.12) 9px 12px, transparent 12px 20px),
+    repeating-linear-gradient(89deg, rgba(255,220,170,.05) 0 1px, transparent 1px 6px),
+    linear-gradient(160deg, var(--jt1), var(--jt2) 55%, var(--jt3));
+  box-shadow:inset 0 0 0 1px rgba(20,8,0,.5), inset 0 0 26px rgba(20,8,0,.45)}
+.jgrid{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.jmarks,.jpieces{position:absolute;inset:0}
+.jmarks{z-index:2}
+.jpieces{z-index:3;pointer-events:none}
+.jp{pointer-events:auto}
+.jlast{position:absolute;width:11.5%;aspect-ratio:1;transform:translate(-50%,-50%);border:1.8px dashed rgba(255,214,90,.9);border-radius:50%;pointer-events:none;z-index:1}
+.jtgt{position:absolute;width:13%;aspect-ratio:1;transform:translate(-50%,-50%);border:0;padding:0;background:transparent;border-radius:50%;-webkit-tap-highlight-color:transparent;display:grid;place-items:center;z-index:2}
+.jtgt .dot{width:34%;height:34%;border-radius:50%;background:rgba(255,236,190,.92);box-shadow:0 0 0 2px rgba(60,25,0,.55), 0 0 8px rgba(255,220,140,.65);transition:transform .12s}
+.jtgt:hover .dot{transform:scale(1.35)}
+.jtgt.cap{pointer-events:none}
+.jtgt.cap .dot{width:88%;height:88%;background:transparent;border:3px solid rgba(255,110,80,.92);box-shadow:0 0 10px rgba(255,90,60,.6), inset 0 0 8px rgba(255,90,60,.45)}
+
+/* pieces */
+.jp{position:absolute;transform:translate(-50%,-50%);aspect-ratio:1;border:0;padding:0;background:transparent;-webkit-tap-highlight-color:transparent;z-index:3;font-size:calc(var(--u,6px) * 4.6);filter:drop-shadow(0 2px 2px rgba(15,6,0,.45));transition:transform .1s, filter .12s}
+.jp.sz-1{width:12.4%}
+.jp.sz-2{width:11.2%}
+.jp.sz-3{width:10.2%}
+.jp.movable{cursor:pointer}
+.jp.movable:hover{transform:translate(-50%,-50%) scale(1.06)}
+.jpc{width:100%;height:100%;display:grid;place-items:center;clip-path:polygon(31% 0,69% 0,100% 31%,100% 69%,69% 100%,31% 100%,0 69%,0 31%);background:linear-gradient(145deg,#96663a,#5a371a 58%,#3e2410)}
+.jface{width:87%;height:87%;display:grid;place-items:center;clip-path:polygon(31% 0,69% 0,100% 31%,100% 69%,69% 100%,31% 100%,0 69%,0 31%);
+  background:radial-gradient(circle at 32% 26%, #fdefcd 0%, #efd098 44%, #d6a765 80%, #bb8a4a 100%);
+  box-shadow:inset 0 0 0 2px rgba(110,62,18,.35), inset 0 -3px 6px rgba(110,62,18,.28);
+  font-family:var(--serif);font-weight:800;line-height:1;letter-spacing:-.02em;color:var(--side-ink);text-shadow:0 1px 0 rgba(255,245,220,.55);user-select:none}
+.jp.side-chu{--side-ink:#125178}
+.jp.side-han{--side-ink:#a92118}
+.jp.sel{transform:translate(-50%,-50%) scale(1.09);filter:drop-shadow(0 0 7px rgba(255,206,80,.95)) drop-shadow(0 2px 2px rgba(15,6,0,.45))}
+.jp.sel .jpc{background:linear-gradient(145deg,#ffe396,#dfa23a 55%,#b57a1f)}
+.jp.incheck .jpc{background:linear-gradient(145deg,#ff9a7c,#c22a18);animation:chk .7s ease-in-out infinite alternate}
+.jp.incheck .jface{background:radial-gradient(circle at 32% 26%, #fff2df 0%, #ffd0b8 55%, #f09a7c 100%)}
+@keyframes chk{from{filter:drop-shadow(0 0 2px rgba(255,70,40,.8))}to{filter:drop-shadow(0 0 10px rgba(255,70,40,1))}}
+
+/* overlays */
+.result{position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:16px;background:color-mix(in srgb, var(--frame2) 55%, transparent);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);animation:fadein .22s ease-out}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.result__card{width:min(340px,100%);background:var(--panel);border:1.5px solid var(--line);border-radius:22px;padding:22px 20px 18px;text-align:center;box-shadow:0 24px 50px -20px rgba(30,15,0,.65), 0 0 0 6px color-mix(in srgb, var(--accent) 26%, transparent);animation:pop .3s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.88) translateY(8px);opacity:0}to{transform:none;opacity:1}}
+.result__badge{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.14em;padding:4px 10px;border-radius:999px;background:var(--gold);color:#2a1900}
+.result__card h2{font-family:var(--serif);font-size:27px;letter-spacing:-.03em;margin-top:10px}
+.result__card p{color:var(--ink2);font-size:13.5px;margin-top:6px;line-height:1.6}
+.result__btns{display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1.5px solid var(--rule);background:var(--panel);color:var(--ink);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:700;letter-spacing:-.01em;transition:transform .12s, box-shadow .12s, background .12s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px);box-shadow:0 4px 0 -1px var(--shadow)}
+.btn:active{transform:translateY(1px);box-shadow:none}
+.btn[disabled]{opacity:.42;cursor:not-allowed;transform:none;box-shadow:none}
+.btn--primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn--ghost{border-color:transparent;background:transparent;color:var(--ink2)}
+.quickbar{display:flex;gap:8px;justify-content:center;padding:12px 4px 2px;flex-wrap:wrap}
+.quickbar .btn{flex:1;max-width:210px}
+.hint{text-align:center;min-height:20px;font-size:12.5px;color:var(--ink2);margin-top:8px}
+.hint b{color:var(--bad)}
+
+/* panels */
+.panel{background:var(--panel);border:1.5px solid var(--line);border-radius:22px;padding:16px 16px 15px}
+.panel h2{font-size:13px;letter-spacing:.02em;display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-weight:800}
+.panel h2 small{font-weight:600;color:var(--ink3);font-size:11px;letter-spacing:.04em}
+.field{margin-top:12px}
+.field .label{display:block;font-size:12px;color:var(--ink2);font-weight:700;margin-bottom:6px}
+.seg{display:flex;background:var(--chip);border-radius:12px;padding:3px;gap:2px}
+.seg button{flex:1;border:0;background:transparent;border-radius:9px;padding:8px 6px;font-size:13px;font-weight:700;color:var(--ink2);white-space:nowrap;transition:background .15s,color .15s}
+.seg button.on{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px rgba(60,30,0,.2), 0 0 0 1.5px var(--rule) inset}
+.record-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.record-grid > div{background:var(--panel2);border-radius:13px;padding:8px 4px 6px;text-align:center;border:1px solid var(--line)}
+.record-grid b{display:block;font-size:17px;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.25}
+.record-grid span{font-size:10.5px;color:var(--ink2);font-weight:600}
+.jlog{max-height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:3px}
+.jlog li{display:grid;grid-template-columns:28px 1fr;gap:6px;align-items:center;padding:3px 7px;border-radius:8px;font-size:12.5px;background:var(--panel2)}
+.jlog li.alt{background:transparent}
+.jlog .no{font-family:var(--mono);font-size:11px;color:var(--ink3)}
+.jlog .mv{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jlog .mv .s-chu{color:var(--chu)} .jlog .mv .s-han{color:var(--han)}
+.jlog .mv.cur{background:var(--chip);border-radius:6px;padding:1px 5px}
+.note{font-size:11.5px;color:var(--ink3);margin-top:8px;line-height:1.5}
+.help{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+.help summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--ink2)}
+.help p{font-size:12.5px;color:var(--ink2);margin-top:8px;line-height:1.65}
+.help kbd{font-family:var(--mono);font-size:11px;background:var(--chip);border-radius:4px;padding:1px 5px;border:1px solid var(--line)}
+
+/* ad + foot */
+.ad-row{max-width:1180px;margin:22px auto 0;padding:0 24px}
+.ad-slot{display:flex;align-items:center;justify-content:center;gap:10px;height:110px;border:1.5px dashed var(--line);border-radius:16px;background:repeating-linear-gradient(-45deg, transparent 0 10px, rgba(120,80,30,.05) 10px 11px), var(--ad-bg);color:var(--ink3);font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;text-align:center;padding:0 14px;overflow:hidden}
+.ad-slot .ad-tag{font-weight:700;font-size:9.5px;border:1px solid currentColor;border-radius:4px;padding:2px 5px;flex:none}
+.foot{max-width:1180px;margin:0 auto;padding:18px 24px 40px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--ink3);font-size:12px}
+.foot a{font-weight:700;color:var(--ink2);border-bottom:1.5px solid var(--line);padding-bottom:1px;margin-left:10px}
+.foot a:hover{border-color:var(--accent);color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:13.5px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;z-index:100;box-shadow:0 10px 24px -8px rgba(0,0,0,.5);max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:960px){
+  .layout{grid-template-columns:1fr;gap:14px}
+  .side{display:grid;grid-template-columns:1fr 1fr;align-items:start}
+  .side .panel:first-child{grid-column:1 / -1}
+  .side .panel:last-child{grid-column:1 / -1}
+}
+@media (max-width:640px){
+  body{font-size:14px}
+  .wrap{padding:0 12px}
+  .topbar__in{padding:8px 12px;min-height:50px}
+  .tbar-tag{display:none}
+  .hero{padding:14px 0 10px}
+  .hero p.lead{font-size:13px}
+  .seal{width:44px;height:44px;font-size:12px}
+  .boardcard{padding:8px;border-radius:20px}
+  .boardframe{padding:7px;border-radius:16px;max-width:430px}
+  .side{grid-template-columns:1fr}
+  .side .panel{padding:14px 14px 13px;border-radius:18px}
+  .quickbar{padding-top:10px}
+  .ad-row{padding:0 12px;margin-top:16px}
+  .ad-slot{height:96px;font-size:10px;letter-spacing:.08em}
+  .foot{padding:14px 12px 30px}
+  .result__card{padding:18px 14px 14px}
+  .result__card h2{font-size:24px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+</style>
 </head>
 <body>
-<header class="masthead">
-  <div class="wrap masthead__in">
-    <a class="brand" href="/" aria-label="하루킷 홈"><b>harukit</b><span class="brand-dot"></span><span class="brand-kr">하루킷</span></a>
-    <nav class="nav-links" aria-label="주요 메뉴">
-      <a href="/#tools" aria-current="page">도구 24</a>
-      <a href="/#games">게임·대전</a>
-      <a href="/ideas/">아이디어 Lab</a>
-      <a href="/#trust">왜 무료인가</a>
-      <a href="/#pickle">피클 비서</a>
-      <a href="/about.html">소개</a>
-    </nav>
-    <div class="masthead__right">
-      <button class="icon-btn" type="button" data-theme-toggle aria-label="다크 모드로 보기">
-        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a1 1 0 0 0-1.2-1.2A9.5 9.5 0 1 0 21.7 15.7a1 1 0 0 0-1.2-1.2Z"/></svg>
-        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
-      </button>
-      <a class="btn btn--ink btn--sm" href="https://pickle.com/i/NQ3TF485" target="_blank" rel="noopener noreferrer">피클 시작하기 <span aria-hidden="true">↗</span></a>
-    </div>
+<header class="topbar">
+  <div class="topbar__in">
+    <a class="back" href="../../" aria-label="하루킷으로 돌아가기"><span aria-hidden="true">←</span> 하루킷</a>
+    <div class="tbar-title"><b>장기 대전</b><span class="tbar-tag">harukit · 게임·대전</span></div>
+    <span class="spacer"></span>
+    <button class="iconbtn" id="themeBtn" type="button" aria-label="다크 모드로 보기">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a1 1 0 0 0-1.2-1.2A9.5 9.5 0 1 0 21.7 15.7a1 1 0 0 0-1.2-1.2Z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
+    </button>
   </div>
-  <nav class="subnav" aria-label="간편 메뉴">
-    <a href="/#tools">도구 24</a>
-    <a href="/#games">게임·대전</a>
-    <a href="/ideas/">아이디어 Lab</a>
-    <a href="/#trust">왜 무료인가</a>
-    <a href="/#pickle">피클 비서</a>
-    <a href="/about.html">소개</a>
-    <a href="/contact.html">문의</a>
-  </nav>
 </header>
-<main>
-  <div class="wrap">
-    <nav class="crumb" aria-label="위치"> <a href="/">하루킷</a> <span>/</span> <a href="/#tools">도구 24</a> <span>/</span> <b>장기 대전</b></nav>
 
-    <section class="lp-hero" style="--t-bg:#c8102e;--t-ink:#fff3ea;--t-sub:#ffc9bd;--t-accent:#ffd84d;--t-shadow:#ffd84d;--t-chip:#fff3ea;--t-chip-ink:#c8102e">
-      <div class="lp-hero__in">
-        <div class="lp-hero__copy">
-          <div class="lp-badges">
-            <span class="lp-badge">22 · 게임·대전</span>
-            <span class="lp-status lp-status--soon">OPENING SOON · 오픈 준비 중</span>
-            <span class="lp-credit" data-credit="아이디어 · 모집 중"><b>아이디어</b> 모집 중</span>
-          </div>
-          <h1>장기 대전</h1>
-          <p class="lp-tag">피클 비서와 1:1 장기 대전, 난이도별 랭킹 — 지금 오픈 준비 중(OPENING SOON).</p>
-          <div class="lp-hero__btns">
-            <a class="lp-btn lp-btn--solid" href="/ideas/?from=janggi">✦ 아이디어 Lab에서 함께 만들기</a><a class="lp-btn" href="/#games">게임·대전 아레나 보기</a>
-          </div>
-        </div>
-        <div class="lp-art" aria-hidden="true">
-          <span class="lp-art__no">22</span>
-          <div class="lp-art__tile"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="16" y="16" width="32" height="32"/><path d="M16 16l32 32M48 16L16 48"/><circle cx="32" cy="32" r="8" fill="currentColor" stroke="none"/></svg></div>
-          <span class="lp-art__chip lp-art__chip--a">장기 · 1:1 대전 예고</span>
-          <span class="lp-art__chip lp-art__chip--b">OPENING SOON</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="lp-intro">
-      <span class="lp-side-t">Why this tool</span>
-      <p>궁을 지키고, 차·포·마로 판을 흔드는 한 판. <b>장기 대전</b>은 피클 비서와 1:1로 겨루고 랭킹을 쌓는 <b>게임·대전 아레나</b>의 다음 라인업이에요. 지금은 오픈 준비 중(OPENING SOON)이고, 규칙·기물·변형 아이디어는 <b>아이디어 Lab</b>에서 함께 받아요.</p>
-    </section>
-
-    <section aria-label="주요 기능">
-      <div class="lp-features"><div class="lp-feature"><span class="no">01</span><h3>피클 비서와 1:1 대전</h3><p>내가 한 수를 두면 피클 비서가 되돌려 두는 식으로, 장기 한 판을 차분히 겨뤄요.</p></div><div class="lp-feature"><span class="no">02</span><h3>난이도별 랭킹</h3><p>쉬움·보통·어려움 난이도별로 승률과 연승 기록을 쌓아 랭킹에서 내 자리를 확인해요.</p></div><div class="lp-feature"><span class="no">03</span><h3>기물·규칙 아이디어 함께</h3><p>‘한 수 제한’, ‘복기 기능’ 같은 아이디어는 아이디어 Lab에서 제안해 주세요.</p></div></div>
-    </section>
-
-    <section class="lp-how">
-      <div>
-        <span class="lp-side-t">How to use</span>
-        <h2 class="lp-h2">이렇게 씁니다</h2>
-        <div class="lp-steps"><div class="lp-step"><span class="n">01</span><div><h3>오픈 준비 중</h3><p>장기 대전은 지금 만드는 중이에요. 오픈하면 이 페이지에서 가장 먼저 알려 드려요.</p></div></div><div class="lp-step"><span class="n">02</span><div><h3>오픈하면 바로 대전</h3><p>피클 미니앱에서 피클 비서와 1:1로 바로 겨룰 수 있어요.</p></div></div><div class="lp-step"><span class="n">03</span><div><h3>기록 쌓기</h3><p>한 판 결과가 승률과 연승 기록으로 쌓이고 랭킹에 반영돼요.</p></div></div><div class="lp-step"><span class="n">04</span><div><h3>아이디어 제안하기</h3><p>장기에 꼭 있었으면 하는 기능을 아이디어 Lab에서 제안해 보세요.</p></div></div></div>
-      </div>
-      <aside class="lp-aside">
-        <div class="lp-box">
-          <h3>이런 분께 좋아요</h3>
-          <ul><li>장기·체스 같은 두뇌 보드게임을 좋아하는 분</li><li>한 판 길게 집중하고 싶은 분</li><li>피클 비서와 두뇌 대결을 해 보고 싶은 분</li><li>장기 규칙 아이디어를 내고 싶은 분</li></ul>
-        </div>
-        <div class="lp-box lp-box--tone" style="--t-bg:#c8102e;--t-ink:#fff3ea;--t-sub:#ffc9bd;--t-accent:#ffd84d;--t-shadow:#ffd84d;--t-chip:#fff3ea;--t-chip-ink:#c8102e"><h3>이 게임의 아이디어를 기다려요</h3><p>오픈 준비 중인 게임이에요. 규칙·기물·트랙·기능 아이디어를 아이디어 Lab에서 제안하면, 채택된 제안은 카드와 상세 페이지에 ‘아이디어 제공: @피클이름’으로 영구 표기됩니다.</p><a class="lp-btn lp-btn--solid" href="/ideas/?from=janggi">아이디어 Lab 가기 →</a></div>
-      </aside>
-    </section>
-
-    <div class="lp-ad-row">
-      <!-- Google AdSense 슬롯: 출시 시 .ad-slot 박스를 <ins class="adsbygoogle"> 코드로 교체 (높이 110px 고정) -->
-      <div class="ad-slot ad-slot--leader" data-ad-slot="guide-janggi" role="complementary" aria-label="광고">
-        <span class="ad-tag">AD</span> Advertisement · Google AdSense 반응형 (728×90 / 320×100)
-      </div>
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <span class="eyebrow">GAME 22 · JANGGI</span>
+      <h1>장기 대전, <em>호두나무</em> 판 위에서.</h1>
+      <p class="lead">한지 위에 놓인 팔각 나무 장기알. 궁성 대각선, 포 넘기, 멱(다리) 막힘까지 정확한 규칙으로. 한자/한글 표기 토글과 장군·멍군·외통수 표시까지.</p>
     </div>
+    <div class="seal" aria-hidden="true">將棋</div>
+  </section>
 
-    <section class="lp-faq" aria-label="자주 묻는 질문">
-      <span class="lp-side-t">FAQ</span>
-      <h2 class="lp-h2">자주 묻는 질문</h2>
-      <div class="lp-faq__grid">
-        <p class="section-note">더 궁금한 점은 <a href="/contact.html" style="border-bottom:2px solid var(--accent);font-weight:700">문의 페이지</a>로 알려 주세요.</p>
-        <div><details open><summary>언제 오픈하나요?</summary><p>준비가 끝나는 대로 이 페이지와 홈에서 공지합니다. 아직 정해진 날짜는 없어요.</p></details><details><summary>초보도 할 수 있나요?</summary><p>오픈 준비 단계에서 누구나 익힐 수 있는 기본 규칙과 안내를 함께 다듬고 있어요. 규칙 의견은 아이디어 Lab에서 받습니다.</p></details><details><summary>규칙에 내 아이디어가 채택되면?</summary><p>채택된 제안은 도구 카드와 상세 페이지에 ‘아이디어 제공: @피클이름’이 표기됩니다.</p></details><details><summary>모바일에서도 하나요?</summary><p>오픈 후에는 휴대폰 브라우저와 피클 미니앱에서 바로 플레이할 수 있게 준비하고 있어요.</p></details></div>
+  <div class="layout">
+    <section class="boardcard" aria-label="장기 대국">
+      <div class="statusbar">
+        <div class="turn">
+          <span class="dot chu" id="turnDot" aria-hidden="true">楚</span>
+          <b id="turnText">초 차례</b>
+          <small id="turnSub">내 차례</small>
+        </div>
+        <div class="chips">
+          <span class="chip warn" id="checkChip" hidden>장군!</span>
+          <span class="chip" id="moveCount">0수</span>
+          <span class="chip mono" id="timer" aria-label="대국 시간">00:00</span>
+        </div>
       </div>
-    </section>
 
-    <section class="lp-related" aria-label="함께 쓰면 좋은 도구">
-      <span class="lp-side-t">Related tools</span>
-      <h2 class="lp-h2">함께 쓰면 좋은 도구</h2>
-      <div class="lp-rel-grid"><a class="lp-rel" href="/tools/pickle-arena/" style="--r-bg:#1c0f3a;--r-ink:#f6efff;--r-sub:#b9a8e8;--r-shadow:#ffe14d;--r-border:#1c0f3a"><span class="no">15 · 게임·대전</span><h3>피클 비서 아레나</h3><p>오목·빙고·가위바위보·사다리타기, 피클 비서와 1:1 미니게임 대전.</p><span class="go">도구 보기 →</span></a><a class="lp-rel" href="/tools/omok/" style="--r-bg:#d9a441;--r-ink:#231300;--r-sub:#6e4a10;--r-shadow:#111214;--r-border:#231300"><span class="no">21 · 게임·대전</span><h3>오목 대전</h3><p>피클 비서와 1:1 오목 대전, 승률·연승 랭킹 — 오픈 준비 중.</p><span class="go">도구 보기 →</span></a><a class="lp-rel" href="/tools/chess/" style="--r-bg:#4a5a78;--r-ink:#f3f7ff;--r-sub:#b9c6de;--r-shadow:#ffe14d;--r-border:#4a5a78"><span class="no">23 · 게임·대전</span><h3>체스 대전</h3><p>피클 비서와 1:1 체스 대전, 레이팅·랭킹 — 오픈 준비 중.</p><span class="go">도구 보기 →</span></a></div>
-    </section>
-
-    <section class="lp-lab" aria-label="아이디어 Lab">
-      <div>
-        <span class="lp-side-t">Idea Lab — 같이 만드는 하루킷</span>
-        <h2 class="lp-h2">이런 도구의 아이디어, 누구나 낼 수 있어요.</h2>
-        <p>티켓도 코딩도 필요 없어요. 채택된 아이디어는 도구로 만들고 카드·상세 페이지에 <b>‘아이디어 제공: @피클이름’</b>을 영구 표기합니다. 수익화 포인트 리워드는 운영 정책에 따라 적립되는 커뮤니티 리워드로, <b>현재 준비 중</b>입니다.</p>
+      <div class="boardframe">
+        <div class="janggi-surface" id="surface" aria-label="9×10 장기판">
+          <div class="jmarks" id="marks"></div>
+          <div class="jpieces" id="pieces"></div>
+          <div class="result" id="result" hidden>
+            <div class="result__card" role="dialog" aria-modal="true" aria-labelledby="resTitle">
+              <span class="result__badge" id="resBadge">RESULT</span>
+              <h2 id="resTitle">승리!</h2>
+              <p id="resSub"></p>
+              <div class="result__btns">
+                <button class="btn btn--primary" id="retryBtn" type="button">재도전</button>
+                <button class="btn" id="shareBtn" type="button">결과 공유</button>
+                <button class="btn btn--ghost" id="closeResBtn" type="button">기보 보기</button>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <a class="lp-btn" href="/ideas/">아이디어 Lab 가기 <span aria-hidden="true">→</span></a>
+
+      <div class="quickbar">
+        <button class="btn" id="undoBtn" type="button">↶ 무르기</button>
+        <button class="btn btn--primary" id="newBtn" type="button">새 판</button>
+        <button class="btn" id="flipBtn" type="button" aria-label="판 돌리기">⇅ 판 돌리기</button>
+      </div>
+      <p class="hint" id="hint">팔각 장기알을 누르고, 불이 켜진 점을 누르면 행마해요.</p>
     </section>
 
-    <section class="lp-cta">
-      <div>
-        <h2>이 게임은 지금 <em>오픈 준비 중</em>이에요.</h2>
-        <p>피클 비서와 1:1 대전, 그리고 랭킹을 준비하고 있습니다. 만들고 싶은 규칙·트랙·기능이 있다면 아이디어 Lab에서 제안해 주세요.</p>
+    <aside class="side">
+      <div class="panel">
+        <h2>대국 설정</h2>
+        <div class="seg" role="group" aria-label="대전 모드">
+          <button type="button" data-mode="ai" class="on">AI 대전</button>
+          <button type="button" data-mode="local">친구와 1:1</button>
+        </div>
+        <div class="field" id="diffField">
+          <span class="label">AI 난이도</span>
+          <div class="seg" role="group" aria-label="AI 난이도">
+            <button type="button" data-level="easy">쉬움</button>
+            <button type="button" data-level="normal" class="on">보통</button>
+            <button type="button" data-level="hard">어려움</button>
+          </div>
+        </div>
+        <div class="field" id="sideField">
+          <span class="label">내 진영</span>
+          <div class="seg" role="group" aria-label="내 진영">
+            <button type="button" data-side="1" class="on">초 (선수)</button>
+            <button type="button" data-side="-1">한 (후수)</button>
+          </div>
+        </div>
+        <div class="field">
+          <span class="label">장기알 표기</span>
+          <div class="seg" role="group" aria-label="장기알 표기">
+            <button type="button" data-label="hanja" class="on">한자 車包馬</button>
+            <button type="button" data-label="hangul">한글 차포마</button>
+          </div>
+        </div>
       </div>
-      <a class="lp-btn" href="/ideas/?from=janggi">✦ 아이디어 제안하기</a>
-    </section>
+
+      <div class="panel">
+        <h2>전적 <small>AI 대전 기준 · 이 기기에 저장</small></h2>
+        <div class="record-grid">
+          <div><b id="recWins">0</b><span>승</span></div>
+          <div><b id="recLosses">0</b><span>패</span></div>
+          <div><b id="recDraws">0</b><span>무</span></div>
+          <div><b id="recRate">—</b><span>승률</span></div>
+          <div><b id="recStreak">0</b><span>연승</span></div>
+          <div><b id="recBest">0</b><span>최고 연승</span></div>
+          <div><b id="recFast">—</b><span>최단 승리</span></div>
+          <div><b id="recTotal">0</b><span>총 대국</span></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>기보 <small id="logCount">0수</small></h2>
+        <ol class="jlog" id="jlog" aria-label="기보"></ol>
+        <details class="help">
+          <summary>장기 규칙 · 조작 안내</summary>
+          <p><b>초(楚)</b>가 먼저 두고, 상대 궁을 외통에 몰면 이겨요. 장기알을 누르면 행마할 수 있는 점에 표시가 뜨고, 그 점을 누르면 이동해요.</p>
+          <p><b>궁·사</b>는 궁성 안에서만, 궁성 대각선까지 한 칸. <b>차</b>는 곧게 몇 칸이든, 궁성 안에서는 대각선도. <b>포</b>는 기물 하나(포 제외)를 정확히 넘어서만 이동·잡기 하고, 포를 넘거나 포를 잡지는 못해요.</p>
+          <p><b>마</b>는 곧게 1칸+대각선 1칸(멱이 막히면 못 감), <b>상</b>은 곧게 1칸+대각선 2칸(지나는 두 점 모두 비어야 함). <b>졸·병</b>은 앞·옆으로 1칸, 상대 궁성 안에서는 대각선 앞으로도 한 칸.</p>
+          <p>키보드: <kbd>U</kbd> 무르기 · <kbd>N</kbd> 새 판 · <kbd>F</kbd> 판 돌리기</p>
+        </details>
+      </div>
+    </aside>
   </div>
+
+  <div class="ad-row">
+    <!-- Google AdSense 슬롯: 출시 시 .ad-slot 박스를 <ins class="adsbygoogle"> 코드로 교체 (높이 110px 고정) -->
+    <div class="ad-slot" data-ad-slot="game-janggi" role="complementary" aria-label="광고">
+      <span class="ad-tag">AD</span> Advertisement · Google AdSense (728×90 / 320×100)
+    </div>
+  </div>
+
+  <footer class="foot">
+    <span>harukit.kr · 게임·대전 아레나 — 가입 없이 브라우저에서 바로.</span>
+    <span>다른 게임:<a href="../omok/">오목 대전</a><a href="../chess/">체스 대전</a> · <a href="https://pickle.com/i/NQ3TF485" target="_blank" rel="noopener noreferrer">피클 무료 가입 ↗</a></span>
+  </footer>
 </main>
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <a class="brand" href="/"><b>harukit</b><span class="brand-dot"></span><span class="brand-kr">하루킷</span></a>
-        <p>하루의 잔머리를 도구로 만듭니다. 돈·일정·일상·게임까지 24가지 도구를 가입 없이 브라우저에서 바로. 아이디어를 나누고 함께 키우는 커뮤니티 공간.</p>
-      </div>
-      <div class="footer-col">
-        <h4>Tools</h4>
-        <ul>
-          <li><a href="/tools/subscription-radar/">숨은 구독료 레이더</a></li>
-          <li><a href="/tools/life-receipt/">내 인생 영수증</a></li>
-          <li><a href="/tools/contract-shield/">독소조항 판독기</a></li>
-          <li><a href="/tools/travel-split/">여행 경비 정산기</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>More Tools</h4>
-        <ul>
-          <li><a href="/tools/pickle-arena/">피클 비서 아레나</a></li>
-          <li><a href="/tools/war-hero/">전쟁히어로</a></li>
-          <li><a href="/tools/pickle-language-school/">피클 전화어학당</a></li>
-          <li><a href="/tools/tour-board/">투어 일정·안내 보드</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>harukit</h4>
-        <ul>
-          <li><a href="/ideas/">아이디어 Lab</a></li>
-          <li><a href="/#games">게임·대전 아레나</a></li>
-          <li><a href="/about.html">소개</a></li>
-          <li><a href="/contact.html">문의</a></li>
-          <li><a href="/privacy.html">개인정보처리방침</a></li>
-          <li><a href="/terms.html">이용약관</a></li>
-          <li><a href="https://pickle.com/i/NQ3TF485" target="_blank" rel="noopener noreferrer">피클 무료 가입 ↗</a></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-  <div class="footer-giant" aria-hidden="true">harukit<span>.</span></div>
-  <div class="wrap">
-    <div class="footer-legal">
-      <span>© 2026 harukit. All rights reserved.</span>
-      <span>Made for the everyday.</span>
-      <span class="sep">harukit.kr</span>
-    </div>
-  </div>
-</footer>
-<script src="/assets/js/base.js"></script>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+/* ============================================================
+   장기 엔진 — 9×10 교점, 궁성 대각선, 포 넘기(포다리), 멱, 졸·병
+   ============================================================ */
+var COLS = 9, ROWS = 10, NSQ = 90;
+var K = 1, A = 2, R = 3, C = 4, H = 5, E = 6, S = 7;   // 궁 사 차 포 마 상 졸
+var CHU = 1, HAN = -1;                                  // 초 = +1 (아래), 한 = -1 (위)
+var ORTH = [[-1,0],[1,0],[0,-1],[0,1]];
+var HORSE = [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];
+var ELEPH = [[-3,-2],[-3,2],[-2,-3],[-2,3],[2,-3],[2,3],[3,-2],[3,2]];
+var DIAG_LINES = [
+  [[0,3],[1,4],[2,5]], [[0,5],[1,4],[2,3]],
+  [[7,3],[8,4],[9,5]], [[7,5],[8,4],[9,3]]
+];
+var board = new Int8Array(NSQ);
+var turn = CHU;
+var jKing = [76, 13];   // [초 궁, 한 궁]
+var undoStackJ = [];
+
+function jIdx(r, c){ return r * 9 + c; }
+function inBoardJ(r, c){ return r >= 0 && r < 10 && c >= 0 && c < 9; }
+function inPalace(side, r, c){ return c >= 3 && c <= 5 && (side === CHU ? (r >= 7 && r <= 9) : (r >= 0 && r <= 2)); }
+function sideIdxJ(side){ return side === CHU ? 0 : 1; }
+function kingSqOf(side){ return jKing[sideIdxJ(side)]; }
+
+/* 궁성 안 한 칸 (직선 + 대각선) */
+function palaceNeighbours(side, r, c){
+  var out = [], i, rr, cc, r0 = side === CHU ? 7 : 0, cr = r0 + 1;
+  for(i = 0; i < 4; i++){
+    rr = r + ORTH[i][0]; cc = c + ORTH[i][1];
+    if(inPalace(side, rr, cc)) out.push([rr, cc]);
+  }
+  /* 대각선: 궁성 중심(4, cr)과 네 모서리 사이 */
+  if(r === cr && c === 4){
+    out.push([r0, 3], [r0, 5], [r0 + 2, 3], [r0 + 2, 5]);
+  } else if((r === r0 || r === r0 + 2) && (c === 3 || c === 5)){
+    out.push([cr, 4]);
+  }
+  return out;
+}
+
+function setupJanggi(){
+  board.fill(0);
+  var back = [R, H, E, A, 0, A, E, H, R];
+  var i;
+  for(i = 0; i < 9; i++){
+    if(back[i]){ board[jIdx(0, i)] = -back[i]; board[jIdx(9, i)] = back[i]; }
+  }
+  board[jIdx(1, 4)] = -K; board[jIdx(8, 4)] = K;
+  board[jIdx(2, 1)] = -C; board[jIdx(2, 7)] = -C;
+  board[jIdx(7, 1)] = C;  board[jIdx(7, 7)] = C;
+  for(i = 0; i < 5; i++){ board[jIdx(3, i * 2)] = -S; board[jIdx(6, i * 2)] = S; }
+  jKing[0] = jIdx(8, 4); jKing[1] = jIdx(1, 4);
+  turn = CHU;
+  undoStackJ.length = 0;
+}
+
+/* ── 행마 생성 ── */
+function genJMov(b, side){
+  var moves = [], sq, p, r, c, t, i, j, rr, cc, q, dr, dc, lr, lc, sr, sc;
+  for(sq = 0; sq < NSQ; sq++){
+    p = b[sq];
+    if(p === 0 || (p > 0 ? CHU : HAN) !== side) continue;
+    t = p > 0 ? p : -p;
+    r = (sq / 9) | 0; c = sq % 9;
+    if(t === K || t === A){
+      var nb = palaceNeighbours(side, r, c);
+      for(i = 0; i < nb.length; i++){
+        rr = nb[i][0]; cc = nb[i][1]; q = b[jIdx(rr, cc)];
+        if(q === 0 || (q > 0 ? CHU : HAN) !== side) moves.push({from: sq, to: jIdx(rr, cc), type: t, cap: q});
+      }
+    } else if(t === R){
+      for(i = 0; i < 4; i++){
+        dr = ORTH[i][0]; dc = ORTH[i][1]; rr = r + dr; cc = c + dc;
+        while(inBoardJ(rr, cc)){
+          q = b[jIdx(rr, cc)];
+          if(q === 0) moves.push({from: sq, to: jIdx(rr, cc), type: R, cap: 0});
+          else { if((q > 0 ? CHU : HAN) !== side) moves.push({from: sq, to: jIdx(rr, cc), type: R, cap: q}); break; }
+          rr += dr; cc += dc;
+        }
+      }
+      /* 궁성 대각선 */
+      for(i = 0; i < DIAG_LINES.length; i++){
+        var line = DIAG_LINES[i], k = -1;
+        for(j = 0; j < 3; j++) if(line[j][0] === r && line[j][1] === c){ k = j; break; }
+        if(k < 0) continue;
+        for(var st = -1; st <= 1; st += 2){
+          for(j = k + st; j >= 0 && j < 3; j += st){
+            rr = line[j][0]; cc = line[j][1]; q = b[jIdx(rr, cc)];
+            if(q === 0) moves.push({from: sq, to: jIdx(rr, cc), type: R, cap: 0});
+            else { if((q > 0 ? CHU : HAN) !== side) moves.push({from: sq, to: jIdx(rr, cc), type: R, cap: q}); break; }
+          }
+        }
+      }
+    } else if(t === C){
+      /* 포: 정확히 한 기물(포 제외)을 넘어서만 */
+      var scanLine = function(cells){
+        var screen = false, k2, cell, qq;
+        for(k2 = 0; k2 < cells.length; k2++){
+          cell = cells[k2]; qq = b[jIdx(cell[0], cell[1])];
+          if(!screen){
+            if(qq === 0) continue;
+            if(qq === C || qq === -C) break;     /* 포는 넘을 수 없다 */
+            screen = true;
+          } else {
+            if(qq === 0) moves.push({from: sq, to: jIdx(cell[0], cell[1]), type: C, cap: 0});
+            else {
+              if((qq > 0 ? CHU : HAN) !== side && qq !== C && qq !== -C) moves.push({from: sq, to: jIdx(cell[0], cell[1]), type: C, cap: qq});
+              break;
+            }
+          }
+        }
+      };
+      var cells = [], k3;
+      for(i = 0; i < 4; i++){
+        dr = ORTH[i][0]; dc = ORTH[i][1]; cells = []; rr = r + dr; cc = c + dc;
+        while(inBoardJ(rr, cc)){ cells.push([rr, cc]); rr += dr; cc += dc; }
+        scanLine(cells);
+      }
+      for(i = 0; i < DIAG_LINES.length; i++){
+        var ln = DIAG_LINES[i], kk = -1;
+        for(j = 0; j < 3; j++) if(ln[j][0] === r && ln[j][1] === c){ kk = j; break; }
+        if(kk < 0) continue;
+        var fwd = [], bwd = [];
+        for(j = kk + 1; j < 3; j++) fwd.push(ln[j]);
+        for(j = kk - 1; j >= 0; j--) bwd.push(ln[j]);
+        scanLine(fwd); scanLine(bwd);
+      }
+    } else if(t === H){
+      for(i = 0; i < 8; i++){
+        dr = HORSE[i][0]; dc = HORSE[i][1];
+        lr = r + (Math.abs(dr) === 2 ? dr / 2 : 0); lc = c + (Math.abs(dc) === 2 ? dc / 2 : 0);
+        if(!inBoardJ(lr, lc) || b[jIdx(lr, lc)] !== 0) continue;  /* 멱 막힘 */
+        rr = r + dr; cc = c + dc; if(!inBoardJ(rr, cc)) continue;
+        q = b[jIdx(rr, cc)];
+        if(q === 0 || (q > 0 ? CHU : HAN) !== side) moves.push({from: sq, to: jIdx(rr, cc), type: H, cap: q});
+      }
+    } else if(t === E){
+      for(i = 0; i < 8; i++){
+        dr = ELEPH[i][0]; dc = ELEPH[i][1];
+        rr = r + dr; cc = c + dc; if(!inBoardJ(rr, cc)) continue;
+        sr = dr > 0 ? 1 : -1; sc = dc > 0 ? 1 : -1;
+        lr = r + (Math.abs(dr) === 3 ? sr : 0); lc = c + (Math.abs(dc) === 3 ? sc : 0);   /* 첫 직선 한 칸 */
+        var mr = lr + sr, mc = lc + sc;                                                    /* 꺾이는 점 */
+        if(b[jIdx(lr, lc)] !== 0 || b[jIdx(mr, mc)] !== 0) continue;
+        q = b[jIdx(rr, cc)];
+        if(q === 0 || (q > 0 ? CHU : HAN) !== side) moves.push({from: sq, to: jIdx(rr, cc), type: E, cap: q});
+      }
+    } else if(t === S){
+      var fwd = -side;   /* 초(+1)는 위로(-1), 한(-1)은 아래로(+1) */
+      var cand = [[r + fwd, c], [r, c - 1], [r, c + 1]];
+      var enemy = -side;
+      if(inPalace(enemy, r, c)){
+        var pnb = palaceNeighbours(enemy, r, c);
+        for(i = 0; i < pnb.length; i++){
+          rr = pnb[i][0]; cc = pnb[i][1];
+          if(rr - r === fwd && cc !== c) cand.push([rr, cc]);
+        }
+      }
+      for(i = 0; i < cand.length; i++){
+        rr = cand[i][0]; cc = cand[i][1];
+        if(!inBoardJ(rr, cc)) continue;
+        q = b[jIdx(rr, cc)];
+        if(q === 0 || (q > 0 ? CHU : HAN) !== side) moves.push({from: sq, to: jIdx(rr, cc), type: S, cap: q});
+      }
+    }
+  }
+  return moves;
+}
+
+/* ── 공격 판정: (r,c)가 bySide에게 공격받는가 ── */
+function attackedJ(b, r, c, bySide){
+  var i, j, dr, dc, rr, cc, q, screen, line, k, step, jj, hr, hc, er, ec, sr, sc, lr, lc, mr, mc;
+  /* 1) 직선: 차·포 */
+  for(i = 0; i < 4; i++){
+    dr = ORTH[i][0]; dc = ORTH[i][1]; rr = r + dr; cc = c + dc; screen = 0;
+    while(inBoardJ(rr, cc)){
+      q = b[jIdx(rr, cc)];
+      if(q !== 0){
+        if(!screen){
+          if((q > 0 ? CHU : HAN) === bySide && (q === R * bySide)) return true;
+          screen = q;
+        } else {
+          if((q > 0 ? CHU : HAN) === bySide && q === C * bySide && screen !== C && screen !== -C) return true;
+          break;
+        }
+      }
+      rr += dr; cc += dc;
+    }
+  }
+  /* 2) 궁성 대각선: 차·포 */
+  for(i = 0; i < DIAG_LINES.length; i++){
+    line = DIAG_LINES[i]; k = -1;
+    for(j = 0; j < 3; j++) if(line[j][0] === r && line[j][1] === c){ k = j; break; }
+    if(k < 0) continue;
+    for(step = -1; step <= 1; step += 2){
+      screen = 0;
+      for(j = k + step; j >= 0 && j < 3; j += step){
+        q = b[jIdx(line[j][0], line[j][1])];
+        if(q !== 0){
+          if(!screen){
+            if((q > 0 ? CHU : HAN) === bySide && q === R * bySide) return true;
+            screen = q;
+          } else {
+            if((q > 0 ? CHU : HAN) === bySide && q === C * bySide && screen !== C && screen !== -C) return true;
+            break;
+          }
+        }
+      }
+    }
+  }
+  /* 3) 마 (출발점 기준 멱 확인) */
+  for(i = 0; i < 8; i++){
+    dr = HORSE[i][0]; dc = HORSE[i][1];
+    hr = r + dr; hc = c + dc; if(!inBoardJ(hr, hc)) continue;
+    q = b[jIdx(hr, hc)];
+    if(q !== H * bySide) continue;
+    /* 말 → 목표 방향: (-dr,-dc). 멱은 말에서 큰 좌표 방향으로 한 칸 */
+    lr = hr + (Math.abs(dr) === 2 ? -dr / 2 : 0); lc = hc + (Math.abs(dc) === 2 ? -dc / 2 : 0);
+    if(b[jIdx(lr, lc)] === 0) return true;
+  }
+  /* 4) 상 */
+  for(i = 0; i < 8; i++){
+    dr = ELEPH[i][0]; dc = ELEPH[i][1];
+    er = r + dr; ec = c + dc; if(!inBoardJ(er, ec)) continue;
+    q = b[jIdx(er, ec)];
+    if(q !== E * bySide) continue;
+    sr = dr > 0 ? -1 : 1; sc = dc > 0 ? -1 : 1;   /* 상 → 목표 방향 */
+    lr = er + (Math.abs(dr) === 3 ? sr : 0); lc = ec + (Math.abs(dc) === 3 ? sc : 0);
+    mr = lr + sr; mc = lc + sc;
+    if(b[jIdx(lr, lc)] === 0 && b[jIdx(mr, mc)] === 0) return true;
+  }
+  /* 5) 졸·병: 옆, 앞에서 오는 것, 상대 궁성 안에서 대각선 앞으로 오는 것 */
+  if(c > 0 && b[jIdx(r, c - 1)] === S * bySide) return true;
+  if(c < 8 && b[jIdx(r, c + 1)] === S * bySide) return true;
+  var pr = r + bySide;   /* bySide의 졸은 전진 방향이 -bySide 이므로 출발점은 r + bySide */
+  if(pr >= 0 && pr < 10 && b[jIdx(pr, c)] === S * bySide) return true;
+  if(inPalace(-bySide, r, c)){
+    for(dc = -1; dc <= 1; dc += 2){
+      var sc2 = c + dc;
+      if(pr < 0 || pr >= 10 || sc2 < 0 || sc2 > 8) continue;
+      if(b[jIdx(pr, sc2)] !== S * bySide) continue;
+      if(isPalaceDiag(-bySide, pr, sc2, r, c)) return true;
+    }
+  }
+  return false;
+}
+/* 궁성 안 대각선 이웃인가 (중심↔모서리) */
+function isPalaceDiag(side, r1, c1, r2, c2){
+  if(Math.abs(r1 - r2) !== 1 || Math.abs(c1 - c2) !== 1) return false;
+  var r0 = side === CHU ? 7 : 0, cr = r0 + 1;
+  var isCenter1 = (r1 === cr && c1 === 4), isCenter2 = (r2 === cr && c2 === 4);
+  if(!isCenter1 && !isCenter2) return false;
+  var isCorner = function(rr, cc){ return (rr === r0 || rr === r0 + 2) && (cc === 3 || cc === 5); };
+  return isCorner(r1, c1) || isCorner(r2, c2);
+}
+
+function jInCheck(b, side){
+  var ks = (side === CHU) ? jKing[0] : jKing[1];
+  if(ks < 0) return false;
+  /* 보드 위에 궁이 실제로 있는지(테스트용 보드 직접 주입 대비) */
+  if(b[ks] !== K * side){
+    ks = -1;
+    for(var sq = 0; sq < NSQ; sq++) if(b[sq] === K * side){ ks = sq; break; }
+    if(ks < 0) return false;
+  }
+  return attackedJ(b, (ks / 9) | 0, ks % 9, -side);
+}
+
+/* ── make / unmake ── */
+function jMake(m){
+  var p = board[m.from];
+  undoStackJ.push({ cap: m.cap, captured: m.cap });
+  if(Math.abs(p) === K) jKing[sideIdxJ(p > 0 ? CHU : HAN)] = m.to;
+  /* 잡힌 궁이 있다면(비정상 국면) 무시 */
+  board[m.to] = p;
+  board[m.from] = 0;
+  turn = -turn;
+}
+function jUnmake(m){
+  var p = board[m.to];
+  if(Math.abs(p) === K) jKing[sideIdxJ(p > 0 ? CHU : HAN)] = m.from;
+  board[m.from] = p;
+  board[m.to] = m.cap;
+  turn = -turn;
+  undoStackJ.pop();
+}
+
+/* 합법 수 (자기 궁이 장군에 노출되지 않는 수) */
+function genLegalJ(side){
+  var ms = genJMov(board, side), res = [], i, m, ok;
+  for(i = 0; i < ms.length; i++){
+    m = ms[i];
+    jMake(m);
+    ok = !jInCheck(board, side);
+    jUnmake(m);
+    if(ok) res.push(m);
+  }
+  return res;
+}
+
+/* ── 평가 ── */
+var JVAL = { 1: 1000, 2: 3, 3: 13, 4: 7, 5: 5, 6: 3, 7: 2 };
+function evalJWhite(){
+  var s = 0, sq, p, side, t, r, c, v, adv;
+  for(sq = 0; sq < NSQ; sq++){
+    p = board[sq]; if(p === 0) continue;
+    side = p > 0 ? CHU : HAN; t = p > 0 ? p : -p;
+    r = (sq / 9) | 0; c = sq % 9;
+    v = JVAL[t];
+    adv = side === CHU ? (9 - r) : r;
+    if(t === S){
+      v += adv * 0.32 + (c === 4 ? 0.25 : 0);
+      if((side === CHU && r <= 2) || (side === HAN && r >= 7)) v += 0.5;
+    } else if(t === R){
+      v += (c >= 2 && c <= 6 ? 0.3 : 0) + (adv >= 4 ? 0.3 : 0);
+    } else if(t === C){
+      v += (c >= 2 && c <= 6 ? 0.25 : 0) + ((side === CHU && r <= 3) || (side === HAN && r >= 6) ? 0.3 : 0);
+    } else if(t === H || t === E){
+      v += (c >= 2 && c <= 6 && r >= 2 && r <= 7 ? 0.3 : 0);
+    } else if(t === A){
+      v += 0.2;
+    } else if(t === K){
+      v = 1000;
+    }
+    s += side * v;
+  }
+  return s;
+}
+function evalJST(){ return (turn === CHU ? 1 : -1) * evalJWhite(); }
+
+/* ── 탐색 ── */
+var JMATE = 90000, JINF = 1000000;
+function jOrder(moves){
+  var i, m, s;
+  for(i = 0; i < moves.length; i++){
+    m = moves[i]; s = 0;
+    if(m.cap) s = 10 * JVAL[Math.abs(m.cap)] - JVAL[m.type];
+    m._s = s;
+  }
+  moves.sort(function(a, b){ return b._s - a._s; });
+}
+function jSearch(depth, alpha, beta){
+  if(depth <= 0) return evalJST();
+  var side = turn, ms = genJMov(board, side), i, m, sc, legal = 0, best = -JINF;
+  jOrder(ms);
+  for(i = 0; i < ms.length; i++){
+    m = ms[i];
+    if(m.cap === K * (-side)) return JMATE + depth;   /* 상대 궁 잡기 */
+    jMake(m);
+    if(jInCheck(board, side)){ jUnmake(m); continue; }
+    legal++;
+    sc = -jSearch(depth - 1, -beta, -alpha);
+    jUnmake(m);
+    if(sc > best) best = sc;
+    if(sc > alpha) alpha = sc;
+    if(alpha >= beta) break;
+  }
+  if(legal === 0) return -(JMATE + depth);   /* 외통수·수막힘 */
+  return best;
+}
+function jShuffle(a){ for(var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function jNow(){ return (typeof performance !== 'undefined' ? performance.now() : Date.now()); }
+function jRootSearch(maxDepth, timeLimit){
+  var side = turn, legal = genLegalJ(side), i, m, d, sc, alpha, bestAtD, bestScore, aborted, ordered, curBest, curScore, start = jNow();
+  if(!legal.length) return null;
+  jShuffle(legal); jOrder(legal);
+  curBest = legal[0]; curScore = -JINF;
+  for(d = 1; d <= maxDepth; d++){
+    alpha = -JINF; bestAtD = null; bestScore = -JINF; aborted = false;
+    for(i = 0; i < legal.length; i++){
+      if(d > 1 && jNow() - start > timeLimit){ aborted = true; break; }
+      m = legal[i];
+      jMake(m);
+      sc = -jSearch(d - 1, -JINF, -alpha);
+      jUnmake(m);
+      if(sc > bestScore){ bestScore = sc; bestAtD = m; }
+      if(sc > alpha) alpha = sc;
+    }
+    if(aborted) break;
+    if(bestAtD){
+      curBest = bestAtD; curScore = bestScore;
+      ordered = [bestAtD];
+      for(i = 0; i < legal.length; i++) if(legal[i] !== bestAtD) ordered.push(legal[i]);
+      legal = ordered;
+    }
+    if(Math.abs(curScore) > JMATE - 100) break;
+  }
+  return curBest;
+}
+function jAiChoose(lvl){
+  var side = turn, legal = genLegalJ(side), i, m, s;
+  if(!legal.length) return null;
+  if(lvl === 'easy'){
+    var scored = [];
+    for(i = 0; i < legal.length; i++){
+      m = legal[i];
+      jMake(m);
+      s = -evalJST() + (Math.random() * 3.2 - 1.6);
+      jUnmake(m);
+      scored.push({ m: m, s: s });
+    }
+    scored.sort(function(a, b){ return b.s - a.s; });
+    if(Math.random() < 0.2) return legal[Math.floor(Math.random() * legal.length)];
+    var k = Math.min(5, scored.length);
+    var idx = Math.floor(Math.pow(Math.random(), 1.8) * k);
+    return scored[Math.min(idx, k - 1)].m;
+  }
+  if(lvl === 'normal') return jRootSearch(2, 600);
+  return jRootSearch(3, 1500);
+}
+
+/* ============================================================
+   게임 상태 · UI
+   ============================================================ */
+var mode = 'ai', level = 'normal', humanSide = CHU, flipped = false, labelMode = 'hanja';
+var gameOver = false, winner = 0, endReason = '';
+var snapshots = [], moveHistory = [], noCapPlies = 0;
+var lastMove = null, selected = null, selMoves = [], checkedSide = 0;
+var busy = false, resultOpen = false;
+var started = false, elapsed = 0, sideTime = { '1': 0, '-1': 0 }, lastTick = 0, timerId = null;
+var $ = function(id){ return document.getElementById(id); };
+
+var surface = $('surface'), piecesEl = $('pieces'), marksEl = $('marks');
+var pieceEls = {};   // sq -> button
+
+/* 기물 글자 */
+var GLYPH_HANJA = { 1: { CHU: '楚', HAN: '漢' }, 2: '士', 3: '車', 4: '包', 5: '馬', 6: '象', 7: { CHU: '卒', HAN: '兵' } };
+var GLYPH_HANGUL = { 1: '장', 2: '사', 3: '차', 4: '포', 5: '마', 6: '상', 7: { CHU: '졸', HAN: '병' } };
+var NAME_HANJA = { 1: '궁', 2: '士', 3: '車', 4: '包', 5: '馬', 6: '象', 7: { CHU: '卒', HAN: '兵' } };
+var NAME_HANGUL = { 1: '장', 2: '사', 3: '차', 4: '포', 5: '마', 6: '상', 7: { CHU: '졸', HAN: '병' } };
+function glyphOf(p){
+  var side = p > 0 ? CHU : HAN, t = p > 0 ? p : -p;
+  var g = (labelMode === 'hanja' ? GLYPH_HANJA : GLYPH_HANGUL)[t];
+  return (typeof g === 'string') ? g : g[side === CHU ? 'CHU' : 'HAN'];
+}
+function nameOf(p){
+  var side = p > 0 ? CHU : HAN, t = p > 0 ? p : -p;
+  var g = (labelMode === 'hanja' ? NAME_HANJA : NAME_HANGUL)[t];
+  return (typeof g === 'string') ? g : g[side === CHU ? 'CHU' : 'HAN'];
+}
+
+/* 좌표: 세로줄 a~i(왼쪽→오른쪽), 가로줄 1~10(아래→위) */
+function jCoord(sq){ var r = (sq / 9) | 0, c = sq % 9; return String.fromCharCode(97 + c) + (10 - r); }
+
+/* 화면 배치 좌표(%), flipped 반영 */
+function posPct(r, c){
+  var PADX = 70, PADY = 60, SPX = 95, SPY = 880 / 9;
+  var x = PADX + SPX * c, y = PADY + SPY * r;
+  return { left: (x / 900) * 100, top: (y / 1000) * 100 };
+}
+function dispOf(r, c){ return flipped ? [9 - r, 8 - c] : [r, c]; }
+function realOf(dr, dc){ return flipped ? [9 - dr, 8 - dc] : [dr, dc]; }
+
+/* ── 기록 ── */
+var REC_KEY = 'harukit:janggi:record:v1';
+var rec = { w: 0, l: 0, d: 0, streak: 0, best: 0, fastest: null, total: 0 };
+function loadRec(){
+  try{
+    var raw = localStorage.getItem(REC_KEY);
+    if(raw){ var o = JSON.parse(raw); if(o && typeof o === 'object'){ for(var k in rec) if(o[k] !== undefined) rec[k] = o[k]; } }
+  }catch(e){}
+  renderRec();
+}
+function saveRec(){ try{ localStorage.setItem(REC_KEY, JSON.stringify(rec)); }catch(e){} renderRec(); }
+function renderRec(){
+  $('recWins').textContent = rec.w; $('recLosses').textContent = rec.l; $('recDraws').textContent = rec.d;
+  var n = rec.w + rec.l + rec.d;
+  $('recRate').textContent = n ? Math.round(rec.w / n * 100) + '%' : '—';
+  $('recStreak').textContent = rec.streak; $('recBest').textContent = rec.best;
+  $('recFast').textContent = rec.fastest == null ? '—' : fmtTime(rec.fastest);
+  $('recTotal').textContent = rec.total;
+}
+function fmtTime(sec){
+  sec = Math.max(0, Math.floor(sec));
+  var m = Math.floor(sec / 60), s = sec % 60;
+  return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+}
+
+/* ── 판 그리기 ── */
+function gridSVG(){
+  var PADX = 70, PADY = 60, SPX = 95, SPY = 880 / 9;
+  var s = '<svg class="jgrid" viewBox="0 0 900 1000" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="var(--jline)" stroke-linecap="round">';
+  var i;
+  for(i = 0; i < 9; i++) s += '<line x1="' + (PADX + SPX * i) + '" y1="' + PADY + '" x2="' + (PADX + SPX * i) + '" y2="' + (1000 - PADY) + '" stroke-width="' + ((i === 0 || i === 8) ? 3.4 : 2.4) + '"/>';
+  for(i = 0; i < 10; i++) s += '<line x1="' + PADX + '" y1="' + (PADY + SPY * i) + '" x2="' + (900 - PADX) + '" y2="' + (PADY + SPY * i) + '" stroke-width="' + ((i === 0 || i === 9) ? 3.4 : 2.4) + '"/>';
+  /* 궁성 대각선 */
+  var x3 = PADX + SPX * 3, x4 = PADX + SPX * 4, x5 = PADX + SPX * 5;
+  var yT0 = PADY, yT2 = PADY + SPY * 2, yB0 = PADY + SPY * 7, yB2 = PADY + SPY * 9;
+  s += '<line x1="' + x3 + '" y1="' + yT0 + '" x2="' + x5 + '" y2="' + yT2 + '" stroke-width="2.3"/>';
+  s += '<line x1="' + x5 + '" y1="' + yT0 + '" x2="' + x3 + '" y2="' + yT2 + '" stroke-width="2.3"/>';
+  s += '<line x1="' + x3 + '" y1="' + yB0 + '" x2="' + x5 + '" y2="' + yB2 + '" stroke-width="2.3"/>';
+  s += '<line x1="' + x5 + '" y1="' + yB0 + '" x2="' + x3 + '" y2="' + yB2 + '" stroke-width="2.3"/>';
+  s += '</g></svg>';
+  return s;
+}
+function buildBoard(){
+  surface.insertAdjacentHTML('afterbegin', gridSVG());
+  if(window.ResizeObserver){
+    var ro = new ResizeObserver(function(){ surface.style.setProperty('--u', (surface.clientWidth / 100) + 'px'); });
+    ro.observe(surface);
+  }
+  surface.style.setProperty('--u', ((surface.clientWidth || 560) / 100) + 'px');
+  piecesEl.addEventListener('click', function(ev){
+    var el = ev.target.closest('.jp');
+    if(!el) return;
+    ev.stopPropagation();
+    onSqClick(parseInt(el.dataset.sq, 10));
+  });
+  marksEl.addEventListener('click', function(ev){
+    var el = ev.target.closest('.jtgt');
+    if(!el) return;
+    ev.stopPropagation();
+    if(!el.classList.contains('cap')) onSqClick(parseInt(el.dataset.sq, 10));
+  });
+  surface.addEventListener('click', function(){ if(selected !== null && !pendingInteract()) deselect(); });
+}
+function pendingInteract(){ return gameOver || busy || (mode === 'ai' && turn !== humanSide); }
+
+function render(){
+  var sq, p, r, c, btn, dr, dc, disp, pos, sideCls, sizeCls, cls, glyph;
+  /* 기물 */
+  var seen = {};
+  for(sq = 0; sq < NSQ; sq++){
+    p = board[sq];
+    if(p === 0) continue;
+    seen[sq] = 1;
+    r = (sq / 9) | 0; c = sq % 9;
+    disp = dispOf(r, c); pos = posPct(disp[0], disp[1]);
+    btn = pieceEls[sq];
+    var t = p > 0 ? p : -p;
+    sizeCls = 'sz-' + (t === K ? 1 : (t === A || t === S ? 3 : 2));
+    sideCls = p > 0 ? 'side-chu' : 'side-han';
+    cls = 'jp ' + sizeCls + ' ' + sideCls;
+    if(!pendingInteract() && (p > 0 ? CHU : HAN) === turn) cls += ' movable';
+    if(selected === sq) cls += ' sel';
+    if(!gameOver && checkedSide && (p === K * checkedSide)) cls += ' incheck';
+    btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = cls;
+    btn.dataset.sq = sq;
+    btn.style.left = pos.left + '%';
+    btn.style.top = pos.top + '%';
+    glyph = glyphOf(p);
+    btn.setAttribute('aria-label', (p > 0 ? '초 ' : '한 ') + glyph + ' ' + jCoord(sq));
+    if(!btn._built || btn._glyph !== glyph){
+      btn.innerHTML = '<span class="jpc"><span class="jface">' + glyph + '</span></span>';
+      btn._built = true; btn._glyph = glyph;
+    } else {
+      btn.innerHTML = '<span class="jpc"><span class="jface">' + glyph + '</span></span>';
+    }
+    btn.dataset.glyph = glyph;
+    pieceEls[sq] = btn;
+  }
+  /* 기존 DOM 재구성 (기물 수 최대 32개라 단순하게) */
+  piecesEl.innerHTML = '';
+  for(sq = 0; sq < NSQ; sq++){ if(seen[sq]) piecesEl.appendChild(pieceEls[sq]); }
+
+  /* 표시 레이어: 마지막 수 + 선택 표시 */
+  marksEl.innerHTML = '';
+  if(lastMove){
+    var lf = lastMove.from, lt = lastMove.to;
+    [lf, lt].forEach(function(s){
+      var rr = (s / 9) | 0, cc = s % 9, d2 = dispOf(rr, cc), p2 = posPct(d2[0], d2[1]);
+      var m = document.createElement('span');
+      m.className = 'jlast';
+      m.style.left = p2.left + '%'; m.style.top = p2.top + '%';
+      marksEl.appendChild(m);
+    });
+  }
+  for(var i = 0; i < selMoves.length; i++){
+    var mv = selMoves[i];
+    var rr2 = (mv.to / 9) | 0, cc2 = mv.to % 9, d3 = dispOf(rr2, cc2), p3 = posPct(d3[0], d3[1]);
+    if(mv.cap) continue;   /* 잡기는 기물을 직접 눌러 이동 */
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'jtgt'; b.dataset.sq = mv.to;
+    b.style.left = p3.left + '%'; b.style.top = p3.top + '%';
+    b.setAttribute('aria-label', jCoord(mv.to) + '로 이동');
+    b.innerHTML = '<span class="dot"></span>';
+    marksEl.appendChild(b);
+  }
+  renderStatus(); renderLog();
+  $('undoBtn').disabled = busy || gameOver || snapshots.length === 0;
+}
+function renderStatus(){
+  var dot = $('turnDot'), txt = $('turnText'), sub = $('turnSub');
+  dot.className = 'dot ' + (turn === CHU ? 'chu' : 'han');
+  dot.textContent = turn === CHU ? '楚' : '漢';
+  $('moveCount').textContent = moveHistory.length + '수';
+  $('timer').textContent = fmtTime(elapsed);
+  var chk = $('checkChip');
+  chk.hidden = !(checkedSide && !gameOver);
+  if(gameOver){
+    if(winner === 0){ txt.textContent = '무승부'; sub.textContent = endReason; }
+    else {
+      txt.textContent = (winner === CHU ? '초(楚)' : '한(漢)') + ' 승리';
+      sub.textContent = mode === 'ai' ? (winner === humanSide ? '내 승리!' : 'AI 승리') + ' · ' + endReason : endReason;
+    }
+    return;
+  }
+  if(mode === 'ai'){
+    if(busy) sub.textContent = 'AI가 생각 중…';
+    else sub.textContent = turn === humanSide ? '내 차례' : 'AI 차례';
+  } else sub.textContent = turn === CHU ? '초 플레이어' : '한 플레이어';
+  if(checkedSide === turn && !gameOver) sub.textContent = '장군! ' + sub.textContent;
+  txt.textContent = turn === CHU ? '초 차례' : '한 차례';
+  renderHint();
+}
+function renderHint(){
+  var h = $('hint');
+  if(gameOver){ h.textContent = ''; return; }
+  if(mode === 'ai' && (busy || turn !== humanSide)){
+    if(checkedSide === turn) h.innerHTML = '<b>장군!</b> ' + (turn === CHU ? '초' : '한') + '이 장군을 받았어요 — AI가 멍군을 찾는 중…';
+    else h.textContent = 'AI가 응수하는 중…';
+    return;
+  }
+  if(checkedSide === turn){
+    h.innerHTML = '<b>장군!</b> 궁이 공격받고 있어요 — 멍군(장군을 푸는 수)을 찾아야 해요.';
+    return;
+  }
+  h.textContent = selected === null ? '장기알을 누르고, 불이 켜진 점을 누르면 행마해요.' : '표시된 점으로 이동하세요. 다른 기물을 누르면 다시 골라요.';
+}
+function pieceLabelForLog(side, t){
+  var map = labelMode === 'hanja' ? NAME_HANJA : NAME_HANGUL;
+  var g = map[t];
+  return (typeof g === 'string') ? g : g[side === CHU ? 'CHU' : 'HAN'];
+}
+function renderLog(){
+  var ol = $('jlog'), i, n = moveHistory.length;
+  ol.innerHTML = '';
+  for(i = 0; i < n; i++){
+    var e = moveHistory[i], m = e.m;
+    var li = document.createElement('li');
+    if(i % 2 === 1) li.className = 'alt';
+    var sideName = e.side === CHU ? '초' : '한';
+    var sCls = e.side === CHU ? 's-chu' : 's-han';
+    var txt = pieceLabelForLog(e.side, m.type) + ' ' + jCoord(m.from) + '→' + jCoord(m.to) + (m.cap ? ' ×' : '');
+    li.innerHTML = '<span class="no">' + (e.side === CHU ? (Math.floor(i / 2) + 1) + '.' : '') + '</span>' +
+      '<span class="mv' + (i === n - 1 ? ' cur' : '') + '"><span class="' + sCls + '">' + sideName + '</span> ' + txt + '</span>';
+    ol.appendChild(li);
+  }
+  ol.scrollTop = ol.scrollHeight;
+  $('logCount').textContent = n + '수';
+}
+
+/* ── 타이머 ── */
+function tick(){
+  if(!started || gameOver || resultOpen){ lastTick = performance.now(); return; }
+  var now = performance.now(), dt = (now - lastTick) / 1000;
+  lastTick = now;
+  if(dt > 2) dt = 2;
+  elapsed += dt;
+  sideTime[String(turn)] = (sideTime[String(turn)] || 0) + dt;
+  $('timer').textContent = fmtTime(elapsed);
+}
+function ensureTimer(){ if(!timerId){ lastTick = performance.now(); timerId = setInterval(tick, 250); } }
+
+/* ── 스냅샷 ── */
+function takeSnapshot(){
+  return {
+    b: board.slice(), turn: turn, king: jKing.slice(), noCap: noCapPlies, lastMove: lastMove,
+    histLen: moveHistory.length, elapsed: elapsed, sideTime: { '1': sideTime['1'], '-1': sideTime['-1'] },
+    checked: checkedSide
+  };
+}
+
+/* ── 클릭 처리 ── */
+function onSqClick(sq){
+  if(pendingInteract()) return;
+  var p = board[sq];
+  if(selected === null){
+    if(p !== 0 && (p > 0 ? CHU : HAN) === turn) select(sq);
+    return;
+  }
+  if(sq === selected){ deselect(); return; }
+  var mv = null;
+  for(var i = 0; i < selMoves.length; i++) if(selMoves[i].to === sq){ mv = selMoves[i]; break; }
+  if(mv){ deselect(); doMoveJ(mv); return; }
+  if(p !== 0 && (p > 0 ? CHU : HAN) === turn) select(sq);
+  else deselect();
+}
+function select(sq){
+  selected = sq;
+  var all = genLegalJ(turn), i;
+  selMoves = [];
+  for(i = 0; i < all.length; i++) if(all[i].from === sq) selMoves.push(all[i]);
+  render();
+}
+function deselect(){ selected = null; selMoves = []; render(); }
+
+/* ── 이동 ── */
+function doMoveJ(m){
+  var side = turn;
+  var wasChecked = checkedSide === side;
+  snapshots.push(takeSnapshot());
+  jMake(m);
+  undoStackJ.length = 0;
+  moveHistory.push({ m: m, side: side });
+  noCapPlies = m.cap ? 0 : noCapPlies + 1;
+  lastMove = { from: m.from, to: m.to };
+  started = true;
+  ensureTimer();
+  selected = null; selMoves = [];
+  var opp = turn;
+  var oppLegal = genLegalJ(opp);
+  var oppChecked = jInCheck(board, opp);
+  checkedSide = oppChecked ? opp : 0;
+  /* 멍군! : 장군을 받던 쪽이 벗어났을 때 */
+  var flashMsg = '';
+  if(wasChecked && !jInCheck(board, side)){
+    flashMsg = '멍군! 장군을 잘 피했어요.';
+    if(mode === 'local' || side === humanSide) toast('멍군!');
+  }
+  if(oppLegal.length === 0){
+    endGame(side, oppChecked ? '외통수' : '수막힘');
+    return;
+  }
+  if(noCapPlies >= 120){
+    endGame(0, '60수 무잡기');
+    return;
+  }
+  render();
+  if(mode === 'ai' && !gameOver && turn !== humanSide){ scheduleAI(); return; }
+  if(flashMsg && !gameOver && checkedSide !== turn) $('hint').textContent = flashMsg;
+}
+
+function scheduleAI(){
+  if(gameOver || mode !== 'ai' || busy) return;
+  busy = true; selected = null; selMoves = [];
+  render();
+  var lvl = level;
+  setTimeout(function(){
+    var mv = null;
+    try{ mv = jAiChoose(lvl); }catch(e){ mv = null; }
+    if(!mv){
+      var legal = genLegalJ(turn);
+      mv = legal.length ? legal[Math.floor(Math.random() * legal.length)] : null;
+    }
+    busy = false;
+    if(mv && !gameOver){
+      var legalNow = genLegalJ(turn), actual = null, i;
+      for(i = 0; i < legalNow.length; i++){
+        var x = legalNow[i];
+        if(x.from === mv.from && x.to === mv.to){ actual = x; break; }
+      }
+      if(actual) doMoveJ(actual);
+      else { render(); }
+    } else render();
+  }, 170);
+}
+
+/* ── 종료 ── */
+function endGame(winSide, reason){
+  gameOver = true; winner = winSide; endReason = reason;
+  checkedSide = winSide === 0 ? 0 : (inCheckSideSafe() ? -winSide : 0);
+  selected = null; selMoves = [];
+  lastTick = performance.now();
+  if(mode === 'ai'){
+    if(winSide === 0){ rec.d++; rec.streak = 0; }
+    else if(winSide === humanSide){
+      rec.w++; rec.streak++; if(rec.streak > rec.best) rec.best = rec.streak;
+      var e = Math.round(elapsed);
+      if(rec.fastest == null || e < rec.fastest) rec.fastest = e;
+    } else { rec.l++; rec.streak = 0; }
+    rec.total++;
+    saveRec();
+  }
+  render();
+  if(reason === '외통수' && (mode === 'local' || winSide === humanSide)) toast('외통수!');
+  showResult(reason);
+}
+function inCheckSideSafe(){ return turn === CHU ? jInCheck(board, CHU) : jInCheck(board, HAN); }
+function lvlName(l){ return l === 'easy' ? '쉬움' : l === 'hard' ? '어려움' : '보통'; }
+function showResult(reason){
+  var badge = $('resBadge'), title = $('resTitle'), sub = $('resSub');
+  var movesTxt = moveHistory.length + '수 · ⏱ ' + fmtTime(elapsed);
+  if(winner === 0){
+    badge.textContent = 'DRAW'; title.textContent = '무승부';
+    sub.textContent = reason + ' · ' + movesTxt;
+  } else if(mode === 'ai'){
+    var win = winner === humanSide;
+    badge.textContent = win ? 'WIN' : 'LOSE';
+    title.textContent = win ? '승리! 🎉' : '아쉬운 패배';
+    sub.textContent = win ? ('AI(' + lvlName(level) + ') 상대로 ' + reason + ' 승리 · ' + movesTxt + (rec.streak > 1 ? ' · ' + rec.streak + '연승!' : ''))
+                          : ('AI(' + lvlName(level) + ')의 ' + reason + ' · ' + movesTxt + ' · 연승이 끊겼어요');
+  } else {
+    badge.textContent = 'RESULT';
+    title.textContent = (winner === CHU ? '초(楚)' : '한(漢)') + ' 승리!';
+    sub.textContent = reason + ' · 친구와 1:1 · ' + movesTxt;
+  }
+  $('result').hidden = false;
+  resultOpen = true;
+}
+function closeResult(){ $('result').hidden = true; resultOpen = false; lastTick = performance.now(); }
+
+/* ── 새 판 / 무르기 ── */
+function newGame(){
+  setupJanggi();
+  gameOver = false; winner = 0; endReason = '';
+  snapshots = []; moveHistory = []; noCapPlies = 0;
+  lastMove = null; selected = null; selMoves = []; checkedSide = 0; busy = false;
+  started = false; elapsed = 0; sideTime = { '1': 0, '-1': 0 }; lastTick = performance.now();
+  $('result').hidden = true; resultOpen = false;
+  if(mode === 'ai') flipped = (humanSide === HAN); else flipped = false;
+  render();
+  if(mode === 'ai' && humanSide === HAN) scheduleAI();
+}
+function restoreLast(){
+  var s = snapshots.pop(); if(!s) return;
+  board.set(s.b); turn = s.turn; jKing[0] = s.king[0]; jKing[1] = s.king[1];
+  noCapPlies = s.noCap; lastMove = s.lastMove;
+  moveHistory.length = s.histLen; elapsed = s.elapsed;
+  sideTime['1'] = s.sideTime['1']; sideTime['-1'] = s.sideTime['-1'];
+  checkedSide = s.checked;
+  undoStackJ.length = 0;
+  started = moveHistory.length > 0;
+}
+function undo(){
+  if(busy || gameOver || snapshots.length === 0) return;
+  if(mode === 'ai'){
+    do{ restoreLast(); } while(snapshots.length > 0 && turn !== humanSide);
+    if(turn !== humanSide && snapshots.length === 0){
+      gameOver = false; winner = 0; $('result').hidden = true; resultOpen = false;
+      render(); scheduleAI(); return;
+    }
+  } else restoreLast();
+  gameOver = false; winner = 0; endReason = '';
+  $('result').hidden = true; resultOpen = false;
+  selected = null; selMoves = [];
+  render();
+}
+
+/* ── 공유 ── */
+function shareText(){
+  var url = 'https://harukit.kr/tools/janggi/';
+  if(winner === 0) return '하루킷 장기 대전 — ' + endReason + ' 무승부 (' + moveHistory.length + '수 · ⏱ ' + fmtTime(elapsed) + ')\n' + url;
+  if(mode === 'ai'){
+    var win = winner === humanSide;
+    return '하루킷 장기 대전 — AI(' + lvlName(level) + ') 상대로 ' + moveHistory.length + '수 만에 ' + (win ? '승리' : '패배') + ' (' + endReason + ')! ⏱ ' + fmtTime(elapsed) + (win && rec.streak > 1 ? ' · ' + rec.streak + '연승 중' : '') + '\n' + url;
+  }
+  return '하루킷 장기 대전 — 친구와 1:1, ' + (winner === CHU ? '초' : '한') + ' 승리 (' + endReason + ', ' + moveHistory.length + '수 · ⏱ ' + fmtTime(elapsed) + ')\n' + url;
+}
+var toastTimer = null, lastToastAt = 0;
+function toast(msg){
+  var t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2100);
+}
+function copyText(text){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    return navigator.clipboard.writeText(text).then(function(){ return true; }, function(){ return legacyCopy(text); });
+  }
+  return Promise.resolve(legacyCopy(text));
+}
+function legacyCopy(text){
+  try{
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    var ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  }catch(e){ return false; }
+}
+
+/* ── 이벤트 ── */
+function bindSeg(selector, attr, cb){
+  document.querySelectorAll(selector + ' button').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll(selector + ' button').forEach(function(b){ b.classList.remove('on'); });
+      btn.classList.add('on');
+      cb(btn.getAttribute(attr));
+    });
+  });
+}
+function syncModeUI(){
+  $('diffField').style.display = mode === 'ai' ? '' : 'none';
+  $('sideField').style.display = mode === 'ai' ? '' : 'none';
+}
+function bind(){
+  bindSeg('[aria-label="대전 모드"]', 'data-mode', function(v){ mode = v; syncModeUI(); newGame(); });
+  bindSeg('[aria-label="AI 난이도"]', 'data-level', function(v){ level = v; if(!gameOver) render(); });
+  bindSeg('[aria-label="내 진영"]', 'data-side', function(v){ humanSide = parseInt(v, 10); newGame(); });
+  bindSeg('[aria-label="장기알 표기"]', 'data-label', function(v){ labelMode = v; render(); });
+  $('newBtn').addEventListener('click', function(){ newGame(); toast('새 판을 시작했어요.'); });
+  $('retryBtn').addEventListener('click', function(){ newGame(); });
+  $('undoBtn').addEventListener('click', undo);
+  $('closeResBtn').addEventListener('click', closeResult);
+  $('flipBtn').addEventListener('click', function(){ flipped = !flipped; render(); });
+  $('shareBtn').addEventListener('click', function(){
+    copyText(shareText()).then(function(ok){ toast(ok ? '결과를 복사했어요. 어디든 붙여 넣어 공유하세요!' : '복사가 안 됐어요. 화면의 결과를 공유해 주세요.'); });
+  });
+  $('themeBtn').addEventListener('click', function(){
+    var cur = document.documentElement.getAttribute('data-theme');
+    var next = cur === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try{ localStorage.setItem('harukit:theme', next); }catch(e){}
+    this.setAttribute('aria-label', next === 'dark' ? '라이트 모드로 보기' : '다크 모드로 보기');
+  });
+  document.addEventListener('keydown', function(ev){
+    if(ev.target && /INPUT|TEXTAREA|SELECT/.test(ev.target.tagName)) return;
+    if(ev.key === 'u' || ev.key === 'U') undo();
+    if(ev.key === 'n' || ev.key === 'N') newGame();
+    if(ev.key === 'f' || ev.key === 'F'){ flipped = !flipped; render(); }
+    if(ev.key === 'Escape' && resultOpen) closeResult();
+  });
+}
+
+/* ── 시작 ── */
+buildBoard();
+bind();
+loadRec();
+setupJanggi();
+render();
+
+/* ── 테스트/디버그 핸들 ── */
+function applyMoveUCI(uci){ /* ex) "a10a8", "c7c5" */
+  var from = (10 - parseInt(uci.slice(1, 3), 10)) * 9 + (uci.charCodeAt(0) - 97);
+  var to = (10 - parseInt(uci.slice(3, 5), 10)) * 9 + (uci.charCodeAt(3) - 97);
+  var legal = genLegalJ(turn), i;
+  for(i = 0; i < legal.length; i++) if(legal[i].from === from && legal[i].to === to){ doMoveJ(legal[i]); return true; }
+  return false;
+}
+function loadBoard(arr, t){
+  for(var i = 0; i < NSQ; i++) board[i] = arr[i] || 0;
+  turn = t || CHU;
+  jKing[0] = -1; jKing[1] = -1;
+  for(i = 0; i < NSQ; i++){ if(board[i] === K) jKing[0] = i; if(board[i] === -K) jKing[1] = i; }
+  undoStackJ.length = 0; snapshots.length = 0; moveHistory.length = 0; noCapPlies = 0;
+  gameOver = false; winner = 0; checkedSide = 0; lastMove = null; selected = null; selMoves = [];
+  checkedSide = inCheckSideSafe() ? turn : 0;
+  render();
+}
+window.HARUKIT_JANGGI = {
+  state: function(){ return { board: Array.prototype.slice.call(board), turn: turn, gameOver: gameOver, winner: winner, reason: endReason, mode: mode, level: level, humanSide: humanSide, busy: busy, checkedSide: checkedSide, moves: moveHistory.length, rec: JSON.parse(JSON.stringify(rec)), flipped: flipped, labelMode: labelMode }; },
+  genJMov: genJMov, genLegalJ: genLegalJ, jInCheck: jInCheck, attackedJ: attackedJ, evalJWhite: evalJWhite,
+  jAiChoose: jAiChoose, applyMoveUCI: applyMoveUCI, newGame: newGame, undo: undo,
+  loadBoard: loadBoard, jCoord: jCoord,
+  setupBoard: function(){ setupJanggi(); undoStackJ.length = 0; return Array.prototype.slice.call(board); },
+  pieces: { K: K, A: A, R: R, C: C, H: H, E: E, S: S, CHU: CHU, HAN: HAN }
+};
+})();
+</script>
 </body>
 </html>

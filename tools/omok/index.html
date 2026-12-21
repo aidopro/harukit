@@ -1,200 +1,933 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>오목 대전 — 하루킷 harukit</title>
-<meta name="description" content="피클 비서와 1:1 오목 대전, 승률·연승 랭킹 — 오픈 준비 중인 하루킷 게임·대전 아레나 라인업. 규칙·변형 아이디어는 아이디어 Lab에서 함께 만들어요.">
+<meta name="description" content="AI 대전(쉬움·보통·어려움)과 친구와 1:1 로컬 대전, 렌주 룰(삼삼·쌍삼 금지) 토글, 무르기, 대국 타이머, 전적·연승 기록까지 — 하루킷 게임·대전 아레나 오목 대전.">
 <link rel="canonical" href="https://harukit.kr/tools/omok/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="harukit 하루킷">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="오목 대전 — 하루킷 harukit">
-<meta property="og:description" content="피클 비서와 1:1 오목 대전, 승률·연승 랭킹 — 오픈 준비 중인 하루킷 게임·대전 아레나 라인업. 규칙·변형 아이디어는 아이디어 Lab에서 함께 만들어요.">
+<meta property="og:description" content="AI와 렌주 룰까지, 브라우저에서 바로 두는 진짜 오목. 친구와 1:1 로컬 대전도.">
 <meta property="og:url" content="https://harukit.kr/tools/omok/">
-<meta property="og:image" content="https://harukit.kr/assets/img/og-cover.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="오목 대전 — 하루킷 harukit">
-<meta name="twitter:description" content="피클 비서와 1:1 오목 대전, 승률·연승 랭킹 — 오픈 준비 중인 하루킷 게임·대전 아레나 라인업. 규칙·변형 아이디어는 아이디어 Lab에서 함께 만들어요.">
-<meta name="twitter:image" content="https://harukit.kr/assets/img/og-cover.png">
-<meta name="theme-color" content="#f2efe8">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#f3ecdf">
 <script>(function(){try{var t=localStorage.getItem('harukit:theme');if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
-<link rel="stylesheet" href="/assets/css/base.css">
-<link rel="stylesheet" href="/assets/css/landing.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "오목 대전", "url": "https://harukit.kr/tools/omok/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ko-KR", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "피클 비서와 1:1 오목 대전, 승률·연승 랭킹 — 오픈 준비 중인 하루킷 게임·대전 아레나 라인업. 규칙·변형 아이디어는 아이디어 Lab에서 함께 만들어요.", "publisher": {"@type": "Organization", "name": "harukit 하루킷", "url": "https://harukit.kr/"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "언제 오픈하나요?", "acceptedAnswer": {"@type": "Answer", "text": "준비가 끝나는 대로 이 페이지와 홈에서 공지합니다. 정해진 날짜는 아직 없어요."}}, {"@type": "Question", "name": "어떻게 참여하나요?", "acceptedAnswer": {"@type": "Answer", "text": "오픈 후에는 피클 미니앱에서 바로 대전할 수 있습니다. 지금은 아이디어 Lab에서 규칙 아이디어를 먼저 제안할 수 있어요."}}, {"@type": "Question", "name": "규칙에 내 아이디어가 채택되면?", "acceptedAnswer": {"@type": "Answer", "text": "채택된 제안은 도구 카드와 상세 페이지에 ‘아이디어 제공: @피클이름’이 표기됩니다."}}, {"@type": "Question", "name": "랭킹은 공개되나요?", "acceptedAnswer": {"@type": "Answer", "text": "랭킹은 내 기록을 바탕으로 보여 주며, 공개 범위는 오픈 시점에 안내합니다."}}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "하루킷", "item": "https://harukit.kr/"}, {"@type": "ListItem", "position": 2, "name": "도구", "item": "https://harukit.kr/#tools"}, {"@type": "ListItem", "position": 3, "name": "오목 대전", "item": "https://harukit.kr/tools/omok/"}]}</script>
+<style>
+:root{
+  --sans:"Pretendard Variable","Pretendard","Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --serif:"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo",Georgia,serif;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --bg:#f3ecdf;--bg2:#e9dfcd;--panel:#fcf8f0;--panel2:#f6efe2;--ink:#231a10;--ink2:#6b5a45;--ink3:#9a8a73;
+  --line:#e1d4be;--rule:#231a10;--accent:#c4471f;--accent-ink:#fff8f0;--teal:#1f6f5c;--gold:#d9a441;
+  --wood1:#ecc27c;--wood2:#dca650;--wood3:#c58a3a;--grid:rgba(64,38,10,.74);--star:rgba(64,38,10,.82);
+  --frame1:#7d4c23;--frame2:#583316;--ad-bg:#e9e1d1;--shadow:rgba(60,35,8,.16);
+  --chip:#f0e6d2;--chip2:#e6d8bd;--bad:#c23b2b;
+}
+[data-theme="dark"]{
+  --bg:#14110d;--bg2:#1b1610;--panel:#201a13;--panel2:#19140e;--ink:#f4ead9;--ink2:#c2b39c;--ink3:#8a7c68;
+  --line:#33291d;--rule:#f4ead9;--accent:#ff7a4a;--accent-ink:#1a0c05;--teal:#5cc4a8;--gold:#e2b55a;
+  --wood1:#96703a;--wood2:#7b582c;--wood3:#614421;--grid:rgba(255,233,192,.58);--star:rgba(255,233,192,.72);
+  --frame1:#3f2914;--frame2:#2a1b0d;--ad-bg:#17130e;--shadow:rgba(0,0,0,.5);
+  --chip:#2a2218;--chip2:#352b1e;--bad:#ff6a55;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:
+  radial-gradient(120% 70% at 85% -10%, rgba(217,164,65,.16), transparent 60%),
+  radial-gradient(90% 60% at 0% 0%, rgba(196,71,31,.08), transparent 55%),
+  var(--bg);
+  color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p{margin:0}
+ol{margin:0;padding:0;list-style:none}
+[hidden]{display:none !important}
+:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px;border-radius:6px}
+::selection{background:var(--accent);color:#fff}
+
+/* ── top bar ─────────────────────────────── */
+.topbar{position:sticky;top:0;z-index:50;background:color-mix(in srgb, var(--bg) 88%, transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1.5px solid var(--line)}
+.topbar__in{max-width:1180px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:12px;min-height:54px}
+.back{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;padding:7px 12px;border:1.5px solid var(--line);border-radius:999px;background:var(--panel);transition:border-color .15s, transform .15s}
+.back:hover{border-color:var(--ink2);transform:translateX(-2px)}
+.tbar-title{display:flex;align-items:baseline;gap:8px;margin-left:4px;min-width:0}
+.tbar-title b{font-family:var(--serif);font-size:18px;letter-spacing:-.02em;white-space:nowrap}
+.tbar-tag{font-size:11px;letter-spacing:.08em;color:var(--ink3);font-family:var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .spacer{flex:1}
+.iconbtn{width:38px;height:38px;flex:none;border-radius:50%;border:1.5px solid var(--line);background:var(--panel);display:grid;place-items:center;transition:border-color .15s, transform .15s}
+.iconbtn:hover{border-color:var(--ink2);transform:rotate(-12deg)}
+.iconbtn svg{width:18px;height:18px}
+[data-theme="light"] .i-sun{display:none}
+[data-theme="dark"] .i-moon{display:none}
+
+/* ── layout ─────────────────────────────── */
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.hero{padding:22px 0 16px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.eyebrow{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);display:inline-flex;align-items:center;gap:8px}
+.eyebrow::before{content:"";width:8px;height:8px;background:var(--accent);transform:rotate(45deg)}
+.hero h1{font-family:var(--serif);font-size:clamp(26px,3.6vw,38px);line-height:1.15;letter-spacing:-.04em;margin-top:6px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p.lead{color:var(--ink2);font-size:14px;margin-top:6px;max-width:52ch}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 336px;gap:22px;align-items:start;padding-bottom:8px}
+.boardcard{background:var(--panel);border:1.5px solid var(--line);border-radius:24px;padding:14px;box-shadow:0 18px 40px -28px var(--shadow)}
+.side{display:flex;flex-direction:column;gap:14px;min-width:0}
+
+/* ── status bar ─────────────────────────── */
+.statusbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 6px 12px;flex-wrap:wrap}
+.turn{display:flex;align-items:center;gap:9px;min-width:0}
+.turn .dot{width:22px;height:22px;border-radius:50%;flex:none;box-shadow:inset 0 -2px 3px rgba(0,0,0,.25),0 1px 2px rgba(0,0,0,.25)}
+.dot.black{background:radial-gradient(circle at 33% 28%, #777b83 0%, #2c2f35 30%, #0b0c0f 100%)}
+.dot.white{background:radial-gradient(circle at 33% 28%, #fff 0%, #f1ece0 45%, #c3baa5 100%)}
+.turn b{font-size:16px;letter-spacing:-.02em;white-space:nowrap}
+.turn small{color:var(--ink2);font-size:12.5px;white-space:nowrap}
+.chips{display:flex;gap:6px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:5px;background:var(--chip);border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.chip.mono{font-family:var(--mono);letter-spacing:.02em}
+
+/* ── board ──────────────────────────────── */
+.boardframe{position:relative;width:100%;max-width:660px;margin:0 auto;padding:10px;border-radius:20px;background:linear-gradient(150deg,var(--frame1),var(--frame2));box-shadow:inset 0 1px 0 rgba(255,255,255,.22), inset 0 -2px 0 rgba(0,0,0,.3), 0 18px 28px -16px rgba(30,15,0,.6)}
+.omok-board{display:grid;grid-template-columns:repeat(15,1fr);aspect-ratio:1/1;border-radius:10px;padding:3.25%;
+  background:
+    radial-gradient(120% 90% at 18% 8%, rgba(255,246,214,.42), transparent 58%),
+    repeating-linear-gradient(92deg, rgba(96,54,12,.065) 0 2px, transparent 2px 7px, rgba(96,54,12,.045) 7px 10px, transparent 10px 16px),
+    repeating-linear-gradient(88deg, rgba(255,240,200,.05) 0 1px, transparent 1px 5px),
+    linear-gradient(158deg, var(--wood1), var(--wood2) 56%, var(--wood3));
+  box-shadow:inset 0 0 0 1px rgba(60,30,5,.45), inset 0 0 24px rgba(70,35,5,.35);}
+.cell{position:relative;border:0;padding:0;background:transparent;aspect-ratio:1;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;border-radius:2px}
+.cell::before{content:"";position:absolute;inset:0;pointer-events:none;background:
+  linear-gradient(var(--grid),var(--grid)) center/100% 1.4px no-repeat,
+  linear-gradient(var(--grid),var(--grid)) center/1.4px 100% no-repeat}
+.cell.star::after{content:"";position:absolute;left:50%;top:50%;width:24%;height:24%;border-radius:50%;background:var(--star);transform:translate(-50%,-50%);z-index:1}
+.stone{position:relative;width:88%;height:88%;border-radius:50%;z-index:3;display:none;pointer-events:none}
+.cell.black .stone,.cell.white .stone{display:block}
+.cell.black:not(.win) .stone{background:radial-gradient(circle at 33% 27%, #8b8f97 0%, #3c4046 20%, #1b1d22 52%, #070809 100%);box-shadow:0 2px 3px rgba(0,0,0,.5), inset -2px -3px 5px rgba(0,0,0,.55), inset 2px 2px 4px rgba(255,255,255,.16)}
+.cell.white:not(.win) .stone{background:radial-gradient(circle at 33% 27%, #ffffff 0%, #faf6ec 36%, #e2dac7 76%, #bcb29b 100%);box-shadow:0 2px 3px rgba(50,28,4,.42), inset -2px -3px 5px rgba(125,104,70,.32), inset 2px 2px 4px rgba(255,255,255,.9)}
+.stone::before{content:"";position:absolute;left:20%;top:14%;width:30%;height:20%;border-radius:50%;background:radial-gradient(ellipse at center, rgba(255,255,255,.55), transparent 70%);transform:rotate(-18deg);pointer-events:none}
+.cell.white .stone::before{background:radial-gradient(ellipse at center, rgba(255,255,255,.95), transparent 72%)}
+.stone::after{content:"";position:absolute;left:50%;top:50%;width:28%;height:28%;border-radius:50%;background:var(--accent);border:1.5px solid rgba(255,255,255,.92);transform:translate(-50%,-50%) scale(0);transition:transform .12s}
+.cell.last .stone::after{transform:translate(-50%,-50%) scale(1)}
+.cell.win .stone{background:radial-gradient(circle at 33% 27%, #fff7dd 0%, #f0c65c 38%, #b97a16 100%);box-shadow:0 0 0 2px var(--gold), 0 0 10px 3px color-mix(in srgb, var(--gold) 75%, transparent), inset -2px -3px 5px rgba(90,50,0,.35);animation:winpulse 1.1s ease-in-out infinite alternate}
+@keyframes winpulse{from{box-shadow:0 0 0 2px var(--gold),0 0 6px 1px color-mix(in srgb, var(--gold) 60%, transparent),inset -2px -3px 5px rgba(90,50,0,.35)}to{box-shadow:0 0 0 2.5px var(--gold),0 0 16px 5px color-mix(in srgb, var(--gold) 85%, transparent),inset -2px -3px 5px rgba(90,50,0,.35)}}
+.ghost{position:absolute;width:82%;height:82%;border-radius:50%;z-index:2;display:none;opacity:.34;pointer-events:none}
+.ghost.black{background:radial-gradient(circle at 33% 27%, #6d7178 0%, #1f2126 45%, #0a0b0d 100%)}
+.ghost.white{background:radial-gradient(circle at 33% 27%, #fff 0%, #e6dfcf 55%, #b9af99 100%)}
+@media (hover:hover){
+  .omok-board[data-turn="1"]:not(.locked) .cell:not(.black):not(.white):hover .ghost.black{display:block}
+  .omok-board[data-turn="2"]:not(.locked) .cell:not(.black):not(.white):hover .ghost.white{display:block}
+}
+.cell.bad{animation:badflash .45s ease-out}
+.cell.bad::after{content:"";position:absolute;left:50%;top:50%;width:74%;height:74%;transform:translate(-50%,-50%);pointer-events:none;z-index:4;
+  background:linear-gradient(45deg,transparent 45%,var(--bad) 45% 55%,transparent 55%),linear-gradient(-45deg,transparent 45%,var(--bad) 45% 55%,transparent 55%);opacity:.95;border-radius:4px}
+@keyframes badflash{0%{transform:scale(1.12)}100%{transform:scale(1)}}
+
+/* ── result overlay ─────────────────────── */
+.result{position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:16px;border-radius:20px;background:color-mix(in srgb, var(--bg2) 55%, transparent);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);animation:fadein .25s ease-out}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.result__card{width:min(360px,100%);background:var(--panel);border:1.5px solid var(--line);border-radius:22px;padding:22px 20px 18px;text-align:center;box-shadow:0 24px 50px -20px rgba(40,20,0,.55), 0 0 0 6px color-mix(in srgb, var(--gold) 28%, transparent);animation:pop .32s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.88) translateY(8px);opacity:0}to{transform:none;opacity:1}}
+.result__badge{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.14em;padding:4px 10px;border-radius:999px;background:var(--gold);color:#2a1900}
+.result__card h2{font-family:var(--serif);font-size:28px;letter-spacing:-.03em;margin-top:10px}
+.result__card p{color:var(--ink2);font-size:13.5px;margin-top:6px;line-height:1.6}
+.result__btns{display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+
+/* ── buttons ────────────────────────────── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1.5px solid var(--rule);background:var(--panel);color:var(--ink);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:700;letter-spacing:-.01em;transition:transform .12s, box-shadow .12s, background .12s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px);box-shadow:0 4px 0 -1px var(--shadow)}
+.btn:active{transform:translateY(1px);box-shadow:none}
+.btn[disabled]{opacity:.42;cursor:not-allowed;transform:none;box-shadow:none}
+.btn--primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn--accent{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn--ghost{border-color:transparent;background:transparent;color:var(--ink2)}
+.quickbar{display:flex;gap:8px;justify-content:center;padding:12px 4px 2px;flex-wrap:wrap}
+.quickbar .btn{flex:1;max-width:220px}
+
+/* ── panels ─────────────────────────────── */
+.panel{background:var(--panel);border:1.5px solid var(--line);border-radius:22px;padding:16px 16px 15px}
+.panel h2{font-size:13px;letter-spacing:.02em;display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-weight:800}
+.panel h2 small{font-weight:600;color:var(--ink3);font-size:11px;letter-spacing:.04em}
+.field{margin-top:12px}
+.field .label{display:block;font-size:12px;color:var(--ink2);font-weight:700;margin-bottom:6px}
+.seg{display:flex;background:var(--chip);border-radius:12px;padding:3px;gap:2px}
+.seg button{flex:1;border:0;background:transparent;border-radius:9px;padding:8px 6px;font-size:13px;font-weight:700;color:var(--ink2);white-space:nowrap;transition:background .15s,color .15s}
+.seg button.on{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px rgba(40,20,0,.18), 0 0 0 1.5px var(--rule) inset}
+.seg button[disabled]{opacity:.4;cursor:not-allowed}
+.switch{display:flex;align-items:center;gap:10px;margin-top:14px;cursor:pointer;user-select:none}
+.switch input{position:absolute;opacity:0;width:0;height:0}
+.switch .track{width:42px;height:24px;flex:none;border-radius:999px;background:var(--chip2);position:relative;transition:background .18s;border:1.5px solid var(--line)}
+.switch .track::after{content:"";position:absolute;left:2px;top:2px;width:17px;height:17px;border-radius:50%;background:var(--panel);box-shadow:0 1px 2px rgba(0,0,0,.3);transition:transform .18s}
+.switch input:checked + .track{background:var(--teal);border-color:var(--teal)}
+.switch input:checked + .track::after{transform:translateX(18px);background:#fff}
+.switch input:focus-visible + .track{outline:2.5px solid var(--accent);outline-offset:2px}
+.switch__text{display:flex;flex-direction:column;line-height:1.3}
+.switch__text b{font-size:13.5px}
+.switch__text small{font-size:11.5px;color:var(--ink3)}
+.record-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.record-grid > div{background:var(--panel2);border-radius:14px;padding:9px 6px 7px;text-align:center;border:1px solid var(--line)}
+.record-grid b{display:block;font-size:19px;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.2}
+.record-grid span{font-size:11px;color:var(--ink2);font-weight:600}
+.movelog{display:flex;flex-wrap:wrap;gap:5px;max-height:150px;overflow-y:auto;align-content:flex-start}
+.movelog li{font-size:11.5px;font-family:var(--mono);background:var(--chip);padding:3px 7px;border-radius:7px;display:inline-flex;gap:5px;align-items:center;white-space:nowrap}
+.movelog li i{width:9px;height:9px;border-radius:50%;flex:none}
+.movelog li i.b{background:#15171b;box-shadow:0 0 0 1px rgba(120,120,120,.5)}
+.movelog li i.w{background:#f4eee0;box-shadow:0 0 0 1px rgba(120,100,70,.5)}
+.movelog li.last{outline:1.5px solid var(--accent)}
+.note{font-size:11.5px;color:var(--ink3);margin-top:8px;line-height:1.5}
+.help{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+.help summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--ink2)}
+.help p{font-size:12.5px;color:var(--ink2);margin-top:8px;line-height:1.65}
+.help kbd{font-family:var(--mono);font-size:11px;background:var(--chip);border-radius:4px;padding:1px 5px;border:1px solid var(--line)}
+
+/* ── ad + foot ──────────────────────────── */
+.ad-row{max-width:1180px;margin:22px auto 0;padding:0 24px}
+.ad-slot{display:flex;align-items:center;justify-content:center;gap:10px;height:110px;border:1.5px dashed var(--line);border-radius:16px;background:repeating-linear-gradient(-45deg, transparent 0 10px, rgba(120,90,40,.05) 10px 11px), var(--ad-bg);color:var(--ink3);font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;text-align:center;padding:0 14px;overflow:hidden}
+.ad-slot .ad-tag{font-weight:700;font-size:9.5px;border:1px solid currentColor;border-radius:4px;padding:2px 5px;flex:none}
+.foot{max-width:1180px;margin:0 auto;padding:18px 24px 40px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--ink3);font-size:12px}
+.foot a{font-weight:700;color:var(--ink2);border-bottom:1.5px solid var(--line);padding-bottom:1px;margin-left:10px}
+.foot a:hover{border-color:var(--accent);color:var(--ink)}
+
+/* ── toast ──────────────────────────────── */
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;z-index:100;box-shadow:0 10px 24px -8px rgba(0,0,0,.5);max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ── responsive ─────────────────────────── */
+@media (max-width:960px){
+  .layout{grid-template-columns:1fr;gap:14px}
+  .side{display:grid;grid-template-columns:1fr 1fr;align-items:start}
+  .side .panel:first-child{grid-column:1 / -1}
+  .side .panel:last-child{grid-column:1 / -1}
+}
+@media (max-width:640px){
+  body{font-size:14px}
+  .wrap{padding:0 12px}
+  .topbar__in{padding:8px 12px;min-height:50px}
+  .tbar-tag{display:none}
+  .hero{padding:14px 0 10px}
+  .hero p.lead{font-size:13px}
+  .boardcard{padding:8px;border-radius:20px}
+  .boardframe{padding:6px;border-radius:16px}
+  .omok-board{border-radius:8px}
+  .side{grid-template-columns:1fr}
+  .side .panel{padding:14px 14px 13px;border-radius:18px}
+  .quickbar{padding-top:10px}
+  .ad-row{padding:0 12px;margin-top:16px}
+  .ad-slot{height:96px;font-size:10px;letter-spacing:.08em}
+  .foot{padding:14px 12px 30px}
+  .result__card{padding:18px 14px 14px}
+  .result__card h2{font-size:24px}
+  .cell::before{background-size:100% 1.2px, 1.2px 100%}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important}
+}
+</style>
 </head>
 <body>
-<header class="masthead">
-  <div class="wrap masthead__in">
-    <a class="brand" href="/" aria-label="하루킷 홈"><b>harukit</b><span class="brand-dot"></span><span class="brand-kr">하루킷</span></a>
-    <nav class="nav-links" aria-label="주요 메뉴">
-      <a href="/#tools" aria-current="page">도구 24</a>
-      <a href="/#games">게임·대전</a>
-      <a href="/ideas/">아이디어 Lab</a>
-      <a href="/#trust">왜 무료인가</a>
-      <a href="/#pickle">피클 비서</a>
-      <a href="/about.html">소개</a>
-    </nav>
-    <div class="masthead__right">
-      <button class="icon-btn" type="button" data-theme-toggle aria-label="다크 모드로 보기">
-        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a1 1 0 0 0-1.2-1.2A9.5 9.5 0 1 0 21.7 15.7a1 1 0 0 0-1.2-1.2Z"/></svg>
-        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
-      </button>
-      <a class="btn btn--ink btn--sm" href="https://pickle.com/i/NQ3TF485" target="_blank" rel="noopener noreferrer">피클 시작하기 <span aria-hidden="true">↗</span></a>
-    </div>
+<header class="topbar">
+  <div class="topbar__in">
+    <a class="back" href="../../" aria-label="하루킷으로 돌아가기"><span aria-hidden="true">←</span> 하루킷</a>
+    <div class="tbar-title"><b>오목 대전</b><span class="tbar-tag">harukit · 게임·대전</span></div>
+    <span class="spacer"></span>
+    <button class="iconbtn" id="themeBtn" type="button" aria-label="다크 모드로 보기">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a1 1 0 0 0-1.2-1.2A9.5 9.5 0 1 0 21.7 15.7a1 1 0 0 0-1.2-1.2Z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
+    </button>
   </div>
-  <nav class="subnav" aria-label="간편 메뉴">
-    <a href="/#tools">도구 24</a>
-    <a href="/#games">게임·대전</a>
-    <a href="/ideas/">아이디어 Lab</a>
-    <a href="/#trust">왜 무료인가</a>
-    <a href="/#pickle">피클 비서</a>
-    <a href="/about.html">소개</a>
-    <a href="/contact.html">문의</a>
-  </nav>
 </header>
-<main>
-  <div class="wrap">
-    <nav class="crumb" aria-label="위치"> <a href="/">하루킷</a> <span>/</span> <a href="/#tools">도구 24</a> <span>/</span> <b>오목 대전</b></nav>
 
-    <section class="lp-hero" style="--t-bg:#d9a441;--t-ink:#231300;--t-sub:#6e4a10;--t-accent:#111214;--t-shadow:#111214;--t-chip:#231300;--t-chip-ink:#d9a441">
-      <div class="lp-hero__in">
-        <div class="lp-hero__copy">
-          <div class="lp-badges">
-            <span class="lp-badge">21 · 게임·대전</span>
-            <span class="lp-status lp-status--soon">OPENING SOON · 오픈 준비 중</span>
-            <span class="lp-credit" data-credit="아이디어 · 모집 중"><b>아이디어</b> 모집 중</span>
-          </div>
-          <h1>오목 대전</h1>
-          <p class="lp-tag">피클 비서와 1:1 오목 대전, 승률·연승 랭킹 — 지금 오픈 준비 중(OPENING SOON).</p>
-          <div class="lp-hero__btns">
-            <a class="lp-btn lp-btn--solid" href="/ideas/?from=omok">✦ 아이디어 Lab에서 함께 만들기</a><a class="lp-btn" href="/#games">게임·대전 아레나 보기</a>
-          </div>
-        </div>
-        <div class="lp-art" aria-hidden="true">
-          <span class="lp-art__no">21</span>
-          <div class="lp-art__tile"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12h40v40H12z"/><path d="M25.3 12v40M38.6 12v40M12 25.3h40M12 38.6h40"/><circle cx="25.3" cy="25.3" r="6" fill="currentColor" stroke="none"/><circle cx="38.6" cy="38.6" r="6" fill="#fff"/></svg></div>
-          <span class="lp-art__chip lp-art__chip--a">오목 · 1:1 대전 예고</span>
-          <span class="lp-art__chip lp-art__chip--b">OPENING SOON</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="lp-intro">
-      <span class="lp-side-t">Why this tool</span>
-      <p>다섯 알을 먼저 이으면 이기는 그 게임, 이제 <b>피클 비서와 한 판</b>. <b>오목 대전</b>은 피클 비서와 1:1로 겨루고 승률·연승을 랭킹에 쌓는 <b>게임·대전 아레나</b>의 다음 라인업이에요. 지금은 오픈 준비 중(OPENING SOON)이고, 규칙·변형 아이디어는 <b>아이디어 Lab</b>에서 함께 받고 있어요.</p>
-    </section>
-
-    <section aria-label="주요 기능">
-      <div class="lp-features"><div class="lp-feature"><span class="no">01</span><h3>피클 비서와 1:1 대전</h3><p>내 차례에 한 점, 비서가 되돌려 두는 식으로 피클 비서와 오목 한 판을 겨뤄요.</p></div><div class="lp-feature"><span class="no">02</span><h3>승률·연승 랭킹</h3><p>한 판 결과가 승률과 연승 기록으로 쌓이고, 난이도별 랭킹에서 내 자리를 확인해요.</p></div><div class="lp-feature"><span class="no">03</span><h3>규칙·변형은 함께 제안</h3><p>‘한 수 제한’, ‘금수 규칙’ 같은 변형 아이디어는 아이디어 Lab에서 제안하고, 채택되면 카드에 이름이 남아요.</p></div></div>
-    </section>
-
-    <section class="lp-how">
-      <div>
-        <span class="lp-side-t">How to use</span>
-        <h2 class="lp-h2">이렇게 씁니다</h2>
-        <div class="lp-steps"><div class="lp-step"><span class="n">01</span><div><h3>오픈 준비 중</h3><p>오목 대전은 지금 만드는 중이에요. 오픈 소식은 이 페이지와 하루킷 홈에서 가장 먼저 알려 드려요.</p></div></div><div class="lp-step"><span class="n">02</span><div><h3>오픈하면 바로 대전</h3><p>오픈하면 피클 미니앱에서 피클 비서와 1:1로 바로 겨룰 수 있어요.</p></div></div><div class="lp-step"><span class="n">03</span><div><h3>기록 쌓기</h3><p>이기고 지는 기록이 쌓이면 내 승률과 연승 기록이 랭킹에 올라가요.</p></div></div><div class="lp-step"><span class="n">04</span><div><h3>내 규칙도 제안하기</h3><p>‘아이디어 Lab’에서 오목에 꼭 넣었으면 하는 규칙을 제안해 보세요.</p></div></div></div>
-      </div>
-      <aside class="lp-aside">
-        <div class="lp-box">
-          <h3>이런 분께 좋아요</h3>
-          <ul><li>오목 같은 보드게임을 좋아하는 분</li><li>피클 비서와 머리 쓰는 한 판을 원하는 분</li><li>친구에게 승률을 자랑하고 싶은 분</li><li>게임 규칙 아이디어를 내고 싶은 분</li></ul>
-        </div>
-        <div class="lp-box lp-box--tone" style="--t-bg:#d9a441;--t-ink:#231300;--t-sub:#6e4a10;--t-accent:#111214;--t-shadow:#111214;--t-chip:#231300;--t-chip-ink:#d9a441"><h3>이 게임의 아이디어를 기다려요</h3><p>오픈 준비 중인 게임이에요. 규칙·기물·트랙·기능 아이디어를 아이디어 Lab에서 제안하면, 채택된 제안은 카드와 상세 페이지에 ‘아이디어 제공: @피클이름’으로 영구 표기됩니다.</p><a class="lp-btn lp-btn--solid" href="/ideas/?from=omok">아이디어 Lab 가기 →</a></div>
-      </aside>
-    </section>
-
-    <div class="lp-ad-row">
-      <!-- Google AdSense 슬롯: 출시 시 .ad-slot 박스를 <ins class="adsbygoogle"> 코드로 교체 (높이 110px 고정) -->
-      <div class="ad-slot ad-slot--leader" data-ad-slot="guide-omok" role="complementary" aria-label="광고">
-        <span class="ad-tag">AD</span> Advertisement · Google AdSense 반응형 (728×90 / 320×100)
-      </div>
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <span class="eyebrow">GAME 21 · OMOK</span>
+      <h1>오목 대전, <em>진짜로</em> 한 판.</h1>
+      <p class="lead">따뜻한 비자나무 바둑판 위에서 AI와, 또는 친구와 한 화면에서. 렌주 룰(삼삼·쌍삼 금지)까지 토글 하나로.</p>
     </div>
+  </section>
 
-    <section class="lp-faq" aria-label="자주 묻는 질문">
-      <span class="lp-side-t">FAQ</span>
-      <h2 class="lp-h2">자주 묻는 질문</h2>
-      <div class="lp-faq__grid">
-        <p class="section-note">더 궁금한 점은 <a href="/contact.html" style="border-bottom:2px solid var(--accent);font-weight:700">문의 페이지</a>로 알려 주세요.</p>
-        <div><details open><summary>언제 오픈하나요?</summary><p>준비가 끝나는 대로 이 페이지와 홈에서 공지합니다. 정해진 날짜는 아직 없어요.</p></details><details><summary>어떻게 참여하나요?</summary><p>오픈 후에는 피클 미니앱에서 바로 대전할 수 있습니다. 지금은 아이디어 Lab에서 규칙 아이디어를 먼저 제안할 수 있어요.</p></details><details><summary>규칙에 내 아이디어가 채택되면?</summary><p>채택된 제안은 도구 카드와 상세 페이지에 ‘아이디어 제공: @피클이름’이 표기됩니다.</p></details><details><summary>랭킹은 공개되나요?</summary><p>랭킹은 내 기록을 바탕으로 보여 주며, 공개 범위는 오픈 시점에 안내합니다.</p></details></div>
+  <div class="layout">
+    <section class="boardcard" aria-label="오목 대국">
+      <div class="statusbar">
+        <div class="turn">
+          <span class="dot black" id="turnDot" aria-hidden="true"></span>
+          <b id="turnText">흑 차례</b>
+          <small id="turnSub">내 차례</small>
+        </div>
+        <div class="chips">
+          <span class="chip" id="moveCount">0수</span>
+          <span class="chip mono" id="timer" aria-label="대국 시간">00:00</span>
+        </div>
       </div>
-    </section>
 
-    <section class="lp-related" aria-label="함께 쓰면 좋은 도구">
-      <span class="lp-side-t">Related tools</span>
-      <h2 class="lp-h2">함께 쓰면 좋은 도구</h2>
-      <div class="lp-rel-grid"><a class="lp-rel" href="/tools/pickle-arena/" style="--r-bg:#1c0f3a;--r-ink:#f6efff;--r-sub:#b9a8e8;--r-shadow:#ffe14d;--r-border:#1c0f3a"><span class="no">15 · 게임·대전</span><h3>피클 비서 아레나</h3><p>오목·빙고·가위바위보·사다리타기, 피클 비서와 1:1 미니게임 대전.</p><span class="go">도구 보기 →</span></a><a class="lp-rel" href="/tools/janggi/" style="--r-bg:#c8102e;--r-ink:#fff3ea;--r-sub:#ffc9bd;--r-shadow:#ffd84d;--r-border:#c8102e"><span class="no">22 · 게임·대전</span><h3>장기 대전</h3><p>피클 비서와 1:1 장기 대전, 난이도별 랭킹 — 오픈 준비 중.</p><span class="go">도구 보기 →</span></a><a class="lp-rel" href="/tools/chess/" style="--r-bg:#4a5a78;--r-ink:#f3f7ff;--r-sub:#b9c6de;--r-shadow:#ffe14d;--r-border:#4a5a78"><span class="no">23 · 게임·대전</span><h3>체스 대전</h3><p>피클 비서와 1:1 체스 대전, 레이팅·랭킹 — 오픈 준비 중.</p><span class="go">도구 보기 →</span></a></div>
-    </section>
-
-    <section class="lp-lab" aria-label="아이디어 Lab">
-      <div>
-        <span class="lp-side-t">Idea Lab — 같이 만드는 하루킷</span>
-        <h2 class="lp-h2">이런 도구의 아이디어, 누구나 낼 수 있어요.</h2>
-        <p>티켓도 코딩도 필요 없어요. 채택된 아이디어는 도구로 만들고 카드·상세 페이지에 <b>‘아이디어 제공: @피클이름’</b>을 영구 표기합니다. 수익화 포인트 리워드는 운영 정책에 따라 적립되는 커뮤니티 리워드로, <b>현재 준비 중</b>입니다.</p>
+      <div class="boardframe">
+        <div class="omok-board" id="board" role="grid" aria-label="15×15 오목판" data-turn="1"></div>
+        <div class="result" id="result" hidden>
+          <div class="result__card" role="dialog" aria-modal="true" aria-labelledby="resTitle">
+            <span class="result__badge" id="resBadge">RESULT</span>
+            <h2 id="resTitle">승리!</h2>
+            <p id="resSub"></p>
+            <div class="result__btns">
+              <button class="btn btn--primary" id="retryBtn" type="button">재도전</button>
+              <button class="btn" id="shareBtn" type="button">결과 공유</button>
+              <button class="btn btn--ghost" id="closeResBtn" type="button">기보 보기</button>
+            </div>
+          </div>
+        </div>
       </div>
-      <a class="lp-btn" href="/ideas/">아이디어 Lab 가기 <span aria-hidden="true">→</span></a>
+
+      <div class="quickbar">
+        <button class="btn" id="undoBtn" type="button">↶ 무르기</button>
+        <button class="btn btn--primary" id="newBtn" type="button">새 판</button>
+      </div>
+      <p class="hint note" id="hint" style="text-align:center;min-height:18px">돌을 놓으면 대국 시간이 시작돼요.</p>
     </section>
 
-    <section class="lp-cta">
-      <div>
-        <h2>이 게임은 지금 <em>오픈 준비 중</em>이에요.</h2>
-        <p>피클 비서와 1:1 대전, 그리고 랭킹을 준비하고 있습니다. 만들고 싶은 규칙·트랙·기능이 있다면 아이디어 Lab에서 제안해 주세요.</p>
+    <aside class="side">
+      <div class="panel">
+        <h2>대국 설정</h2>
+        <div class="seg" role="group" aria-label="대전 모드">
+          <button type="button" data-mode="ai" class="on">AI 대전</button>
+          <button type="button" data-mode="local">친구와 1:1</button>
+        </div>
+        <div class="field" id="diffField">
+          <span class="label">AI 난이도</span>
+          <div class="seg seg--3" role="group" aria-label="AI 난이도">
+            <button type="button" data-level="easy">쉬움</button>
+            <button type="button" data-level="normal" class="on">보통</button>
+            <button type="button" data-level="hard">어려움</button>
+          </div>
+        </div>
+        <div class="field" id="sideField">
+          <span class="label">내 돌</span>
+          <div class="seg" role="group" aria-label="내 돌">
+            <button type="button" data-side="1" class="on">흑 (선수)</button>
+            <button type="button" data-side="2">백 (후수)</button>
+          </div>
+        </div>
+        <label class="switch" for="renjuToggle">
+          <input type="checkbox" id="renjuToggle">
+          <span class="track" aria-hidden="true"></span>
+          <span class="switch__text"><b>렌주 룰</b><small>흑의 3·3 / 4·4 / 장목(6+) 금지 · 백은 자유</small></span>
+        </label>
       </div>
-      <a class="lp-btn" href="/ideas/?from=omok">✦ 아이디어 제안하기</a>
-    </section>
+
+      <div class="panel">
+        <h2>전적 <small>AI 대전 기준 · 이 기기에 저장</small></h2>
+        <div class="record-grid">
+          <div><b id="recWins">0</b><span>승</span></div>
+          <div><b id="recLosses">0</b><span>패</span></div>
+          <div><b id="recRate">—</b><span>승률</span></div>
+          <div><b id="recStreak">0</b><span>연승</span></div>
+          <div><b id="recBest">0</b><span>최고 연승</span></div>
+          <div><b id="recFast">—</b><span>최단 승리</span></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>기보 <small id="logCount">0수</small></h2>
+        <ol class="movelog" id="movelog" aria-label="기보"></ol>
+        <details class="help">
+          <summary>규칙 · 조작 안내</summary>
+          <p>가로·세로·대각선으로 <b>다섯 알</b>을 먼저 나란히 놓으면 이겨요. 빈 점을 누르면 돌이 놓이고, <b>무르기</b>로 직전 수를 되돌릴 수 있어요(대국 중에만).</p>
+          <p><b>렌주 룰</b>을 켜면 흑에게만 3·3(쌍삼), 4·4, 장목(6목 이상)이 금수로 적용되고, 흑의 승리는 정확히 5목일 때만 인정돼요. 백은 자유롭게 두고 5목 이상이면 승리.</p>
+          <p>키보드: <kbd>U</kbd> 무르기 · <kbd>N</kbd> 새 판</p>
+        </details>
+      </div>
+    </aside>
   </div>
+
+  <div class="ad-row">
+    <!-- Google AdSense 슬롯: 출시 시 .ad-slot 박스를 <ins class="adsbygoogle"> 코드로 교체 (높이 110px 고정) -->
+    <div class="ad-slot" data-ad-slot="game-omok" role="complementary" aria-label="광고">
+      <span class="ad-tag">AD</span> Advertisement · Google AdSense (728×90 / 320×100)
+    </div>
+  </div>
+
+  <footer class="foot">
+    <span>harukit.kr · 게임·대전 아레나 — 가입 없이 브라우저에서 바로.</span>
+    <span>다른 게임:<a href="../chess/">체스 대전</a><a href="../janggi/">장기 대전</a> · <a href="https://pickle.com/i/NQ3TF485" target="_blank" rel="noopener noreferrer">피클 무료 가입 ↗</a></span>
+  </footer>
 </main>
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <a class="brand" href="/"><b>harukit</b><span class="brand-dot"></span><span class="brand-kr">하루킷</span></a>
-        <p>하루의 잔머리를 도구로 만듭니다. 돈·일정·일상·게임까지 24가지 도구를 가입 없이 브라우저에서 바로. 아이디어를 나누고 함께 키우는 커뮤니티 공간.</p>
-      </div>
-      <div class="footer-col">
-        <h4>Tools</h4>
-        <ul>
-          <li><a href="/tools/subscription-radar/">숨은 구독료 레이더</a></li>
-          <li><a href="/tools/life-receipt/">내 인생 영수증</a></li>
-          <li><a href="/tools/contract-shield/">독소조항 판독기</a></li>
-          <li><a href="/tools/travel-split/">여행 경비 정산기</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>More Tools</h4>
-        <ul>
-          <li><a href="/tools/pickle-arena/">피클 비서 아레나</a></li>
-          <li><a href="/tools/war-hero/">전쟁히어로</a></li>
-          <li><a href="/tools/pickle-language-school/">피클 전화어학당</a></li>
-          <li><a href="/tools/tour-board/">투어 일정·안내 보드</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>harukit</h4>
-        <ul>
-          <li><a href="/ideas/">아이디어 Lab</a></li>
-          <li><a href="/#games">게임·대전 아레나</a></li>
-          <li><a href="/about.html">소개</a></li>
-          <li><a href="/contact.html">문의</a></li>
-          <li><a href="/privacy.html">개인정보처리방침</a></li>
-          <li><a href="/terms.html">이용약관</a></li>
-          <li><a href="https://pickle.com/i/NQ3TF485" target="_blank" rel="noopener noreferrer">피클 무료 가입 ↗</a></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-  <div class="footer-giant" aria-hidden="true">harukit<span>.</span></div>
-  <div class="wrap">
-    <div class="footer-legal">
-      <span>© 2026 harukit. All rights reserved.</span>
-      <span>Made for the everyday.</span>
-      <span class="sep">harukit.kr</span>
-    </div>
-  </div>
-</footer>
-<script src="/assets/js/base.js"></script>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+/* ============================================================
+   오목 엔진 (15×15, 자유 오목 + 렌주 룰)
+   ============================================================ */
+var N = 15, EMPTY = 0, BLACK = 1, WHITE = 2;
+var DIRS = [[0,1],[1,0],[1,1],[1,-1]];
+var board = new Int8Array(N * N);
+
+function inB(r, c){ return r >= 0 && r < N && c >= 0 && c < N; }
+function idx(r, c){ return r * N + c; }
+
+/* (r,c)를 포함한, (dr,dc) 방향으로 이어진 p 돌 개수 */
+function runLength(r, c, dr, dc, p){
+  var len = 1, rr, cc, s;
+  for(s = 1; s >= -1; s -= 2){
+    rr = r + dr * s; cc = c + dc * s;
+    while(inB(rr, cc) && board[rr * N + cc] === p){ len++; rr += dr * s; cc += dc * s; }
+  }
+  return len;
+}
+/* (r,c)에서 (dr,dc) 방향으로 p가 이어진 구간의 양 끝 [r0,c0,r1,c1] */
+function runSpan(r, c, dr, dc, p){
+  var r0 = r, c0 = c, r1 = r, c1 = c;
+  while(inB(r0 - dr, c0 - dc) && board[(r0 - dr) * N + (c0 - dc)] === p){ r0 -= dr; c0 -= dc; }
+  while(inB(r1 + dr, c1 + dc) && board[(r1 + dr) * N + (c1 + dc)] === p){ r1 += dr; c1 += dc; }
+  return [r0, c0, r1, c1];
+}
+
+/* 승리 판정: 승리한 줄(칸 인덱스 배열) 또는 null */
+function checkWinAt(i, p){
+  var r = (i / N) | 0, c = i % N, d, k, span, len, cells;
+  for(d = 0; d < 4; d++){
+    var dr = DIRS[d][0], dc = DIRS[d][1];
+    span = runSpan(r, c, dr, dc, p);
+    len = 0;
+    cells = [];
+    var rr = span[0], cc = span[1];
+    while(true){ cells.push(rr * N + cc); len++; if(rr === span[2] && cc === span[3]) break; rr += dr; cc += dc; }
+    if(p === WHITE){ if(len >= 5) return cells; }
+    else { if(renjuOn){ if(len === 5) return cells; } else if(len >= 5) return cells; }
+  }
+  return null;
+}
+
+/* 렌주 금수 판정 (흑 전용). 금수 사유 문자열 또는 null */
+var renjuOn = false;
+function isForbiddenAt(i, depth){
+  depth = depth || 0;
+  if(board[i] !== EMPTY) return null;
+  var r = (i / N) | 0, c = i % N, d, k, qr, qc, qi, len, span, dr, dc;
+  board[i] = BLACK;
+  var overline = false, five = false;
+  for(d = 0; d < 4; d++){
+    dr = DIRS[d][0]; dc = DIRS[d][1];
+    len = runLength(r, c, dr, dc, BLACK);
+    if(len >= 6) overline = true;
+    else if(len === 5) five = true;
+  }
+  if(five){ board[i] = EMPTY; return null; }   // 5목 완성은 항상 허용
+  if(overline){ board[i] = EMPTY; return '장목'; }
+  var fours = 0, threes = 0;
+  for(d = 0; d < 4; d++){
+    dr = DIRS[d][0]; dc = DIRS[d][1];
+    var dirFour = false, dirThree = false;
+    /* 4: 한 수 더 두면 이 점을 포함한 정확한 5목이 되는 빈 점이 있는가 */
+    for(k = -4; k <= 4; k++){
+      if(!k) continue;
+      qr = r + dr * k; qc = c + dc * k; if(!inB(qr, qc)) continue;
+      qi = qr * N + qc; if(board[qi] !== EMPTY) continue;
+      board[qi] = BLACK;
+      len = runLength(r, c, dr, dc, BLACK);
+      board[qi] = EMPTY;
+      if(len === 5){ dirFour = true; break; }
+    }
+    if(dirFour){ fours++; continue; }
+    /* 3: 한 수 더 두면 이 점을 포함한 열린 4(양 끝 빈)가 되는 빈 점이 있는가 */
+    if(depth < 2){
+      for(k = -3; k <= 3; k++){
+        if(!k) continue;
+        qr = r + dr * k; qc = c + dc * k; if(!inB(qr, qc)) continue;
+        qi = qr * N + qc; if(board[qi] !== EMPTY) continue;
+        board[qi] = BLACK;
+        len = runLength(r, c, dr, dc, BLACK);
+        var straight = false;
+        if(len === 4){
+          span = runSpan(r, c, dr, dc, BLACK);
+          var endA_r = span[0] - dr, endA_c = span[1] - dc, endB_r = span[2] + dr, endB_c = span[3] + dc;
+          if(inB(endA_r, endA_c) && board[endA_r * N + endA_c] === EMPTY &&
+             inB(endB_r, endB_c) && board[endB_r * N + endB_c] === EMPTY) straight = true;
+        }
+        var qForbidden = null;
+        if(straight){ board[qi] = EMPTY; qForbidden = isForbiddenAt(qi, depth + 1); board[qi] = BLACK; }
+        board[qi] = EMPTY;
+        if(straight && !qForbidden){ dirThree = true; break; }
+      }
+    }
+    if(dirThree) threes++;
+  }
+  board[i] = EMPTY;
+  if(fours >= 2) return '4·4';
+  if(threes >= 2) return '3·3';
+  return null;
+}
+
+/* ============================================================
+   AI
+   ============================================================ */
+function patternScore(s){
+  if(s.indexOf('11111') !== -1) return 1000000;
+  if(s.indexOf('011110') !== -1) return 50000;
+  if(/11110|01111|11011|10111|11101/.test(s)) return 6000;
+  if(/011100|001110|011010|010110/.test(s)) return 1200;
+  if(/11100|00111|11010|01011|10110|01101|10101|11001|10011/.test(s)) return 250;
+  if(/011|110|101/.test(s)) return 60;
+  if(s.indexOf('1') !== -1) return 8;
+  return 0;
+}
+/* 빈 점 i에 p가 둔다고 가정했을 때의 위협 점수 */
+function pointScore(i, p){
+  var r = (i / N) | 0, c = i % N, d, k, total = 0, s, rr, cc, v;
+  for(d = 0; d < 4; d++){
+    var dr = DIRS[d][0], dc = DIRS[d][1];
+    s = '';
+    for(k = -4; k <= 4; k++){
+      if(k === 0){ s += '1'; continue; }
+      rr = r + dr * k; cc = c + dc * k;
+      if(!inB(rr, cc)){ s += '2'; continue; }
+      v = board[rr * N + cc];
+      s += v === EMPTY ? '0' : (v === p ? '1' : '2');
+    }
+    total += patternScore(s);
+  }
+  return total;
+}
+function candidates(){
+  var list = [], seen = {}, r, c, i, dr, dc, rr, cc;
+  if(moves.length === 0) return [idx(7, 7)];
+  for(i = 0; i < N * N; i++){
+    if(board[i] === EMPTY) continue;
+    r = (i / N) | 0; c = i % N;
+    for(dr = -2; dr <= 2; dr++) for(dc = -2; dc <= 2; dc++){
+      rr = r + dr; cc = c + dc;
+      if(!inB(rr, cc)) continue;
+      var j = rr * N + cc;
+      if(board[j] === EMPTY && !seen[j]){ seen[j] = 1; list.push(j); }
+    }
+  }
+  return list;
+}
+function other(p){ return p === BLACK ? WHITE : BLACK; }
+function centerBias(i){ var r = (i / N) | 0, c = i % N; return -(Math.abs(r - 7) + Math.abs(c - 7)) * 2; }
+
+function aiPick(me, lvl){
+  var opp = other(me);
+  if(moves.length === 0) return idx(7, 7);
+  var cands = candidates(), scored = [], i, x;
+  for(i = 0; i < cands.length; i++){
+    x = cands[i];
+    if(renjuOn && me === BLACK && isForbiddenAt(x)) continue;
+    scored.push({ i: x, atk: pointScore(x, me), def: pointScore(x, opp) });
+  }
+  if(!scored.length) return cands[0];
+  /* 1) 즉시 승리 */
+  for(i = 0; i < scored.length; i++) if(scored[i].atk >= 1000000) return scored[i].i;
+  /* 2) 상대 즉시 승리 차단 (가능하면 가장 공격적인 차단) */
+  var blocks = scored.filter(function(o){ return o.def >= 1000000; });
+  if(blocks.length){
+    blocks.sort(function(a, b){ return b.atk - a.atk; });
+    return blocks[0].i;
+  }
+  var noise = lvl === 'easy' ? 420 : (lvl === 'normal' ? 26 : 7);
+  for(i = 0; i < scored.length; i++){
+    x = scored[i];
+    x.score = x.atk + x.def * 0.82 + centerBias(x.i) + Math.random() * noise;
+  }
+  scored.sort(function(a, b){ return b.score - a.score; });
+  if(lvl === 'easy'){
+    var k = Math.min(scored.length, 6);
+    var pick = Math.floor(Math.pow(Math.random(), 1.9) * k);
+    return scored[Math.min(pick, k - 1)].i;
+  }
+  if(lvl === 'normal') return scored[0].i;
+  /* 어려움: 상위 후보에 대해 상대 최선 응수를 계산하는 2수 전망 */
+  var top = scored.slice(0, Math.min(10, scored.length)), best = top[0], bestVal = -Infinity;
+  for(var t = 0; t < top.length; t++){
+    var mv = top[t];
+    board[mv.i] = me;
+    var mine = pointScore(mv.i, me);
+    var oc = candidates(), oppBest = 0;
+    for(var j = 0; j < oc.length; j++){
+      var oi = oc[j];
+      if(board[oi] !== EMPTY) continue;
+      if(renjuOn && opp === BLACK && isForbiddenAt(oi)) continue;
+      var os = pointScore(oi, opp);
+      if(os > oppBest) oppBest = os;
+    }
+    board[mv.i] = EMPTY;
+    var val = mine - oppBest * 0.92;
+    if(oppBest >= 1000000) val -= 5000000;       // 상대가 다음 수에 이김
+    if(mine >= 100000) val += 600000;            // 내가 열린 4 등 강한 위협
+    if(val > bestVal){ bestVal = val; best = mv; }
+  }
+  return best.i;
+}
+
+/* ============================================================
+   게임 상태 · UI
+   ============================================================ */
+var turn = BLACK, moves = [], gameOver = false, winner = 0, winCells = null;
+var busy = false, mode = 'ai', level = 'normal', humanSide = BLACK;
+var started = false, elapsed = 0, sideTime = [0, 0, 0], lastTick = 0, timerId = null, finishedAt = null;
+var resultOpen = false, resultDismissed = false;
+
+var boardEl = document.getElementById('board');
+var cells = [];
+var $ = function(id){ return document.getElementById(id); };
+
+/* ── 기록 (localStorage) ── */
+var REC_KEY = 'harukit:omok:record:v1';
+var rec = { w: 0, l: 0, d: 0, streak: 0, best: 0, fastest: null, total: 0 };
+function loadRec(){
+  try{
+    var raw = localStorage.getItem(REC_KEY);
+    if(raw){ var o = JSON.parse(raw); if(o && typeof o === 'object'){ for(var k in rec) if(o[k] !== undefined) rec[k] = o[k]; } }
+  }catch(e){}
+  renderRec();
+}
+function saveRec(){ try{ localStorage.setItem(REC_KEY, JSON.stringify(rec)); }catch(e){} renderRec(); }
+function renderRec(){
+  $('recWins').textContent = rec.w;
+  $('recLosses').textContent = rec.l;
+  var n = rec.w + rec.l + rec.d;
+  $('recRate').textContent = n ? Math.round(rec.w / n * 100) + '%' : '—';
+  $('recStreak').textContent = rec.streak;
+  $('recBest').textContent = rec.best;
+  $('recFast').textContent = rec.fastest == null ? '—' : fmtTime(rec.fastest);
+}
+function fmtTime(sec){
+  sec = Math.max(0, Math.floor(sec));
+  var m = Math.floor(sec / 60), s = sec % 60;
+  return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+}
+
+/* ── 보드 생성 ── */
+var STAR = { '3,3': 1, '3,11': 1, '11,3': 1, '11,11': 1, '7,7': 1 };
+function buildBoard(){
+  var frag = document.createDocumentFragment();
+  for(var r = 0; r < N; r++){
+    for(var c = 0; c < N; c++){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'cell' + (STAR[r + ',' + c] ? ' star' : '');
+      b.dataset.i = idx(r, c);
+      b.setAttribute('role', 'gridcell');
+      b.setAttribute('aria-label', '가로 ' + (c + 1) + ', 세로 ' + (N - r) + ' 교점');
+      b.innerHTML = '<span class="ghost black"></span><span class="ghost white"></span><span class="stone"></span>';
+      cells.push(b);
+      frag.appendChild(b);
+    }
+  }
+  boardEl.appendChild(frag);
+  boardEl.addEventListener('click', function(ev){
+    var el = ev.target.closest('.cell');
+    if(!el) return;
+    onCellClick(parseInt(el.dataset.i, 10));
+  });
+}
+
+/* ── 렌더 ── */
+function render(){
+  var i, cell, m, lastI = moves.length ? moves[moves.length - 1].i : -1;
+  for(i = 0; i < cells.length; i++){
+    cell = cells[i];
+    var v = board[i];
+    cell.classList.toggle('black', v === BLACK);
+    cell.classList.toggle('white', v === WHITE);
+    cell.classList.toggle('last', i === lastI);
+    cell.classList.toggle('win', !!(winCells && winCells.indexOf(i) !== -1));
+  }
+  boardEl.setAttribute('data-turn', String(turn));
+  boardEl.classList.toggle('locked', gameOver || busy || (mode === 'ai' && turn !== humanSide));
+  $('moveCount').textContent = moves.length + '수';
+  $('timer').textContent = fmtTime(elapsed);
+  renderStatus();
+  renderLog();
+  renderRecIfNeeded();
+  $('undoBtn').disabled = gameOver || busy || moves.length === 0;
+}
+function renderRecIfNeeded(){}
+function renderStatus(){
+  var dot = $('turnDot'), txt = $('turnText'), sub = $('turnSub');
+  dot.className = 'dot ' + (turn === BLACK ? 'black' : 'white');
+  if(gameOver){
+    if(winner === 3){ txt.textContent = '무승부'; sub.textContent = '판이 가득 찼어요'; }
+    else { txt.textContent = (winner === BLACK ? '흑' : '백') + ' 승리'; sub.textContent = mode === 'ai' ? (winner === humanSide ? '내 승리!' : 'AI 승리') : '1:1 대국'; }
+    return;
+  }
+  txt.textContent = (turn === BLACK ? '흑' : '백') + ' 차례';
+  if(mode === 'ai'){
+    if(busy || turn !== humanSide) sub.textContent = busy ? 'AI가 생각 중…' : 'AI 차례';
+    else sub.textContent = '내 차례';
+  } else {
+    sub.textContent = turn === BLACK ? '흑 플레이어' : '백 플레이어';
+  }
+}
+function renderLog(){
+  var ol = $('movelog');
+  ol.innerHTML = '';
+  var start = Math.max(0, moves.length - 60);
+  for(var k = start; k < moves.length; k++){
+    var m = moves[k];
+    var li = document.createElement('li');
+    if(k === moves.length - 1) li.className = 'last';
+    li.innerHTML = '<i class="' + (m.p === BLACK ? 'b' : 'w') + '"></i>' + (k + 1) + '. ' + coord(m.i);
+    ol.appendChild(li);
+  }
+  ol.scrollTop = ol.scrollHeight;
+  $('logCount').textContent = moves.length + '수';
+}
+function coord(i){ return String.fromCharCode(97 + (i % N)) + (N - ((i / N) | 0)); }
+
+/* ── 타이머 ── */
+function tick(){
+  if(!started || gameOver || resultOpen) { lastTick = performance.now(); return; }
+  var now = performance.now();
+  var dt = (now - lastTick) / 1000;
+  lastTick = now;
+  if(dt > 2) dt = 2;
+  elapsed += dt;
+  sideTime[turn] += dt;
+  $('timer').textContent = fmtTime(elapsed);
+}
+function ensureTimer(){
+  if(!timerId){ lastTick = performance.now(); timerId = setInterval(tick, 250); }
+}
+
+/* ── 착수 ── */
+function onCellClick(i){
+  if(gameOver || busy) return;
+  if(mode === 'ai' && turn !== humanSide) return;
+  if(board[i] !== EMPTY) return;
+  if(renjuOn && turn === BLACK){
+    var reason = isForbiddenAt(i);
+    if(reason){
+      var cell = cells[i];
+      cell.classList.remove('bad'); void cell.offsetWidth; cell.classList.add('bad');
+      setTimeout(function(){ cell.classList.remove('bad'); }, 500);
+      setHint('렌주 금수(' + reason + ')예요. 흑은 이 자리에 둘 수 없어요.');
+      return;
+    }
+  }
+  place(i, turn);
+}
+
+function place(i, p){
+  board[i] = p;
+  moves.push({ i: i, p: p });
+  started = true;
+  ensureTimer();
+  var line = checkWinAt(i, p);
+  if(line){
+    gameOver = true; winner = p; winCells = line;
+    finishGame();
+    render();
+    return;
+  }
+  if(moves.length === N * N){
+    gameOver = true; winner = 3; winCells = null;
+    finishGame();
+    render();
+    return;
+  }
+  turn = other(p);
+  setHint(defaultHint());
+  render();
+  if(mode === 'ai' && !gameOver && turn !== humanSide) scheduleAI();
+}
+
+function defaultHint(){
+  if(gameOver) return '';
+  if(mode === 'ai'){
+    if(turn === humanSide) return renjuOn && turn === BLACK ? '흑은 렌주 금수(3·3, 4·4, 장목)를 피해 두세요.' : '당신의 차례예요.';
+    return 'AI가 응수하는 중…';
+  }
+  return (turn === BLACK ? '흑' : '백') + ' 플레이어 차례예요.';
+}
+function setHint(t){ $('hint').textContent = t; }
+
+function scheduleAI(){
+  if(gameOver || mode !== 'ai') return;
+  busy = true;
+  renderStatus();
+  boardEl.classList.add('locked');
+  var me = turn, lvl = level;
+  var startedAt = performance.now();
+  setTimeout(function(){
+    var mv = -1;
+    try { mv = aiPick(me, lvl); } catch(e){ mv = -1; }
+    if(mv < 0 || board[mv] !== EMPTY){
+      var empties = [];
+      for(var k = 0; k < board.length; k++) if(board[k] === EMPTY) empties.push(k);
+      mv = empties.length ? empties[Math.floor(Math.random() * empties.length)] : -1;
+    }
+    busy = false;
+    if(mv >= 0 && !gameOver && turn === me){
+      place(mv, me);
+    } else {
+      render();
+    }
+  }, Math.max(140, 260 - Math.min(120, performance.now() - startedAt)));
+}
+
+/* ── 종료 처리 ── */
+function finishGame(){
+  stopCount();
+  if(mode === 'ai'){
+    var humanWin = (winner === humanSide);
+    if(winner === 3){ rec.d++; rec.streak = 0; }
+    else if(humanWin){
+      rec.w++; rec.streak++; if(rec.streak > rec.best) rec.best = rec.streak;
+      var e = Math.round(elapsed);
+      if(rec.fastest == null || e < rec.fastest) rec.fastest = e;
+    } else { rec.l++; rec.streak = 0; }
+    rec.total++;
+    saveRec();
+  }
+  showResult();
+}
+function stopCount(){
+  lastTick = performance.now();
+}
+function lvlName(l){ return l === 'easy' ? '쉬움' : l === 'hard' ? '어려움' : '보통'; }
+function showResult(){
+  resultDismissed = false;
+  var badge = $('resBadge'), title = $('resTitle'), sub = $('resSub');
+  var who = winner === BLACK ? '흑' : '백';
+  if(winner === 3){
+    badge.textContent = 'DRAW'; title.textContent = '무승부';
+    sub.textContent = '판이 가득 찼어요 · ' + moves.length + '수 · ⏱ ' + fmtTime(elapsed);
+  } else if(mode === 'ai'){
+    var win = winner === humanSide;
+    badge.textContent = win ? 'WIN' : 'LOSE';
+    title.textContent = win ? '승리! 🎉' : '아쉬운 패배';
+    sub.textContent = 'AI(' + lvlName(level) + ') 상대로 ' + moves.length + '수 만에 ' + (win ? '승리' : '패배') + ' · ⏱ ' + fmtTime(elapsed) +
+      (win ? ' · 연승 ' + rec.streak + '!' : ' · 연승이 끊겼어요');
+  } else {
+    badge.textContent = 'RESULT';
+    title.textContent = who + ' 승리!';
+    sub.textContent = '친구와 1:1 대국 · ' + moves.length + '수 · ⏱ ' + fmtTime(elapsed);
+  }
+  $('result').hidden = false;
+  resultOpen = true;
+  $('closeResBtn').hidden = false;
+}
+function closeResult(){ $('result').hidden = true; resultOpen = false; lastTick = performance.now(); }
+
+/* ── 새 판 / 무르기 ── */
+function newGame(){
+  board.fill(0); moves = []; turn = BLACK; gameOver = false; winner = 0; winCells = null; busy = false;
+  started = false; elapsed = 0; sideTime = [0, 0, 0]; lastTick = performance.now();
+  closeResult();
+  setHint('돌을 놓으면 대국 시간이 시작돼요.');
+  render();
+  if(mode === 'ai' && humanSide === WHITE) scheduleAI();
+}
+function undo(){
+  if(busy || gameOver || moves.length === 0) return;
+  var m;
+  do{
+    m = moves.pop();
+    board[m.i] = EMPTY;
+    turn = m.p;
+  } while(mode === 'ai' && moves.length > 0 && turn !== humanSide);
+  if(moves.length === 0 && mode === 'ai' && turn !== humanSide){
+    /* 사람이 백이고 AI 첫 수만 되돌린 경우 → AI가 다시 둠 */
+    setHint('AI가 다시 시작해요.');
+    render();
+    scheduleAI();
+    return;
+  }
+  setHint(defaultHint());
+  render();
+}
+
+/* ── 공유 ── */
+function shareText(){
+  var url = 'https://harukit.kr/tools/omok/';
+  if(winner === 3) return '하루킷 오목 대전 — ' + moves.length + '수 무승부 · ⏱ ' + fmtTime(elapsed) + '\n' + url;
+  if(mode === 'ai'){
+    var win = winner === humanSide;
+    return '하루킷 오목 대전 — AI(' + lvlName(level) + ') 상대로 ' + moves.length + '수 만에 ' + (win ? '승리' : '패배') + '! ⏱ ' + fmtTime(elapsed) + (win && rec.streak > 1 ? ' · ' + rec.streak + '연승 중' : '') + '\n' + url;
+  }
+  return '하루킷 오목 대전 — 친구와 1:1, ' + (winner === BLACK ? '흑' : '백') + ' 승리 (' + moves.length + '수 · ⏱ ' + fmtTime(elapsed) + ')\n' + url;
+}
+var toastTimer = null;
+function toast(msg){
+  var t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2200);
+}
+function copyText(text){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    return navigator.clipboard.writeText(text).then(function(){ return true; }, function(){ return legacyCopy(text); });
+  }
+  return Promise.resolve(legacyCopy(text));
+}
+function legacyCopy(text){
+  try{
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    var ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  }catch(e){ return false; }
+}
+
+/* ── 이벤트 연결 ── */
+function bindSeg(selector, attr, cb){
+  document.querySelectorAll(selector + ' button').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll(selector + ' button').forEach(function(b){ b.classList.remove('on'); });
+      btn.classList.add('on');
+      cb(btn.getAttribute(attr));
+    });
+  });
+}
+function syncModeUI(){
+  $('diffField').style.display = mode === 'ai' ? '' : 'none';
+  $('sideField').style.display = mode === 'ai' ? '' : 'none';
+}
+function bind(){
+  bindSeg('[aria-label="대전 모드"]', 'data-mode', function(v){ mode = v; syncModeUI(); newGame(); });
+  bindSeg('[aria-label="AI 난이도"]', 'data-level', function(v){ level = v; });
+  bindSeg('[aria-label="내 돌"]', 'data-side', function(v){ humanSide = parseInt(v, 10); newGame(); });
+  $('renjuToggle').addEventListener('change', function(){ renjuOn = this.checked; newGame(); });
+  $('newBtn').addEventListener('click', function(){ newGame(); toast('새 판을 시작했어요.'); });
+  $('retryBtn').addEventListener('click', function(){ newGame(); });
+  $('undoBtn').addEventListener('click', undo);
+  $('closeResBtn').addEventListener('click', closeResult);
+  $('shareBtn').addEventListener('click', function(){
+    copyText(shareText()).then(function(ok){ toast(ok ? '결과를 복사했어요. 어디든 붙여 넣어 공유하세요!' : '복사가 안 됐어요. 화면의 결과를 공유해 주세요.'); });
+  });
+  $('themeBtn').addEventListener('click', function(){
+    var cur = document.documentElement.getAttribute('data-theme');
+    var next = cur === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try{ localStorage.setItem('harukit:theme', next); }catch(e){}
+    this.setAttribute('aria-label', next === 'dark' ? '라이트 모드로 보기' : '다크 모드로 보기');
+  });
+  document.addEventListener('keydown', function(ev){
+    if(ev.target && /INPUT|TEXTAREA|SELECT/.test(ev.target.tagName)) return;
+    if(ev.key === 'u' || ev.key === 'U') undo();
+    if(ev.key === 'n' || ev.key === 'N') newGame();
+    if(ev.key === 'Escape' && resultOpen) closeResult();
+  });
+}
+
+/* ── 시작 ── */
+buildBoard();
+bind();
+loadRec();
+syncModeUI();
+render();
+/* 테스트/디버그용 핸들 */
+window.HARUKIT_OMOK = {
+  state: function(){ return { board: Array.prototype.slice.call(board), turn: turn, moves: moves.slice(), gameOver: gameOver, winner: winner, winCells: winCells, renju: renjuOn, level: level, mode: mode, humanSide: humanSide, elapsed: elapsed, rec: JSON.parse(JSON.stringify(rec)) }; },
+  aiPick: aiPick, isForbiddenAt: isForbiddenAt, checkWinAt: checkWinAt, pointScore: pointScore,
+  setRenju: function(v){ renjuOn = !!v; }, setBoard: function(arr, t){ for(var k = 0; k < board.length; k++) board[k] = arr[k] || 0; turn = t || BLACK; moves = []; gameOver = false; winner = 0; winCells = null; render(); },
+  coord: coord, undo: undo, newGame: newGame
+};
+})();
+</script>
 </body>
 </html>

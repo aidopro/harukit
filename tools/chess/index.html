@@ -1,200 +1,1368 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>체스 대전 — 하루킷 harukit</title>
-<meta name="description" content="피클 비서와 1:1 체스 대전, 레이팅·랭킹 — 오픈 준비 중인 하루킷 게임·대전 아레나 라인업. 변형·규칙 아이디어는 아이디어 Lab에서 함께 만들어요.">
+<meta name="description" content="AI 대전(쉬움·보통·어려움)과 친구와 1:1 로컬 대전, 합법 수 하이라이트, 체크·체크메이트·캐슬링·앙파상·승격, 기보 표시, 무르기, 대국 타이머, 전적·연승 기록 — 하루킷 게임·대전 아레나 체스 대전.">
 <link rel="canonical" href="https://harukit.kr/tools/chess/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="harukit 하루킷">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="체스 대전 — 하루킷 harukit">
-<meta property="og:description" content="피클 비서와 1:1 체스 대전, 레이팅·랭킹 — 오픈 준비 중인 하루킷 게임·대전 아레나 라인업. 변형·규칙 아이디어는 아이디어 Lab에서 함께 만들어요.">
+<meta property="og:description" content="에메랄드·아이보리 체스판 위에서 AI와, 또는 친구와. 합법 수 표시와 기보, 승격·캐슬링·앙파상까지 완전 규칙.">
 <meta property="og:url" content="https://harukit.kr/tools/chess/">
-<meta property="og:image" content="https://harukit.kr/assets/img/og-cover.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="체스 대전 — 하루킷 harukit">
-<meta name="twitter:description" content="피클 비서와 1:1 체스 대전, 레이팅·랭킹 — 오픈 준비 중인 하루킷 게임·대전 아레나 라인업. 변형·규칙 아이디어는 아이디어 Lab에서 함께 만들어요.">
-<meta name="twitter:image" content="https://harukit.kr/assets/img/og-cover.png">
-<meta name="theme-color" content="#f2efe8">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#f1efe8">
 <script>(function(){try{var t=localStorage.getItem('harukit:theme');if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
-<link rel="stylesheet" href="/assets/css/base.css">
-<link rel="stylesheet" href="/assets/css/landing.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "체스 대전", "url": "https://harukit.kr/tools/chess/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ko-KR", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "피클 비서와 1:1 체스 대전, 레이팅·랭킹 — 오픈 준비 중인 하루킷 게임·대전 아레나 라인업. 변형·규칙 아이디어는 아이디어 Lab에서 함께 만들어요.", "publisher": {"@type": "Organization", "name": "harukit 하루킷", "url": "https://harukit.kr/"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "언제 오픈하나요?", "acceptedAnswer": {"@type": "Answer", "text": "준비가 끝나는 대로 이 페이지와 홈에서 공지합니다. 정해진 날짜는 아직 없어요."}}, {"@type": "Question", "name": "체스를 모르는데 할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 오픈 준비 단계에서 가능한 수를 보여 주는 초보 모드를 함께 만들고 있어요."}}, {"@type": "Question", "name": "규칙에 내 아이디어가 채택되면?", "acceptedAnswer": {"@type": "Answer", "text": "채택된 제안은 도구 카드와 상세 페이지에 ‘아이디어 제공: @피클이름’이 표기됩니다."}}, {"@type": "Question", "name": "랭킹은 공개되나요?", "acceptedAnswer": {"@type": "Answer", "text": "랭킹은 내 기록을 바탕으로 보여 주며, 공개 범위는 오픈 시점에 안내합니다."}}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "하루킷", "item": "https://harukit.kr/"}, {"@type": "ListItem", "position": 2, "name": "도구", "item": "https://harukit.kr/#tools"}, {"@type": "ListItem", "position": 3, "name": "체스 대전", "item": "https://harukit.kr/tools/chess/"}]}</script>
+<style>
+:root{
+  --sans:"Pretendard Variable","Pretendard","Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --serif:"Noto Serif KR","Noto Serif CJK KR",Georgia,serif;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --bg:#f1efe8;--bg2:#e7e4da;--panel:#ffffff;--panel2:#f7f5ef;--ink:#13201b;--ink2:#52605a;--ink3:#8a948e;
+  --line:#d9d6cb;--rule:#13201b;--accent:#0f6b4f;--accent-2:#c9a227;--accent-ink:#f6fff9;
+  --sq-light:#efe9d8;--sq-dark:#2f6b56;--board-frame1:#123f31;--board-frame2:#0a2a20;--frame-line:rgba(214,180,86,.55);
+  --gold:#ffd65a;--red:#c0392b;--ad-bg:#e7e4da;--chip:#eceae1;--shadow:rgba(15,40,30,.16);
+}
+[data-theme="dark"]{
+  --bg:#0c110f;--bg2:#111814;--panel:#151d19;--panel2:#101713;--ink:#eef4f0;--ink2:#a9b8b1;--ink3:#718079;
+  --line:#26322c;--rule:#eef4f0;--accent:#4fd3a4;--accent-2:#e2bc4a;--accent-ink:#05130d;
+  --sq-light:#c8c3b1;--sq-dark:#1f5745;--board-frame1:#0e3328;--board-frame2:#071c16;--frame-line:rgba(226,188,74,.45);
+  --gold:#ffd65a;--red:#ff6a55;--ad-bg:#101713;--chip:#1d2822;--shadow:rgba(0,0,0,.5);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:
+  radial-gradient(100% 65% at 88% -12%, rgba(47,107,86,.16), transparent 60%),
+  radial-gradient(80% 55% at 0% 0%, rgba(201,162,39,.10), transparent 55%),
+  var(--bg);
+  color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p{margin:0}
+ol{margin:0;padding:0;list-style:none}
+[hidden]{display:none !important}
+:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px;border-radius:6px}
+::selection{background:var(--accent);color:#fff}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:50;background:color-mix(in srgb, var(--bg) 88%, transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1.5px solid var(--line)}
+.topbar__in{max-width:1180px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:12px;min-height:54px}
+.back{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;padding:7px 12px;border:1.5px solid var(--line);border-radius:999px;background:var(--panel);transition:border-color .15s, transform .15s}
+.back:hover{border-color:var(--ink2);transform:translateX(-2px)}
+.tbar-title{display:flex;align-items:baseline;gap:8px;margin-left:4px;min-width:0}
+.tbar-title b{font-family:var(--serif);font-size:18px;letter-spacing:-.02em;white-space:nowrap}
+.tbar-tag{font-size:11px;letter-spacing:.08em;color:var(--ink3);font-family:var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .spacer{flex:1}
+.iconbtn{width:38px;height:38px;flex:none;border-radius:50%;border:1.5px solid var(--line);background:var(--panel);display:grid;place-items:center;transition:border-color .15s, transform .15s}
+.iconbtn:hover{border-color:var(--ink2);transform:rotate(-12deg)}
+.iconbtn svg{width:18px;height:18px}
+[data-theme="light"] .i-sun{display:none}
+[data-theme="dark"] .i-moon{display:none}
+
+/* layout */
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.hero{padding:22px 0 16px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.eyebrow{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);display:inline-flex;align-items:center;gap:8px}
+.eyebrow::before{content:"";width:8px;height:8px;background:var(--accent);transform:rotate(45deg)}
+.hero h1{font-family:var(--serif);font-size:clamp(26px,3.6vw,38px);line-height:1.15;letter-spacing:-.04em;margin-top:6px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p.lead{color:var(--ink2);font-size:14px;margin-top:6px;max-width:54ch}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 336px;gap:22px;align-items:start;padding-bottom:8px}
+.boardcard{background:var(--panel);border:1.5px solid var(--line);border-radius:24px;padding:14px;box-shadow:0 18px 40px -28px var(--shadow)}
+.side{display:flex;flex-direction:column;gap:14px;min-width:0}
+
+/* player strips */
+.pstrip{display:flex;align-items:center;gap:8px;padding:6px 8px;min-height:38px;border-radius:12px;flex-wrap:wrap}
+.pstrip.active{background:var(--panel2);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.pstrip .pdot{width:14px;height:14px;border-radius:4px;flex:none}
+.pdot.white{background:#fbf7ec;box-shadow:0 0 0 1.5px #2a2f2b}
+.pdot.black{background:#1d2320;box-shadow:0 0 0 1.5px #8a948e}
+.pstrip b{font-size:14px;letter-spacing:-.02em;white-space:nowrap}
+.pstrip .cap{display:flex;align-items:center;gap:1px;flex:1;min-width:0;min-height:20px;flex-wrap:wrap}
+.pstrip .cap .pc{width:20px;height:20px;filter:none;margin-right:-3px}
+.pstrip .ptime{font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--ink2);font-variant-numeric:tabular-nums}
+.pstrip .badge{font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;background:var(--red);color:#fff}
+.chips{display:flex;gap:6px;align-items:center;margin-left:auto}
+.chip{display:inline-flex;align-items:center;gap:5px;background:var(--chip);border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.chip.mono{font-family:var(--mono)}
+.chip.warn{background:var(--red);color:#fff}
+
+/* board */
+.boardframe{position:relative;width:100%;max-width:660px;margin:8px auto;padding:10px;border-radius:18px;background:linear-gradient(150deg,var(--board-frame1),var(--board-frame2));box-shadow:inset 0 0 0 1.5px var(--frame-line), inset 0 1px 0 rgba(255,255,255,.15), 0 18px 28px -16px rgba(5,25,18,.6)}
+.chessboard{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1/1;border-radius:8px;overflow:hidden;box-shadow:0 0 0 2px rgba(0,0,0,.35)}
+.sq{position:relative;border:0;padding:0;display:grid;place-items:center;aspect-ratio:1;-webkit-tap-highlight-color:transparent}
+.sq.light{background:var(--sq-light)}
+.sq.dark{background:var(--sq-dark)}
+.sq .cf,.sq .cr{position:absolute;font-family:var(--mono);font-weight:700;font-size:calc(var(--bs,600px) * .017);opacity:.72;line-height:1;pointer-events:none;user-select:none}
+.sq .cf{right:5%;bottom:4%}
+.sq .cr{left:5%;top:4%}
+.sq.light .cf,.sq.light .cr{color:var(--sq-dark)}
+.sq.dark .cf,.sq.dark .cr{color:var(--sq-light)}
+.sq::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1}
+.sq.lastmove::before{background:rgba(255,214,90,.36)}
+.sq.sel::before{background:rgba(255,214,90,.55);box-shadow:inset 0 0 0 3px var(--gold)}
+.sq.check::before{background:radial-gradient(circle at 50% 50%, rgba(214,60,45,.85) 0%, rgba(214,60,45,.35) 55%, transparent 78%)}
+.sq.target::after{content:"";position:absolute;left:50%;top:50%;width:28%;height:28%;border-radius:50%;transform:translate(-50%,-50%);background:rgba(10,35,26,.38);z-index:2;pointer-events:none}
+.sq.capture::after{width:86%;height:86%;background:transparent;border:calc(var(--bs,600px) * .0075) solid rgba(190,50,40,.62);border-radius:50%;z-index:2;box-shadow:inset 0 0 0 2px rgba(255,255,255,.18);pointer-events:none}
+.sq .pc{position:relative;z-index:3;width:88%;height:88%;display:block;pointer-events:none;filter:drop-shadow(0 2px 1.4px rgba(0,0,0,.38));transition:transform .1s}
+.sq.movable:hover .pc{transform:translateY(-2px)}
+.pc path,.pc circle,.pc rect{fill:var(--pc-fill);stroke:var(--pc-line);stroke-width:1.7;stroke-linejoin:round}
+.pc-w{--pc-fill:#fbf7ec;--pc-line:#242a27}
+.pc-b{--pc-fill:#1c2320;--pc-line:#e9e1c9}
+.pc .eye{fill:var(--pc-line);stroke:none}
+.pc .cut{fill:none;stroke:var(--pc-line);stroke-width:2.1;stroke-linecap:round}
+
+/* overlays */
+.result,.promo{position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:16px;border-radius:18px;background:color-mix(in srgb, var(--board-frame2) 55%, transparent);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);animation:fadein .22s ease-out}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.result__card,.promo__card{width:min(360px,100%);background:var(--panel);border:1.5px solid var(--line);border-radius:22px;padding:22px 20px 18px;text-align:center;box-shadow:0 24px 50px -20px rgba(5,25,18,.6), 0 0 0 6px color-mix(in srgb, var(--accent-2) 30%, transparent);animation:pop .3s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.88) translateY(8px);opacity:0}to{transform:none;opacity:1}}
+.result__badge{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.14em;padding:4px 10px;border-radius:999px;background:var(--accent-2);color:#231a00}
+.result__card h2{font-family:var(--serif);font-size:27px;letter-spacing:-.03em;margin-top:10px}
+.result__card p{color:var(--ink2);font-size:13.5px;margin-top:6px;line-height:1.6}
+.result__btns{display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.promo__card h3{font-size:15px;letter-spacing:-.02em}
+.promo__card p{font-size:12.5px;color:var(--ink2);margin-top:2px}
+.promo__opts{display:flex;gap:8px;justify-content:center;margin-top:14px}
+.promo__opts button{width:64px;height:64px;border-radius:16px;border:1.5px solid var(--line);background:var(--panel2);display:grid;place-items:center;padding:6px;transition:transform .12s, border-color .12s, background .12s}
+.promo__opts button:hover{transform:translateY(-2px);border-color:var(--accent);background:var(--panel)}
+.promo__opts .pc{width:100%;height:100%;filter:none}
+.promo__cancel{margin-top:10px;background:none;border:0;font-size:12.5px;font-weight:700;color:var(--ink2);text-decoration:underline;padding:4px 8px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1.5px solid var(--rule);background:var(--panel);color:var(--ink);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:700;letter-spacing:-.01em;transition:transform .12s, box-shadow .12s, background .12s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px);box-shadow:0 4px 0 -1px var(--shadow)}
+.btn:active{transform:translateY(1px);box-shadow:none}
+.btn[disabled]{opacity:.42;cursor:not-allowed;transform:none;box-shadow:none}
+.btn--primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn--ghost{border-color:transparent;background:transparent;color:var(--ink2)}
+.quickbar{display:flex;gap:8px;justify-content:center;padding:6px 4px 2px;flex-wrap:wrap}
+.quickbar .btn{flex:1;max-width:200px}
+.hint{text-align:center;min-height:20px;font-size:12.5px;color:var(--ink2);margin-top:8px}
+.hint b{color:var(--red)}
+
+/* panels */
+.panel{background:var(--panel);border:1.5px solid var(--line);border-radius:22px;padding:16px 16px 15px}
+.panel h2{font-size:13px;letter-spacing:.02em;display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-weight:800}
+.panel h2 small{font-weight:600;color:var(--ink3);font-size:11px;letter-spacing:.04em}
+.field{margin-top:12px}
+.field .label{display:block;font-size:12px;color:var(--ink2);font-weight:700;margin-bottom:6px}
+.seg{display:flex;background:var(--chip);border-radius:12px;padding:3px;gap:2px}
+.seg button{flex:1;border:0;background:transparent;border-radius:9px;padding:8px 6px;font-size:13px;font-weight:700;color:var(--ink2);white-space:nowrap;transition:background .15s,color .15s}
+.seg button.on{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px rgba(10,30,20,.2), 0 0 0 1.5px var(--rule) inset}
+.record-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.record-grid > div{background:var(--panel2);border-radius:13px;padding:8px 4px 6px;text-align:center;border:1px solid var(--line)}
+.record-grid b{display:block;font-size:17px;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.25}
+.record-grid span{font-size:10.5px;color:var(--ink2);font-weight:600}
+.notelist{max-height:230px;overflow-y:auto;font-family:var(--mono);font-size:12.5px}
+.notelist li{display:grid;grid-template-columns:34px 1fr 1fr;gap:4px;padding:3px 6px;border-radius:7px;align-items:center}
+.notelist li:nth-child(odd){background:var(--panel2)}
+.notelist .no{color:var(--ink3);font-size:11.5px}
+.notelist .mv{font-weight:700;padding:1px 5px;border-radius:5px}
+.notelist .mv.cur{background:var(--accent);color:var(--accent-ink)}
+.notelist .mv.blank{visibility:hidden}
+.note{font-size:11.5px;color:var(--ink3);margin-top:8px;line-height:1.5}
+.help{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+.help summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--ink2)}
+.help p{font-size:12.5px;color:var(--ink2);margin-top:8px;line-height:1.65}
+.help kbd{font-family:var(--mono);font-size:11px;background:var(--chip);border-radius:4px;padding:1px 5px;border:1px solid var(--line)}
+
+/* ad + foot */
+.ad-row{max-width:1180px;margin:22px auto 0;padding:0 24px}
+.ad-slot{display:flex;align-items:center;justify-content:center;gap:10px;height:110px;border:1.5px dashed var(--line);border-radius:16px;background:repeating-linear-gradient(-45deg, transparent 0 10px, rgba(20,60,45,.05) 10px 11px), var(--ad-bg);color:var(--ink3);font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;text-align:center;padding:0 14px;overflow:hidden}
+.ad-slot .ad-tag{font-weight:700;font-size:9.5px;border:1px solid currentColor;border-radius:4px;padding:2px 5px;flex:none}
+.foot{max-width:1180px;margin:0 auto;padding:18px 24px 40px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--ink3);font-size:12px}
+.foot a{font-weight:700;color:var(--ink2);border-bottom:1.5px solid var(--line);padding-bottom:1px;margin-left:10px}
+.foot a:hover{border-color:var(--accent);color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;z-index:100;box-shadow:0 10px 24px -8px rgba(0,0,0,.5);max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:960px){
+  .layout{grid-template-columns:1fr;gap:14px}
+  .side{display:grid;grid-template-columns:1fr 1fr;align-items:start}
+  .side .panel:first-child{grid-column:1 / -1}
+  .side .panel:last-child{grid-column:1 / -1}
+}
+@media (max-width:640px){
+  body{font-size:14px}
+  .wrap{padding:0 12px}
+  .topbar__in{padding:8px 12px;min-height:50px}
+  .tbar-tag{display:none}
+  .hero{padding:14px 0 10px}
+  .hero p.lead{font-size:13px}
+  .boardcard{padding:8px;border-radius:20px}
+  .boardframe{padding:6px;border-radius:14px}
+  .side{grid-template-columns:1fr}
+  .side .panel{padding:14px 14px 13px;border-radius:18px}
+  .quickbar .btn{max-width:none}
+  .ad-row{padding:0 12px;margin-top:16px}
+  .ad-slot{height:96px;font-size:10px;letter-spacing:.08em}
+  .foot{padding:14px 12px 30px}
+  .result__card,.promo__card{padding:18px 14px 14px}
+  .result__card h2{font-size:23px}
+  .promo__opts button{width:56px;height:56px}
+  .notelist{max-height:180px}
+  .pstrip{padding:4px 6px;min-height:34px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+</style>
 </head>
 <body>
-<header class="masthead">
-  <div class="wrap masthead__in">
-    <a class="brand" href="/" aria-label="하루킷 홈"><b>harukit</b><span class="brand-dot"></span><span class="brand-kr">하루킷</span></a>
-    <nav class="nav-links" aria-label="주요 메뉴">
-      <a href="/#tools" aria-current="page">도구 24</a>
-      <a href="/#games">게임·대전</a>
-      <a href="/ideas/">아이디어 Lab</a>
-      <a href="/#trust">왜 무료인가</a>
-      <a href="/#pickle">피클 비서</a>
-      <a href="/about.html">소개</a>
-    </nav>
-    <div class="masthead__right">
-      <button class="icon-btn" type="button" data-theme-toggle aria-label="다크 모드로 보기">
-        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a1 1 0 0 0-1.2-1.2A9.5 9.5 0 1 0 21.7 15.7a1 1 0 0 0-1.2-1.2Z"/></svg>
-        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
-      </button>
-      <a class="btn btn--ink btn--sm" href="https://pickle.com/i/NQ3TF485" target="_blank" rel="noopener noreferrer">피클 시작하기 <span aria-hidden="true">↗</span></a>
-    </div>
+<header class="topbar">
+  <div class="topbar__in">
+    <a class="back" href="../../" aria-label="하루킷으로 돌아가기"><span aria-hidden="true">←</span> 하루킷</a>
+    <div class="tbar-title"><b>체스 대전</b><span class="tbar-tag">harukit · 게임·대전</span></div>
+    <span class="spacer"></span>
+    <button class="iconbtn" id="themeBtn" type="button" aria-label="다크 모드로 보기">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a1 1 0 0 0-1.2-1.2A9.5 9.5 0 1 0 21.7 15.7a1 1 0 0 0-1.2-1.2Z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
+    </button>
   </div>
-  <nav class="subnav" aria-label="간편 메뉴">
-    <a href="/#tools">도구 24</a>
-    <a href="/#games">게임·대전</a>
-    <a href="/ideas/">아이디어 Lab</a>
-    <a href="/#trust">왜 무료인가</a>
-    <a href="/#pickle">피클 비서</a>
-    <a href="/about.html">소개</a>
-    <a href="/contact.html">문의</a>
-  </nav>
 </header>
-<main>
-  <div class="wrap">
-    <nav class="crumb" aria-label="위치"> <a href="/">하루킷</a> <span>/</span> <a href="/#tools">도구 24</a> <span>/</span> <b>체스 대전</b></nav>
 
-    <section class="lp-hero" style="--t-bg:#4a5a78;--t-ink:#f3f7ff;--t-sub:#b9c6de;--t-accent:#ffe14d;--t-shadow:#ffe14d;--t-chip:#ffe14d;--t-chip-ink:#16223a">
-      <div class="lp-hero__in">
-        <div class="lp-hero__copy">
-          <div class="lp-badges">
-            <span class="lp-badge">23 · 게임·대전</span>
-            <span class="lp-status lp-status--soon">OPENING SOON · 오픈 준비 중</span>
-            <span class="lp-credit" data-credit="아이디어 · 모집 중"><b>아이디어</b> 모집 중</span>
-          </div>
-          <h1>체스 대전</h1>
-          <p class="lp-tag">피클 비서와 1:1 체스 대전, 레이팅·랭킹 — 지금 오픈 준비 중(OPENING SOON).</p>
-          <div class="lp-hero__btns">
-            <a class="lp-btn lp-btn--solid" href="/ideas/?from=chess">✦ 아이디어 Lab에서 함께 만들기</a><a class="lp-btn" href="/#games">게임·대전 아레나 보기</a>
-          </div>
-        </div>
-        <div class="lp-art" aria-hidden="true">
-          <span class="lp-art__no">23</span>
-          <div class="lp-art__tile"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 46h40l-4-21-10 8-6-14-6 14-10-8z"/><path d="M15 55h34M21 46v9M43 46v9"/></svg></div>
-          <span class="lp-art__chip lp-art__chip--a">체스 · 1:1 대전 예고</span>
-          <span class="lp-art__chip lp-art__chip--b">OPENING SOON</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="lp-intro">
-      <span class="lp-side-t">Why this tool</span>
-      <p>여섯 가지 기물, 여든네 칸, 끝없는 변화. <b>체스 대전</b>은 피클 비서와 1:1로 겨루고 레이팅을 쌓는 <b>게임·대전 아레나</b>의 다음 라인업이에요. 지금은 오픈 준비 중(OPENING SOON)이고, 규칙·변형 아이디어는 <b>아이디어 Lab</b>에서 함께 받아요.</p>
-    </section>
-
-    <section aria-label="주요 기능">
-      <div class="lp-features"><div class="lp-feature"><span class="no">01</span><h3>피클 비서와 1:1 대전</h3><p>한 수씩 주고받으며 피클 비서와 체스 한 판을 겨뤄요. 초보 모드에서는 가능한 수를 표시해 줘요.</p></div><div class="lp-feature"><span class="no">02</span><h3>난이도·레이팅</h3><p>난이도를 고르고, 승·패·무 결과로 내 레이팅을 쌓아 랭킹에서 비교해요.</p></div><div class="lp-feature"><span class="no">03</span><h3>변형·규칙 아이디어 제안</h3><p>‘퍼즐 모드’, ‘시간 제한’ 같은 아이디어를 아이디어 Lab에서 제안할 수 있어요.</p></div></div>
-    </section>
-
-    <section class="lp-how">
-      <div>
-        <span class="lp-side-t">How to use</span>
-        <h2 class="lp-h2">이렇게 씁니다</h2>
-        <div class="lp-steps"><div class="lp-step"><span class="n">01</span><div><h3>오픈 준비 중</h3><p>체스 대전은 지금 만드는 중이에요. 오픈 소식은 이 페이지에서 가장 먼저 알려 드려요.</p></div></div><div class="lp-step"><span class="n">02</span><div><h3>오픈하면 바로 대전</h3><p>피클 미니앱에서 피클 비서와 1:1로 바로 겨룰 수 있어요.</p></div></div><div class="lp-step"><span class="n">03</span><div><h3>레벨 올리기</h3><p>이긴 판이 쌓이면 레이팅이 오르고, 더 높은 난이도가 열려요.</p></div></div><div class="lp-step"><span class="n">04</span><div><h3>아이디어 제안하기</h3><p>체스에 넣었으면 하는 기능을 아이디어 Lab에서 제안해 보세요.</p></div></div></div>
-      </div>
-      <aside class="lp-aside">
-        <div class="lp-box">
-          <h3>이런 분께 좋아요</h3>
-          <ul><li>체스를 처음 배워 보고 싶은 분</li><li>피클 비서와 한 수씩 두며 실력을 키우고 싶은 분</li><li>보드게임 랭킹을 올려 보고 싶은 분</li><li>체스 퍼즐 아이디어를 내고 싶은 분</li></ul>
-        </div>
-        <div class="lp-box lp-box--tone" style="--t-bg:#4a5a78;--t-ink:#f3f7ff;--t-sub:#b9c6de;--t-accent:#ffe14d;--t-shadow:#ffe14d;--t-chip:#ffe14d;--t-chip-ink:#16223a"><h3>이 게임의 아이디어를 기다려요</h3><p>오픈 준비 중인 게임이에요. 규칙·기물·트랙·기능 아이디어를 아이디어 Lab에서 제안하면, 채택된 제안은 카드와 상세 페이지에 ‘아이디어 제공: @피클이름’으로 영구 표기됩니다.</p><a class="lp-btn lp-btn--solid" href="/ideas/?from=chess">아이디어 Lab 가기 →</a></div>
-      </aside>
-    </section>
-
-    <div class="lp-ad-row">
-      <!-- Google AdSense 슬롯: 출시 시 .ad-slot 박스를 <ins class="adsbygoogle"> 코드로 교체 (높이 110px 고정) -->
-      <div class="ad-slot ad-slot--leader" data-ad-slot="guide-chess" role="complementary" aria-label="광고">
-        <span class="ad-tag">AD</span> Advertisement · Google AdSense 반응형 (728×90 / 320×100)
-      </div>
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <span class="eyebrow">GAME 23 · CHESS</span>
+      <h1>체스 대전, <em>에메랄드</em> 판 위에서.</h1>
+      <p class="lead">합법 수 하이라이트, 체크·체크메이트, 캐슬링·앙파상·승격, 기보까지. AI와 또는 친구와 한 화면에서 정식 규칙으로.</p>
     </div>
+  </section>
 
-    <section class="lp-faq" aria-label="자주 묻는 질문">
-      <span class="lp-side-t">FAQ</span>
-      <h2 class="lp-h2">자주 묻는 질문</h2>
-      <div class="lp-faq__grid">
-        <p class="section-note">더 궁금한 점은 <a href="/contact.html" style="border-bottom:2px solid var(--accent);font-weight:700">문의 페이지</a>로 알려 주세요.</p>
-        <div><details open><summary>언제 오픈하나요?</summary><p>준비가 끝나는 대로 이 페이지와 홈에서 공지합니다. 정해진 날짜는 아직 없어요.</p></details><details><summary>체스를 모르는데 할 수 있나요?</summary><p>네. 오픈 준비 단계에서 가능한 수를 보여 주는 초보 모드를 함께 만들고 있어요.</p></details><details><summary>규칙에 내 아이디어가 채택되면?</summary><p>채택된 제안은 도구 카드와 상세 페이지에 ‘아이디어 제공: @피클이름’이 표기됩니다.</p></details><details><summary>랭킹은 공개되나요?</summary><p>랭킹은 내 기록을 바탕으로 보여 주며, 공개 범위는 오픈 시점에 안내합니다.</p></details></div>
+  <div class="layout">
+    <section class="boardcard" aria-label="체스 대국">
+      <div class="pstrip" id="stripTop">
+        <span class="pdot black" id="topDot" aria-hidden="true"></span>
+        <b id="topName">흑 · AI</b>
+        <span class="badge" id="topBadge" hidden>체크</span>
+        <span class="cap" id="topCap" aria-label="잡은 기물"></span>
+        <span class="ptime" id="topTime">00:00</span>
       </div>
-    </section>
-
-    <section class="lp-related" aria-label="함께 쓰면 좋은 도구">
-      <span class="lp-side-t">Related tools</span>
-      <h2 class="lp-h2">함께 쓰면 좋은 도구</h2>
-      <div class="lp-rel-grid"><a class="lp-rel" href="/tools/pickle-arena/" style="--r-bg:#1c0f3a;--r-ink:#f6efff;--r-sub:#b9a8e8;--r-shadow:#ffe14d;--r-border:#1c0f3a"><span class="no">15 · 게임·대전</span><h3>피클 비서 아레나</h3><p>오목·빙고·가위바위보·사다리타기, 피클 비서와 1:1 미니게임 대전.</p><span class="go">도구 보기 →</span></a><a class="lp-rel" href="/tools/omok/" style="--r-bg:#d9a441;--r-ink:#231300;--r-sub:#6e4a10;--r-shadow:#111214;--r-border:#231300"><span class="no">21 · 게임·대전</span><h3>오목 대전</h3><p>피클 비서와 1:1 오목 대전, 승률·연승 랭킹 — 오픈 준비 중.</p><span class="go">도구 보기 →</span></a><a class="lp-rel" href="/tools/janggi/" style="--r-bg:#c8102e;--r-ink:#fff3ea;--r-sub:#ffc9bd;--r-shadow:#ffd84d;--r-border:#c8102e"><span class="no">22 · 게임·대전</span><h3>장기 대전</h3><p>피클 비서와 1:1 장기 대전, 난이도별 랭킹 — 오픈 준비 중.</p><span class="go">도구 보기 →</span></a></div>
-    </section>
-
-    <section class="lp-lab" aria-label="아이디어 Lab">
-      <div>
-        <span class="lp-side-t">Idea Lab — 같이 만드는 하루킷</span>
-        <h2 class="lp-h2">이런 도구의 아이디어, 누구나 낼 수 있어요.</h2>
-        <p>티켓도 코딩도 필요 없어요. 채택된 아이디어는 도구로 만들고 카드·상세 페이지에 <b>‘아이디어 제공: @피클이름’</b>을 영구 표기합니다. 수익화 포인트 리워드는 운영 정책에 따라 적립되는 커뮤니티 리워드로, <b>현재 준비 중</b>입니다.</p>
+      <div class="chips" style="padding:0 8px 2px">
+        <span class="chip" id="statusChip">백 차례 · 내 차례</span>
+        <span class="chip" id="moveChip">0수</span>
+        <span class="chip mono" id="timer" aria-label="대국 시간">00:00</span>
       </div>
-      <a class="lp-btn" href="/ideas/">아이디어 Lab 가기 <span aria-hidden="true">→</span></a>
+
+      <div class="boardframe">
+        <div class="chessboard" id="board" role="grid" aria-label="체스판"></div>
+        <div class="promo" id="promo" hidden>
+          <div class="promo__card" role="dialog" aria-modal="true" aria-labelledby="promoTitle">
+            <h3 id="promoTitle">승격 — 어떤 기물로?</h3>
+            <p>마지막 줄에 도착했어요. 퀸·룩·비숍·나이트 중 하나를 고르세요.</p>
+            <div class="promo__opts" id="promoOpts"></div>
+            <button class="promo__cancel" id="promoCancel" type="button">취소</button>
+          </div>
+        </div>
+        <div class="result" id="result" hidden>
+          <div class="result__card" role="dialog" aria-modal="true" aria-labelledby="resTitle">
+            <span class="result__badge" id="resBadge">RESULT</span>
+            <h2 id="resTitle">승리!</h2>
+            <p id="resSub"></p>
+            <div class="result__btns">
+              <button class="btn btn--primary" id="retryBtn" type="button">재도전</button>
+              <button class="btn" id="shareBtn" type="button">결과 공유</button>
+              <button class="btn btn--ghost" id="closeResBtn" type="button">기보 보기</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pstrip" id="stripBottom">
+        <span class="pdot white" id="botDot" aria-hidden="true"></span>
+        <b id="botName">백 · 나</b>
+        <span class="badge" id="botBadge" hidden>체크</span>
+        <span class="cap" id="botCap" aria-label="잡은 기물"></span>
+        <span class="ptime" id="botTime">00:00</span>
+      </div>
+
+      <div class="quickbar">
+        <button class="btn" id="undoBtn" type="button">↶ 무르기</button>
+        <button class="btn btn--primary" id="newBtn" type="button">새 판</button>
+        <button class="btn" id="flipBtn" type="button" aria-label="판 돌리기">⇅ 판 돌리기</button>
+      </div>
+      <p class="hint" id="hint">기물을 누르고, 불이 켜진 칸을 누르면 이동해요.</p>
     </section>
 
-    <section class="lp-cta">
-      <div>
-        <h2>이 게임은 지금 <em>오픈 준비 중</em>이에요.</h2>
-        <p>피클 비서와 1:1 대전, 그리고 랭킹을 준비하고 있습니다. 만들고 싶은 규칙·트랙·기능이 있다면 아이디어 Lab에서 제안해 주세요.</p>
+    <aside class="side">
+      <div class="panel">
+        <h2>대국 설정</h2>
+        <div class="seg" role="group" aria-label="대전 모드">
+          <button type="button" data-mode="ai" class="on">AI 대전</button>
+          <button type="button" data-mode="local">친구와 1:1</button>
+        </div>
+        <div class="field" id="diffField">
+          <span class="label">AI 난이도</span>
+          <div class="seg" role="group" aria-label="AI 난이도">
+            <button type="button" data-level="easy">쉬움</button>
+            <button type="button" data-level="normal" class="on">보통</button>
+            <button type="button" data-level="hard">어려움</button>
+          </div>
+        </div>
+        <div class="field" id="sideField">
+          <span class="label">내 기물</span>
+          <div class="seg" role="group" aria-label="내 기물">
+            <button type="button" data-side="1" class="on">백 (선수)</button>
+            <button type="button" data-side="-1">흑 (후수)</button>
+          </div>
+        </div>
       </div>
-      <a class="lp-btn" href="/ideas/?from=chess">✦ 아이디어 제안하기</a>
-    </section>
+
+      <div class="panel">
+        <h2>전적 <small>AI 대전 기준 · 이 기기에 저장</small></h2>
+        <div class="record-grid">
+          <div><b id="recWins">0</b><span>승</span></div>
+          <div><b id="recLosses">0</b><span>패</span></div>
+          <div><b id="recDraws">0</b><span>무</span></div>
+          <div><b id="recRate">—</b><span>승률</span></div>
+          <div><b id="recStreak">0</b><span>연승</span></div>
+          <div><b id="recBest">0</b><span>최고 연승</span></div>
+          <div><b id="recFast">—</b><span>최단 승리</span></div>
+          <div><b id="recTotal">0</b><span>총 대국</span></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>기보 <small id="logCount">0수</small></h2>
+        <ol class="notelist" id="notelist" aria-label="기보"></ol>
+        <details class="help">
+          <summary>규칙 · 조작 안내</summary>
+          <p>기물을 누르면 움직일 수 있는 칸에 표시가 켜져요. <b>점</b>은 이동, <b>빨간 테</b>는 잡기. 폰이 끝 줄에 닿으면 승격 기물을 고르고, 캐슬링·앙파상(지나가는 폰 잡기)도 됩니다.</p>
+          <p>상대 왕이 공격받으면 <b>체크</b>, 피할 수 없으면 <b>체크메이트</b> 승리예요. 스테일메이트·50수 규칙·3회 반복·기물 부족은 무승부.</p>
+          <p>키보드: <kbd>U</kbd> 무르기 · <kbd>N</kbd> 새 판 · <kbd>F</kbd> 판 돌리기</p>
+        </details>
+      </div>
+    </aside>
   </div>
+
+  <div class="ad-row">
+    <!-- Google AdSense 슬롯: 출시 시 .ad-slot 박스를 <ins class="adsbygoogle"> 코드로 교체 (높이 110px 고정) -->
+    <div class="ad-slot" data-ad-slot="game-chess" role="complementary" aria-label="광고">
+      <span class="ad-tag">AD</span> Advertisement · Google AdSense (728×90 / 320×100)
+    </div>
+  </div>
+
+  <footer class="foot">
+    <span>harukit.kr · 게임·대전 아레나 — 가입 없이 브라우저에서 바로.</span>
+    <span>다른 게임:<a href="../omok/">오목 대전</a><a href="../janggi/">장기 대전</a> · <a href="https://pickle.com/i/NQ3TF485" target="_blank" rel="noopener noreferrer">피클 무료 가입 ↗</a></span>
+  </footer>
 </main>
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <a class="brand" href="/"><b>harukit</b><span class="brand-dot"></span><span class="brand-kr">하루킷</span></a>
-        <p>하루의 잔머리를 도구로 만듭니다. 돈·일정·일상·게임까지 24가지 도구를 가입 없이 브라우저에서 바로. 아이디어를 나누고 함께 키우는 커뮤니티 공간.</p>
-      </div>
-      <div class="footer-col">
-        <h4>Tools</h4>
-        <ul>
-          <li><a href="/tools/subscription-radar/">숨은 구독료 레이더</a></li>
-          <li><a href="/tools/life-receipt/">내 인생 영수증</a></li>
-          <li><a href="/tools/contract-shield/">독소조항 판독기</a></li>
-          <li><a href="/tools/travel-split/">여행 경비 정산기</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>More Tools</h4>
-        <ul>
-          <li><a href="/tools/pickle-arena/">피클 비서 아레나</a></li>
-          <li><a href="/tools/war-hero/">전쟁히어로</a></li>
-          <li><a href="/tools/pickle-language-school/">피클 전화어학당</a></li>
-          <li><a href="/tools/tour-board/">투어 일정·안내 보드</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>harukit</h4>
-        <ul>
-          <li><a href="/ideas/">아이디어 Lab</a></li>
-          <li><a href="/#games">게임·대전 아레나</a></li>
-          <li><a href="/about.html">소개</a></li>
-          <li><a href="/contact.html">문의</a></li>
-          <li><a href="/privacy.html">개인정보처리방침</a></li>
-          <li><a href="/terms.html">이용약관</a></li>
-          <li><a href="https://pickle.com/i/NQ3TF485" target="_blank" rel="noopener noreferrer">피클 무료 가입 ↗</a></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-  <div class="footer-giant" aria-hidden="true">harukit<span>.</span></div>
-  <div class="wrap">
-    <div class="footer-legal">
-      <span>© 2026 harukit. All rights reserved.</span>
-      <span>Made for the everyday.</span>
-      <span class="sep">harukit.kr</span>
-    </div>
-  </div>
-</footer>
-<script src="/assets/js/base.js"></script>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+/* ============================================================
+   체스 엔진 — 완전 규칙(캐슬링·앙파상·승격·체크·체크메이트·무승부)
+   ============================================================ */
+var W = 1, B = -1;
+var PAWN = 1, KNIGHT = 2, BISHOP = 3, ROOK = 4, QUEEN = 5, KING = 6;
+var FILES = 'abcdefgh';
+var board = new Int8Array(64);   // + 흰색, - 검은색
+var turn = W;
+var castling = 15;               // 1 WK, 2 WQ, 4 BK, 8 BQ
+var ep = -1;
+var halfmove = 0, fullmove = 1;
+var kingPos = [60, 4];           // [white, black]
+var undoStack = [];
+
+var KNIGHT_OFFS = [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];
+var KING_OFFS = [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
+var BISHOP_DIRS = [[-1,-1],[-1,1],[1,-1],[1,1]];
+var ROOK_DIRS = [[-1,0],[1,0],[0,-1],[0,1]];
+var INF = 1000000, MATE = 90000;
+
+function sideIdx(s){ return s === W ? 0 : 1; }
+function sqName(sq){ return FILES[sq & 7] + (8 - (sq >> 3)); }
+function nameToSq(n){ return (8 - parseInt(n[1], 10)) * 8 + (n.charCodeAt(0) - 97); }
+
+function setFEN(fen){
+  var parts = String(fen).trim().split(/\s+/);
+  board.fill(0);
+  var sq = 0, i, ch, lower, t, p;
+  for(i = 0; i < parts[0].length; i++){
+    ch = parts[0][i];
+    if(ch === '/') continue;
+    if(ch >= '1' && ch <= '8'){ sq += parseInt(ch, 10); continue; }
+    lower = ch.toLowerCase();
+    t = 'pnbrqk'.indexOf(lower) + 1;
+    p = (ch === lower) ? -t : t;
+    board[sq] = p;
+    if(t === KING) kingPos[p > 0 ? 0 : 1] = sq;
+    sq++;
+  }
+  turn = parts[1] === 'w' ? W : B;
+  castling = 0;
+  var cstr = parts[2] || '-';
+  if(cstr.indexOf('K') !== -1) castling |= 1;
+  if(cstr.indexOf('Q') !== -1) castling |= 2;
+  if(cstr.indexOf('k') !== -1) castling |= 4;
+  if(cstr.indexOf('q') !== -1) castling |= 8;
+  ep = (parts[3] && parts[3] !== '-') ? nameToSq(parts[3]) : -1;
+  halfmove = parseInt(parts[4] || '0', 10);
+  fullmove = parseInt(parts[5] || '1', 10);
+  undoStack.length = 0;
+}
+function getFEN(){
+  var rows = [], r, c, s, p, empty, ch;
+  for(r = 0; r < 8; r++){
+    s = ''; empty = 0;
+    for(c = 0; c < 8; c++){
+      p = board[r * 8 + c];
+      if(p === 0){ empty++; continue; }
+      if(empty){ s += empty; empty = 0; }
+      ch = 'pnbrqk'[Math.abs(p) - 1];
+      s += p > 0 ? ch.toUpperCase() : ch;
+    }
+    if(empty) s += empty;
+    rows.push(s);
+  }
+  var cs = '';
+  if(castling & 1) cs += 'K';
+  if(castling & 2) cs += 'Q';
+  if(castling & 4) cs += 'k';
+  if(castling & 8) cs += 'q';
+  return rows.join('/') + ' ' + (turn === W ? 'w' : 'b') + ' ' + (cs || '-') + ' ' + (ep >= 0 ? sqName(ep) : '-') + ' ' + halfmove + ' ' + fullmove;
+}
+
+/* ── 공격 여부 ── */
+function attacked(sq, by){
+  var r = sq >> 3, c = sq & 7, i, dr, dc, rr, cc, p, pr, pc;
+  pr = r + (by === W ? 1 : -1);
+  if(pr >= 0 && pr < 8){
+    if(c > 0 && board[pr * 8 + c - 1] === PAWN * by) return true;
+    if(c < 7 && board[pr * 8 + c + 1] === PAWN * by) return true;
+  }
+  for(i = 0; i < 8; i++){
+    dr = KNIGHT_OFFS[i][0]; dc = KNIGHT_OFFS[i][1];
+    rr = r + dr; cc = c + dc;
+    if(rr >= 0 && rr < 8 && cc >= 0 && cc < 8 && board[rr * 8 + cc] === KNIGHT * by) return true;
+  }
+  for(i = 0; i < 8; i++){
+    dr = KING_OFFS[i][0]; dc = KING_OFFS[i][1];
+    rr = r + dr; cc = c + dc;
+    if(rr >= 0 && rr < 8 && cc >= 0 && cc < 8 && board[rr * 8 + cc] === KING * by) return true;
+  }
+  for(i = 0; i < 4; i++){
+    dr = BISHOP_DIRS[i][0]; dc = BISHOP_DIRS[i][1];
+    rr = r + dr; cc = c + dc;
+    while(rr >= 0 && rr < 8 && cc >= 0 && cc < 8){
+      p = board[rr * 8 + cc];
+      if(p !== 0){ if(p === BISHOP * by || p === QUEEN * by) return true; break; }
+      rr += dr; cc += dc;
+    }
+  }
+  for(i = 0; i < 4; i++){
+    dr = ROOK_DIRS[i][0]; dc = ROOK_DIRS[i][1];
+    rr = r + dr; cc = c + dc;
+    while(rr >= 0 && rr < 8 && cc >= 0 && cc < 8){
+      p = board[rr * 8 + cc];
+      if(p !== 0){ if(p === ROOK * by || p === QUEEN * by) return true; break; }
+      rr += dr; cc += dc;
+    }
+  }
+  return false;
+}
+function inCheck(side){ return attacked(kingPos[sideIdx(side)], -side); }
+
+/* ── 움직임 생성 ── */
+function addPawnMove(moves, from, to, isPromo, cap){
+  if(isPromo){
+    moves.push({from: from, to: to, piece: PAWN, cap: cap, promo: QUEEN, castle: 0, ep: false});
+    moves.push({from: from, to: to, piece: PAWN, cap: cap, promo: ROOK, castle: 0, ep: false});
+    moves.push({from: from, to: to, piece: PAWN, cap: cap, promo: BISHOP, castle: 0, ep: false});
+    moves.push({from: from, to: to, piece: PAWN, cap: cap, promo: KNIGHT, castle: 0, ep: false});
+  } else {
+    moves.push({from: from, to: to, piece: PAWN, cap: cap, promo: 0, castle: 0, ep: false});
+  }
+}
+function genPseudo(us){
+  var moves = [], sq, p, t, r, c, i, dr, dc, rr, cc, nr, nc, to, tp, dir, startRank, promoRank, dc2, t2;
+  for(sq = 0; sq < 64; sq++){
+    p = board[sq];
+    if(p === 0 || (p > 0 ? W : B) !== us) continue;
+    t = p > 0 ? p : -p;
+    r = sq >> 3; c = sq & 7;
+    if(t === PAWN){
+      dir = us === W ? -1 : 1;
+      startRank = us === W ? 6 : 1;
+      promoRank = us === W ? 0 : 7;
+      nr = r + dir;
+      if(nr >= 0 && nr < 8){
+        to = nr * 8 + c;
+        if(board[to] === 0){
+          addPawnMove(moves, sq, to, nr === promoRank, 0);
+          if(r === startRank){
+            t2 = (r + 2 * dir) * 8 + c;
+            if(board[t2] === 0) moves.push({from: sq, to: t2, piece: PAWN, cap: 0, promo: 0, castle: 0, ep: false});
+          }
+        }
+        for(dc2 = -1; dc2 <= 1; dc2 += 2){
+          nc = c + dc2;
+          if(nc < 0 || nc > 7) continue;
+          to = nr * 8 + nc; tp = board[to];
+          if(tp !== 0 && (tp > 0 ? W : B) !== us) addPawnMove(moves, sq, to, nr === promoRank, tp);
+          else if(tp === 0 && to === ep) moves.push({from: sq, to: to, piece: PAWN, cap: 0, promo: 0, castle: 0, ep: true});
+        }
+      }
+    } else if(t === KNIGHT){
+      for(i = 0; i < 8; i++){
+        rr = r + KNIGHT_OFFS[i][0]; cc = c + KNIGHT_OFFS[i][1];
+        if(rr < 0 || rr > 7 || cc < 0 || cc > 7) continue;
+        to = rr * 8 + cc; tp = board[to];
+        if(tp === 0 || (tp > 0 ? W : B) !== us) moves.push({from: sq, to: to, piece: KNIGHT, cap: tp, promo: 0, castle: 0, ep: false});
+      }
+    } else if(t === KING){
+      for(i = 0; i < 8; i++){
+        rr = r + KING_OFFS[i][0]; cc = c + KING_OFFS[i][1];
+        if(rr < 0 || rr > 7 || cc < 0 || cc > 7) continue;
+        to = rr * 8 + cc; tp = board[to];
+        if(tp === 0 || (tp > 0 ? W : B) !== us) moves.push({from: sq, to: to, piece: KING, cap: tp, promo: 0, castle: 0, ep: false});
+      }
+      /* 캐슬링 */
+      if(us === W && sq === 60){
+        if((castling & 1) && board[61] === 0 && board[62] === 0 && board[63] === ROOK && !attacked(60, B) && !attacked(61, B) && !attacked(62, B))
+          moves.push({from: 60, to: 62, piece: KING, cap: 0, promo: 0, castle: 'K', ep: false});
+        if((castling & 2) && board[59] === 0 && board[58] === 0 && board[57] === 0 && board[56] === ROOK && !attacked(60, B) && !attacked(59, B) && !attacked(58, B))
+          moves.push({from: 60, to: 58, piece: KING, cap: 0, promo: 0, castle: 'Q', ep: false});
+      } else if(us === B && sq === 4){
+        if((castling & 4) && board[5] === 0 && board[6] === 0 && board[7] === -ROOK && !attacked(4, W) && !attacked(5, W) && !attacked(6, W))
+          moves.push({from: 4, to: 6, piece: KING, cap: 0, promo: 0, castle: 'K', ep: false});
+        if((castling & 8) && board[3] === 0 && board[2] === 0 && board[1] === 0 && board[0] === -ROOK && !attacked(4, W) && !attacked(3, W) && !attacked(2, W))
+          moves.push({from: 4, to: 2, piece: KING, cap: 0, promo: 0, castle: 'Q', ep: false});
+      }
+    } else {
+      var dirSets = (t === QUEEN) ? [BISHOP_DIRS, ROOK_DIRS] : [(t === BISHOP) ? BISHOP_DIRS : ROOK_DIRS];
+      for(var ds = 0; ds < dirSets.length; ds++){
+        var D = dirSets[ds];
+        for(i = 0; i < 4; i++){
+          dr = D[i][0]; dc = D[i][1];
+          rr = r + dr; cc = c + dc;
+          while(rr >= 0 && rr < 8 && cc >= 0 && cc < 8){
+            to = rr * 8 + cc; tp = board[to];
+            if(tp === 0){ moves.push({from: sq, to: to, piece: t, cap: 0, promo: 0, castle: 0, ep: false}); }
+            else {
+              if((tp > 0 ? W : B) !== us) moves.push({from: sq, to: to, piece: t, cap: tp, promo: 0, castle: 0, ep: false});
+              break;
+            }
+            rr += dr; cc += dc;
+          }
+        }
+      }
+    }
+  }
+  return moves;
+}
+
+/* ── make / unmake ── */
+function makeMove(m){
+  var from = m.from, to = m.to, p = board[from];
+  var undo = { ep: ep, castling: castling, halfmove: halfmove, cap: 0, capSq: -1, castle: m.castle, moved: p, from: from, to: to };
+  board[from] = 0;
+  if(m.ep){
+    undo.capSq = to + (p > 0 ? 8 : -8);
+    undo.cap = board[undo.capSq];
+    board[undo.capSq] = 0;
+  } else if(board[to] !== 0){
+    undo.cap = board[to]; undo.capSq = to;
+  }
+  board[to] = m.promo ? (p > 0 ? m.promo : -m.promo) : p;
+  if(m.castle === 'K'){ var rk = p > 0 ? 63 : 7; board[rk - 2] = board[rk]; board[rk] = 0; }
+  else if(m.castle === 'Q'){ var rq = p > 0 ? 56 : 0; board[rq + 3] = board[rq]; board[rq] = 0; }
+  if(Math.abs(p) === KING){
+    kingPos[p > 0 ? 0 : 1] = to;
+    castling &= p > 0 ? ~3 : ~12;
+  }
+  if(from === 63 || to === 63) castling &= ~1;
+  if(from === 56 || to === 56) castling &= ~2;
+  if(from === 7 || to === 7) castling &= ~4;
+  if(from === 0 || to === 0) castling &= ~8;
+  ep = -1;
+  if((p === PAWN || p === -PAWN) && Math.abs(to - from) === 16) ep = (from + to) >> 1;
+  if(Math.abs(p) === PAWN || undo.cap) halfmove = 0; else halfmove++;
+  if(p < 0) fullmove++;
+  turn = -turn;
+  undoStack.push(undo);
+}
+function unmakeMove(){
+  var undo = undoStack.pop();
+  var p = undo.moved;
+  turn = -turn;
+  board[undo.to] = 0;
+  board[undo.from] = p;
+  if(undo.capSq >= 0) board[undo.capSq] = undo.cap;
+  if(undo.castle === 'K'){ var rk = p > 0 ? 63 : 7; board[rk] = board[rk - 2]; board[rk - 2] = 0; }
+  else if(undo.castle === 'Q'){ var rq = p > 0 ? 56 : 0; board[rq] = board[rq + 3]; board[rq + 3] = 0; }
+  if(Math.abs(p) === KING) kingPos[p > 0 ? 0 : 1] = undo.from;
+  ep = undo.ep; castling = undo.castling; halfmove = undo.halfmove;
+  if(p < 0) fullmove--;
+}
+function legalMovesFor(us){
+  var res = [], ps = genPseudo(us), i, m;
+  for(i = 0; i < ps.length; i++){
+    m = ps[i];
+    makeMove(m);
+    if(!attacked(kingPos[sideIdx(us)], -us)) res.push(m);
+    unmakeMove();
+  }
+  return res;
+}
+
+/* ── SAN 기보 ── */
+function moveToSAN(m, legalBefore){
+  var s, i, x, sameFile, sameRank;
+  if(m.castle === 'K') s = 'O-O';
+  else if(m.castle === 'Q') s = 'O-O-O';
+  else if(m.piece === PAWN){
+    s = (m.cap || m.ep ? FILES[m.from & 7] + 'x' : '') + sqName(m.to);
+    if(m.promo) s += '=' + 'QRBN'[QUEEN - m.promo];
+  } else {
+    s = 'NBRQK'[m.piece - 2];
+    sameFile = false; sameRank = false;
+    for(i = 0; i < legalBefore.length; i++){
+      x = legalBefore[i];
+      if(x.piece === m.piece && x.to === m.to && x.from !== m.from){
+        if((x.from & 7) === (m.from & 7)) sameFile = true;
+        if((x.from >> 3) === (m.from >> 3)) sameRank = true;
+      }
+    }
+    if(sameFile && sameRank) s += sqName(m.from);
+    else if(sameFile) s += String(8 - (m.from >> 3));
+    else if(sameRank) s += FILES[m.from & 7];
+    if(m.cap || m.ep) s += 'x';
+    s += sqName(m.to);
+    if(m.promo) s += '=' + 'QRBN'[QUEEN - m.promo];
+  }
+  makeMove(m);
+  var opp = turn;
+  var any = legalMovesFor(opp).length > 0;
+  if(inCheck(opp)) s += any ? '+' : '#';
+  unmakeMove();
+  return s;
+}
+
+/* ── 평가 ── */
+var VAL = [0, 100, 320, 330, 500, 900, 0];
+var PST = {
+  1: [0,0,0,0,0,0,0,0, 50,50,50,50,50,50,50,50, 10,10,20,30,30,20,10,10, 5,5,10,25,25,10,5,5, 0,0,0,20,20,0,0,0, 5,-5,-10,0,0,-10,-5,5, 5,10,10,-20,-20,10,10,5, 0,0,0,0,0,0,0,0],
+  2: [-50,-40,-30,-30,-30,-30,-40,-50, -40,-20,0,0,0,0,-20,-40, -30,0,10,15,15,10,0,-30, -30,5,15,20,20,15,5,-30, -30,0,15,20,20,15,0,-30, -30,5,10,15,15,10,5,-30, -40,-20,0,5,5,0,-20,-40, -50,-40,-30,-30,-30,-30,-40,-50],
+  3: [-20,-10,-10,-10,-10,-10,-10,-20, -10,0,0,0,0,0,0,-10, -10,0,5,10,10,5,0,-10, -10,5,5,10,10,5,5,-10, -10,0,10,10,10,10,0,-10, -10,10,10,10,10,10,10,-10, -10,5,0,0,0,0,5,-10, -20,-10,-10,-10,-10,-10,-10,-20],
+  4: [0,0,0,0,0,0,0,0, 5,10,10,10,10,10,10,5, -5,0,0,0,0,0,0,-5, -5,0,0,0,0,0,0,-5, -5,0,0,0,0,0,0,-5, -5,0,0,0,0,0,0,-5, -5,0,0,0,0,0,0,-5, 0,0,0,5,5,0,0,0],
+  5: [-20,-10,-10,-5,-5,-10,-10,-20, -10,0,0,0,0,0,0,-10, -10,0,5,5,5,5,0,-10, -5,0,5,5,5,5,0,-5, 0,0,5,5,5,5,0,-5, -10,5,5,5,5,5,0,-10, -10,0,5,0,0,0,0,-10, -20,-10,-10,-5,-5,-10,-10,-20],
+  6: [-30,-40,-40,-50,-50,-40,-40,-30, -30,-40,-40,-50,-50,-40,-40,-30, -30,-40,-40,-50,-50,-40,-40,-30, -30,-40,-40,-50,-50,-40,-40,-30, -20,-30,-30,-40,-40,-30,-30,-20, -10,-20,-20,-20,-20,-20,-20,-10, 20,20,0,0,0,0,20,20, 20,30,10,0,0,10,30,20]
+};
+function evalWhite(){
+  var s = 0, sq, p, t;
+  for(sq = 0; sq < 64; sq++){
+    p = board[sq];
+    if(p === 0) continue;
+    t = p > 0 ? p : -p;
+    if(p > 0) s += VAL[t] + PST[t][sq];
+    else s -= VAL[t] + PST[t][63 - sq];
+  }
+  return s;
+}
+function evalST(){ return (turn === W ? 1 : -1) * evalWhite(); }
+
+/* ── 탐색 (알파-베타 + 쿼이에선스) ── */
+var nodes = 0;
+function orderMoves(moves){
+  var i, m, s;
+  for(i = 0; i < moves.length; i++){
+    m = moves[i];
+    s = 0;
+    if(m.cap) s = 10 * VAL[Math.abs(m.cap)] - VAL[m.piece];
+    if(m.promo) s += 800;
+    if(m.castle) s += 30;
+    m._s = s;
+  }
+  moves.sort(function(a, b){ return b._s - a._s; });
+}
+function quiesce(alpha, beta, qd){
+  var stand = evalST();
+  if(stand >= beta) return beta;
+  if(stand > alpha) alpha = stand;
+  if(qd <= 0) return alpha;
+  var us = turn, ps = genPseudo(us), caps = [], i, m, sc;
+  for(i = 0; i < ps.length; i++){ m = ps[i]; if(m.cap || m.promo) caps.push(m); }
+  orderMoves(caps);
+  for(i = 0; i < caps.length; i++){
+    m = caps[i];
+    makeMove(m);
+    if(attacked(kingPos[sideIdx(us)], -us)){ unmakeMove(); continue; }
+    sc = -quiesce(-beta, -alpha, qd - 1);
+    unmakeMove();
+    if(sc >= beta) return beta;
+    if(sc > alpha) alpha = sc;
+  }
+  return alpha;
+}
+function search(depth, alpha, beta){
+  nodes++;
+  if(depth <= 0) return quiesce(alpha, beta, 4);
+  var us = turn, ps = genPseudo(us), i, m, sc, legal = 0, best = -INF;
+  orderMoves(ps);
+  for(i = 0; i < ps.length; i++){
+    m = ps[i];
+    makeMove(m);
+    if(attacked(kingPos[sideIdx(us)], -us)){ unmakeMove(); continue; }
+    legal++;
+    sc = -search(depth - 1, -beta, -alpha);
+    unmakeMove();
+    if(sc > best) best = sc;
+    if(sc > alpha) alpha = sc;
+    if(alpha >= beta) break;
+  }
+  if(legal === 0) return inCheck(us) ? -(MATE + depth) : 0;
+  return best;
+}
+function shuffleArr(a){ for(var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function nowMs(){ return (typeof performance !== 'undefined' ? performance.now() : Date.now()); }
+function rootSearch(maxDepth, timeLimit){
+  var us = turn, legal = legalMovesFor(us), i, m, d, sc, alpha, curScore, curBest, bestAtD, bestScoreAtD, aborted, ordered;
+  if(!legal.length) return null;
+  shuffleArr(legal); orderMoves(legal);
+  var start = nowMs();
+  curScore = -INF; curBest = legal[0];
+  for(d = 1; d <= maxDepth; d++){
+    alpha = -INF; bestAtD = null; bestScoreAtD = -INF; aborted = false;
+    for(i = 0; i < legal.length; i++){
+      if(d > 1 && nowMs() - start > timeLimit){ aborted = true; break; }
+      m = legal[i];
+      makeMove(m);
+      sc = -search(d - 1, -INF, -alpha);
+      unmakeMove();
+      if(sc > bestScoreAtD){ bestScoreAtD = sc; bestAtD = m; }
+      if(sc > alpha) alpha = sc;
+    }
+    if(aborted) break;
+    if(bestAtD){
+      curBest = bestAtD; curScore = bestScoreAtD;
+      /* 다음 반복에서 좋은 수 먼저 */
+      ordered = [bestAtD];
+      for(i = 0; i < legal.length; i++) if(legal[i] !== bestAtD) ordered.push(legal[i]);
+      legal = ordered;
+    }
+    if(Math.abs(curScore) > MATE - 100) break;
+  }
+  nodes = 0;
+  return curBest;
+}
+function aiChooseMove(lvl){
+  var us = turn, legal = legalMovesFor(us), i, m, best, bestSc;
+  if(!legal.length) return null;
+  if(lvl === 'easy'){
+    var scored = [];
+    for(i = 0; i < legal.length; i++){
+      m = legal[i];
+      makeMove(m);
+      var s = -evalST() + (Math.random() * 140 - 70);
+      unmakeMove();
+      scored.push({m: m, s: s});
+    }
+    scored.sort(function(a, b){ return b.s - a.s; });
+    var k = Math.min(4, scored.length);
+    /* 가끔은 엉뚱한 수를 둬서 쉬운 상대답게 */
+    if(Math.random() < 0.22) return legal[Math.floor(Math.random() * legal.length)];
+    var pickIdx = Math.floor(Math.pow(Math.random(), 1.7) * k);
+    return scored[Math.min(pickIdx, k - 1)].m;
+  }
+  if(lvl === 'normal') return rootSearch(3, 700);
+  return rootSearch(5, 1500);
+}
+
+/* ============================================================
+   게임 상태 · UI
+   ============================================================ */
+var START_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+var mode = 'ai', level = 'normal', humanSide = W, flipped = false;
+var gameOver = false, winner = 0, drawReason = '';
+var snapshots = [], moveHistory = [], positionKeys = [];
+var lastMove = null, selected = null, selMoves = [];
+var busy = false, resultOpen = false, pendingPromo = null;
+var started = false, elapsed = 0, sideTime = { '1': 0, '-1': 0 }, lastTick = 0, timerId = null;
+var $ = function(id){ return document.getElementById(id); };
+
+var boardEl = $('board');
+var cells = [];   // display order 64 buttons, dataset.sq = actual square 0..63
+
+/* ── 기록 ── */
+var REC_KEY = 'harukit:chess:record:v1';
+var rec = { w: 0, l: 0, d: 0, streak: 0, best: 0, fastest: null, total: 0 };
+function loadRec(){
+  try{
+    var raw = localStorage.getItem(REC_KEY);
+    if(raw){ var o = JSON.parse(raw); if(o && typeof o === 'object'){ for(var k in rec) if(o[k] !== undefined) rec[k] = o[k]; } }
+  }catch(e){}
+  renderRec();
+}
+function saveRec(){ try{ localStorage.setItem(REC_KEY, JSON.stringify(rec)); }catch(e){} renderRec(); }
+function renderRec(){
+  $('recWins').textContent = rec.w; $('recLosses').textContent = rec.l; $('recDraws').textContent = rec.d;
+  var n = rec.w + rec.l + rec.d;
+  $('recRate').textContent = n ? Math.round(rec.w / n * 100) + '%' : '—';
+  $('recStreak').textContent = rec.streak; $('recBest').textContent = rec.best;
+  $('recFast').textContent = rec.fastest == null ? '—' : fmtTime(rec.fastest);
+  $('recTotal').textContent = rec.total;
+}
+function fmtTime(sec){
+  sec = Math.max(0, Math.floor(sec));
+  var m = Math.floor(sec / 60), s = sec % 60;
+  return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+}
+
+/* ── 기물 SVG ── */
+function pieceSVG(p){
+  var c = p > 0 ? 'w' : 'b', t = p > 0 ? p : -p, body = '';
+  switch(t){
+    case PAWN:
+      body = '<circle cx="32" cy="20" r="8.6"/><path d="M24.5 31h15c3.4 3 4.6 8 5 13H19.5c.4-5 1.6-10 5-13z"/><rect x="17" y="44" width="30" height="6" rx="2.6"/><rect x="13" y="50" width="38" height="8" rx="3.6"/>';
+      break;
+    case ROOK:
+      body = '<path d="M17 14h7v5h5v-5h6v5h5v-5h7v11h-4v16h4v6H21v-6h4V25h-4z"/><rect x="15" y="42" width="34" height="6" rx="2.6"/><rect x="12" y="48" width="40" height="10" rx="3.8"/>';
+      break;
+    case KNIGHT:
+      body = '<path d="M20 46c0-8 3-13 9-17-3-2-4-6-2-9l-2-6 7 3c6-4 14 0 14 9 0 8-6 11-8 20z"/><circle cx="35" cy="27" r="1.9" class="eye"/><rect x="16" y="42" width="32" height="6" rx="2.6"/><rect x="12" y="48" width="40" height="10" rx="3.8"/>';
+      break;
+    case BISHOP:
+      body = '<circle cx="32" cy="12" r="4.4"/><path d="M32 17c-7 5-10 13-9 20 1 4 5 6 9 6s8-2 9-6c1-7-2-15-9-20z"/><path d="M32 24v14M27.5 30h9" class="cut" fill="none"/><rect x="18" y="42" width="28" height="6" rx="2.6"/><rect x="12" y="48" width="40" height="10" rx="3.8"/>';
+      break;
+    case QUEEN:
+      body = '<circle cx="13" cy="14" r="2.8"/><circle cx="22.5" cy="11.5" r="2.8"/><circle cx="32" cy="10" r="3.2"/><circle cx="41.5" cy="11.5" r="2.8"/><circle cx="51" cy="14" r="2.8"/><path d="M13 16 L19 38 H45 L51 16 L45 30 L41.5 14 L37 30 L32 13 L27 30 L22.5 14 L19 30 Z"/><rect x="17" y="36" width="30" height="6" rx="2.6"/><rect x="12" y="44" width="40" height="12" rx="4"/>';
+      break;
+    case KING:
+      body = '<path d="M29.5 6h5v4.5H39v5h-4.5V21h-5v-5.5H25v-5h4.5z"/><path d="M18 27c0-6 6-8 14-5 8-3 14-1 14 5 0 6-4 8-4 13H22c0-5-4-7-4-13z"/><rect x="17" y="40" width="30" height="6" rx="2.6"/><rect x="12" y="47" width="40" height="11" rx="3.8"/>';
+      break;
+  }
+  return '<svg class="pc pc-' + c + '" viewBox="0 0 64 64" aria-hidden="true">' + body + '</svg>';
+}
+
+/* ── 보드 생성 ── */
+function buildBoard(){
+  var frag = document.createDocumentFragment();
+  for(var i = 0; i < 64; i++){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'sq';
+    b.setAttribute('role', 'gridcell');
+    b.innerHTML = '<span class="cr"></span><span class="cf"></span><span class="pcslot"></span>';
+    (function(btn){
+      btn.addEventListener('click', function(){ onSquareClick(parseInt(btn.dataset.sq, 10)); });
+    })(b);
+    cells.push(b);
+    frag.appendChild(b);
+  }
+  boardEl.appendChild(frag);
+  if(window.ResizeObserver){
+    var ro = new ResizeObserver(function(){ boardEl.style.setProperty('--bs', boardEl.clientWidth + 'px'); });
+    ro.observe(boardEl);
+  }
+  boardEl.style.setProperty('--bs', (boardEl.clientWidth || 600) + 'px');
+}
+
+/* ── 렌더 ── */
+function render(){
+  var d, dr, dc, sq, cell, p, cls, inner;
+  var checkedSide = null;
+  if(!gameOver && inCheck(turn)) checkedSide = turn;
+  for(d = 0; d < 64; d++){
+    dr = (d / 8) | 0; dc = d % 8;
+    sq = flipped ? (7 - dr) * 8 + (7 - dc) : dr * 8 + dc;
+    cell = cells[d];
+    cell.dataset.sq = sq;
+    p = board[sq];
+    cls = 'sq ' + ((((sq >> 3) + (sq & 7)) % 2 === 0) ? 'light' : 'dark');
+    if(lastMove && (sq === lastMove.from || sq === lastMove.to)) cls += ' lastmove';
+    if(selected === sq) cls += ' sel';
+    if(p !== 0 && (p > 0 ? W : B) === turn && !gameOver && !busy && (mode === 'local' || turn === humanSide)) cls += ' movable';
+    var tm = null;
+    for(var k = 0; k < selMoves.length; k++) if(selMoves[k].to === sq){ tm = selMoves[k]; break; }
+    if(tm){
+      cls += (tm.cap || tm.ep) ? ' capture' : ' target';
+    }
+    if(checkedSide !== null && sq === kingPos[sideIdx(checkedSide)]) cls += ' check';
+    cell.className = cls;
+    cell.setAttribute('aria-label', sqName(sq) + (p ? ', ' + pieceName(p) : ', 빈 칸'));
+    inner = (p ? pieceSVG(p) : '');
+    var slot = cell.lastElementChild;
+    if(slot.dataset.p !== String(p) || slot.dataset.html !== inner){
+      slot.innerHTML = inner; slot.dataset.p = String(p);
+    }
+    /* 좌표 */
+    var cf = cell.children[1], cr = cell.children[0];
+    cf.textContent = (dr === 7) ? FILES[sq & 7] : '';
+    cr.textContent = (dc === 0) ? String(8 - (sq >> 3)) : '';
+  }
+  renderPanels();
+}
+function pieceName(p){
+  var n = ['', '폰', '나이트', '비숍', '룩', '퀸', '킹'][Math.abs(p)];
+  return n + (p > 0 ? ' (백)' : ' (흑)');
+}
+
+function playerLabel(side){
+  if(mode === 'ai'){
+    if(side === humanSide) return (side === W ? '백' : '흑') + ' · 나';
+    return (side === W ? '백' : '흑') + ' · AI(' + lvlName(level) + ')';
+  }
+  return side === W ? '백 플레이어' : '흑 플레이어';
+}
+function lvlName(l){ return l === 'easy' ? '쉬움' : l === 'hard' ? '어려움' : '보통'; }
+
+function renderPanels(){
+  /* 위/아래 스트립: flipped면 흑이 아래 */
+  var topSide = flipped ? W : B, botSide = flipped ? B : W;
+  $('topDot').className = 'pdot ' + (topSide === W ? 'white' : 'black');
+  $('botDot').className = 'pdot ' + (botSide === W ? 'white' : 'black');
+  $('topName').textContent = playerLabel(topSide);
+  $('botName').textContent = playerLabel(botSide);
+  $('stripTop').classList.toggle('active', !gameOver && turn === topSide);
+  $('stripBottom').classList.toggle('active', !gameOver && turn === botSide);
+
+  /* 잡은 기물: 백이 잡은 흑 기물 → 백 스트립에 표시 */
+  var capByWhite = [], capByBlack = [];
+  for(var i = 0; i < moveHistory.length; i++){
+    var m = moveHistory[i].m, cap = moveHistory[i].cap;
+    if(!cap) continue;
+    if(m.from >= 0){ /* color from mover */ }
+    if(moveHistory[i].color === W) capByWhite.push(cap); else capByBlack.push(cap);
+  }
+  var capTo = function(list){
+    list.sort(function(a, b){ return Math.abs(a) - Math.abs(b); });
+    return list.map(function(c){ return pieceSVG(c); }).join('');
+  };
+  var whiteEl = topSide === W ? 'topCap' : 'botCap';
+  var blackEl = topSide === B ? 'topCap' : 'botCap';
+  $(whiteEl).innerHTML = capTo(capByWhite);
+  $(blackEl).innerHTML = capTo(capByBlack);
+
+  var checkW = !gameOver && inCheck(W), checkB = !gameOver && inCheck(B);
+  var topW = topSide === W;
+  $('topBadge').hidden = !(topW ? checkW : checkB);
+  $('botBadge').hidden = !(topW ? checkB : checkW);
+
+  var topT = sideTime[String(topSide)] || 0, botT = sideTime[String(botSide)] || 0;
+  $('topTime').textContent = fmtTime(topT);
+  $('botTime').textContent = fmtTime(botT);
+
+  /* 상태 칩 */
+  var chip = $('statusChip');
+  if(gameOver){
+    chip.textContent = winner === 0 ? '무승부' : ((winner === W ? '백' : '흑') + ' 승리');
+  } else {
+    var sideName = turn === W ? '백' : '흑';
+    var sub;
+    if(mode === 'ai'){
+      if(busy) sub = 'AI가 생각 중…';
+      else sub = turn === humanSide ? '내 차례' : 'AI 차례';
+    } else sub = turn === W ? '백 플레이어' : '흑 플레이어';
+    if(inCheck(turn)) sub = '체크! ' + sub;
+    chip.textContent = sideName + ' 차례 · ' + sub;
+  }
+  chip.classList.toggle('warn', !gameOver && inCheck(turn));
+  $('moveChip').textContent = moveHistory.length + '수';
+  $('timer').textContent = fmtTime(elapsed);
+  $('undoBtn').disabled = busy || gameOver || snapshots.length === 0;
+  renderNotation();
+  renderHint();
+}
+function renderHint(){
+  var h = $('hint');
+  if(gameOver){ h.textContent = ''; return; }
+  if(pendingPromo){ h.textContent = '승격할 기물을 골라 주세요.'; return; }
+  if(mode === 'ai' && (busy || turn !== humanSide)){ h.textContent = 'AI가 응수하는 중…'; return; }
+  if(inCheck(turn)){ h.textContent = '체크! 왕을 지켜야 해요 — 빨갛게 표시된 왕을 피할 수를 두세요.'; return; }
+  h.textContent = selected === null ? '기물을 누르고, 불이 켜진 칸을 누르면 이동해요.' : '불이 켜진 칸으로 이동하세요. 다른 기물을 누르면 다시 고를 수 있어요.';
+}
+function renderNotation(){
+  var ol = $('notelist'), i, n = moveHistory.length;
+  ol.innerHTML = '';
+  for(i = 0; i < n; i += 2){
+    var w = moveHistory[i], b = moveHistory[i + 1];
+    var li = document.createElement('li');
+    var html = '<span class="no">' + (i / 2 + 1) + '.</span>';
+    html += '<span class="mv' + (i === n - 1 ? ' cur' : '') + '">' + w.san + '</span>';
+    html += b ? '<span class="mv' + (i + 1 === n - 1 ? ' cur' : '') + '">' + b.san + '</span>' : '<span class="mv blank">·</span>';
+    li.innerHTML = html;
+    ol.appendChild(li);
+  }
+  ol.scrollTop = ol.scrollHeight;
+  $('logCount').textContent = n + '수';
+}
+
+/* ── 타이머 ── */
+function tick(){
+  if(!started || gameOver || resultOpen){ lastTick = performance.now(); return; }
+  var now = performance.now(), dt = (now - lastTick) / 1000;
+  lastTick = now;
+  if(dt > 2) dt = 2;
+  elapsed += dt;
+  sideTime[String(turn)] = (sideTime[String(turn)] || 0) + dt;
+  $('timer').textContent = fmtTime(elapsed);
+  var topSide = flipped ? W : B, botSide = flipped ? B : W;
+  $('topTime').textContent = fmtTime(sideTime[String(topSide)] || 0);
+  $('botTime').textContent = fmtTime(sideTime[String(botSide)] || 0);
+}
+function ensureTimer(){ if(!timerId){ lastTick = performance.now(); timerId = setInterval(tick, 250); } }
+
+/* ── 스냅샷 / 이동 ── */
+function posKey(){ return board.join('') + '|' + turn + '|' + castling + '|' + ep; }
+function takeSnapshot(m, capPiece, san){
+  return {
+    b: board.slice(), turn: turn, castling: castling, ep: ep, halfmove: halfmove, fullmove: fullmove,
+    kp: kingPos.slice(), m: m, cap: capPiece, san: san, lastMove: lastMove,
+    keysLen: positionKeys.length, historyLen: moveHistory.length, elapsed: elapsed,
+    sideTime: { '1': sideTime['1'], '-1': sideTime['-1'] }
+  };
+}
+
+function onSquareClick(sq){
+  if(gameOver || busy || pendingPromo) return;
+  if(mode === 'ai' && turn !== humanSide) return;
+  var p = board[sq];
+  if(selected === null){
+    if(p !== 0 && (p > 0 ? W : B) === turn){
+      select(sq);
+    }
+    return;
+  }
+  if(sq === selected){ deselect(); return; }
+  var mv = null;
+  for(var i = 0; i < selMoves.length; i++) if(selMoves[i].to === sq){ mv = selMoves[i]; break; }
+  if(mv){
+    if(mv.promo){ openPromo(mv); return; }
+    deselect();
+    doMove(mv);
+    return;
+  }
+  if(p !== 0 && (p > 0 ? W : B) === turn) select(sq);
+  else deselect();
+}
+function select(sq){
+  selected = sq;
+  selMoves = legalMovesFor(turn).filter(function(m){ return m.from === sq; });
+  render();
+}
+function deselect(){ selected = null; selMoves = []; render(); }
+
+function openPromo(mv){
+  pendingPromo = mv;
+  var opts = $('promoOpts');
+  opts.innerHTML = '';
+  [QUEEN, ROOK, BISHOP, KNIGHT].forEach(function(t){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', ['', '폰', '나이트', '비숍', '룩', '퀸'][t] + '으로 승격');
+    b.dataset.promo = t;
+    b.innerHTML = pieceSVG((turn === W ? t : -t));
+    b.addEventListener('click', function(){
+      var m = pendingPromo; pendingPromo = null; $('promo').hidden = true;
+      if(m){ m.promo = t; deselect(); doMove(m); }
+    });
+    opts.appendChild(b);
+  });
+  $('promo').hidden = false;
+  renderHint();
+}
+function cancelPromo(){ pendingPromo = null; $('promo').hidden = true; deselect(); }
+
+function doMove(m){
+  var legalBefore = legalMovesFor(turn);
+  var san = moveToSAN(m, legalBefore);
+  var color = turn;
+  var capPiece = m.ep ? board[m.to + (color === W ? 8 : -8)] : board[m.to];
+  snapshots.push(takeSnapshot(m, capPiece, san));
+  makeMove(m);
+  undoStack.length = 0;
+  moveHistory.push({ m: m, san: san, color: color, cap: capPiece });
+  positionKeys.push(posKey());
+  lastMove = { from: m.from, to: m.to };
+  started = true;
+  ensureTimer();
+  selected = null; selMoves = [];
+  render();
+  afterMove();
+}
+
+function afterMove(){
+  var us = -turn;   // 방금 둔 쪽
+  var opp = turn;
+  var oppLegal = legalMovesFor(opp);
+  var checking = inCheck(opp);
+  /* 무승부 판정 */
+  if(oppLegal.length === 0){
+    if(checking){ endGame(us, '체크메이트'); return; }
+    endGame(0, '스테일메이트'); return;
+  }
+  if(halfmove >= 100){ endGame(0, '50수 규칙'); return; }
+  if(insufficientMaterial()){ endGame(0, '기물 부족'); return; }
+  var key = positionKeys[positionKeys.length - 1], cnt = 0;
+  for(var i = 0; i < positionKeys.length; i++) if(positionKeys[i] === key) cnt++;
+  if(cnt >= 3){ endGame(0, '3회 반복'); return; }
+  render();
+  if(mode === 'ai' && !gameOver && turn !== humanSide) scheduleAI();
+}
+function insufficientMaterial(){
+  var minors = [], sq, p, t, strong = false;
+  for(sq = 0; sq < 64; sq++){
+    p = board[sq]; if(!p) continue;
+    t = Math.abs(p);
+    if(t === KING) continue;
+    if(t === PAWN || t === ROOK || t === QUEEN) strong = true;
+    else minors.push({ p: p, dark: ((sq >> 3) + (sq & 7)) % 2 === 0 });
+  }
+  if(strong) return false;
+  if(minors.length === 0) return true;
+  if(minors.length === 1) return true;
+  if(minors.length === 2 && Math.abs(minors[0].p) === BISHOP && Math.abs(minors[1].p) === BISHOP && minors[0].dark === minors[1].dark) return true;
+  return false;
+}
+
+function scheduleAI(){
+  if(gameOver || mode !== 'ai' || busy) return;
+  busy = true; selected = null; selMoves = [];
+  render();
+  var lvl = level;
+  setTimeout(function(){
+    var mv = null;
+    try{ mv = aiChooseMove(lvl); }catch(e){ mv = null; }
+    if(!mv){
+      var legal = legalMovesFor(turn);
+      mv = legal.length ? legal[Math.floor(Math.random() * legal.length)] : null;
+    }
+    busy = false;
+    if(mv && !gameOver){
+      var actual = m2matching(mv);
+      if(actual) doMove(actual);
+      else { render(); afterMove(); }
+    } else render();
+  }, 170);
+}
+/* AI가 돌려준 수 객체를 현재 합법 수 목록의 객체로 맞춤 */
+function m2matching(mv){
+  var legal = legalMovesFor(turn);
+  for(var i = 0; i < legal.length; i++){
+    var x = legal[i];
+    if(x.from === mv.from && x.to === mv.to && x.promo === mv.promo) return x;
+  }
+  return null;
+}
+
+/* ── 종료 ── */
+function endGame(winSide, reason){
+  gameOver = true; winner = winSide; drawReason = reason;
+  selected = null; selMoves = [];
+  lastTick = performance.now();
+  if(mode === 'ai'){
+    if(winSide === 0){ rec.d++; rec.streak = 0; }
+    else if(winSide === humanSide){
+      rec.w++; rec.streak++; if(rec.streak > rec.best) rec.best = rec.streak;
+      var e = Math.round(elapsed);
+      if(rec.fastest == null || e < rec.fastest) rec.fastest = e;
+    } else { rec.l++; rec.streak = 0; }
+    rec.total++;
+    saveRec();
+  }
+  render();
+  showResult(reason);
+}
+function showResult(reason){
+  var badge = $('resBadge'), title = $('resTitle'), sub = $('resSub');
+  var movesTxt = moveHistory.length + '수 · ⏱ ' + fmtTime(elapsed);
+  if(winner === 0){
+    badge.textContent = 'DRAW'; title.textContent = '무승부';
+    sub.textContent = reason + ' · ' + movesTxt;
+  } else if(mode === 'ai'){
+    var win = winner === humanSide;
+    badge.textContent = win ? 'WIN' : 'LOSE';
+    title.textContent = win ? '승리! 🎉' : '아쉬운 패배';
+    sub.textContent = 'AI(' + lvlName(level) + ') 상대로 ' + reason + ' 승리' + ' · ' + movesTxt;
+    if(!win) sub.textContent = 'AI(' + lvlName(level) + ')의 ' + reason + ' · ' + movesTxt + ' · 연승이 끊겼어요';
+    else if(rec.streak > 1) sub.textContent += ' · ' + rec.streak + '연승!';
+  } else {
+    badge.textContent = 'RESULT';
+    title.textContent = (winner === W ? '백' : '흑') + ' 승리!';
+    sub.textContent = reason + ' · 친구와 1:1 · ' + movesTxt;
+  }
+  $('result').hidden = false;
+  resultOpen = true;
+}
+function closeResult(){ $('result').hidden = true; resultOpen = false; lastTick = performance.now(); }
+
+/* ── 새 판 / 무르기 ── */
+function newGame(){
+  setFEN(START_FEN);
+  gameOver = false; winner = 0; drawReason = '';
+  snapshots = []; moveHistory = []; positionKeys = [posKey()];
+  lastMove = null; selected = null; selMoves = []; pendingPromo = null; busy = false;
+  started = false; elapsed = 0; sideTime = { '1': 0, '-1': 0 }; lastTick = performance.now();
+  $('promo').hidden = true; $('result').hidden = true; resultOpen = false;
+  if(mode === 'ai') flipped = (humanSide === B); else flipped = false;
+  render();
+  if(mode === 'ai' && humanSide === B) scheduleAI();
+}
+function undo(){
+  if(busy || gameOver || snapshots.length === 0) return;
+  var steps = (mode === 'ai') ? 0 : 1;
+  if(mode === 'ai'){
+    /* 사람 차례가 될 때까지 되돌림 */
+    do{
+      restoreLast(); steps++;
+    } while(snapshots.length > 0 && turn !== humanSide);
+    if(turn !== humanSide && snapshots.length === 0){
+      /* AI가 첫 수만 둔 상태 → 다시 AI가 둠 */
+      render();
+      scheduleAI();
+      return;
+    }
+  } else {
+    restoreLast();
+  }
+  gameOver = false; winner = 0; drawReason = '';
+  $('result').hidden = true; resultOpen = false;
+  selected = null; selMoves = []; pendingPromo = null;
+  render();
+}
+function restoreLast(){
+  var s = snapshots.pop();
+  if(!s) return;
+  board.set(s.b); turn = s.turn; castling = s.castling; ep = s.ep; halfmove = s.halfmove; fullmove = s.fullmove;
+  kingPos[0] = s.kp[0]; kingPos[1] = s.kp[1];
+  undoStack.length = 0;
+  positionKeys.length = s.keysLen;
+  moveHistory.length = s.historyLen;
+  lastMove = s.lastMove;
+  elapsed = s.elapsed;
+  sideTime['1'] = s.sideTime['1']; sideTime['-1'] = s.sideTime['-1'];
+  started = moveHistory.length > 0;
+}
+
+/* ── 공유 ── */
+function shareText(){
+  var url = 'https://harukit.kr/tools/chess/';
+  if(winner === 0) return '하루킷 체스 대전 — ' + drawReason + ' 무승부 (' + moveHistory.length + '수 · ⏱ ' + fmtTime(elapsed) + ')\n' + url;
+  if(mode === 'ai'){
+    var win = winner === humanSide;
+    return '하루킷 체스 대전 — AI(' + lvlName(level) + ') 상대로 ' + moveHistory.length + '수 만에 ' + (win ? '승리' : '패배') + ' (' + drawReason + ')! ⏱ ' + fmtTime(elapsed) + (win && rec.streak > 1 ? ' · ' + rec.streak + '연승 중' : '') + '\n' + url;
+  }
+  return '하루킷 체스 대전 — 친구와 1:1, ' + (winner === W ? '백' : '흑') + ' 승리 (' + drawReason + ', ' + moveHistory.length + '수 · ⏱ ' + fmtTime(elapsed) + ')\n' + url;
+}
+var toastTimer = null;
+function toast(msg){
+  var t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2300);
+}
+function copyText(text){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    return navigator.clipboard.writeText(text).then(function(){ return true; }, function(){ return legacyCopy(text); });
+  }
+  return Promise.resolve(legacyCopy(text));
+}
+function legacyCopy(text){
+  try{
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    var ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  }catch(e){ return false; }
+}
+
+/* ── 이벤트 ── */
+function bindSeg(selector, attr, cb){
+  document.querySelectorAll(selector + ' button').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll(selector + ' button').forEach(function(b){ b.classList.remove('on'); });
+      btn.classList.add('on');
+      cb(btn.getAttribute(attr));
+    });
+  });
+}
+function syncModeUI(){
+  $('diffField').style.display = mode === 'ai' ? '' : 'none';
+  $('sideField').style.display = mode === 'ai' ? '' : 'none';
+}
+function bind(){
+  bindSeg('[aria-label="대전 모드"]', 'data-mode', function(v){ mode = v; syncModeUI(); newGame(); });
+  bindSeg('[aria-label="AI 난이도"]', 'data-level', function(v){ level = v; if(!gameOver) render(); });
+  bindSeg('[aria-label="내 기물"]', 'data-side', function(v){ humanSide = parseInt(v, 10); newGame(); });
+  $('newBtn').addEventListener('click', function(){ newGame(); toast('새 판을 시작했어요.'); });
+  $('retryBtn').addEventListener('click', function(){ newGame(); });
+  $('undoBtn').addEventListener('click', undo);
+  $('closeResBtn').addEventListener('click', closeResult);
+  $('promoCancel').addEventListener('click', cancelPromo);
+  $('flipBtn').addEventListener('click', function(){ flipped = !flipped; render(); });
+  $('shareBtn').addEventListener('click', function(){
+    copyText(shareText()).then(function(ok){ toast(ok ? '결과를 복사했어요. 어디든 붙여 넣어 공유하세요!' : '복사가 안 됐어요. 화면의 결과를 공유해 주세요.'); });
+  });
+  $('themeBtn').addEventListener('click', function(){
+    var cur = document.documentElement.getAttribute('data-theme');
+    var next = cur === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try{ localStorage.setItem('harukit:theme', next); }catch(e){}
+    this.setAttribute('aria-label', next === 'dark' ? '라이트 모드로 보기' : '다크 모드로 보기');
+  });
+  document.addEventListener('keydown', function(ev){
+    if(ev.target && /INPUT|TEXTAREA|SELECT/.test(ev.target.tagName)) return;
+    if(ev.key === 'u' || ev.key === 'U') undo();
+    if(ev.key === 'n' || ev.key === 'N') newGame();
+    if(ev.key === 'f' || ev.key === 'F'){ flipped = !flipped; render(); }
+    if(ev.key === 'Escape'){ if(pendingPromo) cancelPromo(); else if(resultOpen) closeResult(); }
+  });
+}
+
+/* ── 시작 ── */
+buildBoard();
+bind();
+loadRec();
+setFEN(START_FEN);
+positionKeys = [posKey()];
+render();
+
+/* ── 테스트/디버그용 핸들 ── */
+function perft(depth){
+  if(depth === 0) return 1;
+  var us = turn, ps = genPseudo(us), n = 0, i, m;
+  for(i = 0; i < ps.length; i++){
+    m = ps[i];
+    makeMove(m);
+    if(!attacked(kingPos[sideIdx(us)], -us)) n += perft(depth - 1);
+    unmakeMove();
+  }
+  return n;
+}
+function uciOf(m){
+  return sqName(m.from) + sqName(m.to) + (m.promo ? 'qrbn'[QUEEN - m.promo] : '');
+}
+function applyUCI(uci){
+  var from = nameToSq(uci.slice(0, 2)), to = nameToSq(uci.slice(2, 4));
+  var promoCh = uci.length > 4 ? uci[4].toLowerCase() : null;
+  var promoT = promoCh ? ({ q: QUEEN, r: ROOK, b: BISHOP, n: KNIGHT })[promoCh] : 0;
+  var legal = legalMovesFor(turn), i, m;
+  for(i = 0; i < legal.length; i++){
+    m = legal[i];
+    if(m.from === from && m.to === to && (!promoT || m.promo === promoT)){ doMove(m); return true; }
+  }
+  return false;
+}
+window.HARUKIT_CHESS = {
+  state: function(){ return { fen: getFEN(), turn: turn, castling: castling, ep: ep, gameOver: gameOver, winner: winner, mode: mode, level: level, humanSide: humanSide, busy: busy, moves: moveHistory.map(function(h){ return h.san; }), rec: JSON.parse(JSON.stringify(rec)), flipped: flipped }; },
+  setFEN: function(fen){ setFEN(fen); undoStack.length = 0; },
+  getFEN: getFEN, perft: perft, legalMovesFor: legalMovesFor, attacked: attacked,
+  applyUCI: applyUCI, aiChooseMove: aiChooseMove, newGame: newGame, undo: undo,
+  loadFENNewGame: function(fen){
+    setFEN(fen);
+    gameOver = false; winner = 0; snapshots = []; moveHistory = []; positionKeys = [posKey()]; lastMove = null; selected = null; selMoves = [];
+    undoStack.length = 0; render();
+  },
+  evalWhite: evalWhite, sqName: sqName
+};
+})();
+</script>
 </body>
 </html>

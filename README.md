@@ -1,6 +1,6 @@
 # 하루킷 harukit — 하루의 잔머리를 도구로 만듭니다
 
-돈·일정·일상·게임까지 24가지 도구(공개 도구 20종 + 오픈 준비 중인 게임 4종)와 아이디어 Lab을 갖춘 무료 정적 웹사이트입니다.
+돈·일정·일상·게임까지 24가지 도구(생활 도구 20종 + LIVE 웹게임 4종: 오목·장기·체스·레이싱)와 아이디어 Lab을 갖춘 무료 정적 웹사이트입니다.
 프레임워크도, 외부 CDN·스크립트도 없이 순수 HTML/CSS/JS로 동작하며, 입력값은 서버로 보내지 않고 브라우저의 `localStorage`에만 저장됩니다.
 
 - 운영 도메인: https://harukit.kr
@@ -22,7 +22,11 @@
     ├── subscription-radar/   LIVE 도구 (index.html + app.css + app.js)
     ├── life-receipt/         LIVE 도구 (index.html + app.css + app.js)
     ├── contract-shield/      LIVE 도구 (index.html + app.css + app.js)
-    └── <10개 slug>/index.html 가이드 랜딩
+    ├── omok/                 LIVE 웹게임 — 오목 대전 (단일 index.html)
+    ├── janggi/               LIVE 웹게임 — 장기 대전 (단일 index.html)
+    ├── chess/                LIVE 웹게임 — 체스 대전 (단일 index.html)
+    ├── racing/               LIVE 웹게임 — 네온 선셋 드리프트 레이싱 (단일 index.html)
+    └── <17개 slug>/index.html 가이드 랜딩
 ```
 
 ## 배포
