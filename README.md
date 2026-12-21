@@ -1,7 +1,7 @@
 # 하루킷 harukit — 하루의 잔머리를 도구로 만듭니다
 
 돈·일정·일상·게임까지 24가지 도구(LIVE 도구 18종 + LIVE 웹게임 4종: 오목·장기·체스·레이싱 + 피클 전용 안내 2종)와 아이디어 Lab을 갖춘 무료 정적 웹사이트입니다.
-프레임워크도, 외부 CDN·스크립트도 없이 순수 HTML/CSS/JS로 동작하며, 입력값은 서버로 보내지 않고 브라우저의 `localStorage`에만 저장됩니다.
+프레임워크도, 외부 CDN·스크립트도 없이 순수 HTML/CSS/JS로 동작하며, 입력값은 기본적으로 서버로 보내지 않고 브라우저의 `localStorage`에만 저장됩니다. 도구 화면 우하단 `☁️ 비서 연동`에서 8자 연동 코드를 넣으면 Supabase(서울 리전 `harukit`) 실시간 동기화가 켜져서 폰·PC·피클 비서와 같은 데이터를 주고받습니다(연동 전에는 로컬 전용).
 
 - 운영 도메인: https://harukit.kr
 - 문의: hello@harukit.kr
@@ -15,6 +15,7 @@
 ├── assets/
 │   ├── css/  base.css · home.css · landing.css
 │   ├── js/   base.js (테마 · 피클 프롬프트 모달 · 복사)
+│   │         harukit-config.js (Supabase 공개 URL·publishable 키) · harukit-sync.js (실시간 동기화 SDK)
 │   ├── fonts/ Inter-Variable.ttf · NotoSansKR-Variable.ttf
 │   ├── img/  og-cover.png (1200×630)
 │   └── favicon.svg
