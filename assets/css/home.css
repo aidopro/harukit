@@ -418,6 +418,22 @@
   transition: border-color .15s, background .15s;
 }
 .tc__pk:hover { border-color: var(--card-ink); background: color-mix(in srgb, var(--card-ink) 8%, transparent); }
+.tc__mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 9px 12px;
+  border-radius: 999px;
+  border: 1.5px solid color-mix(in srgb, var(--card-accent) 60%, transparent);
+  background: color-mix(in srgb, var(--card-accent) 14%, transparent);
+  color: var(--card-ink);
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: background .15s, border-color .15s, color .15s;
+}
+.tc__mini:hover { background: var(--card-accent); border-color: var(--card-accent); color: var(--card-bg); }
 
 /* ── Card tones ────────────────────────────────────────── */
 .card--sub {

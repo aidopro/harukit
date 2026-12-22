@@ -88,6 +88,9 @@ html[data-theme="dark"] .i-moon{display:none}
 .hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:.28em;background:var(--lime);z-index:-1;border-radius:3px;opacity:.85}
 html[data-theme="dark"] .hero h1 em::after{opacity:.35}
 .hero p{margin:12px 0 0;max-width:560px;color:var(--ink-2);font-size:15px;line-height:1.7;word-break:keep-all}
+.hero-cta{margin-top:16px}
+.app-cta{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 22px;border-radius:999px;background:linear-gradient(135deg,#ff8a72,#ff6a55);color:#fff;font-size:14.5px;font-weight:800;letter-spacing:-.01em;text-decoration:none;box-shadow:0 8px 22px rgba(255,106,85,.32);white-space:nowrap;transition:transform .12s ease,filter .12s ease}
+.app-cta:hover{filter:brightness(1.05);transform:translateY(-1px)}
 .datecard{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 12px;box-shadow:var(--shadow);flex:none}
 .date-arrow{width:38px;height:38px;border-radius:50%;border:1px solid var(--line-2);background:var(--card-2);font-size:18px;line-height:1;display:inline-flex;align-items:center;justify-content:center;flex:none}
 .date-arrow:hover{border-color:var(--accent);color:var(--accent)}
@@ -240,6 +243,11 @@ html[data-theme="dark"] .copy-btn{color:#062015}
 .ad-slot .ad-tag{font-size:9px;font-weight:800;letter-spacing:.14em;padding:2px 6px;border:1px solid var(--line-2);border-radius:4px;flex:none}
 footer{padding:22px 0 34px;text-align:center;font-size:12px;color:var(--ink-3)}
 footer b{font-family:var(--mono);letter-spacing:.12em;color:var(--ink-2)}
+footer .foot-cta-wrap{margin-bottom:14px}
+footer .foot-cta{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 18px;border-radius:999px;border:1.5px solid #ff6a55;background:var(--card);color:#e64e3b;font-size:13px;font-weight:800;text-decoration:none;white-space:nowrap}
+footer .foot-cta:hover{background:#ff6a55;color:#fff}
+html[data-theme="dark"] footer .foot-cta{color:#ff8573}
+html[data-theme="dark"] footer .foot-cta:hover{color:#fff}
 
 /* dialog */
 dialog.pk-dialog{width:min(560px,calc(100vw - 28px));border:1px solid var(--line-2);border-radius:22px;background:var(--card);color:var(--ink);padding:0;box-shadow:0 30px 80px rgba(0,0,0,.45)}
@@ -311,6 +319,7 @@ dialog.pk-dialog::backdrop{background:rgba(8,22,16,.55);-webkit-backdrop-filter:
       <div class="kicker">HEALTH PRO · DAILY ALL-IN-ONE</div>
       <h1><em>헬스</em> 프로</h1>
       <p>오늘의 식단(칼로리·단백질), 운동 루틴, 체중 추이, 물 8잔까지 한 화면에서. 날짜별로 적으면 하루의 건강 흐름이 그대로 보입니다.</p>
+      <div class="hero-cta"><a class="app-cta" href="https://pickle.com/s/3ASvM36dfWa5jXblcK0YuQ" target="_blank" rel="noopener noreferrer">피클 미니앱에서 바로 열기 ↗</a></div>
     </div>
     <div class="datecard" aria-label="날짜 선택">
       <button class="date-arrow" id="datePrev" type="button" aria-label="이전 날">‹</button>
@@ -500,7 +509,10 @@ dialog.pk-dialog::backdrop{background:rgba(8,22,16,.55);-webkit-backdrop-filter:
   </div>
 </div>
 
-<footer><b>HARUKIT</b> · 헬스 프로 · 기록은 의학적 진단이 아니며 내 브라우저에만 저장됩니다</footer>
+<footer>
+  <div class="foot-cta-wrap"><a class="foot-cta" href="https://pickle.com/s/3ASvM36dfWa5jXblcK0YuQ" target="_blank" rel="noopener noreferrer">피클 미니앱에서 바로 열기 ↗</a></div>
+  <div><b>HARUKIT</b> · 헬스 프로 · 기록은 의학적 진단이 아니며 내 브라우저에만 저장됩니다</div>
+</footer>
 
 <dialog class="pk-dialog" id="pickleDialog" aria-labelledby="pkTitle">
   <div class="pk-head">

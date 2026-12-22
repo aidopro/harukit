@@ -88,6 +88,9 @@ html[data-theme="dark"] .i-moon{display:none}
 .hero-flags span:nth-child(3){color:var(--green)}
 .hero-flags span:nth-child(4){color:var(--yellow)}
 .hero-flags span:nth-child(5){color:var(--purple)}
+.hero-cta{margin-top:16px}
+.app-cta{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 22px;border-radius:999px;background:linear-gradient(135deg,#ff8a72,var(--coral));color:#fff;font-size:14.5px;font-weight:800;letter-spacing:-.01em;text-decoration:none;box-shadow:0 8px 22px rgba(255,106,85,.32);white-space:nowrap;transition:transform .12s ease,filter .12s ease}
+.app-cta:hover{filter:brightness(1.05);transform:translateY(-1px)}
 
 /* streak card */
 .streak-card{flex:none;width:292px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px 18px;box-shadow:var(--shadow)}
@@ -272,6 +275,10 @@ html[data-theme="dark"] .badge.review{color:var(--yellow)}
 .ad-slot .ad-tag{font-size:9px;font-weight:800;letter-spacing:.14em;padding:2px 6px;border:1px solid var(--line-2);border-radius:4px;flex:none}
 footer{padding:22px 0 34px;text-align:center;font-size:12px;color:var(--ink-3)}
 footer b{font-family:var(--mono);letter-spacing:.12em;color:var(--ink-2)}
+footer .foot-cta-wrap{margin-bottom:14px}
+footer .foot-cta{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 18px;border-radius:999px;border:1.5px solid var(--coral);background:var(--card);color:var(--coral-2);font-size:13px;font-weight:800;text-decoration:none;white-space:nowrap}
+footer .foot-cta:hover{background:var(--coral);color:#fff}
+html[data-theme="dark"] footer .foot-cta{color:var(--coral)}
 
 /* toast */
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);z-index:99;max-width:calc(100vw - 28px);padding:10px 16px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:12.5px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -346,6 +353,7 @@ html[data-theme="dark"] .pk-actions a{color:var(--coral)}
       <h1>피클 전화어학당</h1>
       <p>영어·일본어·중국어·스페인어·프랑스어 실전 회화 26문장. 카드를 뒤집어 뜻과 표현을 익히고, 실제 발음을 듣고, 퀴즈로 오늘 배운 걸 확인하세요.</p>
       <div class="hero-flags" aria-hidden="true"><span>EN English</span><span>JA 日本語</span><span>ZH 中文</span><span>ES Español</span><span>FR Français</span></div>
+      <div class="hero-cta"><a class="app-cta" href="https://pickle.com/s/pPKnln7apOJbB0PQX_WlYA" target="_blank" rel="noopener noreferrer">피클 미니앱에서 바로 열기 ↗</a></div>
     </div>
     <aside class="streak-card" aria-label="오늘의 학습 현황">
       <div class="streak-top">
@@ -474,7 +482,10 @@ html[data-theme="dark"] .pk-actions a{color:var(--coral)}
   </div>
 </div>
 
-<footer><b>HARUKIT</b> · 피클 전화어학당 · 학습 기록은 내 브라우저에만 저장됩니다</footer>
+<footer>
+  <div class="foot-cta-wrap"><a class="foot-cta" href="https://pickle.com/s/pPKnln7apOJbB0PQX_WlYA" target="_blank" rel="noopener noreferrer">피클 미니앱에서 바로 열기 ↗</a></div>
+  <div><b>HARUKIT</b> · 피클 전화어학당 · 학습 기록은 내 브라우저에만 저장됩니다</div>
+</footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
