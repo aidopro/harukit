@@ -856,13 +856,32 @@
           showMsg('이어서 대전 중이에요.');
           return;
         }
-        var canJoin = S.gameType === 'racing' ? players.length < 6
-          : (room.status === 'waiting' && players.length < 2);
+        /* XBDERX fix — 호스트가 2번 플레이어 입장 전에 첫 수를 둬 status가 'waiting' → 'playing'이 되어도
+         * 2번 좌석(seat 2)이 비어 있고 같은 세션·같은 닉네임만 아니면 후수로 정상 착석시킨다.
+         * 관전자는 종료/취소된 방이거나 2명이 다 찬 방일 때만. */
+        var openForJoin = room.status === 'waiting' || room.status === 'playing';
+        var seat2Taken = false, sameHandle = false;
+        var myKey = String(h || '').trim().toLowerCase();
+        for (var pj = 0; pj < players.length; pj++) {
+          if (String(players[pj] && players[pj].seat) === '2') seat2Taken = true;
+          if (myKey && String((players[pj] && players[pj].handle) || '').trim().toLowerCase() === myKey) sameHandle = true;
+        }
+        var canJoin = S.gameType === 'racing'
+          ? (room.status !== 'finished' && players.length < 6)
+          : (openForJoin && !seat2Taken && players.length < 2 && !sameHandle);
         if (canJoin) {
           var seatNum = S.gameType === 'racing' ? nextSeat(players) : 2;
           var newPlayer = { seat: seatNum, handle: h, is_pickle_ai: false, joined_at: new Date().toISOString(), client_id: cid };
           var patch = { players: players.concat([newPlayer]), status: 'playing' };
-          if (S.gameType !== 'racing') { patch.turn = '1'; patch.winner = null; }
+          if (S.gameType !== 'racing') {
+            if (room.status === 'playing') {
+              /* 호스트가 이미 첫 수를 둔 진행 중 방 — 차례(예: '2' = 후수)와 보드 상태를 그대로 이어받는다. */
+              var bturn = room.board_state && typeof room.board_state === 'object' ? room.board_state.turn : null;
+              patch.turn = String(room.turn != null ? room.turn : (bturn != null ? bturn : '1'));
+            } else {
+              patch.turn = '1'; patch.winner = null;
+            }
+          }
           var path = '/rest/v1/game_rooms?room_code=eq.' + enc(code) + '&updated_at=eq.' + enc(room.updated_at);
           return LIVE.rest('PATCH', path, patch, 'return=representation').then(function (res) {
             var saved = res && res[0];
