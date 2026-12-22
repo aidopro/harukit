@@ -364,4 +364,13 @@ pre.code code { color: inherit; font-size: inherit; word-break: normal; white-sp
   .lrow__go { display: none; }
   .guide { margin-top: 12px; }
   .chwrap { margin-top: 12px; }
+  table.lb { min-width: 0; font-size: 11.5px; }
+  .lb th { font-size: 9px; padding: 5px 3px; letter-spacing: .04em; }
+  .lb td { padding: 8px 3px; }
+  .lb-rank { width: 22px; }
+  .lb-name { min-width: 0; }
+  .lb-av { margin-right: 4px; padding: 2px 3px; font-size: 8px; }
+  .lb-gtags { display: none; }
+  .lb-elo b { font-size: 12px; }
+  .lbwrap { margin: 0 -4px; padding: 0 4px; }
 }
