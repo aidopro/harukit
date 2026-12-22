@@ -966,7 +966,7 @@ function renderStatus(){
       }
     } else {
       txt.textContent = turn === CHU ? '초 차례' : '한 차례';
-      sub.textContent = oo.isSpectator() ? '관전 중' : (oo.isMyTurn() ? '내 차례 · 실시간 대전' : '상대 차례 · 실시간 대전');
+      sub.textContent = oo.isSpectator() ? ((oo.mySeatIsAi && oo.mySeatIsAi()) ? 'AI 대결 중 · 관전' : '관전 중') : (oo.isMyTurn() ? '내 차례 · 실시간 대전' : '상대 차례 · 실시간 대전');
       if(checkedSide === turn && !gameOver) sub.textContent = '장군! ' + sub.textContent;
     }
     renderHint();
@@ -993,7 +993,11 @@ function renderHint(){
   if(gameOver){ h.textContent = ''; return; }
   if(onlineOn()){
     var oo = onlineApi();
-    if(oo.isSpectator()){ h.textContent = '관전 중인 방이에요 — 플레이어가 두는 수가 실시간으로 보여요.'; return; }
+    if(oo.isSpectator()){
+      if(oo.mySeatIsAi && oo.mySeatIsAi()) h.textContent = (oo.isRelayMode && oo.isRelayMode()) ? '중계 대리 착수 모드 ON — 현재 차례 쪽 장기알을 눌러 대신 행마하세요.' : 'AI 대결 중이에요 — 수는 AI가 둬요. 대신 두려면 아래 [🖐 중계 대리 착수 모드]를 켜 주세요.';
+      else h.textContent = '관전 중인 방이에요 — 플레이어가 두는 수가 실시간으로 보여요.';
+      return;
+    }
     if(!oo.isMyTurn()){ h.textContent = checkedSide === turn ? '장군! 상대가 멍군을 찾는 중…' : '상대 차례예요 — 상대가 두면 바로 반영돼요.'; return; }
     if(checkedSide === turn){
       h.innerHTML = '<b>장군!</b> 궁이 공격받고 있어요 — 멍군(장군을 푸는 수)을 찾아야 해요.';
@@ -1059,7 +1063,10 @@ function takeSnapshot(){
 
 /* ── 클릭 처리 ── */
 function onSqClick(sq){
-  if(pendingInteract()) return;
+  if(pendingInteract()){
+    if(onlineOn() && onlineApi().mySeatIsAi && onlineApi().mySeatIsAi() && !(onlineApi().isRelayMode && onlineApi().isRelayMode())) $('hint').textContent = 'AI 대결 중이에요 — 수는 AI가 둬요. 대신 두려면 아래 [🖐 중계 대리 착수 모드]를 켜 주세요.';
+    return;
+  }
   var p = board[sq];
   if(selected === null){
     if(p !== 0 && (p > 0 ? CHU : HAN) === turn) select(sq);

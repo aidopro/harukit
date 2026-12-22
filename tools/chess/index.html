@@ -916,7 +916,9 @@ function playerLabel(side){
     var pl = null;
     for(var i = 0; i < pls.length; i++) if(String(pls[i].seat) === seat) pl = pls[i];
     var nm = pl && pl.handle ? pl.handle : (side === W ? '백' : '흑');
-    return (side === W ? '백' : '흑') + ' · ' + nm + (oo.mySeat() === seat ? ' (나)' : '');
+    var mine = oo.mySeat() === seat;
+    var mineAi = mine && !!(pl && (pl.is_pickle_ai === true || pl.is_pickle_ai === 'true'));
+    return (side === W ? '백' : '흑') + ' · ' + nm + (mine ? (mineAi ? ' (내 AI)' : ' (나)') : '');
   }
   if(mode === 'ai'){
     if(side === humanSide) return (side === W ? '백' : '흑') + ' · 나';
@@ -974,7 +976,7 @@ function renderPanels(){
       else sub = turn === humanSide ? '내 차례' : 'AI 차례';
     } else if(onlineOn()){
       var oo = onlineApi();
-      sub = oo.isSpectator() ? '관전 중' : (oo.isMyTurn() ? '내 차례 · 실시간' : '상대 차례 · 실시간');
+      sub = oo.isSpectator() ? ((oo.mySeatIsAi && oo.mySeatIsAi()) ? 'AI 대결 중 · 관전' : '관전 중') : (oo.isMyTurn() ? '내 차례 · 실시간' : '상대 차례 · 실시간');
     } else sub = turn === W ? '백 플레이어' : '흑 플레이어';
     if(inCheck(turn)) sub = '체크! ' + sub;
     chip.textContent = sideName + ' 차례 · ' + sub;
@@ -992,7 +994,11 @@ function renderHint(){
   if(pendingPromo){ h.textContent = '승격할 기물을 골라 주세요.'; return; }
   if(onlineOn()){
     var oo = onlineApi();
-    if(oo.isSpectator()){ h.textContent = '관전 중인 방이에요 — 플레이어가 두는 수가 실시간으로 보여요.'; return; }
+    if(oo.isSpectator()){
+      if(oo.mySeatIsAi && oo.mySeatIsAi()) h.textContent = (oo.isRelayMode && oo.isRelayMode()) ? '중계 대리 착수 모드 ON — 현재 차례 쪽 기물을 눌러 대신 이동하세요.' : 'AI 대결 중이에요 — 수는 AI가 둬요. 대신 두려면 아래 [🖐 중계 대리 착수 모드]를 켜 주세요.';
+      else h.textContent = '관전 중인 방이에요 — 플레이어가 두는 수가 실시간으로 보여요.';
+      return;
+    }
     if(!oo.isMyTurn()){ h.textContent = '상대 차례예요 — 상대가 두면 바로 반영돼요.'; return; }
     if(inCheck(turn)){ h.textContent = '체크! 왕을 지켜야 해요 — 빨갛게 표시된 왕을 피할 수를 두세요.'; return; }
     h.textContent = selected === null ? '내 차례예요 — 기물을 누르고, 불이 켜진 칸을 누르면 이동해요.' : '불이 켜진 칸으로 이동하세요.';
@@ -1049,7 +1055,7 @@ function onSquareClick(sq){
   if(onlineOn() && !onlineApi().isMyTurn()){
     if(!(onlineApi().isRelayMode && onlineApi().isRelayMode())){
       var hh = $('hint');
-      if(hh) hh.textContent = onlineApi().isSpectator() ? '관전 중인 방이에요.' : '지금은 상대 차례예요 — 상대가 두면 바로 반영돼요.';
+      if(hh) hh.textContent = (onlineApi().mySeatIsAi && onlineApi().mySeatIsAi()) ? 'AI 대결 중이에요 — 수는 AI가 둬요. 대신 두려면 아래 [🖐 중계 대리 착수 모드]를 켜 주세요.' : (onlineApi().isSpectator() ? '관전 중인 방이에요.' : '지금은 상대 차례예요 — 상대가 두면 바로 반영돼요.');
       return;
     }
   }

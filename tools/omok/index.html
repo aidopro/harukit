@@ -660,7 +660,7 @@ function renderStatus(){
       else { txt.textContent = (winner === BLACK ? '흑' : '백') + ' 승리'; sub.textContent = oo.isSpectator() ? '관전 · 대국 종료' : (winner === myC ? '내 승리!' : '상대 승리'); }
     } else {
       txt.textContent = (turn === BLACK ? '흑' : '백') + ' 차례';
-      sub.textContent = oo.isSpectator() ? '관전 중' : (oo.isMyTurn() ? '내 차례 · 실시간 대전' : '상대 차례 · 실시간 대전');
+      sub.textContent = oo.isSpectator() ? ((oo.mySeatIsAi && oo.mySeatIsAi()) ? 'AI 대결 중 · 관전' : '관전 중') : (oo.isMyTurn() ? '내 차례 · 실시간 대전' : '상대 차례 · 실시간 대전');
     }
     return;
   }
@@ -713,7 +713,9 @@ function onCellClick(i){
   if(gameOver || busy) return;
   if(onlineOn() && !onlineApi().isMyTurn()){
     if(!(onlineApi().isRelayMode && onlineApi().isRelayMode())){
-      setHint(onlineApi().isSpectator() ? '관전 중인 방이에요.' : '지금은 상대 차례예요 — 상대가 두면 바로 반영돼요.');
+      var oo0 = onlineApi();
+      if(oo0.mySeatIsAi && oo0.mySeatIsAi()) setHint('AI 대결 중이에요 — 수는 AI가 둬요. 대신 두려면 아래 [🖐 중계 대리 착수 모드]를 켜 주세요.');
+      else setHint(oo0.isSpectator() ? '관전 중인 방이에요.' : '지금은 상대 차례예요 — 상대가 두면 바로 반영돼요.');
       return;
     }
   }
@@ -1037,8 +1039,10 @@ window.HARUKIT_ONLINE_ADAPTER = {
   onRoom: function(room){
     if(mode !== 'online') return;
     if(!gameOver && room && room.status === 'playing'){
-      if(onlineApi().isMyTurn()) setHint(renjuOn && turn === BLACK ? '흑은 렌주 금수(3·3, 4·4, 장목)를 피해 두세요.' : '내 차례예요 — 돌을 놓아 주세요.');
-      else if(!onlineApi().isSpectator()) setHint('상대가 수를 두는 중…');
+      var oo2 = onlineApi();
+      if(oo2.isMyTurn()) setHint(renjuOn && turn === BLACK ? '흑은 렌주 금수(3·3, 4·4, 장목)를 피해 두세요.' : '내 차례예요 — 돌을 놓아 주세요.');
+      else if(oo2.mySeatIsAi && oo2.mySeatIsAi()) setHint((oo2.isRelayMode && oo2.isRelayMode()) ? '중계 대리 착수 모드 ON — 보드에서 현재 차례 수를 클릭해 대신 둘 수 있어요.' : 'AI 대결 중이에요 — 수는 AI가 둬요. 대신 두려면 아래 [🖐 중계 대리 착수 모드]를 켜 주세요.');
+      else if(!oo2.isSpectator()) setHint('상대가 수를 두는 중…');
     }
     render();
   },

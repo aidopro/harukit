@@ -191,7 +191,8 @@
     '.hko-rk{width:22px;text-align:center;font-weight:800;font-family:var(--mono);flex:none}' +
     '.hko-name{flex:1;min-width:0;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:flex;align-items:center;gap:5px}' +
     '.hko-name>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
-    '.hko-ai,.hko-tag{font-style:normal;font-family:var(--mono);font-size:9.5px;font-weight:800;letter-spacing:.06em;padding:2px 5px;border-radius:5px;background:var(--accent,var(--cyan));color:var(--accent-ink,#111);flex:none}' +
+    '.hko-ai,.hko-tag{font-style:normal;font-family:var(--mono);font-size:9.5px;font-weight:800;letter-spacing:.06em;padding:2px 5px;border-radius:5px;background:var(--accent,var(--cyan));color:var(--accent-ink,#111);flex:none;white-space:nowrap}' +
+    '.hko-ai--mine{box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.28)}' +
     '.hko-stat{display:flex;align-items:center;gap:5px;font-family:var(--mono);font-size:11px;color:var(--ink3,var(--muted));white-space:nowrap}' +
     '.hko-stat b{color:var(--ink);font-weight:800}' +
     '.hko-stat i{font-style:normal;color:var(--accent,var(--cyan));font-weight:800}' +
@@ -255,8 +256,8 @@
     '.hko-relayRow{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}' +
     '.hko-relayRow textarea.hko-input{flex:1 1 140px;min-width:0;resize:vertical;font-size:12px;line-height:1.45}' +
     '.hko-relayRow .hko-btn{padding:6px 10px;font-size:11.5px}' +
-    '@media (max-width:960px){aside.side .hko-panel{grid-column:1 / -1}}' +
-    '@media (max-width:640px){.hko-code{font-size:17px}}';
+    '@media (max-width:960px){aside.side>*{min-width:0}aside.side .hko-panel{grid-column:1 / -1}}' +
+    '@media (max-width:640px){aside.side{grid-template-columns:minmax(0,1fr)!important}.hko-code{font-size:17px}.hko-panel{padding-bottom:56px}.hko-chatList{padding-bottom:40px}#harukit-sync-widget.hks{right:10px;bottom:10px}#harukit-sync-widget .hks__pill{padding:7px 11px;font-size:12px}}';
 
   function injectCSS() {
     if (!doc || $('harukit-online-style')) return;
@@ -320,10 +321,24 @@
     for (var i = 0; i < ps.length; i++) if (String(ps[i] && ps[i].seat) === String(seat)) return ps[i];
     return null;
   }
+  function isAiPlayer(p) {
+    return !!(p && (p.is_pickle_ai === true || p.is_pickle_ai === 'true'));
+  }
+  function mySeatPlayer() {
+    return (S.room && S.mySeat) ? seatPlayer(S.room, S.mySeat) : null;
+  }
+  /* 이 브라우저 좌석이 AI 비서 좌석이면 사람은 플레이어가 아니라 관전자(소유자)다 */
+  function mySeatIsAi() {
+    return isAiPlayer(mySeatPlayer());
+  }
+  /* [나]/[AI] 두 배지를 겹쳐 붙이지 않는다 — AI 좌석은 '내 AI' 또는 'AI' 하나만 */
+  function roleBadgesHtml(isAi, isMe) {
+    if (isAi) return isMe ? ' <em class="hko-ai hko-ai--mine">내 AI</em>' : ' <em class="hko-ai">AI</em>';
+    return isMe ? ' <em class="hko-tag">나</em>' : '';
+  }
   function playerFactionOf(p) {
     if (!p) return 'other';
-    var ai = !!(p.is_pickle_ai === true || p.is_pickle_ai === 'true');
-    return normalizeFaction(p.faction, ai ? 'pickle' : 'other') || 'other';
+    return normalizeFaction(p.faction, isAiPlayer(p) ? 'pickle' : 'other') || 'other';
   }
 
   function panelHTML() {
@@ -552,7 +567,7 @@
       }
       html += '<li class="hko-rrow' + (isMe ? ' is-me' : '') + '" data-handle="' + esc(r.player_handle) + '">' +
         '<span class="hko-rk">' + medal + '</span>' +
-        '<span class="hko-name"><span>' + esc(r.player_handle) + '</span>' + (r.is_pickle_ai ? '<em class="hko-ai">AI</em>' : '') + (isMe ? '<em class="hko-tag">나</em>' : '') + '</span>' +
+        '<span class="hko-name"><span>' + esc(r.player_handle) + '</span>' + roleBadgesHtml(!!r.is_pickle_ai, isMe) + '</span>' +
         stat + '</li>';
     });
     ol.innerHTML = html;
@@ -959,6 +974,7 @@
 
   function isMyTurn() {
     if (!S.inRoom || S.spectator || !S.room) return false;
+    if (mySeatIsAi()) return false;
     if (S.room.status !== 'playing') return false;
     if (String(S.room.turn) !== String(S.mySeat)) return false;
     if (S.adapter && typeof S.adapter.seatOfTurn === 'function') {
@@ -984,6 +1000,12 @@
     if (S.gameType === 'racing') {
       var n = Array.isArray(room.players) ? room.players.length : 0;
       return '기록 대전 중 · ' + n + '명';
+    }
+    if (mySeatIsAi()) {
+      var ts = (String(room.turn) === '1' || String(room.turn) === '2') ? String(room.turn) : null;
+      var tp = ts ? seatPlayer(room, ts) : null;
+      var who = tp && tp.handle ? ' · ' + tp.handle + ' 차례' : (ts ? ' · ' + seatLabel(ts) + ' 차례' : '');
+      return 'AI 대결 중' + who;
     }
     if (S.spectator) return '관전 중';
     return isMyTurn() ? '대전 중 · 내 차례' : '대전 중 · 상대 차례';
@@ -1016,7 +1038,7 @@
         var isMe = !!(S.mySeat && String(S.mySeat) === String(x.seat));
         html += '<li class="hko-plrow' + (isMe ? ' is-me' : '') + '">' +
           '<span class="seat">' + (idx === 0 ? '👑' : String(idx + 1)) + '</span>' +
-          '<span class="nm">' + esc(nm) + (isMe ? ' <em class="hko-tag">나</em>' : '') + (x.player && x.player.is_pickle_ai ? ' <em class="hko-ai">AI</em>' : '') + '</span>' +
+          '<span class="nm">' + esc(nm) + roleBadgesHtml(isAiPlayer(x.player), isMe) + '</span>' +
           '<span class="tm">⏱ ' + fmtRace(x.entry.best_time_ms) + (x.entry.best_lap_ms ? ' · LAP ' + fmtRace(x.entry.best_lap_ms) : '') + '</span></li>';
       });
       players.forEach(function (p) {
@@ -1024,7 +1046,7 @@
         var isMe2 = !!(S.mySeat && String(S.mySeat) === String(p.seat));
         html += '<li class="hko-plrow' + (isMe2 ? ' is-me' : '') + '">' +
           '<span class="seat">' + esc(seatLabel(p.seat)) + '</span>' +
-          '<span class="nm">' + esc(p.handle || '플레이어') + (isMe2 ? ' <em class="hko-tag">나</em>' : '') + (p.is_pickle_ai ? ' <em class="hko-ai">AI</em>' : '') + '</span>' +
+          '<span class="nm">' + esc(p.handle || '플레이어') + roleBadgesHtml(isAiPlayer(p), isMe2) + '</span>' +
           '<span class="tm">기록 없음</span></li>';
       });
       ol.innerHTML = html || '<li class="hko-empty">아직 입장한 플레이어가 없어요.</li>';
@@ -1040,7 +1062,7 @@
       else if (S.room.status === 'finished' && S.room.winner && S.room.winner !== 'draw' && S.room.winner === p.handle) stateTxt = '🏆';
       html += '<li class="hko-plrow' + (isMe ? ' is-me' : '') + '">' +
         '<span class="seat">' + esc(seatLabel(s)) + '</span>' +
-        '<span class="nm">' + esc(p.handle || (seatLabel(s) + ' 플레이어')) + (isMe ? ' <em class="hko-tag">나</em>' : '') + (p.is_pickle_ai ? ' <em class="hko-ai">AI</em>' : '') + '</span>' +
+        '<span class="nm">' + esc(p.handle || (seatLabel(s) + ' 플레이어')) + roleBadgesHtml(isAiPlayer(p), isMe) + '</span>' +
         '<span class="tm">' + stateTxt + '</span></li>';
     });
     ['1', '2'].forEach(function (s) {
@@ -1077,6 +1099,9 @@
         var tn = bst.trackName || (S.adapter && S.adapter.trackName && bst.track ? S.adapter.trackName(bst.track) : '') || '선택 트랙';
         bits.push('트랙: ' + tn);
         bits.push('같은 트랙 최고 완주 기록으로 겨뤄요');
+      } else if (mySeatIsAi()) {
+        bits.push('내 AI: ' + seatLabel(S.mySeat) + (String(S.mySeat) === '1' ? ' (선수)' : ' (후수)'));
+        bits.push('관전/대리 착수 가능 — 대리는 중계 대리 착수 모드에서');
       } else if (S.spectator) {
         bits.push('관전 중 — 플레이어가 두는 수가 실시간으로 보여요');
       } else {
@@ -1086,7 +1111,7 @@
       meta.textContent = bits.join(' · ');
     }
     var lv = $('hkoLeave');
-    if (lv) lv.textContent = S.spectator ? '관전 그만두기' : '나가기';
+    if (lv) lv.textContent = (S.spectator && !mySeatIsAi()) ? '관전 그만두기' : '나가기';
     renderPlayers();
     updateTimerUI();
   }
@@ -1186,7 +1211,9 @@
         if (mine) {
           setBusy(false, '');
           enterRoomUI(room, String(mine.seat), false);
-          showMsg('이어서 대전 중이에요.');
+          showMsg(isAiPlayer(mine)
+            ? '내 AI의 대전이에요 — 기본은 관전 모드이고, 수는 AI가 둬요. 대리 착수는 중계 대리 착수 모드에서 할 수 있어요.'
+            : '이어서 대전 중이에요.');
           return;
         }
         /* XBDERX fix — 호스트가 2번 플레이어 입장 전에 첫 수를 둬 status가 'waiting' → 'playing'이 되어도
@@ -1248,10 +1275,12 @@
     S.inRoom = true;
     S.room = room;
     S.mySeat = seat ? String(seat) : null;
-    S.spectator = !!spectator || !S.mySeat;
+    /* 좌석이 AI 비서면 사람은 소유자·관전자다 — 기본은 관전 모드, 대리 착수는 중계 모드에서만 */
+    S.spectator = !!spectator || !S.mySeat || mySeatIsAi();
     S.timeoutNoticeKey = '';
     S.relayMode = false;
     var rchk = $('hkoRelayMode'); if (rchk) rchk.checked = false;
+    var aiChk0 = $('hkoChatAsAi'); if (aiChk0) aiChk0.checked = false;
     relayMsg(''); chatMsg('');
     var ci0 = $('hkoChatInput'); if (ci0) ci0.value = '';
     var ta0 = $('hkoRelayReply'); if (ta0) ta0.value = '';
@@ -1650,6 +1679,7 @@
       if (saved) {
         S.chat.loaded = true; addChatMessage(saved); renderChat();
         if (inp && textOverride == null) inp.value = '';
+        if (aiChk) aiChk.checked = false; /* AI 대사 체크는 한 번만 — 다음 잡담은 사람 말로 */
         chatMsg('전송됨 ✓' + (isAi ? ' (AI 대사)' : ''));
         return true;
       }
@@ -1874,6 +1904,7 @@
     isInRoom: function () { return !!S.inRoom; },
     isSpectator: function () { return !!S.spectator; },
     mySeat: function () { return S.mySeat; },
+    mySeatIsAi: mySeatIsAi,
     room: function () { return S.room; },
     isMyTurn: isMyTurn,
     isApplying: function () { return !!S.applying; },
