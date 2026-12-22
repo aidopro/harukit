@@ -78,6 +78,7 @@
     omok: { name: '오목', slot: '오목', seat: ['흑', '백'], fmt: "좌표: (r,c) — r=행 0~14(맨 위→맨 아래), c=열 0~14(왼쪽→오른쪽), 빈칸에만 착수. 예: 좌표: (8,7)" },
     janggi: { name: '장기', slot: '장기', seat: ['초', '한'], fmt: "수: c7c5 — UCI 형식 '파일(a~i)+랭크(1~10)'로 출발 칸+도착 칸. 예: 수: c7c5 (a10=맨 위 왼쪽, i1=맨 아래 오른쪽)" },
     chess: { name: '체스', slot: '체스', seat: ['백', '흑'], fmt: "수: e2e4 — UCI 형식 '출발 칸+도착 칸' (파일 a~h + 랭크 1~8). 승격은 다섯 번째 글자 q/r/b/n. 예: 수: g1f3, e7e8q" },
+    othello: { name: '오델로', slot: '오델로', seat: ['흑', '백'], fmt: "좌표: (r,c) — r=행 0~7(맨 위→맨 아래), c=열 0~7(왼쪽→오른쪽). 빈칸에만, 합법 수(상대 돌을 뒤집는 수)만 둘 수 있어요. 예: 좌표: (2,3)" },
     racing: { name: '레이싱', slot: '레이싱', seat: ['P1', 'P2', 'P3', 'P4', 'P5', 'P6'], fmt: "턴 없음 — 기록 대전(타임어택). 트랙·기록을 보고 응원 한마디만 남겨 주세요." }
   };
 
@@ -178,6 +179,76 @@
     return lines.join('\n');
   }
 
+  function othNumericBoard(bs) {
+    var bd = new Array(64), r, c, v;
+    for (r = 0; r < 64; r++) bd[r] = 0;
+    if (Array.isArray(bs.board) && bs.board.length === 8) {
+      for (r = 0; r < 8; r++) {
+        var row = bs.board[r];
+        for (c = 0; c < 8; c++) {
+          v = Array.isArray(row) ? Number(row[c]) || 0 : 0;
+          bd[r * 8 + c] = (v === 1 || v === 2) ? v : 0;
+        }
+      }
+      return bd;
+    }
+    return null;
+  }
+  function othFlipsAt(bd, r, c, p) {
+    var D = [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
+    if (r < 0 || r > 7 || c < 0 || c > 7 || bd[r * 8 + c] !== 0) return null;
+    var opp = p === 1 ? 2 : 1, out = null, d, rr, cc, line;
+    for (d = 0; d < 8; d++) {
+      rr = r + D[d][0]; cc = c + D[d][1]; line = [];
+      while (rr >= 0 && rr < 8 && cc >= 0 && cc < 8 && bd[rr * 8 + cc] === opp) { line.push(rr * 8 + cc); rr += D[d][0]; cc += D[d][1]; }
+      if (line.length && rr >= 0 && rr < 8 && cc >= 0 && cc < 8 && bd[rr * 8 + cc] === p) {
+        if (!out) out = [];
+        out = out.concat(line);
+      }
+    }
+    return out && out.length ? out : null;
+  }
+  function othelloSummary(bs) {
+    var bd = othNumericBoard(bs);
+    var lines = [];
+    if (!bd) {
+      lines.push('오델로 보드 상태(board 8×8 배열)가 아직 없어요.');
+      if (bs.gameOver === true) lines.push('※ 이미 대국 종료(gameOver=true, winner=' + (bs.winner == null ? '-' : bs.winner) + ')');
+      return lines.join('\n');
+    }
+    var r, c, b = 0, w = 0, grid = [];
+    for (r = 0; r < 8; r++) {
+      grid.push([]);
+      for (c = 0; c < 8; c++) {
+        var v = bd[r * 8 + c];
+        if (v === 1) b++; else if (v === 2) w++;
+        grid[r].push(v === 1 ? '●' : (v === 2 ? '○' : '.'));
+      }
+    }
+    var tNum = (bs.turn === 2 || bs.turn === '2') ? 2 : ((bs.turn === 1 || bs.turn === '1') ? 1 : 0);
+    lines.push('오델로 보드 8×8 — ●=흑(seat 1 · p=1) · ○=백(seat 2 · p=2) · .=빈칸 / 줄 앞 숫자=r(0~7, 맨 위→아래), 왼쪽부터 c=0~7');
+    lines.push('     c0 c1 c2 c3 c4 c5 c6 c7');
+    for (r = 0; r < 8; r++) lines.push('r' + r + '   ' + grid[r].join('  '));
+    lines.push('돌 수: 흑 ' + b + ' : 백 ' + w + (tNum ? ' · 지금 차례: ' + (tNum === 1 ? '흑(p=1)' : '백(p=2)') : ' · 차례 정보 없음(종료)'));
+    if (tNum) {
+      var lms = [];
+      for (r = 0; r < 8; r++) for (c = 0; c < 8; c++) {
+        var f = othFlipsAt(bd, r, c, tNum);
+        if (f) lms.push('(' + r + ',' + c + ')x' + f.length);
+      }
+      lines.push('지금 차례의 합법 수(' + lms.length + '곳, (r,c)x뒤집는 돌 수): ' + (lms.length ? lms.slice(0, 24).join(' ') : '없음 — 둘 곳이 없으면 자동 패스'));
+    }
+    var mv = Array.isArray(bs.moves) ? bs.moves : [];
+    var mvTxt = mv.length ? mv.map(function (m, i) {
+      return (i + 1) + '.' + (m.pass ? (m.p === 1 ? '흑패스' : '백패스') : '(' + (m.r | 0) + ',' + (m.c | 0) + ')' + (m.p === 1 ? '흑' : '백'));
+    }).join(' ') : '아직 착수 없음';
+    lines.push('착수 순서: ' + mvTxt);
+    if (bs.lastMove && typeof bs.lastMove === 'object') lines.push('마지막 수: (' + (bs.lastMove.r | 0) + ',' + (bs.lastMove.c | 0) + ')');
+    lines.push('규칙: 빈칸에 p 돌을 두고 가로·세로·대각선으로 감싼 상대 돌을 모두 뒤집어요. 둘 곳이 없으면 자동 패스, 양쪽 다 없으면 돌이 더 많은 쪽 승리(같으면 무승부).');
+    if (bs.gameOver === true) lines.push('※ 이미 대국 종료(gameOver=true, winner=' + (bs.winner == null ? '-' : bs.winner) + ')');
+    return lines.join('\n');
+  }
+
   function racingSummary(bs) {
     var lines = [];
     var tr = bs.trackName || bs.track || '(트랙 정보 없음)';
@@ -203,6 +274,7 @@
     if (gt === 'omok') return omokSummary(bs);
     if (gt === 'janggi') return janggiSummary(bs);
     if (gt === 'chess') return chessSummary(bs);
+    if (gt === 'othello') return othelloSummary(bs);
     if (gt === 'racing') return racingSummary(bs);
     return JSON.stringify(bs).slice(0, 600);
   }
@@ -211,7 +283,7 @@
     if (gt === 'racing') return '· 90초 타이머: 레이싱은 기록 대전(턴 없음)이라 턴 타이머가 없어요.';
     var status = room.status || '';
     if (status !== 'playing' && status !== 'paused') {
-      return '· 90초 타이머: 오목·장기·체스 2인 대국이 진행 중일 때만 작동해요(지금 상태: ' + (status || '?') + ').';
+      return '· 90초 타이머: 오목·장기·체스·오델로 2인 대국이 진행 중일 때만 작동해요(지금 상태: ' + (status || '?') + ').';
     }
     if (!hasBothSeats(room) || (turnSeat !== '1' && turnSeat !== '2')) {
       return '· 90초 타이머: 아직 두 플레이어가 다 착석하지 않아 카운트되지 않아요.';
@@ -267,6 +339,7 @@
       if (gt === 'omok' && st.lastMove && typeof st.lastMove === 'object') progBits.push('마지막 수 (' + (st.lastMove.r | 0) + ',' + (st.lastMove.c | 0) + ')');
       if (gt === 'janggi' && st.lastMove && typeof st.lastMove === 'object') progBits.push('마지막 수 ' + janggiCoord(st.lastMove.from | 0) + '→' + janggiCoord(st.lastMove.to | 0));
       if (gt === 'chess' && st.lastMove && typeof st.lastMove === 'object' && st.lastMove.from != null) progBits.push('마지막 수 ' + chessSqName(st.lastMove.from | 0) + chessSqName(st.lastMove.to | 0));
+      if (gt === 'othello' && st.lastMove && typeof st.lastMove === 'object') progBits.push('마지막 수 (' + (st.lastMove.r | 0) + ',' + (st.lastMove.c | 0) + ')' + (st.counts ? ' · 흑 ' + (st.counts.black | 0) + ' : 백 ' + (st.counts.white | 0) : ''));
       if (st.seq != null) progBits.push('seq ' + st.seq);
     }
 
@@ -292,6 +365,7 @@
     lines.push('');
     lines.push('[답변 형식 — 딱 두 줄로만]');
     if (gt === 'omok') lines.push('좌표: (r,c)');
+    else if (gt === 'othello') lines.push('좌표: (r,c)  ← r·c 모두 0~7, 위 [보드/좌표 상태]의 합법 수에서 하나. 둘 곳이 없으면 \'패스\'');
     else if (gt === 'janggi' || gt === 'chess') lines.push('수: <UCI 좌표>');
     else lines.push('수: 없음 (레이싱은 기록 대전)');
     lines.push('한마디: 상대에게 던지는 짧은 한마디 1문장 (80자 이내)');
@@ -336,6 +410,15 @@
     } else if (gt === 'chess') {
       var cm = /([a-h][1-8])\s*(?:→|->|-|>|\s)?\s*([a-h][1-8])([qrbn])?/i.exec(src);
       if (cm) out.move = (cm[1] + cm[2] + (cm[3] || '')).toLowerCase();
+    } else if (gt === 'othello') {
+      var om = /좌표\s*[:：]?\s*\(?\s*(\d{1,2})\s*[,，\s]+\s*(\d{1,2})\s*\)?/.exec(src);
+      if (!om) om = /\(\s*(\d{1,2})\s*,\s*(\d{1,2})\s*\)/.exec(src);
+      if (om) {
+        var orr = parseInt(om[1], 10), occ = parseInt(om[2], 10);
+        if (orr >= 0 && orr < 8 && occ >= 0 && occ < 8) out.move = orr + ',' + occ;
+      } else if (/패스|pass/i.test(src)) {
+        out.move = null; out.pass = true;
+      }
     }
     return out;
   }

@@ -55,6 +55,7 @@
     'meetup-hub': 'harukit:meetup-hub:v1',
     'morning-outfit-board': 'harukit:morning-outfit-board:v1',
     'omok': 'harukit:omok:record:v1',
+    'othello': 'harukit:othello:record:v1',
     'pickle-language-school': 'harukit:pickle-language-school',
     'pro-drum-studio': 'harukit:pro-drum-studio',
     'racing': 'harukit:racing:v1',

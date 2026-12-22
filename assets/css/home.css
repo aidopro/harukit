@@ -1069,6 +1069,7 @@
 .card--janggi { --card-bg: #c8102e; --card-ink: #fff3ea; --card-sub: #ffd2c6; --card-accent: #ffd84d; --card-tag-bg: #fff3ea; --card-tag-ink: #c8102e; --card-shadow: #ffd84d; --minh: 448px; }
 .card--chess { --card-bg: #4a5a78; --card-ink: #f3f7ff; --card-sub: #c3cfe4; --card-accent: #ffe14d; --card-tag-bg: #ffe14d; --card-tag-ink: #16223a; --card-shadow: #ffe14d; --minh: 448px; }
 .card--racing { --card-bg: #ff2d55; --card-ink: #fff6f8; --card-sub: #ffe0e6; --card-accent: #111214; --card-tag-bg: #111214; --card-tag-ink: #ff2d55; --card-border: #111214; --card-shadow: #111214; --minh: 448px; }
+.card--othello { --card-bg: #1f6f52; --card-ink: #f1fff8; --card-sub: #b8e3ce; --card-accent: #ffe14d; --card-tag-bg: #ffe14d; --card-tag-ink: #123023; --card-border: #164b38; --card-shadow: #ffe14d; --minh: 448px; }
 
 /* ── Badges: TOP / 인기 / OPENING SOON / credit ───────── */
 .tc__badge {
@@ -1225,6 +1226,9 @@
 .art-board .stone { position: absolute; width: 15px; height: 15px; border-radius: 50%; transform: translate(-50%, -50%); }
 .art-board .stone.b { background: #231300; box-shadow: 0 0 0 1.5px #231300; }
 .art-board .stone.w { background: #fff7e8; box-shadow: 0 0 0 1.5px #231300; }
+.art-board--othello { background-image: linear-gradient(to right, rgba(241, 255, 248, .28) 1px, transparent 1px), linear-gradient(to bottom, rgba(241, 255, 248, .28) 1px, transparent 1px); border-color: rgba(241, 255, 248, .75); }
+.art-board--othello .stone.b { background: radial-gradient(circle at 33% 27%, #6b7a72 0%, #17251f 45%, #060d0a 100%); box-shadow: 0 0 0 1.5px #06251a, inset 0 0 0 1px rgba(255, 255, 255, .16); }
+.art-board--othello .stone.w { background: radial-gradient(circle at 33% 27%, #ffffff 0%, #f6fbf4 55%, #c9d9cf 100%); box-shadow: 0 0 0 1.5px #0d3a2a; }
 .art-board--janggi {
   background-image:
     linear-gradient(to right, rgba(255, 243, 234, .4) 1px, transparent 1px),
@@ -1270,7 +1274,7 @@
 .arena__title em { font-family: var(--serif); font-weight: 500; font-style: normal; letter-spacing: -.03em; }
 .arena__head p { max-width: 420px; font-size: 14px; line-height: 1.65; color: var(--ink-2); word-break: keep-all; }
 .arena__head p b { color: var(--ink); font-family: var(--mono); font-size: 12px; letter-spacing: .04em; }
-.arena__grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.arena__grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; }
 .agame {
   display: flex; flex-direction: column; min-height: 200px;
   padding: 15px 14px 13px;

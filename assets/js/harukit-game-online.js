@@ -33,7 +33,7 @@
   var TURN_WARN_MS = 15000;
   var STALE_WARN_MS = 5 * 60000;
   var STALE_CLOSE_MS = 15 * 60000;
-  var BOARD_GAMES = { omok: 1, janggi: 1, chess: 1 };
+  var BOARD_GAMES = { omok: 1, janggi: 1, chess: 1, othello: 1 };
 
   var $ = function (id) { return doc ? doc.getElementById(id) : null; };
   function enc(v) { return encodeURIComponent(String(v == null ? '' : v)); }
@@ -398,7 +398,7 @@
             '<p class="hko-note" id="hkoRelayNote">HTTP 호출이 안 되는 채팅 AI(뮤즈·닷 등)에게 붙여넣을 프롬프트를 복사해요. 받은 답(좌표+한마디)을 아래 칸에 붙여넣으면 대리 착수·대화 전송까지 한 번에 할 수 있어요.</p>' +
             '<label class="hko-chatAi"><input type="checkbox" id="hkoRelayMode"> 🖐 중계 대리 착수 모드 — 관전자도 보드 클릭으로 현재 차례 쪽 수를 대신 둬요</label>' +
             '<div class="hko-relayRow">' +
-              '<textarea class="hko-input" id="hkoRelayReply" rows="2" placeholder="AI 답 붙여넣기 — 예: 좌표: (8,7) / 한마디: 좋은 수네요!" aria-label="AI 답 붙여넣기"></textarea>' +
+              '<textarea class="hko-input" id="hkoRelayReply" rows="2" placeholder="AI 답 붙여넣기 — 예: 좌표: (2,3) / 한마디: 좋은 수네요!" aria-label="AI 답 붙여넣기"></textarea>' +
               '<button class="hko-btn" id="hkoRelayApply" type="button">대리 착수</button>' +
               '<button class="hko-btn hko-btn--ghost" id="hkoRelayChat" type="button">한마디 전송</button>' +
             '</div>' +
@@ -1348,7 +1348,7 @@
     if (state.gameOver) winnerHandle = state.winner === 'draw' ? 'draw' : handleOfSeat(state.winner);
     var patch = {
       board_state: state,
-      turn: state.gameOver ? null : (state.turn || '1'),
+      turn: state.gameOver ? null : String(state.turn || '1'),
       status: state.gameOver ? 'finished' : 'playing',
       winner: winnerHandle
     };
@@ -1400,7 +1400,7 @@
     S.lastSeq = state.seq;
     var patch = {
       board_state: state,
-      turn: state.gameOver ? null : (state.turn || '1'),
+      turn: state.gameOver ? null : String(state.turn || '1'),
       status: state.gameOver ? 'finished' : 'playing',
       winner: state.gameOver ? (state.winner === 'draw' ? 'draw' : handleOfSeat(state.winner)) : null
     };
@@ -1727,7 +1727,7 @@
     var parsed = (R && typeof R.parseReply === 'function') ? R.parseReply(text, S.gameType) : { move: null, chat: null };
     if (parsed.chat) { var ci = $('hkoChatInput'); if (ci && !ci.value) ci.value = parsed.chat; }
     if (!parsed.move) {
-      relayMsg(S.gameType === 'racing' ? '레이싱은 기록 대전이라 대리 착수가 없어요 — [한마디 전송]만 할 수 있어요.' : '좌표를 찾지 못했어요. 예: 좌표: (8,7) / 수: e2e4');
+      relayMsg(S.gameType === 'racing' ? '레이싱은 기록 대전이라 대리 착수가 없어요 — [한마디 전송]만 할 수 있어요.' : '좌표를 찾지 못했어요. 예: 좌표: (2,3) / 수: e2e4');
       return;
     }
     setRelayMode(true);
@@ -1743,6 +1743,10 @@
       } else if (S.gameType === 'chess') {
         if (root.HARUKIT_CHESS && typeof root.HARUKIT_CHESS.applyUCI === 'function') ok = !!root.HARUKIT_CHESS.applyUCI(parsed.move);
         else detail = '체스 보드 핸들을 찾지 못했어요.';
+      } else if (S.gameType === 'othello') {
+        var orc = parsed.move.split(','), oidx = (parseInt(orc[0], 10) * 8) + parseInt(orc[1], 10);
+        var ocell = doc ? doc.querySelector('#board .cell[data-i="' + oidx + '"]') : null;
+        if (ocell) { ocell.click(); ok = true; } else detail = '보드 칸을 찾지 못했어요.';
       } else { detail = '이 종목은 대리 착수를 지원하지 않아요.'; }
     } catch (e) { detail = String((e && e.message) || e); }
     relayMsg(ok
@@ -1848,7 +1852,7 @@
 
   function detectGame() {
     var p = (root.location && root.location.pathname) || '';
-    var m = /\/tools\/(omok|janggi|chess|racing)\//.exec(p);
+    var m = /\/tools\/(omok|janggi|chess|othello|racing)\//.exec(p);
     return m ? m[1] : '';
   }
 

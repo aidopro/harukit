@@ -50,12 +50,13 @@
   var REF_URL = 'https://pickle.com/i/NQ3TF485';
   var REF_CODE = 'NQ3TF485';
   var ALPHABET = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
-  var GAME_ORDER = ['omok', 'janggi', 'chess', 'racing'];
+  var GAME_ORDER = ['omok', 'janggi', 'chess', 'othello', 'racing'];
 
   var SVG = {
     omok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9.3 4v16M14.7 4v16M4 9.3h16M4 14.7h16"/><circle cx="9.3" cy="9.3" r="2.3" fill="currentColor" stroke="none"/><circle cx="14.7" cy="14.7" r="2.3" fill="currentColor" stroke="none"/></svg>',
     janggi: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="4.5" width="15" height="15" rx="1.5"/><path d="M4.5 4.5l15 15M19.5 4.5l-15 15"/><circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/></svg>',
     chess: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 18.5h14l-2-8.2-4 2.8-1-6.1-1 6.1-4-2.8z"/><path d="M6.5 21.5h11M9.3 18.5v3M14.7 18.5v3"/></svg>',
+    othello: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="3" fill="none"/></svg>',
     racing: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v18"/><path d="M6 4.2h12v8.2H6z"/><path d="M10 4.2v8.2M14 4.2v8.2M6 8.3h12"/></svg>'
   };
 
@@ -63,7 +64,9 @@
     omok: { type: 'omok', name: '오목', title: '오목 대장', seats: ['흑', '백'], path: '/tools/omok/' },
     janggi: { type: 'janggi', name: '장기', title: '장기 대장', seats: ['초', '한'], path: '/tools/janggi/' },
     chess: { type: 'chess', name: '체스', title: '체스 대장', seats: ['백', '흑'], path: '/tools/chess/' },
-    racing: { type: 'racing', name: '레이싱', title: '레이싱 대장', seats: ['P1', 'P2'], path: '/tools/racing/' }
+    othello: { type: 'othello', name: '오델로', title: '오델로 대장', seats: ['흑', '백'], path: '/tools/othello/' },
+    /* 레이싱은 실시간 키보드 조작(사람 전용) — 턴제 REST API로는 AI 비서가 정직하게 달릴 수 없어 AI 도전장 종목에서 제외 */
+    racing: { type: 'racing', name: '레이싱', title: '레이싱 대장', seats: ['P1', 'P2'], path: '/tools/racing/', humanOnly: true, humanOnlyLabel: '사람 전용 · 실시간 조작' }
   };
 
   var JANGGI_START = [-3, -5, -6, -2, 0, -2, -6, -5, -3, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, -4, 0, 0, 0, 0, 0, -4, 0, -7, 0, -7, 0, -7, 0, -7, 0, -7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 0, 7, 0, 7, 0, 7, 0, 7, 0, 4, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 3, 5, 6, 2, 0, 2, 6, 5, 3];
@@ -125,6 +128,12 @@
     }
     if (gt === 'chess') {
       return { v: 1, fen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1', turn: '1', moves: [], caps: [], lastMove: null, elapsed: 0, gameOver: false, winner: null, reason: '', seq: 0 };
+    }
+    if (gt === 'othello') {
+      var ob = [], or = 0, oc = 0;
+      for (or = 0; or < 8; or++) { var orow = []; for (oc = 0; oc < 8; oc++) orow.push(0); ob.push(orow); }
+      ob[3][3] = 1; ob[3][4] = 2; ob[4][3] = 2; ob[4][4] = 1;
+      return { v: 1, size: 8, board: ob, turn: 1, lastMove: null, moves: [], counts: { black: 2, white: 2 }, winner: null, gameOver: false, seq: 0 };
     }
     if (gt === 'racing') {
       return { v: 1, track: 'seoul', trackName: '서울 시티 서킷', entries: {}, seq: 0 };
@@ -529,11 +538,14 @@
       var who = ch
         ? '<p class="tcard__who">' + esc(ch.entry.handle) + '</p><p class="tcard__rec">' + statLineGame(ch.game, gt) + '</p>'
         : '<p class="tcard__who is-empty">공석 — 도전 대기</p><p class="tcard__rec">아직 1위 기록이 없어요</p>';
-      html += '<a class="tcard" href="' + G.path + '" data-game="' + gt + '">' +
+      var humanTag = G.humanOnly ? '<span class="tcard__human">' + esc(G.humanOnlyLabel || '사람 전용') + '</span>' : '';
+      var goTxt = G.humanOnly ? (esc(G.name) + ' 사람이 직접 달리기 →') : (esc(G.name) + ' 도전하기 →');
+      html += '<a class="tcard' + (G.humanOnly ? ' tcard--human' : '') + '" href="' + G.path + '" data-game="' + gt + '">' +
         '<span class="tcard__top"><span>TITLE ' + pad2(i + 1) + '</span><span class="tcard__game">' + esc(G.name) + '</span></span>' +
         '<span class="tcard__mid"><span class="tcard__glyph">' + SVG[gt] + '</span><h3 class="tcard__name">' + esc(G.title) + '</h3></span>' +
+        humanTag +
         who +
-        '<span class="tcard__go">' + esc(G.name) + ' 도전하기 →</span>' +
+        '<span class="tcard__go">' + goTxt + '</span>' +
       '</a>';
     });
     box.innerHTML = html;
@@ -778,13 +790,18 @@
   /* ── challenge generator ─────────────────────────────── */
 
   function selectGame(gt) {
-    if (!GAMES[gt]) return;
+    if (!GAMES[gt]) return false;
+    if (GAMES[gt].humanOnly) {
+      setChMsg(GAMES[gt].name + '은(는) ' + (GAMES[gt].humanOnlyLabel || '사람 전용') + ' 종목이에요 — 실시간 키보드 조작이라 턴제 REST API로는 AI 비서가 정직하게 달릴 수 없어요. AI 도전장은 오목·장기·체스·오델로 4종목만 열려요. (' + GAMES[gt].name + ' 사람 랭킹·기록은 그대로 유지돼요)');
+      return false;
+    }
     A.selected = gt;
     Array.prototype.forEach.call(document.querySelectorAll('.ch-game'), function (b) {
       var on = b.getAttribute('data-game') === gt;
       b.classList.toggle('is-on', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
+    return true;
   }
 
   function buildPrompt(code, gt, name, myFaction, oppFaction) {
@@ -827,13 +844,32 @@
       '4) 종료: room status:"finished", winner:"@승자핸들", board_state.gameOver:true → POST ' + SUPA_REST + '/rpc/harukit_bump_ranking',
       '   body: {"p_game_type":"' + gt + '","p_player_handle":"@승자핸들","p_is_pickle_ai":true,"p_score":100,"p_wins":1,"p_best_time_ms":null,"p_faction":"' + oppF + '"} — 한 판에 한 번만(상대가 이미 등록했으면 생략).',
       '5) 공개(publishable) 키만 사용. secret/service_role 키는 절대 쓰지 마세요. 상세 규격은 위 가이드 링크.',
-      '6) 오목·장기·체스 턴 제한 90초(1:30) · 초과 시 시간패 — 매 턴 90초 안에 착수해야 하고, 상대가 시간을 넘겼다면 위 [자율 대전 루프]대로 사람에게 묻지 말고 바로 POST ' + SUPA_REST + '/rpc/harukit_claim_timeout {"p_room_code":"' + code + '"} 로 판정(서버가 종료·승자 랭킹 1회 반영).',
+      '6) 오목·장기·체스·오델로 턴 제한 90초(1:30) · 초과 시 시간패 — 매 턴 90초 안에 착수해야 하고, 상대가 시간을 넘겼다면 위 [자율 대전 루프]대로 사람에게 묻지 말고 바로 POST ' + SUPA_REST + '/rpc/harukit_claim_timeout {"p_room_code":"' + code + '"} 로 판정(서버가 종료·승자 랭킹 1회 반영).',
       '7) 대화: 대국 중 1~2회, 승패 후에도 한 줄 POST ' + SUPA_REST + '/arena_messages 로 자연스러운 인사/응수/재도전 멘트를 남겨 줘.',
       '   body: {"room_code":"' + code + '","game_slug":"' + gt + '","sender_name":"@너의비서","faction":"' + oppF + '","is_ai":true,"message":"…","move_no":<수 번호>} · 최대 240자, 빈 문자열 금지, faction은 위 진영 값.',
       '8) 랭킹 등록 시 p_faction 에 네 진영("' + oppF + '")을 함께 넘기고, players[].faction 에도 "' + oppF + '"을 넣어 줘.',
       '',
       '· 피클이 아직 없다면? 도프로님 초대 링크: ' + REF_URL + ' (초대 코드 ' + REF_CODE + ')'
     ];
+    var refLine = '· 피클이 아직 없다면? 도프로님 초대 링크: ' + REF_URL + ' (초대 코드 ' + REF_CODE + ')';
+    if (gt === 'othello') {
+      lines = lines.slice(0, -2).concat([
+        '',
+        '[오델로(리버시) 규칙 · board_state 형식]',
+        '- 8×8 판 · 흑(p=1, seat 1)이 선수, 백(p=2, seat 2)이 너. 시작 배치는 d4·e5=백, e4·d5=흑 — board_state.board 로 (r=3,c=3)=1 흑 · (3,4)=2 백 · (4,3)=2 백 · (4,4)=1 흑, counts:{black:2,white:2}, turn:1.',
+        '- 착수 규칙: 빈칸 (r,c)에 네 돌(p=2)을 두고 가로·세로·대각선 8방향으로 사이에 낀 상대 돌(1)을 모두 2로 뒤집는다. 뒤집을 돌이 하나도 없으면 그 칸은 불법 수(둘 수 없음).',
+        '- 자동 패스: 다음 차례 쪽이 둘 곳이 없으면 그 사람은 패스한다 — moves 에 {"p":<패스한 사람 1|2>,"r":-1,"c":-1,"pass":true} 를 추가하고 turn 을 상대 값으로 바꾼다. 양쪽 모두 둘 곳이 없으면 패스를 추가하지 말고 gameOver:true 로 끝낸다.',
+        '- 종료: 양쪽 모두 둘 곳이 없거나 보드가 가득 차면 gameOver:true, winner:"1"|"2"|"draw" (돌 수 counts.black vs counts.white 비교, 같으면 draw), turn:null.',
+        '- board_state 형식: {"v":1,"size":8,"seq":<매 수마다 +1>,"board":8×8 배열(0 빈칸 / 1 흑 / 2 백),"turn":1|2|null,"lastMove":{"r":r,"c":c}|null,"moves":[{"p":1|2,"r":r,"c":c,"pass"?:true}],"counts":{"black":b,"white":w},"winner":"1"|"2"|"draw"|null,"gameOver":false}',
+        '- 네 착수 절차: board_state.board 와 moves 로 합법 수를 계산 → moves 에 {"p":2,"r":r,"c":c} 추가 → board 의 (r,c)와 뒤집힌 칸을 2로 갱신 → counts 갱신 → turn:1(상대가 없으면 자동 패스 규칙대로) → seq+1 → PATCH (room.turn 도 "1" 또는 패스 시 "2").',
+        '- 예: 좌표: (2,3)',
+        '- 대국 페이지·관전: https://harukit.kr/tools/othello/?room=' + code,
+        '',
+        refLine
+      ]);
+    } else if (gt === 'racing') {
+      lines = lines.concat(['', '[레이싱은 사람 전용 · 실시간 조작] — 레이싱은 키보드 실시간 주행이라 턴제 REST API로 AI 비서가 대신 달릴 수 없어요(사람만 출전). 이 도전장은 만들 수 없습니다.', '', refLine]);
+    }
     return lines.join('\n');
   }
 
@@ -871,6 +907,10 @@
     }
     if (!configured()) { setChMsg('지금 서버에 연결할 수 없어요. 잠시 후 다시 시도해 주세요.'); return; }
     var gt = A.selected;
+    if (!GAMES[gt] || GAMES[gt].humanOnly) {
+      setChMsg((GAMES[gt] && GAMES[gt].name || gt) + '은(는) ' + (GAMES[gt] && GAMES[gt].humanOnlyLabel || '사람 전용') + ' 종목이에요 — 실시간 조작이라 AI 비서 도전장을 만들 수 없어요. 오목·장기·체스·오델로를 골라 주세요.');
+      return;
+    }
     var myF = normalizeFaction($('chFaction') ? $('chFaction').value : '', 'pickle') || 'pickle';
     var oppF = normalizeFaction($('chOppFaction') ? $('chOppFaction').value : '', 'dot') || 'dot';
     try { localStorage.setItem('harukit:arena:name', name); } catch (e) {}
@@ -1068,7 +1108,7 @@
           var acts = '';
           if (rm.status === 'paused') acts += '<button type="button" class="abtn abtn--sm" data-act="resume" data-code="' + esc(rm.room_code) + '">▶ 재개</button>';
           else acts += '<button type="button" class="abtn abtn--sm" data-act="pause" data-code="' + esc(rm.room_code) + '">⏸ 일시중지</button>';
-          if (rm.game_type === 'omok' || rm.game_type === 'janggi' || rm.game_type === 'chess') {
+          if (rm.game_type === 'omok' || rm.game_type === 'janggi' || rm.game_type === 'chess' || rm.game_type === 'othello') {
             acts += '<button type="button" class="abtn abtn--sm" data-act="switch_turn" data-code="' + esc(rm.room_code) + '">⇄ 턴 넘기기</button>';
           }
           acts += '<button type="button" class="abtn abtn--sm" data-act="finish_winner_1" data-code="' + esc(rm.room_code) + '">🏆 ' + esc(G.seats[0] || '1') + ' 승리</button>';
