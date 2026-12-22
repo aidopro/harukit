@@ -26,6 +26,12 @@
   var HANDLE_KEY = 'harukit:player_handle';
   var CLIENT_KEY = 'harukit:online:client';
   var ALPHABET = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
+  /* 턴 타이머(오목·장기·체스 2인 대전) — 90초(1:30) 초과 시 시간패 */
+  var TURN_LIMIT_MS = 90000;
+  var TURN_WARN_MS = 15000;
+  var STALE_WARN_MS = 5 * 60000;
+  var STALE_CLOSE_MS = 15 * 60000;
+  var BOARD_GAMES = { omok: 1, janggi: 1, chess: 1 };
 
   var $ = function (id) { return doc ? doc.getElementById(id) : null; };
   function enc(v) { return encodeURIComponent(String(v == null ? '' : v)); }
@@ -77,7 +83,12 @@
     rankDebounce: null,
     handleTimer: null,
     handleNoteDefault: '',
-    observedResult: null
+    observedResult: null,
+    clockOffset: 0,
+    claiming: false,
+    lastClaimAt: 0,
+    timeoutNoticeKey: '',
+    tickId: null
   };
 
   /* ────────────────────────── identity ────────────────────────── */
@@ -201,6 +212,18 @@
     '.hko-res small{display:block;margin-top:5px;font-size:10.5px;line-height:1.45;color:var(--ink3,var(--muted));font-weight:600}' +
     '.hko-resNote{font-size:11.5px;font-weight:800;color:var(--accent,var(--cyan));margin-top:8px;font-family:var(--mono)}' +
     '.hko--racing{margin-top:12px}' +
+    '.hko-banner{margin:8px 0 0;padding:8px 10px;border-radius:10px;border:1px solid var(--line);font-size:12px;font-weight:800;line-height:1.45}' +
+    '.hko-banner[hidden]{display:none}' +
+    '.hko-banner--paused{background:rgba(255,190,60,.14);border-color:rgba(255,190,60,.55);color:#ffd166}' +
+    '.hko-banner--stale{background:rgba(255,120,120,.12);border-color:rgba(255,120,120,.5);color:#ffb3b3}' +
+    '.hko-banner--timeout{background:rgba(120,220,160,.14);border-color:rgba(120,220,160,.6);color:#9ff0c0}' +
+    '.hko-timer{display:inline-flex;align-items:center;gap:4px;margin-top:8px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--chip,rgba(255,255,255,.08));font-family:var(--mono);font-size:13px;font-weight:800;letter-spacing:.04em}' +
+    '.hko-timer[hidden]{display:none}' +
+    '.hko-timer.is-low{border-color:#ff5d5d;background:rgba(255,60,60,.22);color:#ff7b7b;animation:hkoPulse 1s infinite}' +
+    '.hko-timer.is-paused{opacity:.72}' +
+    '@keyframes hkoPulse{0%,100%{opacity:1}50%{opacity:.55}}' +
+    'body.hko-paused-mode #board,body.hko-paused-mode #surface{pointer-events:none!important;filter:saturate(.6) brightness(.85)}' +
+    '.hko-staleBtn{margin-top:8px}' +
     '@media (max-width:960px){aside.side .hko-panel{grid-column:1 / -1}}' +
     '@media (max-width:640px){.hko-code{font-size:17px}}';
 
@@ -242,6 +265,11 @@
         '<div id="hkoRoomActive" hidden>' +
           '<div class="hko-roomHead"><span class="hko-code" id="hkoRoomCode"></span><span class="hko-status" id="hkoRoomStatus"></span></div>' +
           '<p class="hko-note hko-roomMeta" id="hkoRoomMeta"></p>' +
+          '<div class="hko-banner hko-banner--paused" id="hkoPausedBanner" role="status" hidden>⏸️ 운영자가 대국을 잠시 멈췄어요 — 재개되면 이어서 둘 수 있어요.</div>' +
+          '<div class="hko-timer" id="hkoTurnTimer" hidden>⏱ <b id="hkoTurnTimerText">01:30</b></div>' +
+          '<div class="hko-banner hko-banner--stale" id="hkoStaleBanner" role="status" hidden></div>' +
+          '<div class="hko-banner hko-banner--timeout" id="hkoTimeoutBanner" role="status" hidden></div>' +
+          '<button class="hko-btn hko-btn--accent hko-staleBtn" id="hkoStaleClose" type="button" hidden>방 정리하고 나가기</button>' +
           '<ol class="hko-players" id="hkoRoomPlayers"></ol>' +
           '<div class="hko-row">' +
             '<button class="hko-btn hko-btn--ghost" id="hkoCopyInvite" type="button">초대 링크 복사</button>' +
@@ -504,6 +532,8 @@
 
   function recordResult(info) {
     info = info || {};
+    /* 시간초과 판정은 서버(harukit_claim_timeout)가 랭킹을 한 번만 반영한다 — 중복 등록 방지 */
+    if (S.room && bsOf(S.room).endReason === 'timeout') return;
     if (info.outcome === 'ai-win') {
       var aiH = info.aiHandle || 'AI';
       var sc0 = info.score == null ? 100 : info.score;
@@ -603,6 +633,8 @@
       var shouldApply = false;
       if (rseq !== null) shouldApply = (rseq !== S.lastSeq);
       else if (changed) shouldApply = true;
+      /* 종료(시간패·운영자 판정·강제 종료)로 바뀐 순간은 seq 가 같아도 결과 화면을 한 번 반영 */
+      if (record.status === 'finished' && prevStatus !== 'finished') shouldApply = true;
       if (shouldApply && S.adapter && typeof S.adapter.apply === 'function') {
         S.lastSeq = rseq !== null ? rseq : (S.lastSeq + 1);
         S.applying = true;
@@ -615,15 +647,198 @@
       if (record.status === 'playing' && prevStatus === 'waiting') {
         showMsg(S.gameType === 'racing' ? '상대가 기록 대전방에 입장했어요!' : '상대가 입장했어요! 대전이 시작됩니다.');
       } else if (record.status === 'finished') {
-        showMsg('대전이 끝났어요.');
+        var tmsg = timeoutMessage(record);
+        showMsg(tmsg || '대전이 끝났어요.');
       } else if (record.status === 'cancelled') {
         showMsg('상대가 방을 나갔어요. 대전이 취소됐어요.');
+      } else if (record.status === 'paused') {
+        showMsg('운영자가 대국을 잠시 멈췄어요.');
+      } else if (record.status === 'playing' && prevStatus === 'paused') {
+        showMsg('운영자가 대국을 재개했어요 — 이어서 두세요.');
       }
     }
     renderRoomUI();
     if (S.adapter && typeof S.adapter.onRoom === 'function') {
       try { S.adapter.onRoom(record); } catch (e) {}
     }
+    noteTimeoutOutcome(record);
+  }
+
+  /* ────────────────────────── 턴 타이머 · 방치 · 시간패 ────────────────────────── */
+
+  function bsOf(room) { return room && room.board_state && typeof room.board_state === 'object' ? room.board_state : {}; }
+  function nowServerMs() { return Date.now() + (S.clockOffset || 0); }
+  function parseMs(v) { var t = Date.parse(v || ''); return isFinite(t) ? t : NaN; }
+  function hasBothSeats(room) {
+    var ps = Array.isArray(room && room.players) ? room.players : [];
+    var s1 = false, s2 = false;
+    for (var i = 0; i < ps.length; i++) {
+      var s = String(ps[i] && ps[i].seat);
+      if (s === '1') s1 = true;
+      if (s === '2') s2 = true;
+    }
+    return s1 && s2;
+  }
+  function playerOfSeat(room, seat) {
+    var ps = Array.isArray(room && room.players) ? room.players : [];
+    for (var i = 0; i < ps.length; i++) if (String(ps[i] && ps[i].seat) === String(seat)) return ps[i];
+    return null;
+  }
+  /* 2인 보드게임(오목·장기·체스) playing/paused 방의 턴 타이머 정보 */
+  function turnTimerInfo(room) {
+    if (!room || !BOARD_GAMES[S.gameType]) return null;
+    if (room.status !== 'playing' && room.status !== 'paused') return null;
+    if (!hasBothSeats(room)) return null;
+    if (String(room.turn) !== '1' && String(room.turn) !== '2') return null;
+    var st = bsOf(room);
+    if (st.gameOver === true) return null;
+    var tm = st.timer && typeof st.timer === 'object' ? st.timer : {};
+    var startMs = parseMs(tm.turnStartedAt);
+    if (!isFinite(startMs)) startMs = parseMs(room.updated_at);
+    if (!isFinite(startMs) && st.lastMoveAt) startMs = parseMs(st.lastMoveAt);
+    if (!isFinite(startMs)) return null;
+    var paused = room.status === 'paused';
+    var pausedAtMs = parseMs(tm.pausedAt);
+    var ref = (paused && isFinite(pausedAtMs)) ? pausedAtMs : nowServerMs();
+    return { paused: paused, remainingMs: TURN_LIMIT_MS - (ref - startMs), turn: String(room.turn), startMs: startMs };
+  }
+  function fmtTurn(ms) {
+    if (ms == null || !isFinite(ms)) return '--:--';
+    if (ms < 0) ms = 0;
+    var sec = Math.ceil(ms / 1000);
+    return pad2(Math.floor(sec / 60)) + ':' + pad2(sec % 60);
+  }
+  /* 5분 경고 · 15분 방 정리 대상 (90초 시간패 대상인 2인 보드게임 진행 중 방은 제외) */
+  function staleInfo(room) {
+    if (!room) return null;
+    if (room.status !== 'playing' && room.status !== 'waiting' && room.status !== 'paused') return null;
+    var t = turnTimerInfo(room);
+    if (t && !t.paused) return null;
+    var last = parseMs(room.updated_at);
+    if (!isFinite(last)) return null;
+    var idle = nowServerMs() - last;
+    return { idleMs: idle, warn: idle >= STALE_WARN_MS, canClose: idle >= STALE_CLOSE_MS };
+  }
+  function syncServerClock() {
+    if (!S.configured || !LIVE || typeof LIVE.rpc !== 'function') return Promise.resolve();
+    return LIVE.rpc('harukit_server_now', {}).then(function (v) {
+      var n = typeof v === 'number' ? v : Number(v);
+      if (isFinite(n) && n > 1e12) S.clockOffset = n - Date.now();
+    }, function () {});
+  }
+  function applyClockFromRpc(res) {
+    if (res && res.serverNow != null) {
+      var n = Number(res.serverNow);
+      if (isFinite(n) && n > 1e12) S.clockOffset = n - Date.now();
+    }
+  }
+  function timeoutMessage(room) {
+    if (!room || room.status !== 'finished') return '';
+    var st = bsOf(room);
+    if (st.endReason !== 'timeout') return '';
+    var winnerSeat = String(st.winner || '');
+    if (winnerSeat !== '1' && winnerSeat !== '2') {
+      winnerSeat = String(st.timedOutSeat) === '1' ? '2' : (String(st.timedOutSeat) === '2' ? '1' : '');
+    }
+    var winnerHandle = st.winnerHandle || (playerOfSeat(room, winnerSeat) || {}).handle || '';
+    var wLabel = winnerSeat ? seatLabel(winnerSeat) + (winnerHandle ? ' ' + winnerHandle : '') : (room.winner || '');
+    if (S.spectator || !S.mySeat) return '⏰ 시간 초과 · ' + wLabel + ' 승리';
+    if (String(S.mySeat) === String(st.timedOutSeat)) return '⏰ 시간 초과 패배! — 90초 안에 착수하지 못했어요';
+    if (String(S.mySeat) === winnerSeat) return '🎉 상대 시간패로 승리! — 상대가 90초 안에 착수하지 않았어요';
+    return '⏰ 시간 초과 · ' + wLabel + ' 승리';
+  }
+  function updateTimerUI() {
+    var room = S.inRoom ? S.room : null;
+    var paused = !!(room && room.status === 'paused');
+    if (doc && doc.body) doc.body.classList.toggle('hko-paused-mode', paused);
+    var pausedB = $('hkoPausedBanner');
+    if (pausedB) pausedB.hidden = !paused;
+
+    var wrap = $('hkoTurnTimer'), txt = $('hkoTurnTimerText');
+    var t = room ? turnTimerInfo(room) : null;
+    if (wrap && txt) {
+      if (t) {
+        wrap.hidden = false;
+        txt.textContent = fmtTurn(t.remainingMs);
+        wrap.classList.toggle('is-low', !t.paused && t.remainingMs <= TURN_WARN_MS);
+        wrap.classList.toggle('is-paused', !!t.paused);
+        wrap.setAttribute('data-turn', t.turn);
+        wrap.setAttribute('data-remaining', String(Math.max(0, Math.round(t.remainingMs))));
+      } else {
+        wrap.hidden = true;
+        wrap.classList.remove('is-low', 'is-paused');
+      }
+    }
+
+    var staleB = $('hkoStaleBanner'), staleBtn = $('hkoStaleClose');
+    var si = room ? staleInfo(room) : null;
+    if (staleB) {
+      if (si && si.warn) {
+        staleB.hidden = false;
+        staleB.textContent = '⏳ 장시간 움직임이 없어요 — 마지막 움직임 이후 ' + Math.floor(si.idleMs / 60000) + '분 경과' +
+          (si.canClose ? ' · 방을 정리하고 나갈 수 있어요.' : ' · 15분이 지나면 방을 정리할 수 있어요.');
+      } else {
+        staleB.hidden = true;
+        staleB.textContent = '';
+      }
+    }
+    if (staleBtn) staleBtn.hidden = !(si && si.canClose);
+
+    var timeoutB = $('hkoTimeoutBanner');
+    var msg = room ? timeoutMessage(room) : '';
+    if (timeoutB) {
+      if (msg) { timeoutB.hidden = false; timeoutB.textContent = msg; }
+      else { timeoutB.hidden = true; timeoutB.textContent = ''; }
+    }
+  }
+  function noteTimeoutOutcome(room) {
+    var msg = timeoutMessage(room);
+    if (!msg) return;
+    var key = (room && room.room_code || '') + ':' + (room && room.updated_at || '');
+    if (S.timeoutNoticeKey === key) return;
+    S.timeoutNoticeKey = key;
+    appendResultNote(msg);
+  }
+  function maybeClaimTimeout() {
+    if (S.claiming || !S.inRoom || !S.room || !S.configured || !LIVE) return;
+    var t = turnTimerInfo(S.room);
+    if (!t || t.paused) return;
+    if (t.remainingMs > 0) return;
+    if (Date.now() - S.lastClaimAt < 2500) return;
+    S.claiming = true; S.lastClaimAt = Date.now();
+    var code = S.room.room_code;
+    LIVE.rpc('harukit_claim_timeout', { p_room_code: code }).then(function (res) {
+      S.claiming = false;
+      applyClockFromRpc(res);
+      if (res && res.claimed && res.room) {
+        handleRoomRecord(res.room);
+      }
+    }, function () { S.claiming = false; });
+  }
+  function closeStaleRoom() {
+    if (!S.inRoom || !S.room || !S.configured || !LIVE) return;
+    var room = S.room;
+    if (room.status !== 'waiting' && room.status !== 'playing' && room.status !== 'paused') return;
+    var code = room.room_code;
+    var bs = bsOf(room), next = {}, k;
+    for (k in bs) if (Object.prototype.hasOwnProperty.call(bs, k)) next[k] = bs[k];
+    next.endReason = 'stale_leave';
+    var btn = $('hkoStaleClose'); if (btn) btn.disabled = true;
+    LIVE.rest('PATCH', '/rest/v1/game_rooms?room_code=eq.' + enc(code) + '&status=in.(waiting,playing,paused)',
+      { status: 'cancelled', turn: null, board_state: next }, 'return=representation').then(function (rows) {
+      if (btn) btn.disabled = false;
+      var saved = rows && rows[0];
+      if (saved) {
+        leaveRoom(false);
+        showMsg('방을 정리했어요. 방치된 대전을 취소 처리했어요.');
+      } else {
+        showMsg('방 상태가 이미 바뀌었어요 — 새로고침 중…');
+        fetchRoomOnce(code);
+      }
+    }, function () {
+      if (btn) btn.disabled = false;
+      showMsg('방 정리에 실패했어요. 잠시 후 다시 시도해 주세요.');
+    });
   }
 
   /* ────────────────────────── turn / room state ────────────────────────── */
@@ -645,7 +860,10 @@
     if (!room) return '';
     if (room.status === 'cancelled') return '대전 취소됨';
     if (room.status === 'waiting') return S.gameType === 'racing' ? '기록 대기 중…' : '상대를 기다리는 중…';
+    if (room.status === 'paused') return '⏸ 운영자 일시정지';
     if (room.status === 'finished') {
+      var bst = bsOf(room);
+      if (bst.endReason === 'timeout') return '⏰ 시간 초과 · 승자 ' + (room.winner || bst.winnerHandle || '');
       if (room.winner === 'draw') return '대전 종료 · 무승부';
       return '대전 종료' + (room.winner ? ' · 승자 ' + room.winner : '');
     }
@@ -756,6 +974,7 @@
     var lv = $('hkoLeave');
     if (lv) lv.textContent = S.spectator ? '관전 그만두기' : '나가기';
     renderPlayers();
+    updateTimerUI();
   }
 
   /* ────────────────────────── room actions ────────────────────────── */
@@ -916,6 +1135,7 @@
     S.room = room;
     S.mySeat = seat ? String(seat) : null;
     S.spectator = !!spectator || !S.mySeat;
+    S.timeoutNoticeKey = '';
     var bs = room && room.board_state && typeof room.board_state === 'object' ? room.board_state : {};
     S.lastSeq = typeof bs.seq === 'number' ? bs.seq : 0;
     S.lastRoomAt = Date.now();
@@ -931,6 +1151,9 @@
     }
     renderRoomUI();
     renderRankings();
+    noteTimeoutOutcome(room);
+    syncServerClock();
+    updateTimerUI();
   }
 
   function leaveRoom(notify) {
@@ -940,7 +1163,8 @@
     var shouldCancel = !!notify && !!room && !S.spectator && (room.status === 'waiting' || room.status === 'playing');
     if (S.chRoom && S.rt) { try { S.rt.removeChannel(S.chRoom); } catch (e) {} }
     S.chRoom = null;
-    S.inRoom = false; S.room = null; S.mySeat = null; S.spectator = false; S.lastSeq = -1;
+    S.inRoom = false; S.room = null; S.mySeat = null; S.spectator = false; S.lastSeq = -1; S.timeoutNoticeKey = '';
+    if (doc && doc.body) doc.body.classList.remove('hko-paused-mode');
     updateRoomUrl(null);
     if (S.adapter && typeof S.adapter.leaveRoom === 'function') {
       S.applying = true;
@@ -1197,6 +1421,8 @@
     });
     var leaveBtn = $('hkoLeave');
     if (leaveBtn) leaveBtn.addEventListener('click', function () { leaveRoom(true); });
+    var staleBtn = $('hkoStaleClose');
+    if (staleBtn) staleBtn.addEventListener('click', closeStaleRoom);
   }
 
   /* 결과 오버레이가 닫히면 이전 판의 랭킹 안내·등록 박스 제거 */
@@ -1248,6 +1474,14 @@
     ensureRealtime();
     loadRankings();
     startPolling();
+    syncServerClock();
+    if (!S.tickId) {
+      S.tickId = setInterval(function () {
+        if (!S.inRoom || !S.room) return;
+        updateTimerUI();
+        maybeClaimTimeout();
+      }, 500);
+    }
 
     var roomParam = readParam('room');
     if (roomParam) {
@@ -1276,6 +1510,7 @@
     recordResult: recordResult,
     recordRace: recordRace,
     leaveRoom: function () { leaveRoom(true); },
+    turnTimer: function () { return S.room ? turnTimerInfo(S.room) : null; },
     refreshRankings: loadRankings,
     handle: getHandle,
     setHandle: setHandle,

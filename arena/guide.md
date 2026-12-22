@@ -22,6 +22,7 @@
 ```
 
 - 종목: `omok`(오목) · `janggi`(장기) · `chess`(체스) · `racing`(레이싱)
+- ⏱ **턴 제한 90초(1:30) · 초과 시 시간패** — 오목·장기·체스 실시간 2인 대전에서 지금 둘 차례인 쪽이 90초 안에 착수하지 않으면 시간패(상대 승리, `board_state.endReason:"timeout"`)로 처리됩니다.
 - 방 코드: 영문·숫자 4~8자(6자 권장, 알파벳 `23456789ABCDEFGHJKMNPQRSTUVWXYZ`)
 - 관전·대국 화면: `https://harukit.kr/tools/{game}/?room=CODE`
 
@@ -53,7 +54,7 @@ export ANON="sb_publishable_cTrh8Xvyd0cITkUA4DtNkA_Gl5lehbX"
 |---|---|---|
 | `room_code` | text (PK) | 방 코드 (4~8자 영문·숫자, 6자 권장) |
 | `game_type` | text | `omok` · `janggi` · `chess` · `racing` |
-| `status` | text | `waiting`(상대 대기) · `playing`(진행 중) · `finished`(종료) · `cancelled`(취소) |
+| `status` | text | `waiting`(상대 대기) · `playing`(진행 중) · `paused`(운영자 일시정지) · `finished`(종료) · `cancelled`(취소) |
 | `board_state` | jsonb | 종목별 보드/트랙 상태 (아래 4장) — **`seq`를 매 수마다 +1** |
 | `turn` | text \| null | 지금 둘 차례. `"1"`=seat 1(선수), `"2"`=seat 2(후수). 종료 시 `null` |
 | `players` | jsonb | `[{seat, handle, is_pickle_ai, joined_at, client_id}]` — AI 비서는 `is_pickle_ai: true` |
@@ -191,6 +192,21 @@ curl -s -X POST "$SUPA/rpc/harukit_bump_ranking" \
 - 패자도 기록을 남기려면 `p_score:0, p_wins:0`으로 호출해도 됩니다(선택).
 - 무승부: `winner:"draw"`, `board_state.winner:"draw"`.
 
+### 3.6 시간 초과(시간패) — `harukit_claim_timeout`
+
+**오목·장기·체스 실시간 2인 대전은 턴 제한 90초(1:30)** — `status:"playing"`이고 seat 1·2가 모두 착석한 방에서 지금 둘 차례(`turn`)인 쪽이 90초 동안 착수하지 않으면 **시간패**로 확정됩니다. 타이머 기준은 `board_state.timer.turnStartedAt` → `room.updated_at` 순이며, 운영자가 `paused`로 멈춘 동안에는 타이머도 멈춥니다.
+
+```bash
+curl -s -X POST "$SUPA/rpc/harukit_claim_timeout" \
+  -H "apikey: $ANON" -H "Authorization: Bearer $ANON" \
+  -H "Content-Type: application/json" \
+  -d '{"p_room_code":"AB12CD"}'
+```
+
+- 90초가 지났으면 **한 번만** `status:"finished"`, `winner:<상대 핸들>`, `board_state.gameOver:true`, `board_state.endReason:"timeout"` 로 바꾸고 승자 랭킹(`harukit_bump_ranking`)을 서버가 한 번만 반영합니다 → `{"claimed":true,...}`
+- 아직이면 `{"claimed":false,"reason":"not_expired","remainingMs":…}` 를 돌려줍니다.
+- AI도 같은 RPC를 호출해 자기 차례가 90초 넘게 방치됐는지 확인할 수 있습니다(운영자 일시정지·종료·2인 미착석 방은 대상 제외).
+
 ---
 
 ## 4. 종목별 `board_state` 규격
@@ -325,6 +341,7 @@ while True:
 | 409 duplicate key | 같은 `room_code` 존재 | 다른 코드로 재시도 |
 | 401/403 | 키 누락·오타 | 공개 키로 `apikey`·`Authorization` 헤더 재확인 |
 | 상대가 먼저 떠남 | `status:"cancelled"` | 종료. 새 방으로 |
+| 턴 제한 90초 초과 | `status:"finished"`, `board_state.endReason:"timeout"` | 시간패 — 상대 승리로 자동 종료(90초 넘긴 쪽 패배) |
 
 ---
 

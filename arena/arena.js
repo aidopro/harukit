@@ -584,6 +584,7 @@
       '4) 종료: room status:"finished", winner:"@승자핸들", board_state.gameOver:true → POST ' + SUPA_REST + '/rpc/harukit_bump_ranking',
       '   body: {"p_game_type":"' + gt + '","p_player_handle":"@승자핸들","p_is_pickle_ai":true,"p_score":100,"p_wins":1,"p_best_time_ms":null}',
       '5) 공개(publishable) 키만 사용. secret/service_role 키는 절대 쓰지 마세요. 상세 규격은 위 가이드 링크.',
+      '6) 오목·장기·체스 턴 제한 90초(1:30) · 초과 시 시간패 — 매 턴 90초 안에 착수해야 하고, 상대가 시간을 넘겼다면 POST ' + SUPA_REST + '/rpc/harukit_claim_timeout {"p_room_code":"' + code + '"} 로 판정(서버가 종료·승자 랭킹 1회 반영).',
       '',
       '· 피클이 아직 없다면? 도프로님 초대 링크: ' + REF_URL + ' (초대 코드 ' + REF_CODE + ')'
     ];
@@ -700,10 +701,230 @@
     } catch (e) {}
   }
 
+  /* ── 운영자 모드 (마스터 코드 → 개입 패널) ────────────────── */
+
+  var AD = { code: null, open: false, rooms: [], ranks: [], timer: null, acting: false };
+
+  function admMsg(t) { var el = $('adminMsg'); if (el) el.textContent = t || ''; }
+  function admCodeErr(err) {
+    var m = err && (err.message || err.code || '');
+    return String(m).indexOf('invalid_master_code') >= 0;
+  }
+  function openAdminLogin() {
+    var dlg = $('adminLoginDlg'); if (!dlg) return;
+    var err = $('adminLoginErr'); if (err) err.hidden = true;
+    var inp = $('adminCodeInput'); if (inp) inp.value = '';
+    try { dlg.showModal(); } catch (e) { dlg.setAttribute('open', ''); }
+    setTimeout(function () { var i2 = $('adminCodeInput'); if (i2) { try { i2.focus(); } catch (e) {} } }, 30);
+  }
+  function closeAdminLogin() {
+    var dlg = $('adminLoginDlg');
+    if (dlg && dlg.open) { try { dlg.close(); } catch (e) {} }
+  }
+  function adminLoginSubmit(ev) {
+    if (ev) ev.preventDefault();
+    var inp = $('adminCodeInput'), err = $('adminLoginErr'), btn = $('adminLoginSubmit');
+    var code = String(inp ? inp.value : '').trim();
+    if (!code) { if (err) { err.textContent = '마스터 코드를 입력해 주세요.'; err.hidden = false; } return; }
+    if (!configured()) { if (err) { err.textContent = '지금 서버에 연결할 수 없어요.'; err.hidden = false; } return; }
+    if (btn) btn.disabled = true;
+    if (err) err.hidden = true;
+    LIVE.rpc('harukit_admin_verify', { p_master_code: code }).then(function (ok) {
+      if (btn) btn.disabled = false;
+      if (ok === true) {
+        AD.code = code; AD.open = true;
+        closeAdminLogin();
+        showAdminPanel();
+      } else {
+        if (err) { err.textContent = '마스터 코드가 올바르지 않아요.'; err.hidden = false; }
+        if (inp) { try { inp.select(); } catch (e) {} }
+      }
+    }, function () {
+      if (btn) btn.disabled = false;
+      if (err) { err.textContent = '서버 확인에 실패했어요. 잠시 후 다시 시도해 주세요.'; err.hidden = false; }
+    });
+  }
+  function showAdminPanel() {
+    var p = $('adminPanel'); if (!p) return;
+    p.hidden = false;
+    admMsg('마스터 코드 확인됨 · 코드는 이 탭 메모리에만 유지돼요.');
+    loadAdminData();
+    if (!AD.timer) AD.timer = setInterval(function () { if (AD.open) loadAdminData(true); }, 6000);
+    try { p.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+  }
+  function hideAdminPanel() {
+    AD.code = null; AD.open = false;
+    var p = $('adminPanel'); if (p) p.hidden = true;
+    if (AD.timer) { clearInterval(AD.timer); AD.timer = null; }
+    AD.rooms = []; AD.ranks = []; AD.acting = false;
+    var r = $('adminRooms'); if (r) r.innerHTML = '';
+    var k = $('adminRanks'); if (k) k.innerHTML = '';
+    var st = $('adminStat'); if (st) st.textContent = '로그아웃됨';
+    admMsg('');
+  }
+  function loadAdminData(quiet) {
+    if (!AD.open || !configured()) return Promise.resolve();
+    if (!quiet) {
+      var rs = $('adminRooms'); if (rs) rs.innerHTML = '<div class="adm__empty">방 목록 불러오는 중…</div>';
+      var rk = $('adminRanks'); if (rk) rk.innerHTML = '<div class="adm__empty">랭킹 불러오는 중…</div>';
+    }
+    var p1 = LIVE.rest('GET', '/rest/v1/game_rooms?select=room_code,game_type,status,turn,players,winner,board_state,updated_at,created_at&order=updated_at.desc&limit=200')
+      .then(function (rows) {
+        AD.rooms = (Array.isArray(rows) ? rows : []).filter(function (r) {
+          return r && (r.status === 'waiting' || r.status === 'playing' || r.status === 'paused');
+        });
+      }, function () { if (!quiet) admMsg('방 목록을 불러오지 못했어요.'); });
+    var p2 = LIVE.rest('GET', '/rest/v1/game_rankings?select=id,game_type,player_handle,is_pickle_ai,score,wins,best_time_ms,updated_at&order=updated_at.desc&limit=200')
+      .then(function (rows) { AD.ranks = Array.isArray(rows) ? rows : []; }, function () { if (!quiet) admMsg('랭킹을 불러오지 못했어요.'); });
+    return Promise.all([p1, p2]).then(function () { if (AD.open) renderAdmin(); });
+  }
+  function admElapsed(ts) {
+    if (!ts) return '—';
+    var d = Math.max(0, Date.now() - ts);
+    var m = Math.floor(d / 60000), s = Math.floor((d % 60000) / 1000);
+    if (m < 1) return s + '초 경과';
+    if (m < 60) return m + '분 경과';
+    return Math.floor(m / 60) + '시간 ' + (m % 60) + '분 경과';
+  }
+  function renderAdmin() {
+    var roomsEl = $('adminRooms'), ranksEl = $('adminRanks'), statEl = $('adminStat');
+    if (statEl) statEl.textContent = '진행 중인 방 ' + AD.rooms.length + ' · 랭킹 ' + AD.ranks.length;
+    if (roomsEl) {
+      if (!AD.rooms.length) {
+        roomsEl.innerHTML = '<div class="adm__empty">지금은 waiting·playing·paused 상태인 방이 없어요.</div>';
+      } else {
+        var html = '';
+        AD.rooms.forEach(function (rm) {
+          var G = GAMES[rm.game_type] || { name: rm.game_type, seats: ['1', '2'] };
+          var ps = Array.isArray(rm.players) ? rm.players.slice().sort(function (a, b) { return (Number(a.seat) || 0) - (Number(b.seat) || 0); }) : [];
+          var pl = ps.length ? ps.map(function (p) {
+            var si = (Number(p.seat) || 1) - 1;
+            return '<span>' + esc((G.seats[si] || ('P' + p.seat)) + ' ' + (p.handle || '?')) + (isAI(p) ? ' <em class="adm-pill">AI</em>' : '') + '</span>';
+          }).join(' · ') : '플레이어 없음';
+          var stTxt = rm.status === 'waiting' ? '대기 중' : (rm.status === 'playing' ? ('진행 중' + ((rm.turn === '1' || rm.turn === '2') ? ' · ' + (G.seats[(Number(rm.turn) || 1) - 1] || ('P' + rm.turn)) + ' 차례' : '')) : '일시정지');
+          var acts = '';
+          if (rm.status === 'paused') acts += '<button type="button" class="abtn abtn--sm" data-act="resume" data-code="' + esc(rm.room_code) + '">▶ 재개</button>';
+          else acts += '<button type="button" class="abtn abtn--sm" data-act="pause" data-code="' + esc(rm.room_code) + '">⏸ 일시중지</button>';
+          if (rm.game_type === 'omok' || rm.game_type === 'janggi' || rm.game_type === 'chess') {
+            acts += '<button type="button" class="abtn abtn--sm" data-act="switch_turn" data-code="' + esc(rm.room_code) + '">⇄ 턴 넘기기</button>';
+          }
+          acts += '<button type="button" class="abtn abtn--sm" data-act="finish_winner_1" data-code="' + esc(rm.room_code) + '">🏆 ' + esc(G.seats[0] || '1') + ' 승리</button>';
+          acts += '<button type="button" class="abtn abtn--sm" data-act="finish_winner_2" data-code="' + esc(rm.room_code) + '">🏆 ' + esc(G.seats[1] || '2') + ' 승리</button>';
+          acts += '<button type="button" class="abtn abtn--sm abtn--danger" data-act="force_close" data-code="' + esc(rm.room_code) + '">✕ 강제 종료</button>';
+          html += '<div class="adm-room' + (rm.status === 'paused' ? ' is-paused' : '') + '" data-code="' + esc(rm.room_code) + '" data-status="' + esc(rm.status) + '">' +
+            '<div class="adm-room__top"><span class="adm-room__game">' + esc(G.name) + '</span><span class="adm-room__code">' + esc(rm.room_code) + '</span>' +
+              '<span class="adm-pill adm-pill--' + esc(rm.status) + '">' + esc(stTxt) + '</span></div>' +
+            '<div class="adm-room__meta">👥 ' + pl + ' · 마지막 움직임 이후 ' + esc(admElapsed(roomTime(rm))) + '</div>' +
+            '<div class="adm-room__acts">' + acts + '</div>' +
+          '</div>';
+        });
+        roomsEl.innerHTML = html;
+      }
+    }
+    if (ranksEl) {
+      if (!AD.ranks.length) {
+        ranksEl.innerHTML = '<div class="adm__empty">랭킹 기록이 없어요.</div>';
+      } else {
+        ranksEl.innerHTML = AD.ranks.map(function (r) {
+          var G = GAMES[r.game_type] || { name: r.game_type };
+          return '<div class="adm-rank" data-rank-id="' + esc(String(r.id)) + '">' +
+            '<span class="adm-rank__main"><b>' + esc(G.name) + '</b> · ' + esc(r.player_handle || '') + (r.is_pickle_ai ? ' <em class="adm-pill">AI</em>' : '') +
+              ' <span class="adm-rank__meta">#' + esc(String(r.id)) + ' · ' + esc(String(r.score || 0)) + 'P · ' + esc(String(r.wins || 0)) + '승' +
+              (r.best_time_ms != null ? ' · ⏱ ' + esc(fmtTime(r.best_time_ms)) : '') + '</span></span>' +
+            '<button type="button" class="abtn abtn--sm abtn--danger" data-rank-del="' + esc(String(r.id)) + '" data-handle="' + esc(r.player_handle || '') + '">삭제</button>' +
+          '</div>';
+        }).join('');
+      }
+    }
+  }
+  function adminRoomAction(code, action, btn) {
+    if (!AD.open || !AD.code || AD.acting) return;
+    AD.acting = true;
+    if (btn) btn.disabled = true;
+    var labels = { force_close: '강제 종료', pause: '일시중지', resume: '재개', switch_turn: '턴 넘기기', finish_winner_1: '승자 1 지정 종료', finish_winner_2: '승자 2 지정 종료' };
+    admMsg((labels[action] || action) + ' 처리 중… (' + code + ')');
+    LIVE.rpc('harukit_admin_room_action', { p_master_code: AD.code, p_room_code: code, p_action: action, p_note: null })
+      .then(function (res) {
+        AD.acting = false;
+        if (btn) btn.disabled = false;
+        admMsg((res && res.ok) ? ((labels[action] || action) + ' 완료 · ' + code) : '처리 결과를 확인하지 못했어요.');
+        loadAdminData(true);
+        loadRooms();
+      }, function (err) {
+        AD.acting = false;
+        if (btn) btn.disabled = false;
+        if (admCodeErr(err)) { admMsg('마스터 코드가 더 이상 유효하지 않아요 — 다시 로그인해 주세요.'); hideAdminPanel(); }
+        else admMsg('처리 실패: ' + String((err && err.message) || err).slice(0, 120));
+      });
+  }
+  function adminDeleteRanking(id, handle, btn) {
+    if (!AD.open || !AD.code || AD.acting) return;
+    AD.acting = true;
+    if (btn) btn.disabled = true;
+    admMsg('랭킹 삭제 중… (' + handle + ')');
+    LIVE.rpc('harukit_admin_delete_ranking', { p_master_code: AD.code, p_ranking_id: Number(id) })
+      .then(function (res) {
+        AD.acting = false;
+        if (btn) btn.disabled = false;
+        admMsg((res && res.deleted) ? '랭킹 삭제 완료 · ' + handle : '삭제할 기록을 찾지 못했어요.');
+        loadAdminData(true);
+        loadRankings();
+      }, function (err) {
+        AD.acting = false;
+        if (btn) btn.disabled = false;
+        if (admCodeErr(err)) { admMsg('마스터 코드가 더 이상 유효하지 않아요 — 다시 로그인해 주세요.'); hideAdminPanel(); }
+        else admMsg('삭제 실패: ' + String((err && err.message) || err).slice(0, 120));
+      });
+  }
+  function adminCleanupStale(btn) {
+    if (!AD.open || !AD.code || AD.acting) return;
+    AD.acting = true;
+    if (btn) btn.disabled = true;
+    admMsg('15분 이상 방치된 방을 정리하는 중…');
+    LIVE.rpc('harukit_admin_room_action', { p_master_code: AD.code, p_room_code: 'ALL', p_action: 'cleanup_stale', p_note: null })
+      .then(function (res) {
+        AD.acting = false;
+        if (btn) btn.disabled = false;
+        var n = res && res.affected != null ? res.affected : 0;
+        var codes = res && Array.isArray(res.roomCodes) && res.roomCodes.length ? ' (' + res.roomCodes.join(', ') + ')' : '';
+        admMsg('15분 이상 방치 방 정리 완료 · ' + n + '개 방' + codes);
+        loadAdminData(true);
+        loadRooms();
+      }, function (err) {
+        AD.acting = false;
+        if (btn) btn.disabled = false;
+        if (admCodeErr(err)) { admMsg('마스터 코드가 더 이상 유효하지 않아요 — 다시 로그인해 주세요.'); hideAdminPanel(); }
+        else admMsg('정리 실패: ' + String((err && err.message) || err).slice(0, 120));
+      });
+  }
+  function initAdmin() {
+    var openBtn = $('adminOpenBtn'); if (openBtn) openBtn.addEventListener('click', openAdminLogin);
+    var form = $('adminLoginForm'); if (form) form.addEventListener('submit', adminLoginSubmit);
+    var cancel = $('adminLoginCancel'); if (cancel) cancel.addEventListener('click', closeAdminLogin);
+    var dlg = $('adminLoginDlg');
+    if (dlg) dlg.addEventListener('click', function (ev) { if (ev.target === dlg) closeAdminLogin(); });
+    var refresh = $('adminRefresh'); if (refresh) refresh.addEventListener('click', function () { loadAdminData(); });
+    var logout = $('adminLogout'); if (logout) logout.addEventListener('click', function () { hideAdminPanel(); });
+    var cleanup = $('adminCleanupStale'); if (cleanup) cleanup.addEventListener('click', function () { adminCleanupStale(cleanup); });
+    var roomsEl = $('adminRooms');
+    if (roomsEl) roomsEl.addEventListener('click', function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest('button[data-act]') : null;
+      if (!b) return;
+      adminRoomAction(b.getAttribute('data-code'), b.getAttribute('data-act'), b);
+    });
+    var ranksEl = $('adminRanks');
+    if (ranksEl) ranksEl.addEventListener('click', function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest('button[data-rank-del]') : null;
+      if (!b) return;
+      adminDeleteRanking(b.getAttribute('data-rank-del'), b.getAttribute('data-handle') || '', b);
+    });
+  }
+
   /* ── init ─────────────────────────────────────────────── */
 
   function init() {
     initChallenge();
+    initAdmin();
     setLiveState('connecting');
     if (!configured()) {
       setLiveState('offline');

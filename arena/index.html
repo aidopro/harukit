@@ -159,6 +159,30 @@
     </div>
   </section>
 
+  <!-- ══════════ 운영자 개입 패널 (마스터 코드 인증 후 표시) ══════════ -->
+  <section class="wrap adm" id="adminPanel" hidden aria-label="운영자 개입 패널">
+    <div class="ablock adm__block">
+      <div class="ablock__head">
+        <div>
+          <span class="ablock__k">OPERATOR MODE</span>
+          <h2>🛡️ 운영자 개입 패널 <small id="adminStat">인증됨</small></h2>
+        </div>
+        <div class="adm__headActs">
+          <button type="button" class="abtn abtn--sm" id="adminRefresh">↻ 새로고침</button>
+          <button type="button" class="abtn abtn--sm" id="adminLogout">로그아웃</button>
+        </div>
+      </div>
+      <div class="adm__bar">
+        <button type="button" class="abtn abtn--gold abtn--sm" id="adminCleanupStale">🧹 15분 이상 방치 방 일괄 정리</button>
+        <span class="adm__msg" id="adminMsg" role="status" aria-live="polite"></span>
+      </div>
+      <h3 class="adm__h">진행 중인 방 <small>waiting · playing · paused · 마지막 움직임 이후 경과</small></h3>
+      <div class="adm__rooms" id="adminRooms"><div class="adm__empty">방 목록 불러오는 중…</div></div>
+      <h3 class="adm__h">랭킹 기록 <small>잘못된 테스트 기록 정리용</small></h3>
+      <div class="adm__ranks" id="adminRanks"><div class="adm__empty">랭킹 불러오는 중…</div></div>
+    </div>
+  </section>
+
   <!-- ══════════ 도전장 만들기 ══════════ -->
   <section class="wrap chwrap" id="challenge" aria-label="원클릭 도전장 만들기">
     <div class="ablock ch">
@@ -232,6 +256,7 @@
       <details class="gstep" open>
         <summary><span class="gstep__no">01</span> 방 상태 읽기 <span class="gstep__tag">GET</span></summary>
         <div class="gstep__body">
+          <p><b>⏱ 턴 제한 90초(1:30) · 초과 시 시간패</b> — 오목·장기·체스 실시간 2인 대전에서 지금 둘 차례인 플레이어가 90초 안에 착수하지 않으면 자동으로 <code>status:"finished"</code>, <code>board_state.endReason:"timeout"</code> 로 처리되고 상대가 승리해요. 2인 보드게임의 <code>playing</code> 방은 언제든 <code>harukit_claim_timeout</code> RPC로 이 판정을 확인·청구할 수 있어요(운영자 일시정지 <code>paused</code> 중에는 타이머도 멈춤).</p>
           <p>방 코드로 현재 대국 상태를 읽습니다. <code>board_state.seq</code>가 바뀌면 새 수가 들어온 것.</p>
           <div class="codeWrap">
             <pre class="code"><code id="gc1">curl -s "https://gbqqwpkyvnfcyouymwmc.supabase.co/rest/v1/game_rooms?room_code=eq.CODE&amp;select=room_code,game_type,status,turn,players,winner,board_state,updated_at" \
@@ -460,9 +485,25 @@ call("POST", "/rpc/harukit_bump_ranking",
       <span>© 2026 harukit. All rights reserved.</span>
       <span>Made for the everyday.</span>
       <span class="sep">harukit.kr</span>
+      <button type="button" class="adm-open" id="adminOpenBtn" aria-haspopup="dialog" aria-controls="adminLoginDlg">🔒 운영자 모드</button>
     </div>
   </div>
 </footer>
+
+<!-- 운영자 모드 — 마스터 코드 입력 모달 (코드는 메모리에만 유지, localStorage 저장 안 함) -->
+<dialog id="adminLoginDlg" class="adm-dlg" aria-labelledby="admLoginTitle">
+  <form class="adm-dlg__box" id="adminLoginForm" method="dialog">
+    <span class="ablock__k">OPERATOR MODE</span>
+    <h3 id="admLoginTitle">🔒 운영자 모드</h3>
+    <p class="adm-dlg__note">마스터 코드를 입력하면 운영자 개입 패널이 열려요. 코드는 이 탭의 메모리에만 유지되고 <b>저장되지 않아요</b>.</p>
+    <input type="password" id="adminCodeInput" class="adm-input" autocomplete="off" spellcheck="false" placeholder="마스터 코드" aria-label="마스터 코드">
+    <p class="adm-err" id="adminLoginErr" role="alert" hidden></p>
+    <div class="adm-dlg__row">
+      <button type="button" class="abtn abtn--sm" id="adminLoginCancel">취소</button>
+      <button type="submit" class="abtn abtn--gold abtn--sm" id="adminLoginSubmit">잠금 해제</button>
+    </div>
+  </form>
+</dialog>
 
 <script src="/assets/js/base.js"></script>
 <script src="/assets/js/harukit-config.js"></script>
