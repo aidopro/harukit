@@ -1,5 +1,5 @@
 /*!
- * harukit-sync.js v1.0.0 — 하루킷(harukit.kr) 비서 연동 경량 SDK
+ * harukit-sync.js v1.1.0 — 하루킷(harukit.kr) 비서 연동 경량 SDK
  * ────────────────────────────────────────────────────────────────────────
  *  · 외부 CDN 0개 — Supabase REST(PostgREST) + Realtime WebSocket(fetch 기반)
  *  · 연동 전/오프라인: 기존 localStorage 100% 그대로 동작 (아무것도 바꾸지 않음)
@@ -35,7 +35,7 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function (root) {
   'use strict';
 
-  var VERSION = '1.0.0';
+  var VERSION = '1.1.0';
   /* 혼동 문자(0·1·I·L·O)를 뺀 32글자 알파벳 — 코드를 불러줘도 안 헷갈립니다 */
   var ALPHABET = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
   var CODE_RE = /^[A-Z0-9]{8}$/;
@@ -1133,12 +1133,268 @@
       updateWidget();
     }
 
+    /* ── 프롬프트 + 연동 코드 원클릭 합본 (2026-12-22) ──
+     *  · `✦ 피클 비서로 채우기` 모달의 복사 버튼을 누르면
+     *    프롬프트 끝에 `[하루킷 실시간 연동] 코드: … · 도구: … · 주소: …?sync=…` 한 줄을
+     *    자동으로 붙여 클립보드에 넣습니다.
+     *  · 아직 연동 코드가 없으면 새 8자 코드를 자동 발급·등록하고 위젯에도 즉시 반영합니다.
+     *  · 피클 프롬프트 모달/프롬프트 텍스트일 때만 동작하며 일반 입력창 복사에는 끼어들지 않습니다. */
+    var promptInstalled = false;
+    var promptPending = false;
+    var promptFailed = false;
+    var promptObserver = null;
+    var codePromise = null;
+    var PROMPT_DIALOG_SEL = 'dialog#pickleDialog[open], dialog.pk[open], dialog.pk-dialog[open], dialog#pk-dialog[open]';
+    var PROMPT_CSS =
+      '.hks-prompt-code{margin:8px 0 0;display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;font-weight:700;line-height:1.5;padding:8px 10px;border-radius:10px;border:1.5px dashed currentColor;opacity:.94;text-align:left}' +
+      '.hks-prompt-code b{font-weight:800;letter-spacing:.06em}' +
+      '.hks-prompt-code[data-state="ready"]{border-style:solid}' +
+      '.hks-prompt-code[data-state="err"]{border-style:dotted}' +
+      '.hks-prompt-code small{display:block;width:100%;font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;font-size:10.5px;font-weight:600;opacity:.72;letter-spacing:-.01em;line-height:1.45}';
+
+    function integrationLine(code) {
+      var sl = state.slug || 'home';
+      var origin = (loc && loc.origin) || 'https://harukit.kr';
+      var path = (loc && loc.pathname) || ('/tools/' + sl + '/');
+      path = String(path).replace(/index\.html$/i, '');
+      if (path.charAt(path.length - 1) !== '/') path += '/';
+      var url = origin + path + '?sync=' + code;
+      return '[하루킷 실시간 연동] 코드: ' + code + ' · 도구: ' + sl + ' · 주소: ' + url;
+    }
+
+    function augmentPrompt(text, code) {
+      var s = String(text == null ? '' : text);
+      if (s.indexOf('[하루킷 실시간 연동]') !== -1) return s;
+      return s.replace(/\s+$/, '') + '\n\n' + integrationLine(code);
+    }
+
+    function ensureCode() {
+      if (!configured) return Promise.reject(sdkError('unconfigured', '동기화 서버가 아직 설정되지 않았어요.'));
+      if (state.code) return Promise.resolve(state.code);
+      if (codePromise) return codePromise;
+      codePromise = createWorkspace().then(function (code) {
+        codePromise = null;
+        try { updateWidget(); } catch (e) {}
+        return code;
+      }, function (err) {
+        codePromise = null;
+        throw err;
+      });
+      return codePromise;
+    }
+
+    function promptEnsureCode() {
+      if (state.code) { refreshPromptBadges(); return Promise.resolve(state.code); }
+      if (!configured) { refreshPromptBadges(); return Promise.reject(sdkError('unconfigured', '동기화 서버가 아직 설정되지 않았어요.')); }
+      promptPending = true;
+      promptFailed = false;
+      refreshPromptBadges();
+      return ensureCode().then(function (code) {
+        promptPending = false;
+        promptFailed = false;
+        refreshPromptBadges();
+        return code;
+      }, function (err) {
+        promptPending = false;
+        promptFailed = true;
+        refreshPromptBadges();
+        throw err;
+      });
+    }
+
+    function looksLikePrompt(t) {
+      var s = String(t == null ? '' : t);
+      if (!s) return false;
+      if (s.indexOf('[하루킷 실시간 연동]') !== -1) return false;
+      return s.indexOf('피클아,') === 0 || /(^|\n)\s*피클아[,，]?\s/.test(s);
+    }
+    function openPromptDialogEl() {
+      if (!doc || typeof doc.querySelectorAll !== 'function') return null;
+      var list = doc.querySelectorAll(PROMPT_DIALOG_SEL);
+      for (var i = 0; i < list.length; i++) {
+        var d = list[i];
+        if (d && typeof d.querySelector === 'function' && d.querySelector('textarea')) return d;
+      }
+      return null;
+    }
+    function dialogPromptText(dlg) {
+      if (!dlg || typeof dlg.querySelector !== 'function') return '';
+      var ta = dlg.querySelector('textarea');
+      return ta ? String(ta.value || '') : '';
+    }
+    function shouldAugmentPrompt(text) {
+      var t = String(text == null ? '' : text);
+      if (!t) return false;
+      if (t.indexOf('[하루킷 실시간 연동]') !== -1) return false;
+      if (looksLikePrompt(t)) return true;
+      var dlg = openPromptDialogEl();
+      if (dlg) {
+        var v = dialogPromptText(dlg);
+        if (v && (t === v || t.indexOf(v) === 0 || v.indexOf(t) === 0)) return true;
+      }
+      return false;
+    }
+
+    function renderPromptBadge(badge) {
+      if (!badge) return;
+      if (state.code) {
+        badge.setAttribute('data-state', 'ready');
+        badge.innerHTML = '✓ 연동 코드 자동 포함: <b>' + state.code + '</b><small>복사하면 프롬프트 끝에 [하루킷 실시간 연동] 코드·도구 주소가 함께 붙어요.</small>';
+      } else if (!configured) {
+        badge.setAttribute('data-state', 'off');
+        badge.textContent = '실시간 연동 서버 미설정 — 프롬프트만 복사돼요.';
+      } else if (promptFailed) {
+        badge.setAttribute('data-state', 'err');
+        badge.innerHTML = '연동 코드 자동 발급 실패 — 프롬프트만 복사돼요. <small>잠시 후 복사 버튼을 다시 누르면 다시 시도해요.</small>';
+      } else {
+        badge.setAttribute('data-state', 'pending');
+        badge.innerHTML = '연동 코드 자동 발급 중… <small>복사하면 프롬프트 끝에 [하루킷 실시간 연동] 줄이 함께 붙어요.</small>';
+      }
+    }
+    function decoratePromptDialog(dlg) {
+      if (!dlg || typeof dlg.querySelector !== 'function') return null;
+      var ta = dlg.querySelector('#pkText, #pk-prompt-text, textarea');
+      if (!ta || !ta.parentNode) return null;
+      var badge = dlg.querySelector('.hks-prompt-code');
+      if (!badge) {
+        badge = doc.createElement('div');
+        badge.className = 'hks-prompt-code';
+        badge.setAttribute('data-hks-prompt', '1');
+        badge.setAttribute('role', 'status');
+        ta.parentNode.insertBefore(badge, ta.nextSibling);
+      }
+      renderPromptBadge(badge);
+      return badge;
+    }
+    function refreshPromptBadges() {
+      if (!doc || typeof doc.querySelectorAll !== 'function') return;
+      var list = doc.querySelectorAll(PROMPT_DIALOG_SEL);
+      for (var i = 0; i < list.length; i++) decoratePromptDialog(list[i]);
+    }
+    function checkPromptDialogs() {
+      if (!doc || typeof doc.querySelectorAll !== 'function') return;
+      var list = doc.querySelectorAll(PROMPT_DIALOG_SEL);
+      for (var i = 0; i < list.length; i++) {
+        var dlg = list[i];
+        if (!dlg.querySelector('textarea')) continue;
+        decoratePromptDialog(dlg);
+        if (!state.code && configured && !promptPending) { promptEnsureCode().catch(function () {}); }
+      }
+    }
+
+    function installPromptCopy() {
+      if (promptInstalled) return;
+      if (!doc || typeof doc.addEventListener !== 'function' || typeof doc.querySelectorAll !== 'function' || !doc.body) return;
+      promptInstalled = true;
+
+      try {
+        if (!doc.getElementById('harukit-sync-prompt-style')) {
+          var st = doc.createElement('style');
+          st.id = 'harukit-sync-prompt-style';
+          st.textContent = PROMPT_CSS;
+          (doc.head || doc.documentElement || doc.body).appendChild(st);
+        }
+      } catch (e) {}
+
+      /* 1) navigator.clipboard.writeText 래핑 — 프롬프트 복사일 때만 코드 줄 자동 부착 */
+      try {
+        var nav = win && win.navigator;
+        if (nav && nav.clipboard && typeof nav.clipboard.writeText === 'function' && !nav.clipboard.__harukitPromptWrapped) {
+          var origWrite = nav.clipboard.writeText.bind(nav.clipboard);
+          var wrappedWrite = function (text) {
+            try {
+              if (shouldAugmentPrompt(text)) {
+                return promptEnsureCode().then(function (code) {
+                  return origWrite(augmentPrompt(text, code));
+                }, function () {
+                  return origWrite(text);
+                });
+              }
+            } catch (e) {}
+            return origWrite(text);
+          };
+          try {
+            nav.clipboard.writeText = wrappedWrite;
+            nav.clipboard.__harukitPromptWrapped = true;
+          } catch (e1) {
+            try {
+              Object.defineProperty(nav.clipboard, 'writeText', { value: wrappedWrite, configurable: true, writable: true });
+              nav.clipboard.__harukitPromptWrapped = true;
+            } catch (e2) {}
+          }
+        }
+      } catch (e) {}
+
+      /* 2) execCommand('copy') 폴백 — copy 이벤트에서 프롬프트 선택 텍스트를 합본으로 교체 */
+      try {
+        doc.addEventListener('copy', function (ev) {
+          try {
+            var txt = '';
+            var tgt = ev && ev.target;
+            if (tgt && typeof tgt.value === 'string' && typeof tgt.selectionStart === 'number') {
+              txt = tgt.value.substring(tgt.selectionStart, tgt.selectionEnd);
+            }
+            if (!txt && doc.activeElement && typeof doc.activeElement.value === 'string' && typeof doc.activeElement.selectionStart === 'number') {
+              txt = doc.activeElement.value.substring(doc.activeElement.selectionStart, doc.activeElement.selectionEnd);
+            }
+            if (!txt && win && typeof win.getSelection === 'function') txt = String(win.getSelection());
+            if (!txt) {
+              var dlg = openPromptDialogEl();
+              if (dlg) txt = dialogPromptText(dlg);
+            }
+            if (!txt || !shouldAugmentPrompt(txt)) return;
+            var code = state.code;
+            if (!code) { promptEnsureCode().catch(function () {}); return; }
+            var out = augmentPrompt(txt, code);
+            if (ev.clipboardData) {
+              ev.clipboardData.setData('text/plain', out);
+              ev.preventDefault();
+            }
+          } catch (e) {}
+        }, true);
+      } catch (e) {}
+
+      /* 3) 모달 복사 버튼 클릭 감지 — 복사 전에 코드를 미리 발급해 둔다 */
+      try {
+        doc.addEventListener('click', function (ev) {
+          try {
+            var t = ev && ev.target;
+            var btn = t && t.closest ? t.closest('button, a, [role="button"]') : null;
+            if (!btn) return;
+            var inDialog = !!(btn.closest && btn.closest('dialog#pickleDialog, dialog.pk, dialog.pk-dialog, dialog#pk-dialog'));
+            var id = btn.id || '';
+            var label = String(btn.textContent || '');
+            if (inDialog || /^(pkCopyBtn|pkCopy|pk-copy-btn|copyPrompt)$/.test(id) || /프롬프트.*복사/.test(label)) {
+              checkPromptDialogs();
+              if (!state.code && configured) promptEnsureCode().catch(function () {});
+            }
+          } catch (e) {}
+        }, true);
+      } catch (e) {}
+
+      /* 4) 모달 열림 감지(MutationObserver) — 배지 표시 + 코드 미리 발급 */
+      try {
+        var MO = (win && win.MutationObserver) || (typeof MutationObserver === 'function' ? MutationObserver : null);
+        if (MO) {
+          var debT = null;
+          promptObserver = new MO(function () {
+            if (debT) clearTimeout(debT);
+            debT = setTimeout(function () { debT = null; checkPromptDialogs(); }, 30);
+          });
+          promptObserver.observe(doc.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['open'] });
+        }
+      } catch (e) {}
+
+      checkPromptDialogs();
+    }
+
     /* ── init ── */
     function init() {
       if (state.destroyed) return ready || Promise.resolve();
       if (!state.storageKey) state.storageKey = detectStorageKey(slug, storage, cfg.storageKey);
       installStorageHook();
       renderWidget();
+      try { installPromptCopy(); } catch (e) {}
 
       var urlCode = normalizeCode(readQueryParam(loc.search, 'sync') || readQueryParam(loc.search, 'code'));
       var savedCode = null;
@@ -1198,6 +1454,9 @@
       init: init,
       setCode: setCode,
       createWorkspace: createWorkspace,
+      ensureCode: ensureCode,
+      integrationLine: integrationLine,
+      augmentPrompt: augmentPrompt,
       leave: leave,
       refresh: refresh,
       push: function (payload, updatedBy) {

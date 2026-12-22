@@ -503,6 +503,8 @@ footer.site-foot b{color:#fff; font-weight:900; letter-spacing:-.02em; font-size
   0) helpers
 ============================================================ */
 const $ = s => document.querySelector(s);
+/* 실시간 대전(온라인) — 미연결/오프라인이면 솔로·기록 모드 그대로 */
+function onlineApi(){ return window.HarukitGameOnline || null; }
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 const lerp = (a, b, t) => a + (b - a) * t;
 const norm = a => { while (a > Math.PI) a -= Math.PI * 2; while (a < -Math.PI) a += Math.PI * 2; return a; };
@@ -1591,6 +1593,14 @@ function finishRace(){
   showResult({ pos, totalMs, bestLap, lapTimes, rows, newBestLap, newBestTotal });
   setCountdown('');
   race.flash = 0.5;
+
+  /* 실시간 글로벌 랭킹 + 기록 대전방(같은 트랙 최고 기록) 반영 */
+  try {
+    const live = onlineApi();
+    if (live && typeof live.recordRace === 'function') {
+      live.recordRace({ totalMs: totalMs, bestLapMs: bestLap, pos: pos, trackId: track.id, trackName: track.name });
+    }
+  } catch (e) {}
 }
 
 function showResult(r){
@@ -2071,9 +2081,36 @@ window.__HR__ = {
 
 window.HARUKIT_TOOL_REFRESH = function () { try { const raw = localStorage.getItem(STORE_KEY); if (raw) { const parsed = JSON.parse(raw); if (parsed && typeof parsed === 'object') store = Object.assign(defaultStore(), parsed); } } catch (e) {} try { renderTrackCards(); renderBoard(); } catch (e) {} };
 
+/* ── 실시간 기록 대전방 어댑터 (harukit-game-online.js 가 사용) ── */
+window.HARUKIT_ONLINE_ADAPTER = {
+  gameType: 'racing',
+  seatLabels: { '1': 'P1', '2': 'P2', '3': 'P3', '4': 'P4', '5': 'P5', '6': 'P6' },
+  trackName: function(id){ return (tracks[id] && tracks[id].name) || id || ''; },
+  freshState: function(){
+    return { v: 1, track: selectedTrack, trackName: (tracks[selectedTrack] && tracks[selectedTrack].name) || selectedTrack, entries: {}, seq: 0 };
+  },
+  enterRoom: function(room){
+    var st = room && room.board_state && typeof room.board_state === 'object' ? room.board_state : {};
+    if (st.track && tracks[st.track] && selectedTrack !== st.track) {
+      selectedTrack = st.track; store.lastTrack = st.track; saveStore();
+    }
+    try { renderTrackCards(); renderBoard(); } catch (e) {}
+  },
+  leaveRoom: function(){ try { renderTrackCards(); renderBoard(); } catch (e) {} },
+  onRoom: function(room){
+    var st = room && room.board_state && typeof room.board_state === 'object' ? room.board_state : {};
+    if (st.track && tracks[st.track] && selectedTrack !== st.track && !running) {
+      selectedTrack = st.track; store.lastTrack = st.track; saveStore();
+      try { renderTrackCards(); renderBoard(); } catch (e) {}
+    }
+  }
+};
+
 })();
 </script>
 <script src="../../assets/js/harukit-config.js"></script>
 <script src="../../assets/js/harukit-sync.js"></script>
+<script src="../../assets/js/harukit-live.js"></script>
+<script src="../../assets/js/harukit-game-online.js"></script>
 </body>
 </html>

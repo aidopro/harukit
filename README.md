@@ -1,7 +1,10 @@
 # 하루킷 harukit — 하루의 잔머리를 도구로 만듭니다
 
 돈·일정·일상·게임까지 24가지 도구(LIVE 도구 18종 + LIVE 웹게임 4종: 오목·장기·체스·레이싱 + 피클 전용 안내 2종)와 아이디어 Lab을 갖춘 무료 정적 웹사이트입니다.
-프레임워크도, 외부 CDN·스크립트도 없이 순수 HTML/CSS/JS로 동작하며, 입력값은 기본적으로 서버로 보내지 않고 브라우저의 `localStorage`에만 저장됩니다. 도구 화면 우하단 `☁️ 비서 연동`에서 8자 연동 코드를 넣으면 Supabase(서울 리전 `harukit`) 실시간 동기화가 켜져서 폰·PC·피클 비서와 같은 데이터를 주고받습니다(연동 전에는 로컬 전용).
+프레임워크도, 외부 CDN·스크립트도 없이 순수 HTML/CSS/JS로 동작하며, 입력값은 기본적으로 서버로 보내지 않고 브라우저의 `localStorage`에만 저장됩니다. 도구 화면 우하단 `☁️ 비서 연동`에서 8자 연동 코드를 넣으면 Supabase(서울 리전 `harukit`) 실시간 동기화가 켜져서 폰·PC·피클 비서와 같은 데이터를 주고받습니다(연동 전에는 로컬 전용). `✦ 피클 비서로 채우기` 모달의 프롬프트를 복사하면 연동 코드가 없을 때 자동 발급되고, 프롬프트 끝에 `[하루킷 실시간 연동] 코드: … · 도구: … · 주소: …?sync=…` 줄이 함께 붙습니다.
+
+- **게임 4종(오목·장기·체스·레이싱)**: 실시간 글로벌 랭킹 TOP 10(`game_rankings` + RPC `harukit_bump_ranking`)과 실시간 대전방(`game_rooms`, `?room=CODE` 초대 링크·6자 코드 입장·Supabase Realtime) — 레이싱은 같은 방·같은 트랙의 최고 완주 기록 비교(비동기 기록 대전). 오프라인/AI·로컬 모드는 그대로 동작합니다.
+- **아이디어 Lab(`/ideas/`)**: `idea_posts` 실시간 목록(최신순·인기순, `open`/`adopted`/`live` 배지), 1분 제안 폼 → 실제 insert, 기기별 익명 `voter_key`로 추천(👍) 토글(RPC `harukit_cast_vote`). 오프라인일 때만 `localStorage`에 임시 저장.
 
 - 운영 도메인: https://harukit.kr
 - 문의: hello@harukit.kr
@@ -15,7 +18,8 @@
 ├── assets/
 │   ├── css/  base.css · home.css · landing.css
 │   ├── js/   base.js (테마 · 피클 프롬프트 모달 · 복사)
-│   │         harukit-config.js (Supabase 공개 URL·publishable 키) · harukit-sync.js (실시간 동기화 SDK)
+│   │         harukit-config.js (Supabase 공개 URL·publishable 키) · harukit-sync.js (실시간 동기화 SDK · 프롬프트+코드 합본 복사)
+│   │         harukit-live.js (REST/Realtime 공용 헬퍼) · harukit-game-online.js (게임 4종 랭킹·대전방) · ideas.js (아이디어 Lab 실시간 투표)
 │   ├── fonts/ Inter-Variable.ttf · NotoSansKR-Variable.ttf
 │   ├── img/  og-cover.png (1200×630)
 │   └── favicon.svg

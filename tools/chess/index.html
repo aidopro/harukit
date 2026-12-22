@@ -786,6 +786,11 @@ var busy = false, resultOpen = false, pendingPromo = null;
 var started = false, elapsed = 0, sideTime = { '1': 0, '-1': 0 }, lastTick = 0, timerId = null;
 var $ = function(id){ return document.getElementById(id); };
 
+/* ── 실시간 대전(온라인) 연결 헬퍼 — 미연결/오프라인이면 AI·로컬 모드 그대로 ── */
+function onlineApi(){ return window.HarukitGameOnline || null; }
+function onlineOn(){ var o = onlineApi(); return !!(o && o.isInRoom && o.isInRoom()); }
+function onlinePush(){ if(onlineOn()){ try{ onlineApi().pushState(); }catch(e){} } }
+
 var boardEl = $('board');
 var cells = [];   // display order 64 buttons, dataset.sq = actual square 0..63
 
@@ -877,7 +882,7 @@ function render(){
     cls = 'sq ' + ((((sq >> 3) + (sq & 7)) % 2 === 0) ? 'light' : 'dark');
     if(lastMove && (sq === lastMove.from || sq === lastMove.to)) cls += ' lastmove';
     if(selected === sq) cls += ' sel';
-    if(p !== 0 && (p > 0 ? W : B) === turn && !gameOver && !busy && (mode === 'local' || turn === humanSide)) cls += ' movable';
+    if(p !== 0 && (p > 0 ? W : B) === turn && !gameOver && !busy && ((mode === 'local') || (mode === 'online' ? (onlineOn() && onlineApi().isMyTurn()) : (turn === humanSide)))) cls += ' movable';
     var tm = null;
     for(var k = 0; k < selMoves.length; k++) if(selMoves[k].to === sq){ tm = selMoves[k]; break; }
     if(tm){
@@ -904,6 +909,15 @@ function pieceName(p){
 }
 
 function playerLabel(side){
+  if(onlineOn()){
+    var oo = onlineApi();
+    var seat = side === W ? '1' : '2';
+    var pls = (oo.room() && oo.room().players) || [];
+    var pl = null;
+    for(var i = 0; i < pls.length; i++) if(String(pls[i].seat) === seat) pl = pls[i];
+    var nm = pl && pl.handle ? pl.handle : (side === W ? '백' : '흑');
+    return (side === W ? '백' : '흑') + ' · ' + nm + (oo.mySeat() === seat ? ' (나)' : '');
+  }
   if(mode === 'ai'){
     if(side === humanSide) return (side === W ? '백' : '흑') + ' · 나';
     return (side === W ? '백' : '흑') + ' · AI(' + lvlName(level) + ')';
@@ -958,6 +972,9 @@ function renderPanels(){
     if(mode === 'ai'){
       if(busy) sub = 'AI가 생각 중…';
       else sub = turn === humanSide ? '내 차례' : 'AI 차례';
+    } else if(onlineOn()){
+      var oo = onlineApi();
+      sub = oo.isSpectator() ? '관전 중' : (oo.isMyTurn() ? '내 차례 · 실시간' : '상대 차례 · 실시간');
     } else sub = turn === W ? '백 플레이어' : '흑 플레이어';
     if(inCheck(turn)) sub = '체크! ' + sub;
     chip.textContent = sideName + ' 차례 · ' + sub;
@@ -965,7 +982,7 @@ function renderPanels(){
   chip.classList.toggle('warn', !gameOver && inCheck(turn));
   $('moveChip').textContent = moveHistory.length + '수';
   $('timer').textContent = fmtTime(elapsed);
-  $('undoBtn').disabled = busy || gameOver || snapshots.length === 0;
+  $('undoBtn').disabled = busy || gameOver || snapshots.length === 0 || onlineOn();
   renderNotation();
   renderHint();
 }
@@ -973,6 +990,14 @@ function renderHint(){
   var h = $('hint');
   if(gameOver){ h.textContent = ''; return; }
   if(pendingPromo){ h.textContent = '승격할 기물을 골라 주세요.'; return; }
+  if(onlineOn()){
+    var oo = onlineApi();
+    if(oo.isSpectator()){ h.textContent = '관전 중인 방이에요 — 플레이어가 두는 수가 실시간으로 보여요.'; return; }
+    if(!oo.isMyTurn()){ h.textContent = '상대 차례예요 — 상대가 두면 바로 반영돼요.'; return; }
+    if(inCheck(turn)){ h.textContent = '체크! 왕을 지켜야 해요 — 빨갛게 표시된 왕을 피할 수를 두세요.'; return; }
+    h.textContent = selected === null ? '내 차례예요 — 기물을 누르고, 불이 켜진 칸을 누르면 이동해요.' : '불이 켜진 칸으로 이동하세요.';
+    return;
+  }
   if(mode === 'ai' && (busy || turn !== humanSide)){ h.textContent = 'AI가 응수하는 중…'; return; }
   if(inCheck(turn)){ h.textContent = '체크! 왕을 지켜야 해요 — 빨갛게 표시된 왕을 피할 수를 두세요.'; return; }
   h.textContent = selected === null ? '기물을 누르고, 불이 켜진 칸을 누르면 이동해요.' : '불이 켜진 칸으로 이동하세요. 다른 기물을 누르면 다시 고를 수 있어요.';
@@ -1021,6 +1046,11 @@ function takeSnapshot(m, capPiece, san){
 
 function onSquareClick(sq){
   if(gameOver || busy || pendingPromo) return;
+  if(onlineOn() && !onlineApi().isMyTurn()){
+    var hh = $('hint');
+    if(hh) hh.textContent = onlineApi().isSpectator() ? '관전 중인 방이에요.' : '지금은 상대 차례예요 — 상대가 두면 바로 반영돼요.';
+    return;
+  }
   if(mode === 'ai' && turn !== humanSide) return;
   var p = board[sq];
   if(selected === null){
@@ -1085,6 +1115,7 @@ function doMove(m){
   selected = null; selMoves = [];
   render();
   afterMove();
+  if(onlineOn() && !gameOver) onlinePush();
 }
 
 function afterMove(){
@@ -1168,6 +1199,23 @@ function endGame(winSide, reason){
   }
   render();
   showResult(reason);
+  if(onlineOn()) onlinePush();
+  onlineReport(winSide);
+}
+function onlineReport(winSide){
+  var o = onlineApi(); if(!o || !o.recordResult) return;
+  try{
+    if(onlineOn()){
+      var mySide = o.mySeat() === '1' ? W : (o.mySeat() === '2' ? B : 0);
+      if(winSide !== 0 && winSide === mySide) o.recordResult({ outcome: 'win', elapsedMs: Math.round(elapsed * 1000), score: 100, wins: 1, source: 'online' });
+    } else if(mode === 'ai'){
+      if(winSide === 0) return;
+      if(winSide === humanSide) o.recordResult({ outcome: 'win', elapsedMs: Math.round(elapsed * 1000), score: 100, wins: 1, source: 'ai' });
+      else o.recordResult({ outcome: 'ai-win', aiHandle: 'AI · ' + lvlName(level), score: 100, wins: 1, source: 'ai' });
+    } else if(mode === 'local'){
+      if(winSide !== 0) o.recordResult({ outcome: 'win', elapsedMs: Math.round(elapsed * 1000), score: 100, wins: 1, source: 'local' });
+    }
+  }catch(e){}
 }
 function showResult(reason){
   var badge = $('resBadge'), title = $('resTitle'), sub = $('resSub');
@@ -1182,6 +1230,19 @@ function showResult(reason){
     sub.textContent = 'AI(' + lvlName(level) + ') 상대로 ' + reason + ' 승리' + ' · ' + movesTxt;
     if(!win) sub.textContent = 'AI(' + lvlName(level) + ')의 ' + reason + ' · ' + movesTxt + ' · 연승이 끊겼어요';
     else if(rec.streak > 1) sub.textContent += ' · ' + rec.streak + '연승!';
+  } else if(onlineOn()){
+    var oo = onlineApi();
+    var mySide = oo.mySeat() === '1' ? W : (oo.mySeat() === '2' ? B : 0);
+    if(oo.isSpectator()){
+      badge.textContent = 'LIVE';
+      title.textContent = (winner === W ? '백' : '흑') + ' 승리!';
+      sub.textContent = '관전 · ' + reason + ' · ' + movesTxt;
+    } else {
+      var oWin = winner === mySide;
+      badge.textContent = oWin ? 'WIN' : 'LOSE';
+      title.textContent = oWin ? '승리! 🎉' : '아쉬운 패배';
+      sub.textContent = '실시간 1:1 · ' + reason + ' · ' + movesTxt + (oWin ? ' · 글로벌 랭킹 +100P' : '');
+    }
   } else {
     badge.textContent = 'RESULT';
     title.textContent = (winner === W ? '백' : '흑') + ' 승리!';
@@ -1200,12 +1261,14 @@ function newGame(){
   lastMove = null; selected = null; selMoves = []; pendingPromo = null; busy = false;
   started = false; elapsed = 0; sideTime = { '1': 0, '-1': 0 }; lastTick = performance.now();
   $('promo').hidden = true; $('result').hidden = true; resultOpen = false;
-  if(mode === 'ai') flipped = (humanSide === B); else flipped = false;
+  if(mode === 'ai') flipped = (humanSide === B);
+  else if(mode === 'online') flipped = !!(onlineApi() && onlineApi().mySeat() === '2');
+  else flipped = false;
   render();
   if(mode === 'ai' && humanSide === B) scheduleAI();
 }
 function undo(){
-  if(busy || gameOver || snapshots.length === 0) return;
+  if(busy || gameOver || snapshots.length === 0 || onlineOn()) return;
   var steps = (mode === 'ai') ? 0 : 1;
   if(mode === 'ai'){
     /* 사람 차례가 될 때까지 되돌림 */
@@ -1284,15 +1347,20 @@ function bindSeg(selector, attr, cb){
   });
 }
 function syncModeUI(){
+  var on = onlineOn();
   $('diffField').style.display = mode === 'ai' ? '' : 'none';
   $('sideField').style.display = mode === 'ai' ? '' : 'none';
+  document.querySelectorAll('[aria-label="대전 모드"] button, [aria-label="AI 난이도"] button, [aria-label="내 기물"] button').forEach(function(b){ b.disabled = on; });
 }
 function bind(){
   bindSeg('[aria-label="대전 모드"]', 'data-mode', function(v){ mode = v; syncModeUI(); newGame(); });
   bindSeg('[aria-label="AI 난이도"]', 'data-level', function(v){ level = v; if(!gameOver) render(); });
   bindSeg('[aria-label="내 기물"]', 'data-side', function(v){ humanSide = parseInt(v, 10); newGame(); });
-  $('newBtn').addEventListener('click', function(){ newGame(); toast('새 판을 시작했어요.'); });
-  $('retryBtn').addEventListener('click', function(){ newGame(); });
+  $('newBtn').addEventListener('click', function(){
+    if(onlineOn()){ newGame(); onlineApi().requestRematch(); toast('같은 방에서 새 판을 시작해요.'); return; }
+    newGame(); toast('새 판을 시작했어요.');
+  });
+  $('retryBtn').addEventListener('click', function(){ if(onlineOn()){ newGame(); onlineApi().requestRematch(); } else newGame(); });
   $('undoBtn').addEventListener('click', undo);
   $('closeResBtn').addEventListener('click', closeResult);
   $('promoCancel').addEventListener('click', cancelPromo);
@@ -1350,6 +1418,60 @@ function applyUCI(uci){
   }
   return false;
 }
+/* ── 실시간 대전방 어댑터 (harukit-game-online.js 가 사용) ── */
+function applyOnlineState(state){
+  var st = state && typeof state === 'object' ? state : {};
+  if(st.fen) setFEN(st.fen); else setFEN(START_FEN);
+  undoStack.length = 0; snapshots = [];
+  moveHistory = (Array.isArray(st.moves) ? st.moves : []).map(function(san, i){
+    return { m: { from: -1, to: -1 }, san: String(san), color: i % 2 === 0 ? W : B, cap: (Array.isArray(st.caps) ? (st.caps[i] || 0) : 0) };
+  });
+  positionKeys = [posKey()];
+  lastMove = st.lastMove && typeof st.lastMove === 'object' ? { from: st.lastMove.from | 0, to: st.lastMove.to | 0 } : null;
+  if(st.winner === 'draw'){ gameOver = true; winner = 0; drawReason = st.reason || '무승부'; }
+  else if(st.winner === '1' || st.winner === '2'){ gameOver = true; winner = st.winner === '1' ? W : B; drawReason = st.reason || '대국 종료'; }
+  else { gameOver = false; winner = 0; drawReason = ''; }
+  selected = null; selMoves = []; pendingPromo = null; busy = false;
+  $('promo').hidden = true; $('result').hidden = true; resultOpen = false;
+  started = moveHistory.length > 0;
+  elapsed = (typeof st.elapsed === 'number' ? st.elapsed : 0) / 1000;
+  sideTime = { '1': 0, '-1': 0 }; lastTick = performance.now();
+  render();
+  if(gameOver) showResult(drawReason || '대국 종료');
+}
+function onlineEnterRoom(room){
+  mode = 'online';
+  newGame();
+  syncModeUI();
+  applyOnlineState(room && room.board_state);
+}
+window.HARUKIT_ONLINE_ADAPTER = {
+  gameType: 'chess',
+  seatLabels: { '1': '백', '2': '흑' },
+  seatOfTurn: function(){ return turn === W ? '1' : '2'; },
+  freshState: function(){
+    return { v: 1, fen: START_FEN, turn: '1', moves: [], caps: [], lastMove: null, elapsed: 0, gameOver: false, winner: null, reason: '', seq: 0 };
+  },
+  serialize: function(){
+    return {
+      v: 1,
+      fen: getFEN(),
+      turn: gameOver ? null : (turn === W ? '1' : '2'),
+      moves: moveHistory.map(function(h){ return h.san; }),
+      caps: moveHistory.map(function(h){ return h.cap || 0; }),
+      lastMove: lastMove ? { from: lastMove.from, to: lastMove.to } : null,
+      elapsed: Math.round(elapsed * 1000),
+      gameOver: !!gameOver,
+      winner: gameOver ? (winner === 0 ? 'draw' : (winner === W ? '1' : '2')) : null,
+      reason: drawReason || ''
+    };
+  },
+  enterRoom: onlineEnterRoom,
+  apply: applyOnlineState,
+  onRoom: function(room){ if(mode === 'online') render(); },
+  leaveRoom: function(){ mode = 'ai'; syncModeUI(); newGame(); }
+};
+
 window.HARUKIT_CHESS = {
   state: function(){ return { fen: getFEN(), turn: turn, castling: castling, ep: ep, gameOver: gameOver, winner: winner, mode: mode, level: level, humanSide: humanSide, busy: busy, moves: moveHistory.map(function(h){ return h.san; }), rec: JSON.parse(JSON.stringify(rec)), flipped: flipped }; },
   setFEN: function(fen){ setFEN(fen); undoStack.length = 0; },
@@ -1368,5 +1490,7 @@ window.HARUKIT_TOOL_REFRESH = function () { try { var raw = localStorage.getItem
 </script>
 <script src="../../assets/js/harukit-config.js"></script>
 <script src="../../assets/js/harukit-sync.js"></script>
+<script src="../../assets/js/harukit-live.js"></script>
+<script src="../../assets/js/harukit-game-online.js"></script>
 </body>
 </html>
