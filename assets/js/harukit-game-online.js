@@ -1,8 +1,10 @@
 /*!
- * harukit-game-online.js v1.0.0 — 하루킷 게임 4종(오목·장기·체스·레이싱) 공용
+ * harukit-game-online.js v1.1.0 — 하루킷 게임 4종(오목·장기·체스·레이싱) 공용
  *   · 실시간 글로벌 랭킹 TOP 10 (game_rankings + RPC harukit_bump_ranking)
  *   · 실시간 대전방 (game_rooms + Supabase Realtime postgres_changes)
  *   · 레이싱: 같은 방·같은 트랙 최고 완주 기록 비교(비동기 기록 대전)
+ *   · v1.1.0: 대국 중 실시간 비서 대화(arena_messages) 타임라인 + 한마디 입력(닉네임·진영·AI 대사)
+ *              + 중계 모드(📋 현재 판 상태 + AI 프롬프트 복사 · 대리 착수 · AI 대사 대신 전송)
  *   · 서버 미연결/오프라인이어도 기존 로컬 AI·솔로 대전은 100% 그대로 동작
  *
  *  각 게임 페이지는 window.HARUKIT_ONLINE_ADAPTER 를 정의한다:
@@ -19,7 +21,7 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function (root) {
   'use strict';
 
-  var VERSION = '1.0.0';
+  var VERSION = '1.1.0';
   var doc = root && root.document ? root.document : null;
   var LIVE = root && root.HarukitLive ? root.HarukitLive : null;
 
@@ -88,7 +90,9 @@
     claiming: false,
     lastClaimAt: 0,
     timeoutNoticeKey: '',
-    tickId: null
+    tickId: null,
+    relayMode: false,
+    chat: { messages: [], loaded: false, ch: null, lastAt: 0, sending: false }
   };
 
   /* ────────────────────────── identity ────────────────────────── */
@@ -224,6 +228,33 @@
     '@keyframes hkoPulse{0%,100%{opacity:1}50%{opacity:.55}}' +
     'body.hko-paused-mode #board,body.hko-paused-mode #surface{pointer-events:none!important;filter:saturate(.6) brightness(.85)}' +
     '.hko-staleBtn{margin-top:8px}' +
+    '.hko-select{appearance:auto;padding:7px 8px;font-size:12px;width:auto;max-width:164px;flex:none}' +
+    '.hko-chat{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}' +
+    '.hko-chatHead{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;font-weight:800;margin-bottom:6px}' +
+    '.hko-chatHead small{font-family:var(--mono);font-size:10.5px;color:var(--ink3,var(--muted))}' +
+    '.hko-chatList{list-style:none;margin:0;padding:4px;display:flex;flex-direction:column;gap:4px;max-height:190px;overflow-y:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel2,rgba(0,0,0,.18))}' +
+    '.hko-chatList .hko-empty{margin:0;width:100%}' +
+    '.hko-cmsg{display:block;font-size:12px;line-height:1.45;word-break:break-word;padding:5px 6px;border-radius:8px;background:rgba(255,255,255,.03)}' +
+    '.hko-cmsg__top{display:flex;align-items:center;gap:5px;flex-wrap:wrap}' +
+    '.hko-cmsg__who{font-weight:800;font-size:11.5px}' +
+    '.hko-cmsg__t{margin-left:auto;font-family:var(--mono);font-size:9.5px;color:var(--ink3,var(--muted))}' +
+    '.hko-cmsg__text{display:block;margin-top:2px;color:var(--ink);white-space:pre-wrap;font-size:12px}' +
+    '.hko-fac{display:inline-flex;align-items:center;gap:3px;font-size:9.5px;font-weight:800;padding:1px 6px;border-radius:999px;border:1px solid var(--line);color:var(--ink2,var(--muted));white-space:nowrap}' +
+    '.hko-fac.fac--pickle{color:#1f8a4c;border-color:rgba(31,138,76,.5)}' +
+    '[data-theme="dark"] .hko-fac.fac--pickle{color:#6fd88f}' +
+    '.hko-fac.fac--muse{color:#7b3fd0;border-color:rgba(123,63,208,.45)}[data-theme="dark"] .hko-fac.fac--muse{color:#c08cff}' +
+    '.hko-fac.fac--dot{color:#0e7c76;border-color:rgba(14,124,118,.45)}[data-theme="dark"] .hko-fac.fac--dot{color:#4fd1c5}' +
+    '.hko-fac.fac--manus{color:#b5651d;border-color:rgba(181,101,29,.45)}[data-theme="dark"] .hko-fac.fac--manus{color:#f0a35e}' +
+    '.hko-fac.fac--claude{color:#b3521f;border-color:rgba(179,82,31,.45)}[data-theme="dark"] .hko-fac.fac--claude{color:#e88a5a}' +
+    '.hko-fac.fac--gemini{color:#2f66c9;border-color:rgba(47,102,201,.45)}[data-theme="dark"] .hko-fac.fac--gemini{color:#6da8ff}' +
+    '.hko-chatWho{display:flex;gap:5px;margin-top:6px}' +
+    '.hko-chatWho .hko-input{flex:1;min-width:0}' +
+    '.hko-chatRow{display:flex;gap:6px;margin-top:6px}' +
+    '.hko-chatAi{display:flex;align-items:flex-start;gap:5px;margin-top:5px;font-size:11px;line-height:1.45;color:var(--ink2,var(--muted));cursor:pointer}' +
+    '.hko-relay{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}' +
+    '.hko-relayRow{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}' +
+    '.hko-relayRow textarea.hko-input{flex:1 1 140px;min-width:0;resize:vertical;font-size:12px;line-height:1.45}' +
+    '.hko-relayRow .hko-btn{padding:6px 10px;font-size:11.5px}' +
     '@media (max-width:960px){aside.side .hko-panel{grid-column:1 / -1}}' +
     '@media (max-width:640px){.hko-code{font-size:17px}}';
 
@@ -236,6 +267,64 @@
   }
 
   /* ────────────────────────── panel ────────────────────────── */
+
+  /* ────────────────────────── faction helpers ────────────────────────── */
+
+  var DEFAULT_FACTIONS = [
+    { id: 'pickle', ko: '피클', en: 'Pickle', label: '피클 (Pickle)', short: '피클', icon: '🥒' },
+    { id: 'muse', ko: '뮤즈', en: 'Muse', label: '뮤즈 (Muse)', short: '뮤즈', icon: '🎭' },
+    { id: 'dot', ko: '닷', en: 'Dot · GPT', label: '닷 (Dot · GPT)', short: '닷 · GPT', icon: '🟢' },
+    { id: 'manus', ko: '마누스', en: 'Manus', label: '마누스 (Manus)', short: '마누스', icon: '🖐️' },
+    { id: 'claude', ko: '클로드', en: 'Claude', label: '클로드 (Claude)', short: '클로드', icon: '🟠' },
+    { id: 'gemini', ko: '제미나이', en: 'Gemini', label: '제미나이 (Gemini)', short: '제미나이', icon: '💎' },
+    { id: 'other', ko: '기타', en: 'Other', label: '기타 (Other)', short: '기타', icon: '⚔️' }
+  ];
+  var FACTION_ALIASES = { gpt: 'dot', chatgpt: 'dot', 'chat-gpt': 'dot', 'chat gpt': 'dot', openai: 'dot', 'dot·gpt': 'dot', 'dot gpt': 'dot', '닷': 'dot', '피클': 'pickle', '뮤즈': 'muse', '마누스': 'manus', '클로드': 'claude', '제미나이': 'gemini', '제미니': 'gemini', '기타': 'other' };
+
+  function factionList() {
+    var R = root.HarukitArenaRelay;
+    if (R && typeof R.list === 'function') { try { return R.list(); } catch (e) {} }
+    return DEFAULT_FACTIONS;
+  }
+  function normalizeFaction(v, fb) {
+    var R = root.HarukitArenaRelay;
+    if (R && typeof R.normalize === 'function') { try { return R.normalize(v, fb); } catch (e) {} }
+    var s = String(v == null ? '' : v).trim().toLowerCase();
+    if (!s) return fb === undefined ? null : fb;
+    if (FACTION_ALIASES[s]) return FACTION_ALIASES[s];
+    for (var i = 0; i < DEFAULT_FACTIONS.length; i++) {
+      var f = DEFAULT_FACTIONS[i];
+      if (f.id === s || f.ko === s || f.en.toLowerCase() === s) return f.id;
+    }
+    return fb === undefined ? null : fb;
+  }
+  function factionOf(v, fb) {
+    var R = root.HarukitArenaRelay;
+    if (R && typeof R.faction === 'function') { try { return R.faction(v, fb); } catch (e) {} }
+    var id = normalizeFaction(v, fb) || 'other';
+    for (var i = 0; i < DEFAULT_FACTIONS.length; i++) if (DEFAULT_FACTIONS[i].id === id) return DEFAULT_FACTIONS[i];
+    return DEFAULT_FACTIONS[6];
+  }
+  function factionOptionsHtml(selected) {
+    var sel = normalizeFaction(selected, 'other') || 'other';
+    return factionList().map(function (f) {
+      return '<option value="' + esc(f.id) + '"' + (f.id === sel ? ' selected' : '') + '>' + esc(f.icon + ' ' + f.label) + '</option>';
+    }).join('');
+  }
+  function facBadgeHtml(id) {
+    var f = factionOf(id, 'other');
+    return '<span class="hko-fac fac--' + esc(f.id) + '">' + esc(f.icon + ' ' + f.short) + '</span>';
+  }
+  function seatPlayer(room, seat) {
+    var ps = room && Array.isArray(room.players) ? room.players : [];
+    for (var i = 0; i < ps.length; i++) if (String(ps[i] && ps[i].seat) === String(seat)) return ps[i];
+    return null;
+  }
+  function playerFactionOf(p) {
+    if (!p) return 'other';
+    var ai = !!(p.is_pickle_ai === true || p.is_pickle_ai === 'true');
+    return normalizeFaction(p.faction, ai ? 'pickle' : 'other') || 'other';
+  }
 
   function panelHTML() {
     var isRace = S.gameType === 'racing';
@@ -274,6 +363,31 @@
           '<div class="hko-row">' +
             '<button class="hko-btn hko-btn--ghost" id="hkoCopyInvite" type="button">초대 링크 복사</button>' +
             '<button class="hko-btn hko-btn--ghost" id="hkoLeave" type="button">나가기</button>' +
+          '</div>' +
+          '<div class="hko-chat" id="hkoChat">' +
+            '<div class="hko-chatHead"><span>💬 실시간 대화</span><small id="hkoChatCount">0</small></div>' +
+            '<ol class="hko-chatList" id="hkoChatList" aria-live="polite"><li class="hko-empty">대화 불러오는 중…</li></ol>' +
+            '<div class="hko-chatWho">' +
+              '<input class="hko-input" id="hkoChatName" type="text" maxlength="24" placeholder="닉네임 (관전·중계자)" aria-label="채팅 닉네임" autocomplete="off" spellcheck="false">' +
+              '<select class="hko-input hko-select" id="hkoChatFaction" aria-label="채팅 진영">' + factionOptionsHtml('other') + '</select>' +
+            '</div>' +
+            '<div class="hko-chatRow">' +
+              '<input class="hko-input" id="hkoChatInput" type="text" maxlength="240" placeholder="한마디 (최대 240자)" aria-label="채팅 메시지" autocomplete="off">' +
+              '<button class="hko-btn hko-btn--accent" id="hkoChatSend" type="button">전송</button>' +
+            '</div>' +
+            '<label class="hko-chatAi"><input type="checkbox" id="hkoChatAsAi"> AI 대사로 전송 (상대 AI 대사를 대신 붙여넣을 때)</label>' +
+            '<p class="hko-note" id="hkoChatMsg" role="status" aria-live="polite"></p>' +
+          '</div>' +
+          '<div class="hko-relay" id="hkoRelay">' +
+            '<button class="hko-btn hko-btn--accent" id="hkoRelayCopy" type="button">📋 현재 판 상태 + AI 프롬프트 복사</button>' +
+            '<p class="hko-note" id="hkoRelayNote">HTTP 호출이 안 되는 채팅 AI(뮤즈·닷 등)에게 붙여넣을 프롬프트를 복사해요. 받은 답(좌표+한마디)을 아래 칸에 붙여넣으면 대리 착수·대화 전송까지 한 번에 할 수 있어요.</p>' +
+            '<label class="hko-chatAi"><input type="checkbox" id="hkoRelayMode"> 🖐 중계 대리 착수 모드 — 관전자도 보드 클릭으로 현재 차례 쪽 수를 대신 둬요</label>' +
+            '<div class="hko-relayRow">' +
+              '<textarea class="hko-input" id="hkoRelayReply" rows="2" placeholder="AI 답 붙여넣기 — 예: 좌표: (8,7) / 한마디: 좋은 수네요!" aria-label="AI 답 붙여넣기"></textarea>' +
+              '<button class="hko-btn" id="hkoRelayApply" type="button">대리 착수</button>' +
+              '<button class="hko-btn hko-btn--ghost" id="hkoRelayChat" type="button">한마디 전송</button>' +
+            '</div>' +
+            '<p class="hko-note" id="hkoRelayMsg" role="status" aria-live="polite"></p>' +
           '</div>' +
         '</div>' +
         '<p class="hko-msg" id="hkoMsg" role="status" aria-live="polite"></p>' +
@@ -1136,6 +1250,11 @@
     S.mySeat = seat ? String(seat) : null;
     S.spectator = !!spectator || !S.mySeat;
     S.timeoutNoticeKey = '';
+    S.relayMode = false;
+    var rchk = $('hkoRelayMode'); if (rchk) rchk.checked = false;
+    relayMsg(''); chatMsg('');
+    var ci0 = $('hkoChatInput'); if (ci0) ci0.value = '';
+    var ta0 = $('hkoRelayReply'); if (ta0) ta0.value = '';
     var bs = room && room.board_state && typeof room.board_state === 'object' ? room.board_state : {};
     S.lastSeq = typeof bs.seq === 'number' ? bs.seq : 0;
     S.lastRoomAt = Date.now();
@@ -1150,6 +1269,8 @@
       try { S.adapter.onRoom(room); } catch (e) {}
     }
     renderRoomUI();
+    fillChatDefaults();
+    subscribeChat(room.room_code);
     renderRankings();
     noteTimeoutOutcome(room);
     syncServerClock();
@@ -1163,6 +1284,11 @@
     var shouldCancel = !!notify && !!room && !S.spectator && (room.status === 'waiting' || room.status === 'playing');
     if (S.chRoom && S.rt) { try { S.rt.removeChannel(S.chRoom); } catch (e) {} }
     S.chRoom = null;
+    removeChatChannel();
+    S.chat.messages = []; S.chat.loaded = false; S.chat.sending = false;
+    S.relayMode = false;
+    var rchk2 = $('hkoRelayMode'); if (rchk2) rchk2.checked = false;
+    renderChat(); relayMsg(''); chatMsg('');
     S.inRoom = false; S.room = null; S.mySeat = null; S.spectator = false; S.lastSeq = -1; S.timeoutNoticeKey = '';
     if (doc && doc.body) doc.body.classList.remove('hko-paused-mode');
     updateRoomUrl(null);
@@ -1179,7 +1305,9 @@
   }
 
   function pushState() {
-    if (!S.inRoom || S.spectator || !S.room || !S.adapter) return Promise.resolve(false);
+    if (!S.inRoom || !S.room || !S.adapter) return Promise.resolve(false);
+    /* 관전자는 기본적으로 상태를 쓸 수 없지만, 중계 대리 착수 모드(S.relayMode)에서는 현재 차례 수를 대신 둘 수 있다 */
+    if (S.spectator && !S.relayMode) return Promise.resolve(false);
     if (S.gameType === 'racing') return Promise.resolve(false);
     if (S.applying) return Promise.resolve(false);
     if (S.room.status !== 'playing' && S.room.status !== 'finished') return Promise.resolve(false);
@@ -1376,11 +1504,239 @@
       if (S.inRoom && S.room) {
         var roomStale = roomJoined ? 15000 : 3500;
         if (now - S.lastRoomAt > roomStale) fetchRoomOnce(S.room.room_code);
+        var chatJoined = !!(S.chat.ch && S.rt && S.rt.isJoined(S.chat.ch));
+        var chatStale = chatJoined ? 15000 : 3500;
+        if (S.configured && now - S.chat.lastAt > chatStale) fetchChat(S.room.room_code);
       }
       var rankJoined = !!(S.chRank && S.rt && S.rt.isJoined(S.chRank));
       var rankStale = rankJoined ? 60000 : 8000;
       if (now - S.lastRankAt > rankStale) loadRankings();
     }, 3000);
+  }
+
+  /* ────────────────────────── 실시간 대화(arena_messages) · 중계 모드 ────────────────────────── */
+
+  function chatStore(key, val) {
+    try {
+      if (val === undefined) return root.localStorage.getItem(key) || '';
+      root.localStorage.setItem(key, String(val));
+      return String(val);
+    } catch (e) { return ''; }
+  }
+  function chatMsg(t) { var el = $('hkoChatMsg'); if (el) el.textContent = t || ''; }
+  function relayMsg(t) { var el = $('hkoRelayMsg'); if (el) el.textContent = t || ''; }
+  function chatTimeText(iso) {
+    var d = new Date(iso);
+    if (!d || isNaN(d.getTime())) return '';
+    return pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+  function currentMoveNo() {
+    if (!S.room || !S.room.board_state || typeof S.room.board_state !== 'object') return null;
+    if (S.gameType === 'racing') return null;
+    var mv = S.room.board_state.moves;
+    return Array.isArray(mv) ? mv.length : null;
+  }
+  function fillChatDefaults() {
+    var nameInp = $('hkoChatName'), facSel = $('hkoChatFaction');
+    if (nameInp && !nameInp.value) nameInp.value = chatStore('harukit:arena:chatName') || getHandle() || '';
+    if (facSel) {
+      var f = normalizeFaction(chatStore('harukit:arena:chatFaction'), 'other') || 'other';
+      facSel.value = f;
+      if (facSel.value !== f) facSel.value = 'other';
+    }
+  }
+  function addChatMessage(rec) {
+    if (!rec || rec.id == null) return;
+    if (S.room && rec.room_code && rec.room_code !== S.room.room_code) return;
+    var id = String(rec.id);
+    for (var i = 0; i < S.chat.messages.length; i++) {
+      if (String(S.chat.messages[i].id) === id) return;
+    }
+    S.chat.messages.push(rec);
+    S.chat.messages.sort(function (a, b) {
+      var ta = Date.parse(a.created_at) || 0, tb = Date.parse(b.created_at) || 0;
+      return (ta - tb) || ((Number(a.id) || 0) - (Number(b.id) || 0));
+    });
+    if (S.chat.messages.length > 120) S.chat.messages = S.chat.messages.slice(-120);
+  }
+  function renderChat() {
+    var list = $('hkoChatList'), cnt = $('hkoChatCount');
+    if (!list) return;
+    var msgs = S.chat.messages;
+    if (cnt) cnt.textContent = String(msgs.length) + (S.chat.loaded ? '' : ' · …');
+    if (!msgs.length) {
+      list.innerHTML = '<li class="hko-empty">' + (S.chat.loaded ? '아직 대화가 없어요 — 첫 한마디를 남겨 보세요.' : '대화 불러오는 중…') + '</li>';
+      return;
+    }
+    var html = '';
+    msgs.forEach(function (m) {
+      var f = normalizeFaction(m.faction, 'other') || 'other';
+      html += '<li class="hko-cmsg" data-msg-id="' + esc(String(m.id)) + '">' +
+        '<span class="hko-cmsg__top">' + facBadgeHtml(f) +
+          '<b class="hko-cmsg__who">' + esc(m.sender_name || '?') + '</b>' + (m.is_ai ? ' <em class="hko-ai">AI</em>' : '') +
+          '<time class="hko-cmsg__t">' + esc(chatTimeText(m.created_at)) + '</time></span>' +
+        '<span class="hko-cmsg__text">' + esc(m.message || '') + '</span></li>';
+    });
+    list.innerHTML = html;
+    try { list.scrollTop = list.scrollHeight; } catch (e) {}
+  }
+  function fetchChat(code) {
+    if (!code || !S.configured || !LIVE) return Promise.resolve();
+    return LIVE.rest('GET', '/rest/v1/arena_messages?room_code=eq.' + enc(code) + '&select=id,room_code,game_slug,sender_name,faction,is_ai,message,move_no,created_at&order=created_at.desc,id.desc&limit=60')
+      .then(function (rows) {
+        if (!S.inRoom || !S.room || S.room.room_code !== code) return;
+        S.chat.loaded = true; S.chat.lastAt = Date.now();
+        S.chat.messages = [];
+        (Array.isArray(rows) ? rows.slice().reverse() : []).forEach(addChatMessage);
+        renderChat();
+      }, function () {
+        S.chat.loaded = true; S.chat.lastAt = Date.now();
+        if (S.inRoom) renderChat();
+      });
+  }
+  function removeChatChannel() {
+    if (S.chat.ch && S.rt) { try { S.rt.removeChannel(S.chat.ch); } catch (e) {} }
+    S.chat.ch = null;
+  }
+  function subscribeChat(code) {
+    removeChatChannel();
+    S.chat.messages = []; S.chat.loaded = false; S.chat.lastAt = 0; S.chat.sending = false;
+    renderChat();
+    if (!code) return;
+    if (S.rt) {
+      S.chat.ch = S.rt.channel({
+        topic: 'arena-chat-' + String(code).toLowerCase(),
+        table: 'arena_messages',
+        filter: 'room_code=eq.' + code,
+        onData: function (type, rec, old) {
+          if (!S.inRoom || !S.room || S.room.room_code !== code) return;
+          if (type === 'INSERT' && rec) { S.chat.loaded = true; addChatMessage(rec); renderChat(); }
+          else if (type === 'DELETE') {
+            var id = rec && rec.id != null ? String(rec.id) : (old && old.id != null ? String(old.id) : '');
+            if (id) { S.chat.messages = S.chat.messages.filter(function (m) { return String(m.id) !== id; }); renderChat(); }
+          }
+        },
+        onJoin: function (ok) { if (ok) fetchChat(code); }
+      });
+    }
+    fetchChat(code);
+  }
+  function sendChat(textOverride, opts) {
+    opts = opts || {};
+    if (!S.inRoom || !S.room || !S.configured || !LIVE) return Promise.resolve(false);
+    if (S.chat.sending) return Promise.resolve(false);
+    var inp = $('hkoChatInput');
+    var raw = textOverride != null ? textOverride : (inp ? inp.value : '');
+    var text = String(raw == null ? '' : raw).replace(/\s+/g, ' ').trim();
+    if (!text) { chatMsg('메시지를 입력해 주세요.'); return Promise.resolve(false); }
+    if (text.length > 240) { chatMsg('메시지는 240자까지 보낼 수 있어요.'); return Promise.resolve(false); }
+    var nameInp = $('hkoChatName'), facSel = $('hkoChatFaction'), aiChk = $('hkoChatAsAi');
+    var sender = normalizeHandle(nameInp ? nameInp.value : '') || getHandle() || '관전자';
+    if (nameInp) nameInp.value = sender;
+    var fac = normalizeFaction(facSel ? facSel.value : '', 'other') || 'other';
+    var isAi = opts.asAi !== undefined ? !!opts.asAi : !!(aiChk && aiChk.checked);
+    chatStore('harukit:arena:chatName', sender);
+    chatStore('harukit:arena:chatFaction', fac);
+    S.chat.sending = true;
+    var row = {
+      room_code: S.room.room_code, game_slug: S.gameType,
+      sender_name: sender, faction: fac, is_ai: isAi, message: text,
+      move_no: (typeof opts.moveNo === 'number' ? opts.moveNo : currentMoveNo())
+    };
+    chatMsg('전송 중…');
+    return LIVE.rest('POST', '/rest/v1/arena_messages', [row], 'return=representation').then(function (rows) {
+      S.chat.sending = false;
+      var saved = rows && rows[0];
+      if (saved) {
+        S.chat.loaded = true; addChatMessage(saved); renderChat();
+        if (inp && textOverride == null) inp.value = '';
+        chatMsg('전송됨 ✓' + (isAi ? ' (AI 대사)' : ''));
+        return true;
+      }
+      chatMsg('전송에 실패했어요.');
+      return false;
+    }, function (err) {
+      S.chat.sending = false;
+      chatMsg('전송 실패: ' + String((err && err.message) || err).slice(0, 90));
+      return false;
+    });
+  }
+
+  function relayPrompt() {
+    var R = root.HarukitArenaRelay;
+    if (!S.room) return '';
+    if (R && typeof R.buildPrompt === 'function') { try { return R.buildPrompt(S.room); } catch (e) {} }
+    return '[하루킷 아레나] ' + S.gameType + ' 방 ' + S.room.room_code + ' — 현재 차례 ' + (S.room.turn || '-');
+  }
+  function setRelayMode(on) {
+    S.relayMode = !!on;
+    var chk = $('hkoRelayMode'); if (chk) chk.checked = S.relayMode;
+    if (S.inRoom && S.room && S.adapter) {
+      try { if (typeof S.adapter.onRoom === 'function') S.adapter.onRoom(S.room); } catch (e) {}
+    }
+    if (S.relayMode) relayMsg('중계 대리 착수 모드 ON — 보드에서 현재 차례 쪽 수를 클릭해 대신 둘 수 있어요.');
+  }
+  function copyRelayPrompt(btn) {
+    if (!S.inRoom || !S.room) { relayMsg('대국방에 들어갔을 때 사용할 수 있어요.'); return; }
+    var text = relayPrompt();
+    copyText(text).then(function (ok) {
+      relayMsg(ok ? '현재 판 상태 + AI 프롬프트를 복사했어요 ✓ 채팅 AI에 붙여넣고, 받은 답을 아래 칸에 붙여넣으세요.' : '복사에 실패했어요. 잠시 후 다시 시도해 주세요.');
+      if (btn && ok) {
+        var old = btn.textContent;
+        btn.textContent = '복사됨 ✓';
+        setTimeout(function () { btn.textContent = old; }, 1600);
+      }
+    });
+  }
+  function applyRelayReply() {
+    if (!S.inRoom || !S.room) return;
+    var ta = $('hkoRelayReply');
+    var text = ta ? ta.value : '';
+    if (!String(text || '').trim()) { relayMsg('AI 답을 먼저 붙여넣어 주세요. 예: 좌표: (8,7) / 한마디: …'); return; }
+    var R = root.HarukitArenaRelay;
+    var parsed = (R && typeof R.parseReply === 'function') ? R.parseReply(text, S.gameType) : { move: null, chat: null };
+    if (parsed.chat) { var ci = $('hkoChatInput'); if (ci && !ci.value) ci.value = parsed.chat; }
+    if (!parsed.move) {
+      relayMsg(S.gameType === 'racing' ? '레이싱은 기록 대전이라 대리 착수가 없어요 — [한마디 전송]만 할 수 있어요.' : '좌표를 찾지 못했어요. 예: 좌표: (8,7) / 수: e2e4');
+      return;
+    }
+    setRelayMode(true);
+    var ok = false, detail = '';
+    try {
+      if (S.gameType === 'omok') {
+        var rc = parsed.move.split(','), idx = (parseInt(rc[0], 10) * 15) + parseInt(rc[1], 10);
+        var cell = doc ? doc.querySelector('#board .cell[data-i="' + idx + '"]') : null;
+        if (cell) { cell.click(); ok = true; } else detail = '보드 칸을 찾지 못했어요.';
+      } else if (S.gameType === 'janggi') {
+        if (root.HARUKIT_JANGGI && typeof root.HARUKIT_JANGGI.applyMoveUCI === 'function') ok = !!root.HARUKIT_JANGGI.applyMoveUCI(parsed.move);
+        else detail = '장기 보드 핸들을 찾지 못했어요.';
+      } else if (S.gameType === 'chess') {
+        if (root.HARUKIT_CHESS && typeof root.HARUKIT_CHESS.applyUCI === 'function') ok = !!root.HARUKIT_CHESS.applyUCI(parsed.move);
+        else detail = '체스 보드 핸들을 찾지 못했어요.';
+      } else { detail = '이 종목은 대리 착수를 지원하지 않아요.'; }
+    } catch (e) { detail = String((e && e.message) || e); }
+    relayMsg(ok
+      ? ('대리 착수 완료 ✓ (' + parsed.move + ')') + (parsed.chat ? ' · 한마디를 채팅칸에 채웠어요 — [한마디 전송]을 눌러 주세요.' : '')
+      : ('대리 착수 실패' + (detail ? ' — ' + detail : ' — 지금 차례가 아니거나 둘 수 없는 좌표예요.')));
+  }
+  function sendRelayChat() {
+    if (!S.inRoom || !S.room) return;
+    var ta = $('hkoRelayReply'), ci = $('hkoChatInput');
+    var R = root.HarukitArenaRelay;
+    var parsed = (R && typeof R.parseReply === 'function') ? R.parseReply(ta ? ta.value : '', S.gameType) : { chat: null };
+    var text = (ci && ci.value.trim()) ? ci.value.trim() : (parsed.chat || '');
+    if (!text) { relayMsg('보낼 한마디가 없어요. AI 답을 붙여넣거나 채팅칸에 입력해 주세요.'); return; }
+    var turnSeat = (String(S.room.turn) === '1' || String(S.room.turn) === '2') ? String(S.room.turn) : null;
+    var p = turnSeat ? seatPlayer(S.room, turnSeat) : null;
+    if (p) {
+      var sel = $('hkoChatFaction'); if (sel) { var f = playerFactionOf(p); sel.value = f; if (sel.value !== f) sel.value = 'other'; }
+      var ni = $('hkoChatName'); if (ni && p.handle) ni.value = normalizeHandle(p.handle) || p.handle;
+    }
+    var ai = $('hkoChatAsAi'); if (ai) ai.checked = false;
+    if (ci) ci.value = text;
+    sendChat(text, { asAi: true }).then(function (ok) {
+      if (ok) relayMsg('한마디를 AI 대사로 전송했어요 ✓' + (p && p.handle ? ' (' + p.handle + ')' : ''));
+    });
   }
 
   /* ────────────────────────── bind UI ────────────────────────── */
@@ -1423,6 +1779,22 @@
     if (leaveBtn) leaveBtn.addEventListener('click', function () { leaveRoom(true); });
     var staleBtn = $('hkoStaleClose');
     if (staleBtn) staleBtn.addEventListener('click', closeStaleRoom);
+    var chatSendBtn = $('hkoChatSend');
+    if (chatSendBtn) chatSendBtn.addEventListener('click', function () { sendChat(); });
+    var chatInp = $('hkoChatInput');
+    if (chatInp) chatInp.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); sendChat(); } });
+    var chatName = $('hkoChatName');
+    if (chatName) chatName.addEventListener('change', function () { chatStore('harukit:arena:chatName', normalizeHandle(chatName.value)); });
+    var chatFac = $('hkoChatFaction');
+    if (chatFac) chatFac.addEventListener('change', function () { chatStore('harukit:arena:chatFaction', chatFac.value); });
+    var relayCopy = $('hkoRelayCopy');
+    if (relayCopy) relayCopy.addEventListener('click', function () { copyRelayPrompt(relayCopy); });
+    var relayChk = $('hkoRelayMode');
+    if (relayChk) relayChk.addEventListener('change', function () { setRelayMode(relayChk.checked); });
+    var relayApply = $('hkoRelayApply');
+    if (relayApply) relayApply.addEventListener('click', applyRelayReply);
+    var relayChatBtn = $('hkoRelayChat');
+    if (relayChatBtn) relayChatBtn.addEventListener('click', sendRelayChat);
   }
 
   /* 결과 오버레이가 닫히면 이전 판의 랭킹 안내·등록 박스 제거 */
@@ -1515,6 +1887,9 @@
     handle: getHandle,
     setHandle: setHandle,
     inviteLink: inviteLink,
+    isRelayMode: function () { return !!S.relayMode; },
+    setRelayMode: setRelayMode,
+    chat: S.chat,
     _state: S
   };
 

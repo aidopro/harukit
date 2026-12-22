@@ -880,7 +880,7 @@ function buildBoard(){
   });
   surface.addEventListener('click', function(){ if(selected !== null && !pendingInteract()) deselect(); });
 }
-function pendingInteract(){ return gameOver || busy || (mode === 'ai' && turn !== humanSide) || (onlineOn() && !onlineApi().isMyTurn()); }
+function pendingInteract(){ return gameOver || busy || (mode === 'ai' && turn !== humanSide) || (onlineOn() && !onlineApi().isMyTurn() && !(onlineApi().isRelayMode && onlineApi().isRelayMode())); }
 
 function render(){
   var sq, p, r, c, btn, dr, dc, disp, pos, sideCls, sizeCls, cls, glyph;
@@ -1346,9 +1346,11 @@ J_START = Array.prototype.slice.call(board);
 render();
 
 /* ── 테스트/디버그 핸들 ── */
-function applyMoveUCI(uci){ /* ex) "a10a8", "c7c5" */
-  var from = (10 - parseInt(uci.slice(1, 3), 10)) * 9 + (uci.charCodeAt(0) - 97);
-  var to = (10 - parseInt(uci.slice(3, 5), 10)) * 9 + (uci.charCodeAt(3) - 97);
+function applyMoveUCI(uci){ /* ex) "a10a8", "c4c5" — 랭크는 1~2자리(10 | 1~9) */
+  var m = /^([a-i])(10|[1-9])([a-i])(10|[1-9])$/i.exec(String(uci == null ? '' : uci).trim());
+  if(!m) return false;
+  var from = (10 - parseInt(m[2], 10)) * 9 + (m[1].toLowerCase().charCodeAt(0) - 97);
+  var to = (10 - parseInt(m[4], 10)) * 9 + (m[3].toLowerCase().charCodeAt(0) - 97);
   var legal = genLegalJ(turn), i;
   for(i = 0; i < legal.length; i++) if(legal[i].from === from && legal[i].to === to){ doMoveJ(legal[i]); return true; }
   return false;
@@ -1442,6 +1444,7 @@ window.HARUKIT_TOOL_REFRESH = function () { try { var raw = localStorage.getItem
 <script src="../../assets/js/harukit-config.js"></script>
 <script src="../../assets/js/harukit-sync.js"></script>
 <script src="../../assets/js/harukit-live.js"></script>
+<script src="../../assets/js/harukit-arena-relay.js"></script>
 <script src="../../assets/js/harukit-game-online.js"></script>
 </body>
 </html>

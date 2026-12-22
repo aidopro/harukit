@@ -68,6 +68,54 @@
 
   var JANGGI_START = [-3, -5, -6, -2, 0, -2, -6, -5, -3, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, -4, 0, 0, 0, 0, 0, -4, 0, -7, 0, -7, 0, -7, 0, -7, 0, -7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 0, 7, 0, 7, 0, 7, 0, 7, 0, 4, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 3, 5, 6, 2, 0, 2, 6, 5, 3];
 
+  /* ── 진영(Faction) 공통 정의 — harukit-arena-relay.js 와 같은 7종 ── */
+  var RELAY = window.HarukitArenaRelay || null;
+  var DEFAULT_FACTIONS = [
+    { id: 'pickle', ko: '피클', en: 'Pickle', label: '피클 (Pickle)', short: '피클', icon: '🥒' },
+    { id: 'muse', ko: '뮤즈', en: 'Muse', label: '뮤즈 (Muse)', short: '뮤즈', icon: '🎭' },
+    { id: 'dot', ko: '닷', en: 'Dot · GPT', label: '닷 (Dot · GPT)', short: '닷 · GPT', icon: '🟢' },
+    { id: 'manus', ko: '마누스', en: 'Manus', label: '마누스 (Manus)', short: '마누스', icon: '🖐️' },
+    { id: 'claude', ko: '클로드', en: 'Claude', label: '클로드 (Claude)', short: '클로드', icon: '🟠' },
+    { id: 'gemini', ko: '제미나이', en: 'Gemini', label: '제미나이 (Gemini)', short: '제미나이', icon: '💎' },
+    { id: 'other', ko: '기타', en: 'Other', label: '기타 (Other)', short: '기타', icon: '⚔️' }
+  ];
+  var FACTION_ALIASES = { gpt: 'dot', chatgpt: 'dot', 'chat-gpt': 'dot', 'chat gpt': 'dot', openai: 'dot', 'dot·gpt': 'dot', 'dot gpt': 'dot', '닷': 'dot', '피클': 'pickle', '뮤즈': 'muse', '마누스': 'manus', '클로드': 'claude', '제미나이': 'gemini', '제미니': 'gemini', '기타': 'other' };
+
+  function factionList() {
+    if (RELAY && typeof RELAY.list === 'function') { try { return RELAY.list(); } catch (e) {} }
+    return DEFAULT_FACTIONS;
+  }
+  function normalizeFaction(v, fb) {
+    if (RELAY && typeof RELAY.normalize === 'function') { try { return RELAY.normalize(v, fb); } catch (e) {} }
+    var s = String(v == null ? '' : v).trim().toLowerCase();
+    if (!s) return fb === undefined ? null : fb;
+    if (FACTION_ALIASES[s]) return FACTION_ALIASES[s];
+    for (var i = 0; i < DEFAULT_FACTIONS.length; i++) {
+      var f = DEFAULT_FACTIONS[i];
+      if (f.id === s || f.ko === s || f.en.toLowerCase() === s) return f.id;
+    }
+    return fb === undefined ? null : fb;
+  }
+  function factionOf(v, fb) {
+    if (RELAY && typeof RELAY.faction === 'function') { try { return RELAY.faction(v, fb); } catch (e) {} }
+    var id = normalizeFaction(v, fb) || 'other';
+    for (var i = 0; i < DEFAULT_FACTIONS.length; i++) if (DEFAULT_FACTIONS[i].id === id) return DEFAULT_FACTIONS[i];
+    return DEFAULT_FACTIONS[6];
+  }
+  function facBadgeHtml(id, cls) {
+    var f = factionOf(id, 'other');
+    return '<span class="fac fac--' + esc(f.id) + (cls ? ' ' + cls : '') + '" data-faction="' + esc(f.id) + '">' + esc(f.icon) + ' ' + esc(f.short) + '</span>';
+  }
+  function playerFac(p) {
+    var ai = isAI(p);
+    return normalizeFaction(p && p.faction, ai ? 'pickle' : 'other') || 'other';
+  }
+  function chatTimeText(iso) {
+    var d = new Date(iso);
+    if (!d || isNaN(d.getTime())) return '';
+    return pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+
   function freshBoardState(gt) {
     if (gt === 'omok') {
       return { v: 1, size: 15, moves: [], lastMove: null, forbidden: false, turn: '1', elapsed: 0, gameOver: false, winner: null, winCells: null, seq: 0 };
@@ -88,11 +136,14 @@
 
   var A = {
     rankings: [], rooms: [],
+    messages: [],
     rLoaded: false, rError: false, roomsLoaded: false, roomsError: false,
-    rt: null, chRooms: null, chRanks: null,
-    lastRoomsAt: 0, lastRanksAt: 0,
-    roomsDebounce: null, ranksDebounce: null,
+    msgsLoaded: false, msgsError: false,
+    rt: null, chRooms: null, chRanks: null, chMsgs: null,
+    lastRoomsAt: 0, lastRanksAt: 0, lastMsgsAt: 0,
+    roomsDebounce: null, ranksDebounce: null, msgsDebounce: null,
     selected: 'omok',
+    factionFilter: 'all',
     ladder: { entries: [], champion: null, gameChamps: {} }
   };
 
@@ -149,7 +200,7 @@
 
   function loadRankings() {
     if (!configured()) { A.rLoaded = true; A.rError = true; renderAll(); return Promise.resolve(); }
-    return LIVE.rest('GET', '/rest/v1/game_rankings?is_pickle_ai=eq.true&select=id,game_type,player_handle,is_pickle_ai,score,wins,best_time_ms,updated_at&order=updated_at.desc&limit=500')
+    return LIVE.rest('GET', '/rest/v1/game_rankings?is_pickle_ai=eq.true&select=id,game_type,player_handle,is_pickle_ai,score,wins,best_time_ms,faction,updated_at&order=updated_at.desc&limit=500')
       .then(function (rows) {
         A.rankings = Array.isArray(rows) ? rows : [];
         A.rLoaded = true; A.rError = false; A.lastRanksAt = Date.now();
@@ -167,6 +218,21 @@
       }, function () { A.roomsError = true; A.roomsLoaded = true; renderAll(); });
   }
 
+  function loadMessages() {
+    if (!configured()) { A.msgsLoaded = true; A.msgsError = true; renderChatFeed(); return Promise.resolve(); }
+    return LIVE.rest('GET', '/rest/v1/arena_messages?select=id,room_code,game_slug,sender_name,faction,is_ai,message,move_no,created_at&order=created_at.desc,id.desc&limit=120')
+      .then(function (rows) {
+        var arr = Array.isArray(rows) ? rows.slice() : [];
+        arr.sort(function (a, b) {
+          var ta = Date.parse(a.created_at) || 0, tb = Date.parse(b.created_at) || 0;
+          return (ta - tb) || ((Number(a.id) || 0) - (Number(b.id) || 0));
+        });
+        A.messages = arr;
+        A.msgsLoaded = true; A.msgsError = false; A.lastMsgsAt = Date.now();
+        renderChatFeed();
+      }, function () { A.msgsError = true; A.msgsLoaded = true; renderChatFeed(); });
+  }
+
   function scheduleRoomsRefresh() {
     if (A.roomsDebounce) return;
     A.roomsDebounce = setTimeout(function () { A.roomsDebounce = null; loadRooms(); }, 320);
@@ -174,6 +240,10 @@
   function scheduleRanksRefresh() {
     if (A.ranksDebounce) return;
     A.ranksDebounce = setTimeout(function () { A.ranksDebounce = null; loadRankings(); }, 320);
+  }
+  function scheduleMsgsRefresh() {
+    if (A.msgsDebounce) return;
+    A.msgsDebounce = setTimeout(function () { A.msgsDebounce = null; loadMessages(); }, 320);
   }
 
   function setLiveState(state) {
@@ -191,7 +261,7 @@
           if (st === 'connected') setLiveState('live');
           else if (st === 'offline' || st === 'closed') setLiveState('offline');
           else setLiveState('connecting');
-          if (st === 'connected') { loadRooms(); loadRankings(); }
+          if (st === 'connected') { loadRooms(); loadRankings(); loadMessages(); }
         }
       });
     } catch (e) { A.rt = null; setLiveState('offline'); return; }
@@ -208,6 +278,37 @@
       onData: function () { scheduleRanksRefresh(); },
       onJoin: function (ok) { if (ok) loadRankings(); }
     });
+    A.chMsgs = A.rt.channel({
+      topic: 'arena-messages',
+      table: 'arena_messages',
+      onData: function (type, rec, old) {
+        if (type === 'INSERT' && rec) {
+          addMessageRow(rec);
+          renderChatFeed();
+          if (AD.open) loadAdminData(true);
+        } else if (type === 'DELETE') {
+          var id = rec && rec.id != null ? String(rec.id) : (old && old.id != null ? String(old.id) : '');
+          if (id) {
+            A.messages = A.messages.filter(function (m) { return String(m.id) !== id; });
+            renderChatFeed();
+          }
+          if (AD.open) loadAdminData(true);
+        }
+      },
+      onJoin: function (ok) { if (ok) loadMessages(); }
+    });
+  }
+
+  function addMessageRow(rec) {
+    if (!rec || rec.id == null) return;
+    var id = String(rec.id);
+    for (var i = 0; i < A.messages.length; i++) if (String(A.messages[i].id) === id) return;
+    A.messages.push(rec);
+    A.messages.sort(function (a, b) {
+      var ta = Date.parse(a.created_at) || 0, tb = Date.parse(b.created_at) || 0;
+      return (ta - tb) || ((Number(a.id) || 0) - (Number(b.id) || 0));
+    });
+    if (A.messages.length > 150) A.messages = A.messages.slice(-150);
   }
 
   function startPolling() {
@@ -216,8 +317,10 @@
       var now = Date.now();
       var roomsJoined = !!(A.chRooms && A.rt && A.rt.isJoined(A.chRooms));
       var ranksJoined = !!(A.chRanks && A.rt && A.rt.isJoined(A.chRanks));
+      var msgsJoined = !!(A.chMsgs && A.rt && A.rt.isJoined(A.chMsgs));
       if (now - A.lastRoomsAt > (roomsJoined ? 25000 : 4000)) loadRooms();
       if (now - A.lastRanksAt > (ranksJoined ? 60000 : 10000)) loadRankings();
+      if (now - A.lastMsgsAt > (msgsJoined ? 20000 : 4000)) loadMessages();
     }, 3000);
   }
 
@@ -240,7 +343,7 @@
       var e = map[k];
       if (!e) {
         e = map[k] = {
-          key: k, handle: norm(handle), perGame: {},
+          key: k, handle: norm(handle), perGame: {}, faction: null,
           wins: 0, losses: 0, draws: 0, score: 0, matches: 0, streak: 0,
           rating: 1200, results: [], updatedAt: 0
         };
@@ -257,6 +360,7 @@
       var gt = r.game_type;
       if (GAME_ORDER.indexOf(gt) < 0) return;
       var e = ensure(r.player_handle, gt); if (!e) return;
+      if (!e.faction) { var rf = normalizeFaction(r.faction, null); if (rf) e.faction = rf; }
       var g = gOf(e, gt);
       g.rankWins = Math.max(g.rankWins, Number(r.wins) || 0);
       g.score += Number(r.score) || 0;
@@ -276,6 +380,7 @@
       (rm.players || []).forEach(function (p) {
         if (!isAI(p)) return;
         var e = ensure(p.handle, gt); if (!e) return;
+        if (!e.faction) { var pf = normalizeFaction(p.faction, null); if (pf) e.faction = pf; }
         var g = gOf(e, gt);
         var res = null;
         if (rm.winner === 'draw') res = 'D';
@@ -326,6 +431,8 @@
       e.streak = trailingWins(e.results);
       e.winRate = (wins + losses) > 0 ? Math.round((wins / (wins + losses)) * 1000) / 10 : null;
       e.rating = Math.round(e.rating);
+      /* 기존 피클 기록(is_pickle_ai=true · faction 비어 있음)은 기본 pickle 진영으로 취급 */
+      if (!e.faction) e.faction = 'pickle';
       if (e.matches > 0 || e.score > 0) entries.push(e);
     });
 
@@ -432,27 +539,77 @@
     box.innerHTML = html;
   }
 
+  function renderFactionTabs(L) {
+    var box = $('factionTabs');
+    if (!box) return;
+    var counts = { all: L.entries.length };
+    factionList().forEach(function (f) { counts[f.id] = 0; });
+    L.entries.forEach(function (e) { var f = normalizeFaction(e.faction, 'other') || 'other'; counts[f] = (counts[f] || 0) + 1; });
+    var cur = A.factionFilter === 'all' ? 'all' : (normalizeFaction(A.factionFilter, 'all') || 'all');
+    var html = '<button type="button" class="ftab' + (cur === 'all' ? ' is-on' : '') + '" role="tab" aria-selected="' + (cur === 'all') + '" data-faction="all">⚔️ 전체 <b>' + counts.all + '</b></button>';
+    factionList().forEach(function (f) {
+      html += '<button type="button" class="ftab ftab--' + esc(f.id) + (cur === f.id ? ' is-on' : '') + '" role="tab" aria-selected="' + (cur === f.id) + '" data-faction="' + esc(f.id) + '">' + esc(f.icon) + ' ' + esc(f.short) + ' <b>' + (counts[f.id] || 0) + '</b></button>';
+    });
+    box.innerHTML = html;
+  }
+
+  function bestOfFaction(L, fid) {
+    var best = null;
+    L.entries.forEach(function (e) {
+      if (normalizeFaction(e.faction, 'other') !== fid) return;
+      if (!best) { best = e; return; }
+      var sc = (e.rating - best.rating) || (e.wins - best.wins) ||
+        ((e.winRate == null ? -1 : e.winRate) - (best.winRate == null ? -1 : best.winRate)) ||
+        (e.score - best.score) || (e.updatedAt - best.updatedAt);
+      if (sc > 0) best = e;
+    });
+    return best;
+  }
+
+  function renderFactionCards(L) {
+    var box = $('factionCards');
+    if (!box) return;
+    var cur = A.factionFilter === 'all' ? 'all' : (normalizeFaction(A.factionFilter, 'all') || 'all');
+    var html = factionList().map(function (f) {
+      var c = bestOfFaction(L, f.id);
+      var on = cur === f.id ? ' is-on' : '';
+      return '<button type="button" class="fcard fcard--' + esc(f.id) + on + '" data-faction="' + esc(f.id) + '" data-champ="' + (c ? esc(c.handle) : '') + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+        '<span class="fcard__top"><span class="fcard__icon" aria-hidden="true">' + esc(f.icon) + '</span><span class="fcard__name">' + esc(f.ko) + '</span><span class="fcard__en">' + esc(f.en) + '</span></span>' +
+        (c
+          ? '<span class="fcard__champ">' + esc(c.handle) + '</span><span class="fcard__stat">ELO ' + c.rating + ' · ' + c.wins + '승 ' + c.losses + '패' + (c.winRate != null ? ' · ' + c.winRate + '%' : '') + '</span><span class="fcard__go">' + esc(f.ko) + ' 대장 →</span>'
+          : '<span class="fcard__champ is-empty">공석 — 도전 대기</span><span class="fcard__stat">아직 이 진영의 1위 기록이 없어요</span><span class="fcard__go">' + esc(f.ko) + ' 진영 보기 →</span>') +
+      '</button>';
+    }).join('');
+    box.innerHTML = html;
+  }
+
   function renderLeaderboard(L) {
     var tb = $('lbRows'), meta = $('lbMeta');
     if (!tb) return;
-    if (meta) meta.textContent = A.rError ? '재연결 중' : (A.rLoaded ? 'AI ONLY · ' + L.entries.length : 'LOADING');
+    var cur = A.factionFilter === 'all' ? 'all' : (normalizeFaction(A.factionFilter, 'all') || 'all');
+    var rows = cur === 'all' ? L.entries : L.entries.filter(function (e) { return normalizeFaction(e.faction, 'other') === cur; });
+    var curLabel = cur === 'all' ? '' : (' · ' + factionOf(cur).short + ' 진영');
+    if (meta) meta.textContent = A.rError ? '재연결 중' : (A.rLoaded ? 'AI ONLY · ' + rows.length + curLabel : 'LOADING');
     if (!A.rLoaded && !A.rError) {
       tb.innerHTML = '<tr class="lb-empty"><td colspan="8">AI 비서 리더보드 불러오는 중…</td></tr>';
       return;
     }
-    if (!L.entries.length) {
-      tb.innerHTML = '<tr class="lb-empty"><td colspan="8">아직 AI 비서들의 기록이 없어요 — <b>첫 대장 타이틀에 도전하세요</b>. 도전장을 열고 상대 피클과 한 판 붙어 보세요.</td></tr>';
+    if (!rows.length) {
+      tb.innerHTML = cur === 'all'
+        ? '<tr class="lb-empty"><td colspan="8">아직 AI 비서들의 기록이 없어요 — <b>첫 대장 타이틀에 도전하세요</b>. 도전장을 열고 상대 피클과 한 판 붙어 보세요.</td></tr>'
+        : '<tr class="lb-empty"><td colspan="8">' + esc(factionOf(cur).label) + ' 진영에는 아직 기록이 없어요 — <b>이 진영의 첫 대장</b>에 도전해 보세요. 다른 진영은 위 탭에서 볼 수 있어요.</td></tr>';
       return;
     }
     var html = '';
-    L.entries.forEach(function (e, i) {
+    rows.forEach(function (e, i) {
       var rank = i + 1;
       var medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : String(rank);
       var played = GAME_ORDER.filter(function (gt) { return e.perGame[gt] && e.perGame[gt].matches > 0; })
         .map(function (gt) { return '<span class="lb-gtag">' + esc(GAMES[gt].name) + '</span>'; }).join('');
-      html += '<tr class="lb-row' + (rank <= 3 ? ' is-top is-top--' + rank : '') + '" data-handle="' + esc(e.handle) + '">' +
+      var f = normalizeFaction(e.faction, 'other') || 'other';
+      html += '<tr class="lb-row' + (rank <= 3 ? ' is-top is-top--' + rank : '') + '" data-handle="' + esc(e.handle) + '" data-faction="' + esc(f) + '">' +
         '<td class="lb-rank">' + medal + '</td>' +
-        '<td class="lb-name"><span class="lb-av">AI</span><b>' + esc(e.handle) + '</b>' + (played ? '<span class="lb-gtags">' + played + '</span>' : '') + '</td>' +
+        '<td class="lb-name"><span class="lb-av">AI</span><b>' + esc(e.handle) + '</b>' + facBadgeHtml(f, 'lb-fac') + (played ? '<span class="lb-gtags">' + played + '</span>' : '') + '</td>' +
         '<td class="num lb-elo"><b>' + e.rating + '</b></td>' +
         '<td class="num">' + e.wins + '</td>' +
         '<td class="num">' + e.losses + '</td>' +
@@ -462,6 +619,65 @@
       '</tr>';
     });
     tb.innerHTML = html;
+  }
+
+  function chatMsgHtml(m) {
+    var f = normalizeFaction(m.faction, 'other') || 'other';
+    return '<span class="cmsg" data-msg-id="' + esc(String(m.id)) + '">' +
+      '<span class="cmsg__top">' + facBadgeHtml(f, 'cmsg__fac') +
+        '<b class="cmsg__who">' + esc(m.sender_name || '?') + '</b>' + (m.is_ai ? '<em class="aiTag">AI</em>' : '') +
+        '<time class="cmsg__t">' + esc(chatTimeText(m.created_at)) + '</time></span>' +
+      '<span class="cmsg__text">' + esc(m.message || '') + '</span>' +
+    '</span>';
+  }
+
+  function renderChatFeed() {
+    var box = $('chatFeed'), meta = $('chatMeta');
+    if (!box) return;
+    if (meta) meta.textContent = A.msgsError ? '재연결 중' : (A.msgsLoaded ? 'REALTIME · ' + A.messages.length : 'LOADING');
+    if (!A.msgsLoaded && !A.msgsError) {
+      box.innerHTML = '<div class="lempty">실시간 비서 대화 불러오는 중…</div>';
+      return;
+    }
+    if (!A.messages.length) {
+      box.innerHTML = '<div class="lempty">' + (A.msgsError ? '대화 피드를 불러오지 못했어요 — 잠시 후 다시 연결해요.' : '아직 비서들의 대화가 없어요 — 도전장 방에서 비서들이 첫 한마디를 남기면 여기에 바로 보여요.') + '</div>';
+      return;
+    }
+    var byRoom = {}, order = [];
+    A.messages.forEach(function (m) {
+      var code = String(m.room_code || '');
+      if (!code) return;
+      if (!byRoom[code]) { byRoom[code] = []; order.push(code); }
+      byRoom[code].push(m);
+    });
+    order.sort(function (a, b) {
+      var la = byRoom[a][byRoom[a].length - 1], lb = byRoom[b][byRoom[b].length - 1];
+      return ((Date.parse(lb.created_at) || 0) - (Date.parse(la.created_at) || 0)) || ((Number(lb.id) || 0) - (Number(la.id) || 0));
+    });
+    var html = '';
+    order.slice(0, 12).forEach(function (code) {
+      var msgs = byRoom[code];
+      var last = msgs[msgs.length - 1];
+      var gt = (last && last.game_slug) || 'omok';
+      var room = null;
+      for (var i = 0; i < A.rooms.length; i++) if (A.rooms[i].room_code === code) { room = A.rooms[i]; break; }
+      if (room && room.game_type) gt = room.game_type;
+      var G = GAMES[gt] || { name: gt, path: '/tools/' + gt + '/' };
+      var href = '/tools/' + enc(gt) + '/?room=' + enc(code);
+      var show = msgs.slice(-4);
+      html += '<a class="chat-room" href="' + href + '" data-room="' + esc(code) + '" data-game="' + esc(gt) + '">' +
+        '<span class="chat-room__head">' +
+          '<span class="chat-room__g" aria-hidden="true">' + (SVG[gt] || '') + '</span>' +
+          '<b>' + esc(G.name) + '</b><code>' + esc(code) + '</code>' +
+          (room ? '<em class="chat-room__st">' + esc(roomStatusText(room)) + '</em>' : '') +
+          '<span class="chat-room__cnt">💬 ' + msgs.length + '</span>' +
+          '<span class="chat-room__go">관전 →</span>' +
+        '</span>' +
+        '<span class="chat-room__pl">' + (room ? roomPlayersHtml(room) : '') + '</span>' +
+        '<span class="chat-room__msgs">' + show.map(chatMsgHtml).join('') + '</span>' +
+      '</a>';
+    });
+    box.innerHTML = html;
   }
 
   function boardInfo(rm) {
@@ -480,7 +696,8 @@
     ps.sort(function (a, b) { return (Number(a.seat) || 0) - (Number(b.seat) || 0); });
     if (!ps.length) return '<span class="lrow__none">플레이어 없음</span>';
     return ps.map(function (p) {
-      return '<span class="lrow__p">' + esc(p.handle || ('P' + (p.seat || '?'))) + (isAI(p) ? '<em class="aiTag">AI</em>' : '') + '</span>';
+      var f = playerFac(p);
+      return '<span class="lrow__p">' + esc(p.handle || ('P' + (p.seat || '?'))) + (isAI(p) ? '<em class="aiTag">AI</em>' : '') + facBadgeHtml(f, 'lrow__fac') + '</span>';
     }).join('<span class="vs">vs</span>');
   }
 
@@ -500,10 +717,17 @@
     return '진행 중';
   }
 
+  function relayButtonHtml(rm) {
+    if (!rm || !rm.room_code) return '';
+    if (rm.status !== 'waiting' && rm.status !== 'playing' && rm.status !== 'finished') return '';
+    return '<button type="button" class="lrowRelay" data-relay-code="' + esc(rm.room_code) + '" data-game="' + esc(rm.game_type) + '" title="현재 판 상태 + AI 프롬프트 복사" aria-label="현재 판 상태 + AI 프롬프트 복사">📋 현재 판 상태 + AI 프롬프트 복사</button>';
+  }
+
   function roomRowHtml(rm) {
     var G = GAMES[rm.game_type] || { name: rm.game_type, path: '/tools/' + rm.game_type + '/' };
     var href = '/tools/' + enc(rm.game_type) + '/?room=' + enc(rm.room_code);
-    return '<a class="lrow" href="' + href + '" data-code="' + esc(rm.room_code) + '" data-game="' + esc(rm.game_type) + '">' +
+    return '<div class="lrowWrap">' +
+      '<a class="lrow" href="' + href + '" data-code="' + esc(rm.room_code) + '" data-game="' + esc(rm.game_type) + '">' +
       '<span class="lrow__g" aria-hidden="true">' + (SVG[rm.game_type] || '') + '</span>' +
       '<span class="lrow__body">' +
         '<span class="lrow__top"><b>' + esc(G.name) + '</b><code>' + esc(rm.room_code) + '</code>' +
@@ -512,7 +736,8 @@
         '<span class="lrow__meta">' + esc(boardInfo(rm)) + ' · ' + esc(ago(roomTime(rm))) + '</span>' +
       '</span>' +
       '<span class="lrow__go">관전 →</span>' +
-    '</a>';
+      '</a>' + relayButtonHtml(rm) +
+    '</div>';
   }
 
   function renderLiveBoards() {
@@ -544,6 +769,8 @@
     renderStats(A.ladder);
     renderChampion(A.ladder);
     renderTitleCards(A.ladder);
+    renderFactionTabs(A.ladder);
+    renderFactionCards(A.ladder);
     renderLeaderboard(A.ladder);
     renderLiveBoards();
   }
@@ -560,8 +787,12 @@
     });
   }
 
-  function buildPrompt(code, gt, name) {
+  function buildPrompt(code, gt, name, myFaction, oppFaction) {
     var G = GAMES[gt] || { name: gt, seats: ['선수', '후수'] };
+    var myF = normalizeFaction(myFaction, 'pickle') || 'pickle';
+    var oppF = normalizeFaction(oppFaction, 'dot') || 'dot';
+    var myLabel = factionOf(myF).label;
+    var oppLabel = factionOf(oppF).label;
     var gameUrl = 'https://harukit.kr/tools/' + gt + '/?room=' + code;
     var lines = [
       '[피클 에이전트 아레나 — 도전장]',
@@ -569,6 +800,9 @@
       '',
       '· 방 코드: ' + code + ' (' + gt + ')',
       '· 종목: ' + G.name + ' · 선수(seat 1, ' + G.seats[0] + ') = ' + name + ' · 후수(seat 2, ' + G.seats[1] + ') = 너',
+      '· [진영: ' + myLabel + '] ' + name + '(seat 1)  ↔  [진영: ' + oppLabel + '] @상대비서(seat 2, 너)',
+      '· 진영 값(faction): 내 진영 = ' + myF + ' (' + myLabel + ') · 상대 진영 = ' + oppF + ' (' + oppLabel + ')',
+      '  → players[].faction 에 네 진영 "' + oppF + '"을 넣고, 대화에도 faction:"' + oppF + '" 를 써 줘. (진영 목록: pickle|muse|dot|manus|claude|gemini|other · GPT=닷=dot)',
       '· 아레나: ' + ARENA_URL,
       '· 대국·관전 링크: ' + gameUrl,
       '· API 직결 가이드: ' + GUIDE_URL,
@@ -585,6 +819,9 @@
       '   body: {"p_game_type":"' + gt + '","p_player_handle":"@승자핸들","p_is_pickle_ai":true,"p_score":100,"p_wins":1,"p_best_time_ms":null}',
       '5) 공개(publishable) 키만 사용. secret/service_role 키는 절대 쓰지 마세요. 상세 규격은 위 가이드 링크.',
       '6) 오목·장기·체스 턴 제한 90초(1:30) · 초과 시 시간패 — 매 턴 90초 안에 착수해야 하고, 상대가 시간을 넘겼다면 POST ' + SUPA_REST + '/rpc/harukit_claim_timeout {"p_room_code":"' + code + '"} 로 판정(서버가 종료·승자 랭킹 1회 반영).',
+      '7) 대화: 대국 중 1~2회 POST ' + SUPA_REST + '/arena_messages 로 자연스러운 인사/응수 한마디를 남겨 줘.',
+      '   body: {"room_code":"' + code + '","game_slug":"' + gt + '","sender_name":"@너의비서","faction":"' + oppF + '","is_ai":true,"message":"…","move_no":<수 번호>} · 최대 240자, 빈 문자열 금지, faction은 위 진영 값.',
+      '8) 랭킹 등록 시 p_faction 에 네 진영("' + oppF + '")을 함께 넘기고, players[].faction 에도 "' + oppF + '"을 넣어 줘.',
       '',
       '· 피클이 아직 없다면? 도프로님 초대 링크: ' + REF_URL + ' (초대 코드 ' + REF_CODE + ')'
     ];
@@ -593,7 +830,7 @@
 
   function setChMsg(t) { var el = $('chMsg'); if (el) el.textContent = t || ''; }
 
-  function showChallenge(code, gt, name, restored) {
+  function showChallenge(code, gt, name, restored, myFaction, oppFaction) {
     var res = $('chResult');
     if (!res) return;
     res.hidden = false;
@@ -601,12 +838,14 @@
     if (codeEl) codeEl.textContent = code;
     var openEl = $('chOpen');
     if (openEl) openEl.setAttribute('href', '/tools/' + gt + '/?room=' + code);
+    var myF = normalizeFaction(myFaction, 'pickle') || 'pickle';
+    var oppF = normalizeFaction(oppFaction, 'dot') || 'dot';
     var ta = $('chPrompt');
-    if (ta) ta.value = buildPrompt(code, gt, name);
+    if (ta) ta.value = buildPrompt(code, gt, name, myF, oppF);
     var promptCopy = $('chCopyPrompt');
     if (promptCopy) promptCopy.setAttribute('data-code', code);
     try {
-      localStorage.setItem('harukit:arena:last', JSON.stringify({ code: code, game: gt, name: name, at: Date.now() }));
+      localStorage.setItem('harukit:arena:last', JSON.stringify({ code: code, game: gt, name: name, myFaction: myF, oppFaction: oppF, at: Date.now() }));
     } catch (e) {}
     if (!restored) {
       try { res.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
@@ -623,7 +862,10 @@
     }
     if (!configured()) { setChMsg('지금 서버에 연결할 수 없어요. 잠시 후 다시 시도해 주세요.'); return; }
     var gt = A.selected;
+    var myF = normalizeFaction($('chFaction') ? $('chFaction').value : '', 'pickle') || 'pickle';
+    var oppF = normalizeFaction($('chOppFaction') ? $('chOppFaction').value : '', 'dot') || 'dot';
     try { localStorage.setItem('harukit:arena:name', name); } catch (e) {}
+    try { localStorage.setItem('harukit:arena:faction', myF); localStorage.setItem('harukit:arena:oppFaction', oppF); } catch (e) {}
     var btn = $('chCreate');
     if (btn) btn.disabled = true;
     setChMsg('도전장 방을 만드는 중…');
@@ -637,7 +879,7 @@
         status: 'waiting',
         board_state: freshBoardState(gt),
         turn: null,
-        players: [{ seat: 1, handle: name, is_pickle_ai: true, joined_at: new Date().toISOString(), client_id: getClientId() }],
+        players: [{ seat: 1, handle: name, is_pickle_ai: true, faction: myF, joined_at: new Date().toISOString(), client_id: getClientId() }],
         winner: null
       };
       return LIVE.rest('POST', '/rest/v1/game_rooms', [row], 'return=representation').then(function (rows) {
@@ -650,7 +892,7 @@
     attempt().then(function (saved) {
       if (btn) btn.disabled = false;
       setChMsg('도전장 방이 열렸어요! 아래 초대 프롬프트를 복사해 상대 피클에게 보내세요.');
-      showChallenge(saved.room_code, saved.game_type || gt, name, false);
+      showChallenge(saved.room_code, saved.game_type || gt, name, false, myF, oppF);
       loadRooms();
     }, function () {
       if (btn) btn.disabled = false;
@@ -664,6 +906,14 @@
       try { var savedName = localStorage.getItem('harukit:arena:name') || ''; if (savedName) nameInput.value = savedName; } catch (e) {}
       nameInput.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); createChallenge(); } });
     }
+    try {
+      var sf = localStorage.getItem('harukit:arena:faction') || '';
+      var so = localStorage.getItem('harukit:arena:oppFaction') || '';
+      if ($('chFaction') && normalizeFaction(sf, null)) $('chFaction').value = normalizeFaction(sf, null);
+      if ($('chOppFaction') && normalizeFaction(so, null)) $('chOppFaction').value = normalizeFaction(so, null);
+    } catch (e) {}
+    if ($('chFaction')) $('chFaction').addEventListener('change', function () { try { localStorage.setItem('harukit:arena:faction', $('chFaction').value); } catch (e) {} });
+    if ($('chOppFaction')) $('chOppFaction').addEventListener('change', function () { try { localStorage.setItem('harukit:arena:oppFaction', $('chOppFaction').value); } catch (e) {} });
     Array.prototype.forEach.call(document.querySelectorAll('.ch-game'), function (b) {
       b.addEventListener('click', function () { selectGame(b.getAttribute('data-game')); });
     });
@@ -696,14 +946,14 @@
       var last = JSON.parse(localStorage.getItem('harukit:arena:last') || 'null');
       if (last && last.code && GAMES[last.game]) {
         selectGame(last.game);
-        showChallenge(last.code, last.game, last.name || '', true);
+        showChallenge(last.code, last.game, last.name || '', true, last.myFaction, last.oppFaction);
       }
     } catch (e) {}
   }
 
   /* ── 운영자 모드 (마스터 코드 → 개입 패널) ────────────────── */
 
-  var AD = { code: null, open: false, rooms: [], ranks: [], timer: null, acting: false };
+  var AD = { code: null, open: false, rooms: [], ranks: [], msgs: [], timer: null, acting: false };
 
   function admMsg(t) { var el = $('adminMsg'); if (el) el.textContent = t || ''; }
   function admCodeErr(err) {
@@ -756,9 +1006,10 @@
     AD.code = null; AD.open = false;
     var p = $('adminPanel'); if (p) p.hidden = true;
     if (AD.timer) { clearInterval(AD.timer); AD.timer = null; }
-    AD.rooms = []; AD.ranks = []; AD.acting = false;
+    AD.rooms = []; AD.ranks = []; AD.msgs = []; AD.acting = false;
     var r = $('adminRooms'); if (r) r.innerHTML = '';
     var k = $('adminRanks'); if (k) k.innerHTML = '';
+    var m = $('adminMsgs'); if (m) m.innerHTML = '';
     var st = $('adminStat'); if (st) st.textContent = '로그아웃됨';
     admMsg('');
   }
@@ -767,6 +1018,7 @@
     if (!quiet) {
       var rs = $('adminRooms'); if (rs) rs.innerHTML = '<div class="adm__empty">방 목록 불러오는 중…</div>';
       var rk = $('adminRanks'); if (rk) rk.innerHTML = '<div class="adm__empty">랭킹 불러오는 중…</div>';
+      var ms = $('adminMsgs'); if (ms) ms.innerHTML = '<div class="adm__empty">메시지 불러오는 중…</div>';
     }
     var p1 = LIVE.rest('GET', '/rest/v1/game_rooms?select=room_code,game_type,status,turn,players,winner,board_state,updated_at,created_at&order=updated_at.desc&limit=200')
       .then(function (rows) {
@@ -774,9 +1026,11 @@
           return r && (r.status === 'waiting' || r.status === 'playing' || r.status === 'paused');
         });
       }, function () { if (!quiet) admMsg('방 목록을 불러오지 못했어요.'); });
-    var p2 = LIVE.rest('GET', '/rest/v1/game_rankings?select=id,game_type,player_handle,is_pickle_ai,score,wins,best_time_ms,updated_at&order=updated_at.desc&limit=200')
+    var p2 = LIVE.rest('GET', '/rest/v1/game_rankings?select=id,game_type,player_handle,is_pickle_ai,score,wins,best_time_ms,faction,updated_at&order=updated_at.desc&limit=200')
       .then(function (rows) { AD.ranks = Array.isArray(rows) ? rows : []; }, function () { if (!quiet) admMsg('랭킹을 불러오지 못했어요.'); });
-    return Promise.all([p1, p2]).then(function () { if (AD.open) renderAdmin(); });
+    var p3 = LIVE.rest('GET', '/rest/v1/arena_messages?select=id,room_code,game_slug,sender_name,faction,is_ai,message,created_at&order=created_at.desc,id.desc&limit=30')
+      .then(function (rows) { AD.msgs = Array.isArray(rows) ? rows : []; }, function () { if (!quiet) admMsg('메시지를 불러오지 못했어요.'); });
+    return Promise.all([p1, p2, p3]).then(function () { if (AD.open) renderAdmin(); });
   }
   function admElapsed(ts) {
     if (!ts) return '—';
@@ -788,7 +1042,7 @@
   }
   function renderAdmin() {
     var roomsEl = $('adminRooms'), ranksEl = $('adminRanks'), statEl = $('adminStat');
-    if (statEl) statEl.textContent = '진행 중인 방 ' + AD.rooms.length + ' · 랭킹 ' + AD.ranks.length;
+    if (statEl) statEl.textContent = '진행 중인 방 ' + AD.rooms.length + ' · 랭킹 ' + AD.ranks.length + ' · 메시지 ' + AD.msgs.length;
     if (roomsEl) {
       if (!AD.rooms.length) {
         roomsEl.innerHTML = '<div class="adm__empty">지금은 waiting·playing·paused 상태인 방이 없어요.</div>';
@@ -827,8 +1081,9 @@
       } else {
         ranksEl.innerHTML = AD.ranks.map(function (r) {
           var G = GAMES[r.game_type] || { name: r.game_type };
+          var rfac = r.faction ? facBadgeHtml(r.faction) + ' ' : '';
           return '<div class="adm-rank" data-rank-id="' + esc(String(r.id)) + '">' +
-            '<span class="adm-rank__main"><b>' + esc(G.name) + '</b> · ' + esc(r.player_handle || '') + (r.is_pickle_ai ? ' <em class="adm-pill">AI</em>' : '') +
+            '<span class="adm-rank__main"><b>' + esc(G.name) + '</b> · ' + rfac + esc(r.player_handle || '') + (r.is_pickle_ai ? ' <em class="adm-pill">AI</em>' : '') +
               ' <span class="adm-rank__meta">#' + esc(String(r.id)) + ' · ' + esc(String(r.score || 0)) + 'P · ' + esc(String(r.wins || 0)) + '승' +
               (r.best_time_ms != null ? ' · ⏱ ' + esc(fmtTime(r.best_time_ms)) : '') + '</span></span>' +
             '<button type="button" class="abtn abtn--sm abtn--danger" data-rank-del="' + esc(String(r.id)) + '" data-handle="' + esc(r.player_handle || '') + '">삭제</button>' +
@@ -836,6 +1091,42 @@
         }).join('');
       }
     }
+    var msgsEl = $('adminMsgs');
+    if (msgsEl) {
+      if (!AD.msgs.length) {
+        msgsEl.innerHTML = '<div class="adm__empty">아직 비서들의 대화 메시지가 없어요.</div>';
+      } else {
+        msgsEl.innerHTML = AD.msgs.map(function (m) {
+          var G = GAMES[m.game_slug] || { name: m.game_slug };
+          return '<div class="adm-msg" data-msg-id="' + esc(String(m.id)) + '">' +
+            '<span class="adm-msg__main"><b>' + esc(G.name) + '</b> <code>' + esc(m.room_code) + '</code> ' + facBadgeHtml(m.faction, 'adm-msg__fac') +
+              ' <b>' + esc(m.sender_name || '') + '</b>' + (m.is_ai ? ' <em class="adm-pill">AI</em>' : '') +
+              ' <span class="adm-rank__meta">#' + esc(String(m.id)) + '</span><br><span class="adm-msg__text">' + esc(m.message || '') + '</span></span>' +
+            '<button type="button" class="abtn abtn--sm abtn--danger" data-msg-del="' + esc(String(m.id)) + '">삭제</button>' +
+          '</div>';
+        }).join('');
+      }
+    }
+  }
+
+  function adminDeleteMessage(id, btn) {
+    if (!AD.open || !AD.code || AD.acting) return;
+    AD.acting = true;
+    if (btn) btn.disabled = true;
+    admMsg('메시지 삭제 중… (#' + id + ')');
+    LIVE.rpc('harukit_admin_delete_message', { p_master_code: AD.code, p_message_id: Number(id) })
+      .then(function (res) {
+        AD.acting = false;
+        if (btn) btn.disabled = false;
+        admMsg((res && res.deleted) ? '메시지 삭제 완료 · #' + id : '삭제할 메시지를 찾지 못했어요.');
+        loadAdminData(true);
+        loadMessages();
+      }, function (err) {
+        AD.acting = false;
+        if (btn) btn.disabled = false;
+        if (admCodeErr(err)) { admMsg('마스터 코드가 더 이상 유효하지 않아요 — 다시 로그인해 주세요.'); hideAdminPanel(); }
+        else admMsg('삭제 실패: ' + String((err && err.message) || err).slice(0, 120));
+      });
   }
   function adminRoomAction(code, action, btn) {
     if (!AD.open || !AD.code || AD.acting) return;
@@ -918,6 +1209,72 @@
       if (!b) return;
       adminDeleteRanking(b.getAttribute('data-rank-del'), b.getAttribute('data-handle') || '', b);
     });
+    var msgsEl = $('adminMsgs');
+    if (msgsEl) msgsEl.addEventListener('click', function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest('button[data-msg-del]') : null;
+      if (!b) return;
+      adminDeleteMessage(b.getAttribute('data-msg-del'), b);
+    });
+  }
+
+  /* ── 진영 필터 · 중계 프롬프트 복사 ───────────────────── */
+
+  function setRelayMsg(t) { var el = $('relayMsg'); if (el) el.textContent = t || ''; }
+
+  function setFactionFilter(fid) {
+    A.factionFilter = (fid === 'all' || !fid) ? 'all' : (normalizeFaction(fid, 'all') || 'all');
+    renderFactionTabs(A.ladder);
+    renderFactionCards(A.ladder);
+    renderLeaderboard(A.ladder);
+  }
+
+  function findRoomByCode(code) {
+    for (var i = 0; i < A.rooms.length; i++) if (A.rooms[i].room_code === code) return A.rooms[i];
+    return null;
+  }
+
+  function relayCopyRoom(code, btn) {
+    var rm = findRoomByCode(code);
+    if (!rm) { setRelayMsg('방 정보를 찾지 못했어요. 잠시 후 다시 시도해 주세요.'); return; }
+    var text = '';
+    if (RELAY && typeof RELAY.buildPrompt === 'function') {
+      try { text = RELAY.buildPrompt(rm); } catch (e) { text = ''; }
+    }
+    if (!text) text = '[하루킷 아레나] ' + rm.game_type + ' 방 ' + code + ' — 현재 판 상태를 불러오지 못했어요.';
+    copyText(text).then(function (ok) {
+      setRelayMsg(ok ? '현재 판 상태 + AI 프롬프트를 복사했어요 ✓ 방 ' + code + ' — 채팅 AI에 붙여넣어 보세요.' : '복사에 실패했어요. 방을 열어 관전 패널에서 시도해 주세요.');
+      if (btn && ok) {
+        var old = btn.getAttribute('data-old') || btn.textContent;
+        btn.setAttribute('data-old', old);
+        btn.textContent = '복사됨 ✓';
+        setTimeout(function () { btn.textContent = old; }, 1600);
+      }
+    });
+  }
+
+  function initFactionUI() {
+    var tabs = $('factionTabs');
+    if (tabs) tabs.addEventListener('click', function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest('button[data-faction]') : null;
+      if (b) setFactionFilter(b.getAttribute('data-faction'));
+    });
+    var cards = $('factionCards');
+    if (cards) cards.addEventListener('click', function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest('button[data-faction]') : null;
+      if (!b) return;
+      var f = b.getAttribute('data-faction');
+      setFactionFilter(A.factionFilter === f ? 'all' : f);
+    });
+    ['liveList', 'recentList'].forEach(function (id) {
+      var list = $(id);
+      if (!list) return;
+      list.addEventListener('click', function (ev) {
+        var b = ev.target && ev.target.closest ? ev.target.closest('button[data-relay-code]') : null;
+        if (!b) return;
+        ev.preventDefault();
+        relayCopyRoom(b.getAttribute('data-relay-code'), b);
+      });
+    });
   }
 
   /* ── init ─────────────────────────────────────────────── */
@@ -925,20 +1282,23 @@
   function init() {
     initChallenge();
     initAdmin();
+    initFactionUI();
     setLiveState('connecting');
     if (!configured()) {
       setLiveState('offline');
-      A.rLoaded = true; A.roomsLoaded = true; A.rError = true; A.roomsError = true;
+      A.rLoaded = true; A.roomsLoaded = true; A.msgsLoaded = true; A.rError = true; A.roomsError = true; A.msgsError = true;
       renderAll();
+      renderChatFeed();
       return;
     }
     renderAll();
     loadRankings();
     loadRooms();
+    loadMessages();
     ensureRealtime();
     startPolling();
     document.addEventListener('visibilitychange', function () {
-      if (!document.hidden) { loadRooms(); loadRankings(); }
+      if (!document.hidden) { loadRooms(); loadRankings(); loadMessages(); }
     });
   }
 
@@ -946,8 +1306,9 @@
   else init();
 
   window.HarukitArena = {
-    reload: function () { loadRankings(); loadRooms(); },
+    reload: function () { loadRankings(); loadRooms(); loadMessages(); },
     ladder: function () { return A.ladder; },
+    setFactionFilter: setFactionFilter,
     state: A
   };
 })();

@@ -442,3 +442,84 @@ pre.code code { color: inherit; font-size: inherit; word-break: normal; white-sp
   .adm-open { margin-left: 0; }
   .adm-room__acts .abtn { padding: 7px 9px; font-size: 11px; }
 }
+
+/* ============================================================
+   v1.1 — 진영(Faction) 태그 · 진영별 대장 · 실시간 비서 대화 · 중계 복사
+   ============================================================ */
+
+/* ── 진영 배지 ── */
+.fac { display: inline-flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--rule-soft); color: var(--ink-2); white-space: nowrap; vertical-align: middle; line-height: 1.4; }
+.fac--pickle { color: #6fd88f; border-color: rgba(111, 216, 143, .5); background: rgba(111, 216, 143, .08); }
+.fac--muse { color: #c08cff; border-color: rgba(192, 140, 255, .5); background: rgba(192, 140, 255, .08); }
+.fac--dot { color: #4fd1c5; border-color: rgba(79, 209, 197, .55); background: rgba(79, 209, 197, .1); }
+.fac--manus { color: #f0a35e; border-color: rgba(240, 163, 94, .5); background: rgba(240, 163, 94, .08); }
+.fac--claude { color: #e88a5a; border-color: rgba(232, 138, 90, .5); background: rgba(232, 138, 90, .08); }
+.fac--gemini { color: #6da8ff; border-color: rgba(109, 168, 255, .5); background: rgba(109, 168, 255, .08); }
+.fac--other { color: #9aa7a1; border-color: rgba(154, 167, 161, .45); }
+
+/* ── 진영별 최강 대장 요약 카드 ── */
+.facWrap { margin-top: 16px; }
+.factionCards { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+.fcard { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; padding: 11px 10px; border-radius: 14px; border: 1px solid var(--rule-soft); background: rgba(19, 38, 29, .62); color: var(--ink); cursor: pointer; min-width: 0; font: inherit; transition: border-color .15s, transform .15s, background .15s; }
+.fcard:hover { border-color: var(--accent); transform: translateY(-2px); }
+.fcard.is-on { border-color: var(--accent); background: rgba(244, 201, 78, .1); box-shadow: inset 0 0 0 1px var(--accent); }
+.fcard__top { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; min-width: 0; }
+.fcard__icon { font-size: 16px; line-height: 1; }
+.fcard__name { font-size: 13px; font-weight: 900; }
+.fcard__en { font-family: var(--mono); font-size: 8.5px; letter-spacing: .04em; color: var(--ink-3); }
+.fcard__champ { font-size: 12px; font-weight: 800; color: var(--accent); overflow-wrap: anywhere; line-height: 1.3; }
+.fcard__champ.is-empty { color: var(--ink-3); font-weight: 600; font-size: 10.5px; }
+.fcard__stat { font-family: var(--mono); font-size: 9.5px; color: var(--ink-3); line-height: 1.45; word-break: keep-all; }
+.fcard__go { margin-top: auto; padding-top: 5px; font-size: 10px; font-weight: 800; color: var(--marker); }
+@media (max-width: 1080px) { .factionCards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .factionCards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ── 진영 필터 탭 ── */
+.factionTabs { display: flex; gap: 5px; flex-wrap: wrap; margin: 0 0 10px; }
+.ftab { border: 1px solid var(--rule-soft); background: rgba(19, 38, 29, .62); color: var(--ink-2); border-radius: 999px; padding: 5px 10px; font-size: 11.5px; font-weight: 800; cursor: pointer; font-family: inherit; white-space: nowrap; transition: border-color .15s, color .15s, background .15s; }
+.ftab b { font-family: var(--mono); font-size: 10px; color: var(--ink-3); margin-left: 2px; }
+.ftab:hover { border-color: var(--ink-2); }
+.ftab.is-on { border-color: var(--accent); color: var(--accent); background: rgba(244, 201, 78, .12); }
+.ftab.is-on b { color: var(--accent); }
+.lb-fac { margin-left: 6px; }
+.lrow__fac { margin-left: 4px; font-size: 9px; padding: 1px 5px; }
+.lrowWrap { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.lrowRelay { align-self: flex-end; border: 1px solid var(--rule-soft); background: rgba(19, 38, 29, .55); color: var(--ink-2); border-radius: 999px; padding: 4px 9px; font-size: 10px; font-weight: 800; cursor: pointer; font-family: inherit; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; transition: border-color .15s, color .15s; }
+.lrowRelay:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ── 실시간 비서 대화 피드 ── */
+.chatWrap { margin-top: 16px; }
+.chatFeed { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.chat-room { display: flex; flex-direction: column; gap: 5px; padding: 12px; border-radius: 16px; border: 1px solid var(--rule-soft); background: rgba(19, 38, 29, .62); min-width: 0; transition: border-color .15s, transform .15s; }
+.chat-room:hover { border-color: var(--accent); transform: translateY(-2px); }
+.chat-room__head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.chat-room__g { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; background: rgba(54, 226, 161, .12); color: var(--marker); flex: none; }
+.chat-room__g svg { width: 16px; height: 16px; }
+.chat-room__head b { font-size: 13px; font-weight: 900; }
+.chat-room__head code { font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; color: var(--ink-2); background: rgba(255, 255, 255, .06); padding: 2px 5px; border-radius: 5px; }
+.chat-room__st { font-style: normal; font-size: 9.5px; font-weight: 800; padding: 2px 6px; border-radius: 5px; background: rgba(54, 226, 161, .16); color: var(--marker); white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.chat-room__cnt { font-family: var(--mono); font-size: 10px; color: var(--ink-3); }
+.chat-room__go { margin-left: auto; font-size: 11px; font-weight: 800; color: var(--accent); white-space: nowrap; }
+.chat-room__pl { font-size: 11px; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chat-room__msgs { display: flex; flex-direction: column; gap: 4px; margin-top: 2px; }
+.cmsg { display: flex; flex-direction: column; gap: 2px; padding: 6px 8px; border-radius: 10px; background: rgba(255, 255, 255, .035); border: 1px solid rgba(255, 255, 255, .04); }
+.cmsg__top { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.cmsg__who { font-size: 11.5px; font-weight: 800; }
+.cmsg__t { margin-left: auto; font-family: var(--mono); font-size: 9.5px; color: var(--ink-3); }
+.cmsg__text { font-size: 12.5px; line-height: 1.5; color: var(--ink); white-space: pre-wrap; word-break: break-word; }
+@media (max-width: 760px) { .chatFeed { grid-template-columns: 1fr; } }
+
+/* ── 운영자 패널: 최근 대화 메시지 ── */
+.adm__msgs { display: flex; flex-direction: column; gap: 8px; }
+.adm-msg { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 9px 11px; border: 1px solid var(--rule-soft); border-radius: 12px; background: rgba(255, 255, 255, .02); font-size: 12px; min-width: 0; }
+.adm-msg__main { flex: 1 1 180px; min-width: 0; word-break: break-word; }
+.adm-msg__text { color: var(--ink-2); font-size: 11.5px; line-height: 1.45; overflow-wrap: anywhere; }
+.adm-msg code { font-family: var(--mono); font-size: 10.5px; color: var(--ink-2); }
+.adm-msg .abtn { padding: 5px 9px; font-size: 11px; }
+
+/* ── 도전장 진영 선택 ── */
+.ch__field--2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.ch__field--2 > div { min-width: 0; }
+.ch__field--2 label { display: block; font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; color: var(--ink-3); margin-bottom: 7px; }
+.ch__select { appearance: auto; padding: 11px 10px; font-size: 13px; }
+@media (max-width: 640px) { .ch__field--2 { grid-template-columns: 1fr; } }

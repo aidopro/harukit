@@ -882,7 +882,7 @@ function render(){
     cls = 'sq ' + ((((sq >> 3) + (sq & 7)) % 2 === 0) ? 'light' : 'dark');
     if(lastMove && (sq === lastMove.from || sq === lastMove.to)) cls += ' lastmove';
     if(selected === sq) cls += ' sel';
-    if(p !== 0 && (p > 0 ? W : B) === turn && !gameOver && !busy && ((mode === 'local') || (mode === 'online' ? (onlineOn() && onlineApi().isMyTurn()) : (turn === humanSide)))) cls += ' movable';
+    if(p !== 0 && (p > 0 ? W : B) === turn && !gameOver && !busy && ((mode === 'local') || (mode === 'online' ? (onlineOn() && (onlineApi().isMyTurn() || (onlineApi().isRelayMode && onlineApi().isRelayMode()))) : (turn === humanSide)))) cls += ' movable';
     var tm = null;
     for(var k = 0; k < selMoves.length; k++) if(selMoves[k].to === sq){ tm = selMoves[k]; break; }
     if(tm){
@@ -1047,9 +1047,11 @@ function takeSnapshot(m, capPiece, san){
 function onSquareClick(sq){
   if(gameOver || busy || pendingPromo) return;
   if(onlineOn() && !onlineApi().isMyTurn()){
-    var hh = $('hint');
-    if(hh) hh.textContent = onlineApi().isSpectator() ? '관전 중인 방이에요.' : '지금은 상대 차례예요 — 상대가 두면 바로 반영돼요.';
-    return;
+    if(!(onlineApi().isRelayMode && onlineApi().isRelayMode())){
+      var hh = $('hint');
+      if(hh) hh.textContent = onlineApi().isSpectator() ? '관전 중인 방이에요.' : '지금은 상대 차례예요 — 상대가 두면 바로 반영돼요.';
+      return;
+    }
   }
   if(mode === 'ai' && turn !== humanSide) return;
   var p = board[sq];
@@ -1491,6 +1493,7 @@ window.HARUKIT_TOOL_REFRESH = function () { try { var raw = localStorage.getItem
 <script src="../../assets/js/harukit-config.js"></script>
 <script src="../../assets/js/harukit-sync.js"></script>
 <script src="../../assets/js/harukit-live.js"></script>
+<script src="../../assets/js/harukit-arena-relay.js"></script>
 <script src="../../assets/js/harukit-game-online.js"></script>
 </body>
 </html>
